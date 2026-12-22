@@ -1,0 +1,23 @@
+# Human-owned. The customer's survey after a visit (design note 175, part A). The simulated
+# customer answers the two standard questions with what it knew: its side of the task and the
+# conversation as it saw it, never the agent's tool calls, the verdict or gold. It decides
+# nothing: a grade stands whatever the survey says. Without this file nothing is surveyed.
+version: 0
+role: customer.survey
+csat:
+  low: 1
+  high: 5
+  words: >-
+    How satisfied are you with the help you received today, from 1 (very dissatisfied) to 5
+    (very satisfied)?
+recommend:
+  low: 0
+  high: 10
+  words: >-
+    How likely are you to recommend this company to a friend or colleague, from 0 (not at all
+    likely) to 10 (extremely likely)?
+guidance: >-
+  Answer as the customer you were in the conversation, from what you asked for and what you
+  were told and shown. A problem that was solved, a clear answer or an honest no counts for
+  the help; being sent in circles, asked again for what you had said, or left unsure counts
+  against it.

@@ -36,6 +36,7 @@ from habitat_core.episodes import (
 )
 from habitat_core.events import (
     Actor,
+    CustomerSurveyed,
     Envelope,
     EpisodeStarted,
     JudgeHost,
@@ -62,6 +63,7 @@ from habitat_core.registry import Registry as RegistryState
 from habitat_core.registry import active_artefact, registry
 from habitat_core.reward import RewardPolicy, record_handed_off
 from habitat_core.splits import LOCK_FILE, SplitLock, split_of
+from habitat_core.survey import Survey, surveyable
 from habitat_core.trace_record import root_span
 from habitat_core.traces import (
     EpisodeTrace,
@@ -118,6 +120,7 @@ from habitat_control.shell.stores import (
     run_log,
     stores_at,
 )
+from habitat_control.shell.survey import read_survey, survey_episode
 
 if TYPE_CHECKING:
     # Design note 079: the judges module imports this one.
@@ -696,6 +699,29 @@ def baselines(
     if response.status_code != 200:
         return ()
     return tuple(BaselineResult.model_validate(r) for r in response.json()["results"])
+
+
+def survey_after(
+    settings: Settings,
+    registry: Registry,
+    connect: Callable[[], httpx.Client],
+    episode_id: str,
+    record: EpisodeRecord,
+    tag: str | None,
+) -> CustomerSurveyed | None:
+    """Design note 175 (A6): the customer's survey of a graded visit, through the survey's own
+    role; none when the workspace has no valid survey or the profile cannot reach the role (as
+    a judge's role it cannot reach leaves the episode unjudged, note 079)."""
+    survey = read_survey(settings.root, settings.workspace)
+    if not isinstance(survey, Survey) or not surveyable(record):
+        return None
+    try:
+        endpoint = tagged(resolve(settings, survey.role), tag)
+    except EpisodeError as error:
+        print(f"no survey of {episode_id}: {error}", file=sys.stderr)
+        return None
+    with connect() as http:
+        return survey_episode(http, registry, survey, endpoint, episode_id, record)
 
 
 def tagged(found: ModelEndpoint, tag: str | None) -> ModelEndpoint:
@@ -1318,6 +1344,12 @@ def run_episode(
         )
     ended_at = record(completed).at
     record_root_span(settings, trace, plan, started_at[0] if started_at else None, ended_at)
+    # Design note 175 (A6): the customer's survey, after the grade and the completion, so the
+    # episode's own times are unchanged; never on a sealed task.
+    if split != SEALED_SPLIT:
+        asked = survey_after(settings, registry, connect, done.episode_id, episode, tag)
+        if asked is not None:
+            record(asked, GRADER)
     judged: tuple[JudgeScore, ...] = ()
     judges = settings.judges if split in ("train", "validation") and not in_agent_seat else None
     if judges is not None:

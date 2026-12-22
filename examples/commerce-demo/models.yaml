@@ -140,6 +140,8 @@ roles:
   - customer.telecom
   - customer.airline
   - customer.banking_knowledge
+  # Design note 175 (A5): the customer's survey after a visit, on the customer.* route.
+  - customer.survey
   - judge.tone
   # Design note 079: the rubric judges for task completion and work quality.
   - judge.completion

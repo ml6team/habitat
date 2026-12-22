@@ -248,6 +248,11 @@ function applyPayload(state: RunState, payload: Payload): RunState {
     case "EpisodeGraded":
       // The verdict lives in the episode projection (note 016); the run state is unchanged.
       return state;
+    case "CustomerSurveyed":
+    case "EpisodeRecounted":
+      // The customer's survey and a backfill's counts are the episode's, read beside its
+      // verdict (note 175); the run state is unchanged.
+      return state;
     case "ArtefactRegistered":
       return { ...state, artefacts: state.artefacts + 1 };
     case "ConstitutionChanged":
@@ -415,6 +420,8 @@ export const KNOWN_TYPES: Readonly<Record<PayloadTypeName, true>> = {
   EpisodeStarted: true,
   EpisodeCompleted: true,
   EpisodeGraded: true,
+  CustomerSurveyed: true,
+  EpisodeRecounted: true,
   ArtefactRegistered: true,
   ConstitutionChanged: true,
   CandidateProposed: true,

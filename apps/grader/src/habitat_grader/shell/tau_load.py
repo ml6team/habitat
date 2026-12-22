@@ -34,6 +34,7 @@ from habitat_pack_tau.load import (
     task_basis,
     tool_types,
 )
+from habitat_pack_tau.suite import counted
 from tau2.data_model.message import Message
 from tau2.data_model.semantic_communication import CommunicateScorer, CommunicateScoring
 from tau2.data_model.tasks import Task
@@ -94,21 +95,26 @@ def component_checks(
     """τ's non-judge components other than DB, computed on the recorded replay."""
     criteria = task.evaluation_criteria
     assertions = (criteria.env_assertions or []) if criteria else []
-    unmet = [
-        a.func_name
-        for a in assertions
-        if not recorded.run_env_assertion(a, raise_assertion_error=False)
-    ]
+    met = [recorded.run_env_assertion(a, raise_assertion_error=False) for a in assertions]
+    unmet = [a.func_name for a, ok in zip(assertions, met, strict=True) if not ok]
     action = ActionEvaluator.calculate_reward(
         task=task, full_trajectory=trajectory, tool_types=tool_types(recorded)
     )
     communicate = CommunicateEvaluator.calculate_reward(
         task=task, full_trajectory=trajectory, scoring=SUBSTRING
     )
+    # Design note 175 (A1): each with how many of its parts were met, as the pack's checks.
     return (
-        Check(name="ENV_ASSERTION", passed=not unmet, detail=", ".join(unmet)),
-        Check(name="ACTION", passed=action.reward == 1.0),
-        Check(name="COMMUNICATE", passed=communicate.reward == 1.0),
+        counted("ENV_ASSERTION", not unmet, ", ".join(unmet), met),
+        counted(
+            "ACTION", action.reward == 1.0, "", [c.action_match for c in action.action_checks or []]
+        ),
+        counted(
+            "COMMUNICATE",
+            communicate.reward == 1.0,
+            "",
+            [c.met for c in communicate.communicate_checks or []],
+        ),
     )
 
 

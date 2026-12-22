@@ -194,6 +194,16 @@ class FakeServices:
     judge_answer: Callable[[dict[str, Any]], str] | None = None
     steps: list[dict[str, Any]] = field(default_factory=lambda: list[dict[str, Any]]())
     judged: list[dict[str, Any]] = field(default_factory=lambda: list[dict[str, Any]]())
+    # Design note 175 (A6): how the grader answers `/survey` (none: 404, as a grader without a
+    # survey), every survey request kept, and the customer the next records name.
+    survey_answer: dict[str, Any] | None = None
+    # Design note 175 (A10): the grader's answer per survey request, when set (a repeat's).
+    survey_reply: Callable[[dict[str, Any]], dict[str, Any]] | None = None
+    # Design note 175 (A7): how the grader answers a re-grade, when set (the backfill's).
+    grade_answer: Callable[[dict[str, Any]], GradeReport] | None = None
+    survey_status: int | None = None
+    surveys: list[dict[str, Any]] = field(default_factory=lambda: list[dict[str, Any]]())
+    counterpart: str = "simulator"
     in_flight: int = 0
     most_in_flight: int = 0
     flight: threading.Lock = field(default_factory=threading.Lock)
@@ -362,6 +372,9 @@ class FakeServices:
         if path.endswith("/close"):
             session = self.sessions[path.split("/")[2]]
             return httpx.Response(200, json=self.record(session).model_dump(mode="json"))
+        if path == "/grade" and self.grade_answer is not None:
+            answered = self.grade_answer(json.loads(request.content))
+            return httpx.Response(200, json=answered.model_dump(mode="json"))
         if path == "/grade":
             body = json.loads(request.content)
             session = self.sessions[body["session_id"]]
@@ -374,6 +387,15 @@ class FakeServices:
                 }
             )
             return httpx.Response(200, json=graded.model_dump(mode="json"))
+        if path == "/survey":
+            self.surveys.append(json.loads(request.content))
+            if self.survey_status is not None:
+                return httpx.Response(self.survey_status, json={"detail": "scripted"})
+            if self.survey_reply is not None:
+                return httpx.Response(200, json=self.survey_reply(self.surveys[-1]))
+            if self.survey_answer is None:
+                return httpx.Response(404, json={"detail": "this workspace surveys nothing"})
+            return httpx.Response(200, json=self.survey_answer)
         if path == "/step":
             return self.step(json.loads(request.content))
         if path == "/actions/judge":
@@ -450,7 +472,7 @@ class FakeServices:
             pack="tau",
             domain=session["department"],
             seed=session["seed"],
-            counterpart="simulator",
+            counterpart=self.counterpart,  # type: ignore[arg-type]
             transcript=self.transcripts.get(
                 session["task_id"], (Message(role="agent", content="Hi!"),)
             ),

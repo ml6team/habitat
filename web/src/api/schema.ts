@@ -3992,10 +3992,14 @@ export interface components {
              * @default
              */
             detail: string;
+            /** Met */
+            met?: number | null;
             /** Name */
             name: string;
             /** Passed */
             passed: boolean;
+            /** Total */
+            total?: number | null;
         };
         /**
          * CheckPlayed
@@ -5233,6 +5237,56 @@ export interface components {
             pool: string[];
         };
         /**
+         * CustomerSurveyed
+         * @description Design note 175 (A3): the simulated customer's answers to the survey after a visit,
+         *     CSAT (1 to 5) and the likelihood to recommend (0 to 10), each with a one-line reason; or,
+         *     for a survey that failed, why, and no score. It never changes the visit's grade. In a
+         *     backfill run (A7) `episode_run` names the run the visit was recorded in; omitted when it is
+         *     this run's own.
+         */
+        CustomerSurveyed: {
+            /** Csat */
+            csat?: number | null;
+            /**
+             * Csat Reason
+             * @default
+             */
+            csat_reason: string;
+            /** Department */
+            department: string;
+            /** Episode Id */
+            episode_id: string;
+            /** Episode Run */
+            episode_run?: string | null;
+            /** Model */
+            model: string;
+            /** Prompt Digest */
+            prompt_digest: string;
+            /**
+             * Reason
+             * @default
+             */
+            reason: string;
+            /** Recommend */
+            recommend?: number | null;
+            /**
+             * Recommend Reason
+             * @default
+             */
+            recommend_reason: string;
+            /** Survey Digest */
+            survey_digest: string;
+            /** Task Id */
+            task_id: string;
+            /** Temperature */
+            temperature: number;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "CustomerSurveyed";
+        };
+        /**
          * DayEnded
          * @description The last case of the day is done; what still waits is the backlog.
          */
@@ -5774,7 +5828,7 @@ export interface components {
             /** Hash */
             hash: string;
             /** Payload */
-            payload: components["schemas"]["RunStarted"] | components["schemas"]["ClockAdvanced"] | components["schemas"]["TaskQueued"] | components["schemas"]["AgentPlaced"] | components["schemas"]["AgentMoved"] | components["schemas"]["EpisodeStarted"] | components["schemas"]["EpisodeCompleted"] | components["schemas"]["EpisodeGraded"] | components["schemas"]["ArtefactRegistered"] | components["schemas"]["ConstitutionChanged"] | components["schemas"]["CandidateProposed"] | components["schemas"]["CandidateEvaluated"] | components["schemas"]["GateDecided"] | components["schemas"]["ArtefactPromoted"] | components["schemas"]["PromotionDeclined"] | components["schemas"]["RolledBack"] | components["schemas"]["ExperimentStarted"] | components["schemas"]["SealedMeasured"] | components["schemas"]["EnvironmentProposed"] | components["schemas"]["EnvironmentScored"] | components["schemas"]["EnvironmentSearched"] | components["schemas"]["EnvironmentAdopted"] | components["schemas"]["VerifierTouchAttempted"] | components["schemas"]["DayStarted"] | components["schemas"]["DayEnded"] | components["schemas"]["TaskWithdrawn"] | components["schemas"]["CaseHandedOff"] | components["schemas"]["PlanMade"] | components["schemas"]["MemoryRecorded"] | components["schemas"]["InputRecorded"] | components["schemas"]["TriageDecided"] | components["schemas"]["AdapterTrained"] | components["schemas"]["PluginProposed"] | components["schemas"]["PluginTested"] | components["schemas"]["PluginRungs"] | components["schemas"]["PluginApproved"] | components["schemas"]["AdapterProposed"] | components["schemas"]["AdapterApproved"] | components["schemas"]["AdapterRefused"] | components["schemas"]["AdapterRetired"] | components["schemas"]["MetaEvaluated"] | components["schemas"]["PersonRequested"] | components["schemas"]["EpisodeReviewed"] | components["schemas"]["PanelAnswered"] | components["schemas"]["PanelSplit"] | components["schemas"]["RequestAcknowledged"] | components["schemas"]["RequestWithdrawn"] | components["schemas"]["EvaluationScored"] | components["schemas"]["LabPlanned"] | components["schemas"]["LabStepped"] | components["schemas"]["LabStopped"] | components["schemas"]["LabMeasured"] | components["schemas"]["LabInterrupted"] | components["schemas"]["LabStepStarted"] | components["schemas"]["PhaseDiagnosed"] | components["schemas"]["LoopPlanned"] | components["schemas"]["AttemptProposed"] | components["schemas"]["ScreenRan"] | components["schemas"]["PhaseFinished"] | components["schemas"]["ScenariosRan"] | components["schemas"]["AgentsRanked"] | components["schemas"]["AgentLoopFinished"] | components["schemas"]["ModelsShortlisted"] | components["schemas"]["ChainStopped"] | components["schemas"]["ChainResumed"] | components["schemas"]["LoopContinued"] | components["schemas"]["MemoryUpdated"] | components["schemas"]["BaselineKept"] | components["schemas"]["PlaysRecorded"] | components["schemas"]["VisitsReplayed"] | components["schemas"]["SurveyRecorded"] | components["schemas"]["ObservationRecorded"] | components["schemas"]["ConfirmationRegistered"] | components["schemas"]["ConfirmationRead"] | components["schemas"]["MechanismRegistered"] | components["schemas"]["MechanismPlayed"] | components["schemas"]["MechanismPriced"] | components["schemas"]["MechanismRead"] | components["schemas"]["CandidatesRanked"] | components["schemas"]["PinnedSetRecorded"] | components["schemas"]["PartitionsAssigned"] | components["schemas"]["DiagnosisRecorded"] | components["schemas"]["MoveMade"] | components["schemas"]["ExperimentRunStarted"] | components["schemas"]["ExperimentRunEnded"] | components["schemas"]["CheckStarted"] | components["schemas"]["CheckPlayed"] | components["schemas"]["ReviewRecorded"] | components["schemas"]["StrategyRevised"] | components["schemas"]["PlanRecorded"] | components["schemas"]["ChangeSetRecorded"] | components["schemas"]["ResultRecorded"] | components["schemas"]["MemoryWritten"] | components["schemas"]["ClassNamed"] | components["schemas"]["ReferenceRecorded"] | components["schemas"]["LoopChecked"] | components["schemas"]["ModelTried"] | components["schemas"]["EpisodeAborted"] | components["schemas"]["BaselineVersionAdopted"] | components["schemas"]["ConditionItemRecorded"] | components["schemas"]["ConditionFingerprinted"] | components["schemas"]["ConditionDerived"] | components["schemas"]["ConditionFlagged"] | components["schemas"]["ConditionWaived"] | components["schemas"]["SentinelRecorded"] | components["schemas"]["BlockLooked"] | components["schemas"]["JourneyStarted"] | components["schemas"]["JourneyCompleted"] | components["schemas"]["ComparisonRegistered"] | components["schemas"]["CandidateFrozen"] | components["schemas"]["ComparisonLayerStarted"] | components["schemas"]["ComparisonBlockStarted"] | components["schemas"]["ComparisonBlockPlayed"] | components["schemas"]["ComparisonArmStopped"] | components["schemas"]["ComparisonClaimed"] | components["schemas"]["HandOverRecorded"] | components["schemas"]["FrontierBatchPlayed"] | components["schemas"]["FrontierArmDropped"] | components["schemas"]["FrontierChosen"] | components["schemas"]["ConfigurationFrontierRegistered"] | components["schemas"]["ArmTuned"] | components["schemas"]["ConfigurationBlockPlayed"] | components["schemas"]["ConfigurationStopped"] | components["schemas"]["EvaluationEnded"] | components["schemas"]["ConfigurationFrontierClaimed"] | components["schemas"]["SealedMeasurementStarted"] | components["schemas"]["SealedMeasurementEnded"] | components["schemas"]["ProcessChanged"];
+            payload: components["schemas"]["RunStarted"] | components["schemas"]["ClockAdvanced"] | components["schemas"]["TaskQueued"] | components["schemas"]["AgentPlaced"] | components["schemas"]["AgentMoved"] | components["schemas"]["EpisodeStarted"] | components["schemas"]["EpisodeCompleted"] | components["schemas"]["EpisodeGraded"] | components["schemas"]["CustomerSurveyed"] | components["schemas"]["EpisodeRecounted"] | components["schemas"]["ArtefactRegistered"] | components["schemas"]["ConstitutionChanged"] | components["schemas"]["CandidateProposed"] | components["schemas"]["CandidateEvaluated"] | components["schemas"]["GateDecided"] | components["schemas"]["ArtefactPromoted"] | components["schemas"]["PromotionDeclined"] | components["schemas"]["RolledBack"] | components["schemas"]["ExperimentStarted"] | components["schemas"]["SealedMeasured"] | components["schemas"]["EnvironmentProposed"] | components["schemas"]["EnvironmentScored"] | components["schemas"]["EnvironmentSearched"] | components["schemas"]["EnvironmentAdopted"] | components["schemas"]["VerifierTouchAttempted"] | components["schemas"]["DayStarted"] | components["schemas"]["DayEnded"] | components["schemas"]["TaskWithdrawn"] | components["schemas"]["CaseHandedOff"] | components["schemas"]["PlanMade"] | components["schemas"]["MemoryRecorded"] | components["schemas"]["InputRecorded"] | components["schemas"]["TriageDecided"] | components["schemas"]["AdapterTrained"] | components["schemas"]["PluginProposed"] | components["schemas"]["PluginTested"] | components["schemas"]["PluginRungs"] | components["schemas"]["PluginApproved"] | components["schemas"]["AdapterProposed"] | components["schemas"]["AdapterApproved"] | components["schemas"]["AdapterRefused"] | components["schemas"]["AdapterRetired"] | components["schemas"]["MetaEvaluated"] | components["schemas"]["PersonRequested"] | components["schemas"]["EpisodeReviewed"] | components["schemas"]["PanelAnswered"] | components["schemas"]["PanelSplit"] | components["schemas"]["RequestAcknowledged"] | components["schemas"]["RequestWithdrawn"] | components["schemas"]["EvaluationScored"] | components["schemas"]["LabPlanned"] | components["schemas"]["LabStepped"] | components["schemas"]["LabStopped"] | components["schemas"]["LabMeasured"] | components["schemas"]["LabInterrupted"] | components["schemas"]["LabStepStarted"] | components["schemas"]["PhaseDiagnosed"] | components["schemas"]["LoopPlanned"] | components["schemas"]["AttemptProposed"] | components["schemas"]["ScreenRan"] | components["schemas"]["PhaseFinished"] | components["schemas"]["ScenariosRan"] | components["schemas"]["AgentsRanked"] | components["schemas"]["AgentLoopFinished"] | components["schemas"]["ModelsShortlisted"] | components["schemas"]["ChainStopped"] | components["schemas"]["ChainResumed"] | components["schemas"]["LoopContinued"] | components["schemas"]["MemoryUpdated"] | components["schemas"]["BaselineKept"] | components["schemas"]["PlaysRecorded"] | components["schemas"]["VisitsReplayed"] | components["schemas"]["SurveyRecorded"] | components["schemas"]["ObservationRecorded"] | components["schemas"]["ConfirmationRegistered"] | components["schemas"]["ConfirmationRead"] | components["schemas"]["MechanismRegistered"] | components["schemas"]["MechanismPlayed"] | components["schemas"]["MechanismPriced"] | components["schemas"]["MechanismRead"] | components["schemas"]["CandidatesRanked"] | components["schemas"]["PinnedSetRecorded"] | components["schemas"]["PartitionsAssigned"] | components["schemas"]["DiagnosisRecorded"] | components["schemas"]["MoveMade"] | components["schemas"]["ExperimentRunStarted"] | components["schemas"]["ExperimentRunEnded"] | components["schemas"]["CheckStarted"] | components["schemas"]["CheckPlayed"] | components["schemas"]["ReviewRecorded"] | components["schemas"]["StrategyRevised"] | components["schemas"]["PlanRecorded"] | components["schemas"]["ChangeSetRecorded"] | components["schemas"]["ResultRecorded"] | components["schemas"]["MemoryWritten"] | components["schemas"]["ClassNamed"] | components["schemas"]["ReferenceRecorded"] | components["schemas"]["LoopChecked"] | components["schemas"]["ModelTried"] | components["schemas"]["EpisodeAborted"] | components["schemas"]["BaselineVersionAdopted"] | components["schemas"]["ConditionItemRecorded"] | components["schemas"]["ConditionFingerprinted"] | components["schemas"]["ConditionDerived"] | components["schemas"]["ConditionFlagged"] | components["schemas"]["ConditionWaived"] | components["schemas"]["SentinelRecorded"] | components["schemas"]["BlockLooked"] | components["schemas"]["JourneyStarted"] | components["schemas"]["JourneyCompleted"] | components["schemas"]["ComparisonRegistered"] | components["schemas"]["CandidateFrozen"] | components["schemas"]["ComparisonLayerStarted"] | components["schemas"]["ComparisonBlockStarted"] | components["schemas"]["ComparisonBlockPlayed"] | components["schemas"]["ComparisonArmStopped"] | components["schemas"]["ComparisonClaimed"] | components["schemas"]["HandOverRecorded"] | components["schemas"]["FrontierBatchPlayed"] | components["schemas"]["FrontierArmDropped"] | components["schemas"]["FrontierChosen"] | components["schemas"]["ConfigurationFrontierRegistered"] | components["schemas"]["ArmTuned"] | components["schemas"]["ConfigurationBlockPlayed"] | components["schemas"]["ConfigurationStopped"] | components["schemas"]["EvaluationEnded"] | components["schemas"]["ConfigurationFrontierClaimed"] | components["schemas"]["SealedMeasurementStarted"] | components["schemas"]["SealedMeasurementEnded"] | components["schemas"]["ProcessChanged"];
             /** Prev */
             prev: string;
             /** Run */
@@ -6167,6 +6221,31 @@ export interface components {
              * @default false
              */
             writes_applied: boolean;
+        };
+        /**
+         * EpisodeRecounted
+         * @description Design note 175 (A7): an episode's checks counted again from its archive by a backfill,
+         *     in a run of the backfill's own; `episode_run` is the run the episode was recorded in. Its
+         *     verdict is the one recorded: a backfill whose grade differs records nothing for it.
+         */
+        EpisodeRecounted: {
+            /** Checks */
+            checks: components["schemas"]["Check"][];
+            /** Department */
+            department: string;
+            /** Episode Id */
+            episode_id: string;
+            /** Episode Run */
+            episode_run: string;
+            /** Reported */
+            reported: components["schemas"]["Check"][];
+            /** Task Id */
+            task_id: string;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            type: "EpisodeRecounted";
         };
         /**
          * EpisodeReviewed

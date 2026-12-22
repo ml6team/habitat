@@ -292,7 +292,8 @@ class JudgeScore(Value):
 _FENCE = re.compile(r"```(?:json)?\s*(.*?)```", re.DOTALL)
 
 
-def _json_object(text: str) -> dict[str, object] | None:
+def json_object(text: str) -> dict[str, object] | None:
+    """The first JSON object in a model's answer: fenced, or between the outer braces."""
     candidates = [m.group(1) for m in _FENCE.finditer(text)]
     start, end = text.find("{"), text.rfind("}")
     if start != -1 and end > start:
@@ -310,7 +311,7 @@ def _json_object(text: str) -> dict[str, object] | None:
 
 def parse_answer(text: str) -> tuple[float, str] | str:
     """(score, feedback) from a judge's answer, or the reason it holds no score (B079.1)."""
-    found = _json_object(text)
+    found = json_object(text)
     if found is None:
         return "the answer holds no JSON object"
     score = found.get("score")

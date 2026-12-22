@@ -44,7 +44,7 @@ REBUILD: Final = "rebuild learn with control"
 CONTRACT_PATH: Final = "/harness/contract"
 # B159.117: the digest as last recorded. `make check` fails where the records' digest is
 # another: record the new one here, and rebuild control and learn on the stack together.
-RECORDED: Final = "5e4ac7744fc39ad833cca25296612b8abf3e6420386cbfe48ee7f3d50a6bb558"
+RECORDED: Final = "f69738740bcb037fd79823e3edee4d3f5ba869a80f94fec8b4218e7361cdba88"
 
 
 def _bare(schema: JsonValue, fields: bool = False) -> JsonValue:

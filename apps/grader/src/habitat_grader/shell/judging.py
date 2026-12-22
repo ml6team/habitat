@@ -16,7 +16,7 @@ episode's judging.
 import logging
 import random
 import time
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -35,6 +35,7 @@ from habitat_core.judging import (
     scripted_answer,
 )
 from habitat_core.pacing import Backoff, wait
+from habitat_core.survey import SURVEY_FILE, Survey, survey_problems
 from habitat_core.traces import sealed_endpoint
 from pydantic import ValidationError
 
@@ -74,6 +75,24 @@ def read_rubrics(constitution: Path) -> JudgeRubrics | None:
         if rubric.name == path.stem:
             found.append(rubric)
     return JudgeRubrics(rubrics=tuple(found)) if found else None
+
+
+def read_survey(constitution: Path, roles: Iterable[str]) -> Survey | None:
+    """The workspace's survey (design note 175, A5); none without `survey.yaml`. An invalid
+    file is left out (and logged), as a rubric is: `habitat validate` names it (B175.8)."""
+    path = constitution / SURVEY_FILE
+    if not path.is_file():
+        return None
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except yaml.YAMLError as error:
+        log.warning("%s left out: %s", SURVEY_FILE, str(error)[:200])
+        return None
+    found = survey_problems(data, roles)
+    if isinstance(found, tuple):
+        log.warning("%s left out: %s", SURVEY_FILE, "; ".join(p.render() for p in found)[:200])
+        return None
+    return found
 
 
 def tau_complete(endpoint: ModelEndpoint, request: JudgeRequest) -> str:

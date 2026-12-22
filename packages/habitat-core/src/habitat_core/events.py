@@ -343,6 +343,51 @@ class EpisodeGraded(Frozen):
     located: LocatedFailure | None = Field(default=None, exclude_if=_unset)
 
 
+class CustomerSurveyed(Frozen):
+    """Design note 175 (A3): the simulated customer's answers to the survey after a visit,
+    CSAT (1 to 5) and the likelihood to recommend (0 to 10), each with a one-line reason; or,
+    for a survey that failed, why, and no score. It never changes the visit's grade. In a
+    backfill run (A7) `episode_run` names the run the visit was recorded in; omitted when it is
+    this run's own."""
+
+    type: Literal["CustomerSurveyed"] = "CustomerSurveyed"
+    episode_id: str
+    department: str
+    task_id: str
+    episode_run: str | None = Field(default=None, exclude_if=_unset)
+    csat: int | None = Field(default=None, ge=1, le=5)
+    csat_reason: str = ""
+    recommend: int | None = Field(default=None, ge=0, le=10)
+    recommend_reason: str = ""
+    reason: str = ""
+    model: str
+    temperature: float = Field(ge=0)
+    survey_digest: str
+    prompt_digest: str
+
+    @model_validator(mode="after")
+    def _scored_or_why(self) -> Self:
+        if (self.csat is None) != (self.recommend is None):
+            raise ValueError("a survey holds both scores or neither")
+        if (self.csat is None) == (not self.reason):
+            raise ValueError("a survey holds its scores or the reason it has none, not both")
+        return self
+
+
+class EpisodeRecounted(Frozen):
+    """Design note 175 (A7): an episode's checks counted again from its archive by a backfill,
+    in a run of the backfill's own; `episode_run` is the run the episode was recorded in. Its
+    verdict is the one recorded: a backfill whose grade differs records nothing for it."""
+
+    type: Literal["EpisodeRecounted"] = "EpisodeRecounted"
+    episode_run: str
+    episode_id: str
+    department: str
+    task_id: str
+    checks: tuple[Check, ...]
+    reported: tuple[Check, ...]
+
+
 class ArtefactRegistered(Frozen):
     type: Literal["ArtefactRegistered"] = "ArtefactRegistered"
     artefact_id: str
@@ -2442,6 +2487,8 @@ Payload = Annotated[
     | EpisodeStarted
     | EpisodeCompleted
     | EpisodeGraded
+    | CustomerSurveyed
+    | EpisodeRecounted
     | ArtefactRegistered
     | ConstitutionChanged
     | CandidateProposed

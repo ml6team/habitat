@@ -17,6 +17,7 @@ from habitat_core.judging import JudgeRubrics
 from habitat_core.problems import Problem, Problems
 from habitat_core.reward import RewardPolicy
 from habitat_core.splits import LOCK_FILE, SPLIT_FILE, SplitLock, SplitPolicy
+from habitat_core.survey import Survey
 from habitat_core.workspace import Workspace
 from habitat_sdk.packs import Importer, load_environments
 from habitat_sdk.protocols import EnvironmentPack, EvaluationSuite, PackModule
@@ -25,7 +26,7 @@ from pydantic import BaseModel, ValidationError
 
 from habitat_grader.core.baselines import BaselinesFile, FloorLock, HacksFile
 from habitat_grader.core.verdict import BasisRefused, GateBasis, declare_gate_basis
-from habitat_grader.shell.judging import read_rubrics
+from habitat_grader.shell.judging import read_rubrics, read_survey
 
 GRADING_FILE = "grading.yaml"
 BASELINES_FILE = "baselines.yaml"
@@ -64,6 +65,8 @@ class GraderContext:
     hacks: HacksFile | None = None
     # Design note 079: the rubric judges the grader judges sealed episodes with.
     judges: JudgeRubrics | None = None
+    # Design note 175 (A5): the customer's survey after a visit; none surveys nothing.
+    survey: Survey | None = None
 
     @property
     def constitution(self) -> Path:
@@ -160,4 +163,5 @@ def load_context(
         reward=reward or RewardPolicy(version=0),
         hacks=hacks,
         judges=read_rubrics(constitution),
+        survey=read_survey(constitution, workspace.models.roles),
     )

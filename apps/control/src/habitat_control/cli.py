@@ -531,9 +531,22 @@ def validate(
     _validate_verification(workspace.resolve() / loaded.habitat.constitution)
     check_or_exit(workspace.resolve(), loaded)  # design note 079: the rubric judges
     personas_check_or_exit(workspace.resolve(), loaded)  # design note 084: the personas
+    _validate_survey(workspace.resolve(), loaded)  # design note 175: the customer's survey
     arguments = ["validate", "--workspace", str(workspace.resolve())]
     code = _grader([*arguments, "--department", department] if department else arguments)
     raise typer.Exit(code=code)
+
+
+def _validate_survey(root: Path, workspace: Workspace) -> None:
+    """B175.8: `constitution/survey.yaml`, when present, parses and names a declared
+    `customer.*` role with the two standard scales; otherwise validation stops, naming it."""
+    from habitat_control.shell.survey import check_lines
+
+    ok, lines = check_lines(root, workspace)
+    for line in lines:
+        typer.echo(line, err=not ok and not line.startswith("FAIL"))
+    if not ok:
+        raise typer.Exit(code=2)
 
 
 def _validate_envelope(constitution: Path) -> None:
@@ -3038,4 +3051,109 @@ from habitat_control.verification_cli import verification_app  # noqa: E402
 app.add_typer(verification_app, name="verification")
 # Design note 159 §2: the harness's dataset.
 app.add_typer(partitions_app, name="partitions")
+
+grade_app = typer.Typer(help="The record's grades (design note 175).", no_args_is_help=True)
+
+
+@grade_app.command("backfill")
+def grade_backfill(
+    workspace: WorkspaceOption = Path("examples/commerce-demo"),
+    counts: Annotated[
+        bool, typer.Option("--counts", help="Re-grade episodes whose grade holds no counts.")
+    ] = False,
+    survey: Annotated[
+        bool, typer.Option("--survey", help="Ask the survey of episodes that have none.")
+    ] = False,
+    profile: ProfileOption = "local",
+    direct: DirectOption = False,
+) -> None:
+    """Count and survey archived episodes into a run of the backfill's own (note 175, A7).
+    Every re-grade must reproduce its recorded verdict; the first that differs stops it."""
+    from datetime import UTC, datetime
+
+    from habitat_control.shell.backfill import BackfillError, backfill
+
+    if not (counts or survey):
+        typer.echo("nothing asked: pass --counts, --survey or both", err=True)
+        raise typer.Exit(code=2)
+    settings = _settings(workspace, profile, direct)
+    try:
+        registry = services.require(settings.data_dir)
+        report = backfill(
+            settings, registry, lambda: httpx.Client(timeout=600), counts=counts,
+            survey=survey, day=datetime.now(UTC).date(),
+        )  # fmt: skip
+    except (services.ServiceError, BackfillError, EpisodeError, httpx.HTTPError) as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(code=2) from error
+    for line in report.skipped:
+        typer.echo(f"skipped  {line}")
+    typer.echo(
+        f"{report.run or 'no run opened'}: {report.recounted} recounted, "
+        f"{report.surveyed} surveyed, {len(report.skipped)} skipped"
+    )
+    if report.stopped is not None:
+        typer.echo(f"STOPPED  {report.stopped}", err=True)
+        raise typer.Exit(code=1)
+
+
+@grade_app.command("repeat")
+def grade_repeat(
+    workspace: WorkspaceOption = Path("examples/commerce-demo"),
+    size: Annotated[int, typer.Option(min=1, help="Visits to draw.")] = 30,
+    times: Annotated[int, typer.Option(min=1, help="Times each is asked again.")] = 3,
+    temperature: Annotated[
+        float, typer.Option(min=0.0, max=2.0, help="The repeats' temperature.")
+    ] = 0.7,
+    seed: Annotated[int, typer.Option(help="The draw's seed.")] = 175,
+    profile: ProfileOption = "local",
+    direct: DirectOption = False,
+) -> None:
+    """Ask surveyed visits again at the simulator's temperature, into a run of the sample's
+    own (note 175, A10): the validity gate's repeatability sample."""
+    from datetime import UTC, datetime
+
+    from habitat_control.shell.backfill import BackfillError, repeat
+
+    settings = _settings(workspace, profile, direct)
+    try:
+        registry = services.require(settings.data_dir)
+        report = repeat(
+            settings, registry, lambda: httpx.Client(timeout=600), size=size, times=times,
+            temperature=temperature, seed=seed, day=datetime.now(UTC).date(),
+        )  # fmt: skip
+    except (services.ServiceError, BackfillError, EpisodeError, httpx.HTTPError) as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(code=2) from error
+    typer.echo(
+        f"{report.run or 'no run opened'}: drew {len(report.drawn)} of {report.available} "
+        f"surveyed visits ({report.size} asked), {report.answered} answered, "
+        f"{report.failed} failed, at temperature {temperature:g}"
+    )
+
+
+@grade_app.command("gate")
+def grade_gate(
+    workspace: WorkspaceOption = Path("examples/commerce-demo"),
+    profile: ProfileOption = "local",
+) -> None:
+    """Read the survey's validity gate on the record (note 175, A11): numbers only."""
+    from habitat_core.survey_gate import gate_lines
+
+    from habitat_control.shell.backfill import gate
+
+    settings = _settings(workspace, profile, True)
+    try:
+        overall, apart = gate(settings)
+    except EpisodeError as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(code=2) from error
+    for line in gate_lines(overall, "all departments (decides)"):
+        typer.echo(line)
+    for department, reading in apart.items():
+        for line in gate_lines(reading, f"{department} (for information)"):
+            typer.echo(line)
+
+
+app.add_typer(grade_app, name="grade")
 app.command("diagnose")(diagnose_command)

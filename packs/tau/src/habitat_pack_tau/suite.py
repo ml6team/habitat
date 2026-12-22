@@ -6,7 +6,7 @@ The database check is not here: the grader computes it by comparing replayed dig
 `NL_ASSERTION` is judge-scored and not computed in Phase 1.
 """
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from typing import Final, Literal
 
 from habitat_core.domain import Check, EnvState, ToolCall, Trajectory
@@ -28,6 +28,15 @@ Kind = Literal["state", "trajectory", "output", "judge", "human"]
 Verify = Callable[[Task, EnvState, Trajectory], Check]
 
 SUITE: Final = "tau"
+
+
+def counted(name: str, passed: bool, detail: str, parts: Sequence[bool]) -> Check:
+    """A check with how many of its parts were met (design note 175, A1); a check with no
+    parts holds no counts, never 0 of 0. Whether it passed is τ's reward's, never the counts'
+    (B175.2)."""
+    if not parts:
+        return Check(name=name, passed=passed, detail=detail)
+    return Check(name=name, passed=passed, detail=detail, met=sum(parts), total=len(parts))
 
 
 class TauGrader:
@@ -79,12 +88,9 @@ class TauSuite:
         if not assertions:
             return Check(name="ENV_ASSERTION", passed=True, detail="no assertions")
         env = self._pack.live(final)
-        unmet = [
-            a.func_name
-            for a in assertions
-            if not env.run_env_assertion(a, raise_assertion_error=False)
-        ]
-        return Check(name="ENV_ASSERTION", passed=not unmet, detail=", ".join(unmet))
+        met = [env.run_env_assertion(a, raise_assertion_error=False) for a in assertions]
+        unmet = [a.func_name for a, ok in zip(assertions, met, strict=True) if not ok]
+        return counted("ENV_ASSERTION", not unmet, ", ".join(unmet), met)
 
     def _actions(self, task: Task, _final: EnvState, trajectory: Trajectory) -> Check:
         info = ActionEvaluator.calculate_reward(
@@ -92,12 +98,16 @@ class TauSuite:
             full_trajectory=to_tau_messages(trajectory.turns),
             tool_types=self._tool_types(task),
         )
-        missed = [c.action.name for c in (info.action_checks or []) if not c.action_match]
-        return Check(name="ACTION", passed=info.reward == 1.0, detail=", ".join(missed))
+        parts = info.action_checks or []
+        missed = [c.action.name for c in parts if not c.action_match]
+        met = [c.action_match for c in parts]
+        return counted("ACTION", info.reward == 1.0, ", ".join(missed), met)
 
     def _communicate(self, task: Task, _final: EnvState, trajectory: Trajectory) -> Check:
         info = CommunicateEvaluator.calculate_reward(
             task=task, full_trajectory=to_tau_messages(trajectory.turns), scoring=SUBSTRING
         )
-        missed = [c.info for c in (info.communicate_checks or []) if not c.met]
-        return Check(name="COMMUNICATE", passed=info.reward == 1.0, detail=", ".join(missed))
+        parts = info.communicate_checks or []
+        missed = [c.info for c in parts if not c.met]
+        met = [c.met for c in parts]
+        return counted("COMMUNICATE", info.reward == 1.0, ", ".join(missed), met)

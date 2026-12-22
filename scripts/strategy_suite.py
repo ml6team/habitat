@@ -8,19 +8,22 @@
 """Run experiments A and B offline (design note 173) and print their tables.
 
     uv run --script scripts/strategy_suite.py --runs 500 --seed 173
+    uv run --script scripts/strategy_suite.py --power --power-runs 20000
 
 Experiment A (and E, simulated): the existing strategy, a deterministic baseline, the new
 strategy and the new strategy without its memory, at one cost schedule and candidate menu, on
 six synthetic worlds with known effects, paired seeds. Experiment B: the crossing of discovered
 and supplied diagnoses with generated and supplied remedies, beside a bad remedy and an
 unchanged agent, for several learner rates and group counts. Seeded emulations of the rules:
-no record, no stack, no model.
+no record, no stack, no model. With `--power`, the detection of the held-out designs of design
+note 176 (part 1a) instead.
 """
 
 import argparse
 import json
 
 from habitat_core.bottleneck_suite import Learners, bottleneck, crossing
+from habitat_core.power_suite import DESIGNS, RUNS, power, power_lines
 from habitat_core.strategy_suite import suite, suite_lines
 
 LEARNERS = (
@@ -37,7 +40,21 @@ def main() -> None:
     parser.add_argument("--runs", type=int, default=500)
     parser.add_argument("--seed", type=int, default=173)
     parser.add_argument("--json", action="store_true", help="print the results as JSON")
+    parser.add_argument(
+        "--power", action="store_true",
+        help="print the power of the held-out designs instead (design note 176, part 1a)",
+    )  # fmt: skip
+    parser.add_argument("--power-runs", type=int, default=RUNS, help="readings a design")
     args = parser.parse_args()
+    if args.power:
+        results = [power(d, runs=args.power_runs) for d in DESIGNS]
+        if args.json:
+            print(json.dumps([r.model_dump(mode="json") for r in results], indent=2))
+            return
+        print(f"{args.power_runs} readings a design; 30 to 60% on eligible tasks")
+        for line in power_lines(results):
+            print(line)
+        return
     a = suite(args.runs, args.seed)
     b = [(learners, crossing(learners, args.runs * 2, args.seed)) for learners in LEARNERS]
     if args.json:

@@ -17,6 +17,7 @@ from habitat_core.gate import SealedEvidence, sealed_evidence
 from habitat_core.learning import VariantVerdict
 from habitat_core.screen import ActionJudgeRequest, Judged
 from habitat_core.splits import split_of
+from habitat_core.survey import SurveyRequest, SurveyResult
 from habitat_core.triage import SealedTriageRequest, TriageCheck, TriageVerdict
 from pydantic import BaseModel, ConfigDict
 
@@ -37,6 +38,7 @@ from habitat_grader.shell.sealed import (
     run_sealed,
     triage_arms_of,
 )
+from habitat_grader.shell.survey import run_survey
 from habitat_grader.shell.traces import TraceStore, trace_store_from
 from habitat_grader.shell.triage import (
     TriageError,
@@ -222,6 +224,17 @@ def create_app(
         screen (design note 141 §2); open tasks only."""
         try:
             return judge_action(context, request)
+        except RefusedError as error:
+            raise HTTPException(status_code=404, detail=str(error)) from error
+        except SealedTaskError as error:
+            raise HTTPException(status_code=403, detail=str(error)) from error
+
+    @app.post("/survey")
+    def survey(request: SurveyRequest) -> SurveyResult:  # pyright: ignore[reportUnusedFunction]
+        """The customer's survey of one graded open visit, after `/grade` (design note 175,
+        A6): the scores and reasons, or why there are none. Never a verdict."""
+        try:
+            return run_survey(context, request, complete)
         except RefusedError as error:
             raise HTTPException(status_code=404, detail=str(error)) from error
         except SealedTaskError as error:

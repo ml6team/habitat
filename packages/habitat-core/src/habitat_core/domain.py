@@ -153,6 +153,19 @@ class Check(Value):
     name: str
     passed: bool
     detail: str = ""
+    # Design note 175 (A1): how many of the check's parts were met, of how many: τ's
+    # assertions, gold actions or items to tell. Both or neither; a check with no parts holds
+    # none, never 0 of 0. Omitted when unset, so a check without counts hashes as before.
+    met: int | None = Field(default=None, ge=0, exclude_if=_unset)
+    total: int | None = Field(default=None, ge=1, exclude_if=_unset)
+
+    @model_validator(mode="after")
+    def _both_counts(self) -> Self:
+        if (self.met is None) != (self.total is None):
+            raise ValueError("a check holds both counts or neither")
+        if self.met is not None and self.total is not None and self.met > self.total:
+            raise ValueError(f"met {self.met} is more than total {self.total}")
+        return self
 
 
 class Verdict(Value):
