@@ -1,0 +1,7 @@
+# qwen3.5:4b-16k with a 16k context window (spike 02, design note 016; the four local models, note 122).
+# Ollama's OpenAI-compatible API, which agentgateway calls, takes no per-request context
+# length, and Ollama's default of 4,096 tokens truncates τ's prompts. Create once on the host
+# (`make ollama-models` creates all four):
+#   ollama create qwen3.5:4b-16k -f gateway/ollama/qwen3.5-4b-16k.Modelfile
+FROM qwen3.5:4b-q4_K_M
+PARAMETER num_ctx 16384

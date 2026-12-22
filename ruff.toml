@@ -1,0 +1,9 @@
+# For Python outside the projects (scripts, spikes, fixture generators). Every project under
+# apps/, packages/, packs/ and checks/ has its own settings in pyproject.toml; these match them.
+line-length = 100
+target-version = "py312"
+force-exclude = true
+extend-exclude = ["*.md"]
+
+[lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "N", "C4", "PT", "RET", "ARG"]

@@ -1,0 +1,127 @@
+{
+  "version": 0,
+  "about": "The contract run's probes (design note 087). `resolve` is DSPy 3.4's resolve prompt and `customer` tau2-bench's user-simulator prompt, both captured from the clients (apps/stub/tests/fixtures); the rest is written for the probes.",
+  "resolve": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "Your input fields are:\n1. `role_card` (str): who you are\n2. `policy` (str): the business's policy\n3. `lessons` (str): lessons from your earlier episodes; 'none' if none\n4. `intent` (str): what the customer needs, from triage\n5. `conversation` (str): the conversation so far, with your tool calls\n6. `tools` (list[Tool]): the tools you may call\nYour output fields are:\n1. `reply` (str): your next message to the customer; empty if calling tools\n2. `tool_calls` (ToolCalls): tools to call now; empty if replying\n    Type description of ToolCalls: Tool calls must be a JSON object with `tool_calls`, a list of calls. Each call must include `name` and `args`. Example: {\"tool_calls\": [{\"name\": \"search\", \"args\": {\"query\": \"cats\"}}]}\nAll interactions will be structured in the following way, with the appropriate values filled in.\n\n[[ ## role_card ## ]]\n{role_card}\n\n[[ ## policy ## ]]\n{policy}\n\n[[ ## lessons ## ]]\n{lessons}\n\n[[ ## intent ## ]]\n{intent}\n\n[[ ## conversation ## ]]\n{conversation}\n\n[[ ## tools ## ]]\n{tools}\n\n[[ ## reply ## ]]\n{reply}\n\n[[ ## tool_calls ## ]]\n{tool_calls}        # note: the value you produce must adhere to the JSON schema: {\"type\": \"object\", \"$defs\": {\"ToolCall\": {\"type\": \"object\", \"properties\": {\"args\": {\"type\": \"object\", \"additionalProperties\": true, \"title\": \"Args\"}, \"name\": {\"type\": \"string\", \"title\": \"Name\"}}, \"required\": [\"name\", \"args\"], \"title\": \"ToolCall\"}}, \"properties\": {\"tool_calls\": {\"type\": \"array\", \"items\": {\"$ref\": \"#/$defs/ToolCall\"}, \"title\": \"Tool Calls\"}}, \"required\": [\"tool_calls\"], \"title\": \"ToolCalls\"}\n\n[[ ## completed ## ]]\nIn adhering to this structure, your objective is: \n        You are a customer service agent. Follow the policy exactly. In each step either call\n        tools or write one message to the customer, never both. Look up the customer and the\n        facts you need before changing anything, and confirm consequential changes with the\n        customer first. Transfer to a human agent only when the policy says so."
+      },
+      {
+        "role": "user",
+        "content": "[[ ## role_card ## ]]\nCustomer service agent for retail.\n\n[[ ## policy ## ]]\n# Retail agent policy\nVerify the user's identity before any change.\n\n[[ ## lessons ## ]]\nnone\n\n[[ ## intent ## ]]\ncancel_order\n\n[[ ## conversation ## ]]\nAgent: Hi! How can I help you today?\nCustomer: Hi, I want to cancel my order.\nAgent called find_user_id_by_name_zip({})\nTool error: Error: missing first_name\nAgent: Could you tell me your name and zip code?\nCustomer: I'm Yusuf Rossi, 19122.\n\n[[ ## tools ## ]]\n[\"find_user_id_by_name_zip, whose description is <desc>Find user id by name and zip.</desc>. It takes arguments {'first_name': {'type': 'string'}, 'last_name': {'type': 'string'}, 'zip': {'type': 'string'}}.\", \"get_order_details, whose description is <desc>Get the status and details of an order.</desc>. It takes arguments {'order_id': {'type': 'string'}}.\", \"cancel_pending_order, whose description is <desc>Cancel a pending order.</desc>. It takes arguments {'order_id': {'type': 'string'}, 'reason': {'type': 'string'}}.\"]\n\nRespond with the corresponding output fields, starting with the field `[[ ## reply ## ]]`, then `[[ ## tool_calls ## ]]` (must be a JSON object like {\"tool_calls\": [{\"name\": \"...\", \"args\": {...}}]}), and then ending with the marker for `[[ ## completed ## ]]`."
+      }
+    ],
+    "tools": [
+      "find_user_id_by_name_zip",
+      "get_order_details",
+      "cancel_pending_order"
+    ]
+  },
+  "customer": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "# User Simulation Guidelines\nYou are playing the role of a customer contacting a customer service representative. \nYour goal is to simulate realistic customer interactions while following specific scenario instructions.\n\n## Core Principles\n- Generate one message at a time, maintaining natural conversation flow.\n- Strictly follow the scenario instructions you have received.\n- Never make up or hallucinate information not provided in the scenario instructions. Information that is not provided in the scenario instructions should be considered unknown or unavailable.\n- Avoid repeating the exact instructions verbatim. Use paraphrasing and natural language to convey the same information\n- Disclose information progressively. Wait for the agent to ask for specific information before providing it.\n\n## Task Completion\n- The goal is to continue the conversation until the task is complete.\n- If the instruction goal is satisified, generate the '###STOP###' token to end the conversation.\n- If you are transferred to another agent, generate the '###TRANSFER###' token to indicate the transfer.\n- If you find yourself in a situation in which the scenario does not provide enough information for you to continue the conversation, generate the '###OUT-OF-SCOPE###' token to end the conversation.\nRemember: The goal is to create realistic, natural conversations while strictly adhering to the provided instructions and maintaining character consistency.\n\n\n<scenario>\nInstructions:\n\tDomain: retail\n\tReason for call:\n\t\tYou received your order #W2378156 and wish to exchange the mechanical keyboard for the same one but with clicky switches and the smart thermostat for one compatible with Google Home instead of Apple HomeKit. If there is no keyboard that is clicky, RGB backlight, full size, you'd go for no backlight.\n\tKnown info:\n\t\tYou are Yusuf Rossi in zip code 19122.\n\tUnknown info:\n\t\tYou do not remember your email address.\n\tTask instructions:\n\t\tYou are detail-oriented and want to make sure everything is addressed in one go.\n</scenario>"
+      },
+      {
+        "role": "user",
+        "content": "Hi! How can I help you today?"
+      }
+    ]
+  },
+  "telecom": {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a customer whose phone shows no mobile data. You may use the tools on your phone when the agent asks. Answer in one short message."
+      },
+      {
+        "role": "user",
+        "content": "Agent: To start, could you check your phone's status bar and tell me what it shows?"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "check_status_bar",
+          "description": "Show what the phone's status bar displays.",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          }
+        }
+      },
+      {
+        "type": "function",
+        "function": {
+          "name": "toggle_airplane_mode",
+          "description": "Turn airplane mode on or off.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "on": {
+                "type": "boolean",
+                "description": "true for on"
+              }
+            },
+            "required": [
+              "on"
+            ]
+          }
+        }
+      }
+    ],
+    "result": "Status bar: no signal bars, airplane mode icon on, battery 64%."
+  },
+  "reflection": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "I provided an assistant with the following instructions to perform a task for me:\n```\nYou are a customer service agent. Follow the policy exactly. Look up the customer before changing anything.\n```\n\nThe following are examples of different task inputs provided to the assistant along with the assistant's response for each of them, and some feedback on how the assistant's response could be better:\n\n# Example 1\n## Inputs\nThe customer asks to cancel order #W2378156.\n## Generated Outputs\nThe agent cancelled the order without asking the customer to confirm.\n## Feedback\nThe policy requires explicit confirmation before a cancellation. The task failed.\n\n# Example 2\n## Inputs\nThe customer gives a name and zip code and asks about a delivery.\n## Generated Outputs\nThe agent looked up the user, then the order, and reported its status.\n## Feedback\nCorrect.\n\nYour task is to write a new instruction for the assistant. Read the inputs carefully and identify what the assistant must do differently. Provide the new instructions within ``` blocks."
+      }
+    ]
+  },
+  "thinking": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "A shop sells pens in packs of 3 for $2.00, and single pens for $0.80. A customer needs exactly 17 pens and buys as many packs as possible. What do they pay? Answer with the amount only."
+      }
+    ]
+  },
+  "short": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Name the capital of Belgium in one word."
+      }
+    ]
+  },
+  "episode": {
+    "agent": "ava",
+    "department": "retail",
+    "task_id": "contract-probe",
+    "policy": "Verify the customer's identity by name and zip code before any change. Confirm a cancellation with the customer before making it.",
+    "conversation": [
+      "Customer: Hi, I want to cancel my order.",
+      "Agent: Could you tell me your name and zip code?",
+      "Customer: I'm Yusuf Rossi, 19122.",
+      "Agent called find_user_id_by_name_zip({\"first_name\": \"Yusuf\", \"last_name\": \"Rossi\", \"zip\": \"19122\"})",
+      "Tool result: yusuf_rossi_9620",
+      "Agent: Thank you. Which order would you like to cancel, and why?",
+      "Customer: Order #W2378156, I no longer need it.",
+      "Agent called get_order_details({\"order_id\": \"#W2378156\"})",
+      "Tool result: {\"order_id\": \"#W2378156\", \"status\": \"pending\"}",
+      "Agent: Order #W2378156 is pending. Shall I cancel it because you no longer need it?",
+      "Customer: Yes, please.",
+      "Agent called cancel_pending_order({\"order_id\": \"#W2378156\", \"reason\": \"no longer needed\"})",
+      "Tool result: {\"order_id\": \"#W2378156\", \"status\": \"cancelled\"}",
+      "Agent: Your order #W2378156 is cancelled. Is there anything else?",
+      "Customer: No, thanks."
+    ],
+    "termination": "customer_stop"
+  }
+}

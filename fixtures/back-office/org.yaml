@@ -1,0 +1,24 @@
+version: 0
+# Design note 145 §2f: a synthetic back office, the third environment the town renders through
+# the same code as the commerce demo and the library front desk. One organisation with a
+# finance and an operations department that process a batch of documents and hand cases to
+# each other. Nobody asks for the work: the documents arrive in each department's tray, so its
+# departments declare `requester: false` and no visitor is drawn. Every name here is invented.
+departments:
+  - {id: ledger_office, name: Ledger office, pack: back_office, domain: ledger, seats: 2, title: Ledger, function: finance, requester: false, organisation: Kestrel Works}
+  - {id: yard_office, name: Yard office, pack: back_office, domain: yard, seats: 2, title: Yard, function: operations, requester: false, organisation: Kestrel Works}
+allocation: fixed
+human_desk: true
+environments:
+  - id: kestrel-back-office
+    name: Kestrel Works back office
+    units: [ledger_office, yard_office]
+    agents: {ledger_office: mira, yard_office: odo}
+    vocabulary: {case: document, source: inbox, person: controller}
+# The ledger office is a team of two: Mira matches invoices at intake, Pell releases payments.
+teams:
+  ledger_office:
+    front: mira
+    roles:
+      - {agent: mira, title: Intake, processes: [invoice_match]}
+      - {agent: pell, title: Payments, processes: [payment_release]}

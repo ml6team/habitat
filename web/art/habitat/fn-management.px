@@ -1,0 +1,40 @@
+# Habitat: the prop of the management function, an organisation chart.
+sprite fn-management
+size 16 32
+layer object
+footprint 1 1
+origin 0 16
+
+frame default
+................
+................
+................
+.kkkkkkkkkkkkkk.
+k==============k
+k==============k
+k=====TTTT=====k
+k=====TTTT=====k
+k======55======k
+k======55======k
+k==5555555555==k
+k==5====5===5==k
+k=yyy=yyyy=yyy=k
+k=yyy=yyyy=yyy=k
+k=yyy=yyyy=yyy=k
+k==============k
+k==============k
+kqqqqqqqqqqqqqqk
+.kwwkkkkkkkkwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+..kk........kk..

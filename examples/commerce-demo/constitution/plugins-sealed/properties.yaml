@@ -1,0 +1,10 @@
+# Human-owned and sealed (design note 109 §6, rung 3). Mounted into the sandbox for control's
+# ladder only, never into a learner's workspace. The properties themselves are the trusted suite
+# runner's, per kind (every kind: deterministic, decisions the rules accept, state under its
+# cap; argument_repair: idempotent, invents nothing; guards and verifiers: never rename the tool;
+# result_shaping: keeps the error flag, invents nothing; composite_tool: never asks the broker
+# for an undeclared tool or more writes than declared; reply_check: a pass or a note; the
+# before_model kinds: every plan valid). What stays secret is the seed of the generated inputs.
+version: 0
+seed: 82731
+inputs: 120

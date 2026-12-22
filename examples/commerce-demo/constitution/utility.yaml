@@ -1,0 +1,17 @@
+# Human-owned. The utility people own (design note 106): what a failed case and a person's
+# minute cost, in euros. The model frontier picks, per role, the option with the least expected
+# cost per case:
+#
+#   U(h, w) = model cost per case + w x people's minutes per case + (1 - success) x h
+#
+# Plan decision 5, adopted on 15 Oct 2026 as recommended; for review. Each
+# value carries a low and a high value, half and double, at which the report reads U again.
+version: 0
+# The cost of a failed case: about five minutes of a person's handling at a loaded 45 euros an
+# hour. An assumption; replace it with the deployment's own number.
+h: {eur: 4.0, low: 2.0, high: 8.0}
+# The cost of a person's minute: 45 euros an hour, loaded.
+w: {eur: 0.75, low: 0.375, high: 1.5}
+# Person-minutes per handoff: plan decision 11's assumption for an approval, until people's
+# answers are timed (note 106, decision 2).
+handoff_minutes: 8

@@ -1,0 +1,18 @@
+# Human-owned. Spend limits per model role, as role patterns, most specific first (design note 003).
+# USD budgets charge only priced models; local Ollama models are limited by tokens (spike 01).
+version: 0
+# Design note 100, adopted 10 Oct 2026 for the layer experiments; for review.
+# Sized for a day of experiments on Fast: 2,000,000 tokens blocked the agent's key after about
+# 10 to 20 tau episodes. A guard against a runaway loop on one key, not an experiment's cap: a
+# layer experiment's own meter caps its run, and the project's billing budget is the outer bound.
+# $50 leaves room for three 10 euro runs of one agent in a day: its resolve role carries about
+# three quarters of their spend. A key over its budget gets 429s, and a run then stalls.
+default: {usd: 50.0, tokens: 300000000, window: 24h}
+callers:
+  "judge.*": {usd: 10.0, tokens: 50000000, window: 24h}
+# The most episodes one round of an improver may run (design note 048). Improver configs,
+# which the meta-improver can change, are capped by these; only a person changes this file.
+rounds: {gepa: 200, optimize_anything: 200, envsearch: 64, meta: 120}
+# The most tokens and seconds one gating episode may use (design note 059): a candidate whose
+# costliest gating episode passes either is rejected, whatever its cost per resolved task.
+episode: {tokens: 500000, seconds: 1800}

@@ -1,0 +1,77 @@
+# A collector for `habitat spans replay` (design note 150 §8 and §10): recorded spans sent again,
+# through the record's own filter, to control's ingest. It is a configuration of its own and not
+# a pipeline of the stack's collector, because that one would also write the replayed spans to
+# the trace store and the usage stream a second time.
+#
+# Run it beside the stack for the length of a replay, on the network control's ingest is on,
+# with the ingest token; then send it the span files:
+#
+#   docker run --rm --name habitat-replay --network habitat_telemetry \
+#     -p 127.0.0.1:4319:4318 \
+#     -v ./collector/replay.yaml:/etc/otelcol/config.yaml:ro \
+#     -v ./runs/secrets/ingest-token:/run/secrets/ingest-token:ro \
+#     otel/opentelemetry-collector-contrib:0.162.0 --config=/etc/otelcol/config.yaml
+#   habitat spans replay traces.jsonl --to http://127.0.0.1:4319
+#
+# The span files hold every span, sealed ones included: this filter is what keeps those out of
+# the record, as it does for live spans. `filter/sealed`, `filter/record` and the exporter are
+# the same as in config.yaml; a check holds the two files together.
+
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 400
+    spike_limit_mib: 100
+  # A batch is at most 1,000 spans (about 14 MB of model calls), under control's ingest limit
+  # of 64 MB: without a cap a backlog leaves as one batch the ingest refuses, and the
+  # exporter drops it (seen on the first replay of the recorded spans, 20 Nov 2026).
+  batch:
+    timeout: 1s
+    send_batch_size: 500
+    send_batch_max_size: 1000
+  filter/sealed:
+    error_mode: ignore
+    traces:
+      span:
+        - attributes["habitat.sealed"] == "true"
+        - attributes["agentgateway.outbound.kind"] != nil
+  # Design note 159 §2a (B159.23): a span that names no environment is dropped, as in
+  # config.yaml. Span files written before the gateway recorded `habitat.environment` hold
+  # no such attribute, so a replay of them delivers nothing.
+  filter/record:
+    error_mode: propagate
+    traces:
+      span:
+        - attributes["habitat.sealed"] != nil
+        - attributes["agentgateway.outbound.kind"] != nil
+        - attributes["habitat.environment"] == nil
+
+exporters:
+  otlphttp/record:
+    traces_endpoint: ${env:HABITAT_INGEST_TRACES_ENDPOINT:-http://control:8080/ingest/v1/traces}
+    encoding: json
+    compression: none
+    headers:
+      Authorization: Bearer ${file:/run/secrets/ingest-token}
+    retry_on_failure:
+      enabled: true
+      initial_interval: 5s
+      max_interval: 60s
+      max_elapsed_time: 0s
+    sending_queue:
+      enabled: true
+      num_consumers: 2
+      queue_size: 1000
+
+service:
+  pipelines:
+    traces/record:
+      receivers: [otlp]
+      processors: [memory_limiter, filter/sealed, batch, filter/record]
+      exporters: [otlphttp/record]

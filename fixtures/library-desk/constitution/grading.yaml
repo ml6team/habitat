@@ -1,0 +1,5 @@
+# Human-owned. Which checks decide pass or fail (design note 007). "task" gates on each task's
+# own reward basis, for the library DB (the replayed digest against gold's) and SQL_ASSERTION;
+# a judge-scored check can never gate.
+version: 0
+gate_basis: task

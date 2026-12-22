@@ -1,0 +1,28 @@
+# Build context is the repository root; send only what the grader image needs.
+**
+!packages/habitat-core/pyproject.toml
+!packages/habitat-core/README.md
+!packages/habitat-core/src/**
+!packages/habitat-sdk/pyproject.toml
+!packages/habitat-sdk/README.md
+!packages/habitat-sdk/src/**
+!packs/tau/pyproject.toml
+!packs/tau/README.md
+!packs/tau/habitat-pack.yaml
+!packs/tau/src/**
+!packs/mcp_sqlite_example/pyproject.toml
+!packs/mcp_sqlite_example/README.md
+!packs/mcp_sqlite_example/habitat-pack.yaml
+!packs/mcp_sqlite_example/src/**
+!apps/grader/pyproject.toml
+!apps/grader/uv.lock
+!apps/grader/README.md
+!apps/grader/src/**
+!apps/grader/tests/**
+!apps/grader/features/**
+!examples/commerce-demo/constitution/**
+# Design note 066: the library desk's grader tests load the whole workspace.
+!fixtures/library-desk/**
+**/__pycache__
+**/.venv
+**/*.pyc

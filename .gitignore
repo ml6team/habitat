@@ -1,0 +1,72 @@
+# Runtime data and secrets
+runs/
+workspaces/
+.env
+*.env.local
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.import_linter_cache/
+*.egg-info/
+dist/
+build/
+
+# Model and LLM caches; adapter weights outside examples/ and fixtures/
+.dspy_cache/
+.cache/
+*.safetensors
+!examples/**/*.safetensors
+!fixtures/**/*.safetensors
+
+# Third-party clones fetched by spikes and packs
+.vendor/
+
+# Frontend
+node_modules/
+web/.next/
+web/out/
+# The atlas is built from web/art, not committed (design note 146)
+web/public/art/
+web/test-results/
+web/playwright-report/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+crash.log
+
+# OS
+.DS_Store
+
+# tau2 writes an embeddings cache relative to the working directory
+data/.embeddings_cache/
+*.tsbuildinfo
+next-env.d.ts
+
+
+# APM dependencies
+apm_modules/
+
+# Agent skills installed locally, for example with APM; they stay out of the repository
+.claude/skills/
+# Agent worktrees made by Claude Code sessions; local only.
+.claude/worktrees/
+
+# Working documents stay local: design notes, research, phase pages, hand-overs, guides and
+# spikes. The repository keeps docs/architecture.md and the decision records in docs/adr.
+docs/design/
+docs/research/
+docs/phases/
+docs/guide/
+docs/spikes/
+spikes/
+
+# The workbench fixture is an export, whose logs sit under runs/
+!web/tests/fixtures/workbench/experiment/runs/

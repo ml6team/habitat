@@ -1,0 +1,17 @@
+# Rename `adapter` to your source's name; start at version 1. A changed adapter is a new
+# version: the same name and version always means the same files (design note 163 §8).
+adapter: example-turns
+version: 1
+interchange: 1
+describes: >
+  What the source is, which export of it these files are, and the date of the documentation
+  this adapter was written against.
+documentation:
+  - https://example.org/the-platforms-export-documentation
+streams:
+  # One stream per kind of file. `key` is the field whose value groups records into one
+  # trace (a conversation, a run); every record of a group reaches `adapt` together.
+  turns:
+    files: ["turns*.jsonl"]
+    format: jsonl
+    key: conversation_id

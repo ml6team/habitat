@@ -1,0 +1,1 @@
+{"content":"{\"customer\":{\"patience\":null},\"department\":\"retail\",\"rules\":\"\",\"setup\":[{\"arguments\":{\"order_id\":\"#W4102\",\"zip\":\"19122\"},\"id\":\"s0\",\"kind\":\"call\",\"name\":\"modify_pending_order_address\",\"side\":\"agent\"}],\"task_id\":\"5\"}","kind":"environment","level":0}

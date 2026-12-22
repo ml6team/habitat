@@ -1,0 +1,6 @@
+version: 0
+baselines:
+  do_nothing:
+    calls: []
+  list_everything:
+    reads_without_arguments: true

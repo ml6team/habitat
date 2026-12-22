@@ -1,0 +1,50 @@
+{
+  "$defs": {
+    "Pool": {
+      "additionalProperties": false,
+      "description": "A pool in `pools.yaml`: the department whose pack serves it, the pack's task set, and\nwhether the department's catalogue is kept out of it.",
+      "properties": {
+        "department": {
+          "title": "Department",
+          "type": "string"
+        },
+        "exclude_catalogue": {
+          "default": true,
+          "title": "Exclude Catalogue",
+          "type": "boolean"
+        },
+        "task_set": {
+          "title": "Task Set",
+          "type": "string"
+        }
+      },
+      "required": [
+        "department",
+        "task_set"
+      ],
+      "title": "Pool",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "pools": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Pool"
+      },
+      "title": "Pools",
+      "type": "object"
+    },
+    "version": {
+      "const": 0,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "version",
+    "pools"
+  ],
+  "title": "PoolsManifest",
+  "type": "object"
+}

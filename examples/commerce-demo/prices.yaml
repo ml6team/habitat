@@ -1,0 +1,40 @@
+# Token prices per model (design note 071), in US dollars per million tokens of each kind,
+# for prompts up to 200,000 tokens on Google Cloud's `eu` endpoint. Read from
+# Google Cloud's pricing and model pages; check them again before you spend, and update
+# `retrieved` with the prices.
+# A role's price is its route's model's under the profile (models.yaml); a role whose model
+# has no entry has no price, and its episodes no cost: local models and
+# the simulated person's partner model until it is verified.
+version: 0
+currency: USD
+per_tokens: 1000000
+retrieved: "2026-10-09"
+source: https://cloud.google.com/vertex-ai/generative-ai/pricing
+models:
+  gemini-3.5-flash-lite: {input: 0.33, cached_input: 0.033, output: 2.75}
+  gemini-3.5-flash: {input: 1.65, cached_input: 0.165, output: 9.90}
+  gemini-3.1-flash-lite: {input: 0.275, cached_input: 0.0275, output: 1.65}
+# The stub (design note 068) plays the Fast profile's models offline and is priced as them,
+# so an offline run's cost has the right order of magnitude; it says nothing about real cost.
+priced_as:
+  stub-agent: gemini-3.5-flash-lite
+  stub-customer: gemini-3.1-flash-lite
+  stub-text: gemini-3.5-flash
+  # Design note 099: the agent persona under another name, standing in for the larger model
+  # that the stub profile's `flash-*` options name.
+  stub-agent-flash: gemini-3.5-flash
+# Design note 123 §4 (plan decision 25): local models priced as the hosted model of their size
+# class, for the configuration frontier's cost axis only, never as spend (a local episode still
+# carries no cost). An assumption, adopted on 20 Oct 2026; replace with each
+# model's own hosted price where an EU provider serves the same open weights.
+hosted_equivalents:
+  "qwen3.5:2b-16k": gemini-3.1-flash-lite
+  "qwen3.5:4b-16k": gemini-3.1-flash-lite
+  "gemma4:e2b-16k": gemini-3.1-flash-lite
+  "gemma4:e4b-16k": gemini-3.1-flash-lite
+  qwen3.5-2b: gemini-3.1-flash-lite
+  qwen3.5-4b: gemini-3.1-flash-lite
+  qwen3.5-9b: gemini-3.1-flash-lite
+  qwen3.5-35b-a3b: gemini-3.5-flash-lite
+  gemma4-26b-a4b: gemini-3.5-flash-lite
+  qwen3.5-122b-a10b: gemini-3.5-flash

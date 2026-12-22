@@ -1,0 +1,8 @@
+version: 0
+id: tom
+name: Tom
+role_card: >-
+  Schedules the operations department's work.
+badges: [operations]
+harness: habitat.dspy_react
+modules: [triage, resolve]

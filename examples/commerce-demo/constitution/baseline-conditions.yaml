@@ -1,0 +1,54 @@
+# Human-owned. How baseline conditions are guarded (design note 119). Named apart from
+# baselines.yaml, which holds note 014's task baselines (do-nothing, transfer-at-once).
+# The sentinel size, the drift tolerance, the look limit and the refusal to waive a changed
+# model version were adopted on 15 Oct 2026, as the hand-over's conservative
+# defaults, until a person decides (note 119). The repeats are the note's default.
+version: 0
+sentinel_episodes: 8          # baseline replays per experiment on measured held-out tasks
+drift_tolerance: 0.03         # 3 points of pass rate; the sentinel's alarm excludes drift within it
+look_limit: 3                 # looks per held-out block before a person approves one more or tops up
+repeats: 2                    # independently seeded episodes per task
+waive_model_versions: false   # a changed model version always needs a person's new scan
+usd_per_eur: 1.10             # a measurement's --budget in euros; below market rates, so it errs safe
+# Each baseline lineage's condition (design note 119): what `habitat baseline measure NAME`
+# plays. Every version of a lineage is measured on the same held-out draw (note 104), so the
+# step from one version to the next is paired (B119.18). A condition's budget is set by the
+# person who asks for it (`--budget`), never here.
+baselines:
+  retail:
+    department: retail
+    agent: gus
+    selection: true           # retail's selection split, recorded as `validation`
+    held_out: {split: evaluation}           # retail's 15 evaluation tasks, development only
+    draw: {seed: 20261015, size: 15, block: 5}
+    episode_usd: 0.10         # an episode's cost until the condition has recorded one
+  # Design note 143 (26 Oct 2026): the agentic commerce environment's baseline condition
+  # runs every scenario once (the rule: "the baseline runs every scenario once. coverage and
+  # representativness is determined by how well the scenarios are laid out"): the three
+  # journeys of the scenarios' layout (habitat.yaml), each played visit by visit by the
+  # stores' agents as the constitution lays them out, the Shop's team of three included. Its
+  # failures, located at their agents, are what the learning loops work on; nothing is
+  # decided on its pass rate. Note 127's step-wise control lineages (`airline`,
+  # `retail-principal`, `airline-principal`) retired with the drawn journeys.
+  commerce-demo:
+    department: commerce
+    selection: false
+    held_out: {journeys: {layout: scenarios}}
+    draw: {seed: 20261026, size: 3, block: 3}
+    journey: {}
+    repeats: 1
+    episode_usd: 0.30
+  # Design notes 133 and 134 (23 Oct 2026): the Shop's team, Gus at the front desk;
+  # its first version is generated when the team's layer experiment is first submitted.
+  retail-team:
+    department: retail
+    agent: gus
+    team: true
+    selection: true
+    held_out: {split: evaluation}
+    draw: {seed: 20261015, size: 15, block: 5}
+    episode_usd: 0.10
+    # Design note 137 (24 Oct 2026): measured as the team experiment's panel, retail's
+    # validation tasks without 106 and 110 (broken as data, note 132 §4) at seeds 0 to 2, so a
+    # loop's start reuses it; no held-out part.
+    panel: {repeats: 3, exclude: ["106", "110"]}

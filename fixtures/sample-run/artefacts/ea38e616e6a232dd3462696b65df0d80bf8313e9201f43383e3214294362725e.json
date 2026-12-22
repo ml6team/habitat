@@ -1,0 +1,1 @@
+{"content":"{\"agent\":\"lena\",\"harness\":\"habitat.dspy_react\",\"instructions\":{\"resolve\":\"Follow the policy exactly; confirm before every write.\",\"triage\":\"Follow the policy exactly; confirm before every write.\"},\"lessons\":[]}","kind":"context","level":0}

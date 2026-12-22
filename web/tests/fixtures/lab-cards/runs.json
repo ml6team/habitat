@@ -1,0 +1,950 @@
+{
+  "following": "dev-local_smoke-20261021T093744",
+  "runs": [
+    {
+      "run": "dev-local_smoke-20261021T093744",
+      "kind": "dev",
+      "workspace": "commerce-demo",
+      "profile": "local_smoke",
+      "started": "2026-10-17T01:00:00Z",
+      "last": "2026-10-17T01:36:00Z",
+      "events": 37,
+      "episodes": 9,
+      "passed": 0,
+      "experiment": null,
+      "seed": null,
+      "baseline": null,
+      "departments": [
+        "retail"
+      ],
+      "scorecard": {
+        "scope": "environment",
+        "id": "environment",
+        "episodes": 9,
+        "passes": 0,
+        "graded": 9,
+        "success": 0.0,
+        "completion": {
+          "mean": null,
+          "judged": 0
+        },
+        "quality": {
+          "mean": null,
+          "judged": 0
+        },
+        "closure": 1.0,
+        "tokens": {
+          "input": 194400,
+          "cached_input": 54000,
+          "output": 12600,
+          "total": 207000,
+          "episodes": 9,
+          "per_episode": 23000.0,
+          "per_resolved": null
+        },
+        "cost_usd": null,
+        "priced": 0,
+        "seconds": {
+          "total": null,
+          "episodes": 0,
+          "per_episode": null,
+          "per_resolved": null
+        },
+        "waiting": {
+          "all": 0.0,
+          "real": 0.0
+        },
+        "rework": 1.0,
+        "unwarranted": 0,
+        "observed_rework": {
+          "all": null,
+          "real": null
+        },
+        "verification": {
+          "all": 0.0,
+          "real": 0.0
+        },
+        "agreement": {
+          "all": null,
+          "real": null
+        },
+        "decided": {
+          "all": null,
+          "real": null
+        },
+        "layers": [
+          {
+            "layer": "environment",
+            "active": 1,
+            "person": 1,
+            "origination": 1.0,
+            "delivered": 0,
+            "reworked": 0,
+            "reworked_real": 0,
+            "artefact_rework": {
+              "all": null,
+              "real": null
+            }
+          }
+        ],
+        "requests": [],
+        "people_cost": null
+      },
+      "scorecards": [
+        {
+          "scope": "department",
+          "id": "retail",
+          "episodes": 9,
+          "passes": 0,
+          "graded": 9,
+          "success": 0.0,
+          "completion": {
+            "mean": null,
+            "judged": 0
+          },
+          "quality": {
+            "mean": null,
+            "judged": 0
+          },
+          "closure": 1.0,
+          "tokens": {
+            "input": 194400,
+            "cached_input": 54000,
+            "output": 12600,
+            "total": 207000,
+            "episodes": 9,
+            "per_episode": 23000.0,
+            "per_resolved": null
+          },
+          "cost_usd": null,
+          "priced": 0,
+          "seconds": {
+            "total": null,
+            "episodes": 0,
+            "per_episode": null,
+            "per_resolved": null
+          },
+          "waiting": {
+            "all": 0.0,
+            "real": 0.0
+          },
+          "rework": 1.0,
+          "unwarranted": 0,
+          "observed_rework": {
+            "all": null,
+            "real": null
+          },
+          "verification": {
+            "all": 0.0,
+            "real": 0.0
+          },
+          "agreement": {
+            "all": null,
+            "real": null
+          },
+          "decided": {
+            "all": null,
+            "real": null
+          },
+          "layers": [
+            {
+              "layer": "environment",
+              "active": 1,
+              "person": 1,
+              "origination": 1.0,
+              "delivered": 0,
+              "reworked": 0,
+              "reworked_real": 0,
+              "artefact_rework": {
+                "all": null,
+                "real": null
+              }
+            }
+          ],
+          "requests": [],
+          "people_cost": null
+        }
+      ],
+      "units": [
+        {
+          "department": "retail",
+          "agents": [
+            "ava"
+          ],
+          "episodes": 9,
+          "passes": 0,
+          "turns": 0,
+          "tool_calls": 0,
+          "counted": 0,
+          "journeys": 0
+        }
+      ],
+      "arms": [],
+      "decisions": [],
+      "spend_usd": null,
+      "stop": null
+    },
+    {
+      "run": "baseline-retail-v2",
+      "kind": "baseline",
+      "workspace": "commerce-demo",
+      "profile": "local_smoke",
+      "started": "2026-10-16T15:00:00Z",
+      "last": "2026-10-16T15:24:00Z",
+      "events": 25,
+      "episodes": 6,
+      "passed": 5,
+      "experiment": null,
+      "seed": null,
+      "baseline": {
+        "baseline": "retail",
+        "version": 2
+      },
+      "departments": [
+        "retail"
+      ],
+      "scorecard": {
+        "scope": "environment",
+        "id": "environment",
+        "episodes": 6,
+        "passes": 5,
+        "graded": 6,
+        "success": 0.8333333333333334,
+        "completion": {
+          "mean": null,
+          "judged": 0
+        },
+        "quality": {
+          "mean": null,
+          "judged": 0
+        },
+        "closure": 1.0,
+        "tokens": {
+          "input": 121500,
+          "cached_input": 36000,
+          "output": 8400,
+          "total": 129900,
+          "episodes": 6,
+          "per_episode": 21650.0,
+          "per_resolved": 25980.0
+        },
+        "cost_usd": null,
+        "priced": 0,
+        "seconds": {
+          "total": null,
+          "episodes": 0,
+          "per_episode": null,
+          "per_resolved": null
+        },
+        "waiting": {
+          "all": 0.0,
+          "real": 0.0
+        },
+        "rework": 0.16666666666666666,
+        "unwarranted": 0,
+        "observed_rework": {
+          "all": null,
+          "real": null
+        },
+        "verification": {
+          "all": 0.0,
+          "real": 0.0
+        },
+        "agreement": {
+          "all": null,
+          "real": null
+        },
+        "decided": {
+          "all": null,
+          "real": null
+        },
+        "layers": [
+          {
+            "layer": "environment",
+            "active": 1,
+            "person": 1,
+            "origination": 1.0,
+            "delivered": 0,
+            "reworked": 0,
+            "reworked_real": 0,
+            "artefact_rework": {
+              "all": null,
+              "real": null
+            }
+          }
+        ],
+        "requests": [],
+        "people_cost": null
+      },
+      "scorecards": [
+        {
+          "scope": "department",
+          "id": "retail",
+          "episodes": 6,
+          "passes": 5,
+          "graded": 6,
+          "success": 0.8333333333333334,
+          "completion": {
+            "mean": null,
+            "judged": 0
+          },
+          "quality": {
+            "mean": null,
+            "judged": 0
+          },
+          "closure": 1.0,
+          "tokens": {
+            "input": 121500,
+            "cached_input": 36000,
+            "output": 8400,
+            "total": 129900,
+            "episodes": 6,
+            "per_episode": 21650.0,
+            "per_resolved": 25980.0
+          },
+          "cost_usd": null,
+          "priced": 0,
+          "seconds": {
+            "total": null,
+            "episodes": 0,
+            "per_episode": null,
+            "per_resolved": null
+          },
+          "waiting": {
+            "all": 0.0,
+            "real": 0.0
+          },
+          "rework": 0.16666666666666666,
+          "unwarranted": 0,
+          "observed_rework": {
+            "all": null,
+            "real": null
+          },
+          "verification": {
+            "all": 0.0,
+            "real": 0.0
+          },
+          "agreement": {
+            "all": null,
+            "real": null
+          },
+          "decided": {
+            "all": null,
+            "real": null
+          },
+          "layers": [
+            {
+              "layer": "environment",
+              "active": 1,
+              "person": 1,
+              "origination": 1.0,
+              "delivered": 0,
+              "reworked": 0,
+              "reworked_real": 0,
+              "artefact_rework": {
+                "all": null,
+                "real": null
+              }
+            }
+          ],
+          "requests": [],
+          "people_cost": null
+        }
+      ],
+      "units": [
+        {
+          "department": "retail",
+          "agents": [
+            "ava"
+          ],
+          "episodes": 6,
+          "passes": 5,
+          "turns": 0,
+          "tool_calls": 0,
+          "counted": 0,
+          "journeys": 0
+        }
+      ],
+      "arms": [],
+      "decisions": [],
+      "spend_usd": null,
+      "stop": null
+    },
+    {
+      "run": "cmp-s0-prompt",
+      "kind": "comparison",
+      "workspace": "commerce-demo",
+      "profile": "local_smoke",
+      "started": "2026-10-16T05:00:00Z",
+      "last": "2026-10-16T05:43:00Z",
+      "events": 44,
+      "episodes": 10,
+      "passed": 8,
+      "experiment": "check",
+      "seed": 0,
+      "baseline": {
+        "baseline": "retail",
+        "version": 1
+      },
+      "departments": [
+        "retail"
+      ],
+      "scorecard": {
+        "scope": "environment",
+        "id": "environment",
+        "episodes": 10,
+        "passes": 8,
+        "graded": 10,
+        "success": 0.8,
+        "completion": {
+          "mean": null,
+          "judged": 0
+        },
+        "quality": {
+          "mean": null,
+          "judged": 0
+        },
+        "closure": 1.0,
+        "tokens": {
+          "input": 220500,
+          "cached_input": 60000,
+          "output": 14000,
+          "total": 234500,
+          "episodes": 10,
+          "per_episode": 23450.0,
+          "per_resolved": 29312.5
+        },
+        "cost_usd": null,
+        "priced": 0,
+        "seconds": {
+          "total": null,
+          "episodes": 0,
+          "per_episode": null,
+          "per_resolved": null
+        },
+        "waiting": {
+          "all": 0.0,
+          "real": 0.0
+        },
+        "rework": 0.2,
+        "unwarranted": 0,
+        "observed_rework": {
+          "all": null,
+          "real": null
+        },
+        "verification": {
+          "all": 0.0,
+          "real": 0.0
+        },
+        "agreement": {
+          "all": null,
+          "real": null
+        },
+        "decided": {
+          "all": null,
+          "real": null
+        },
+        "layers": [
+          {
+            "layer": "environment",
+            "active": 1,
+            "person": 1,
+            "origination": 1.0,
+            "delivered": 0,
+            "reworked": 0,
+            "reworked_real": 0,
+            "artefact_rework": {
+              "all": null,
+              "real": null
+            }
+          }
+        ],
+        "requests": [],
+        "people_cost": null
+      },
+      "scorecards": [
+        {
+          "scope": "department",
+          "id": "retail",
+          "episodes": 10,
+          "passes": 8,
+          "graded": 10,
+          "success": 0.8,
+          "completion": {
+            "mean": null,
+            "judged": 0
+          },
+          "quality": {
+            "mean": null,
+            "judged": 0
+          },
+          "closure": 1.0,
+          "tokens": {
+            "input": 220500,
+            "cached_input": 60000,
+            "output": 14000,
+            "total": 234500,
+            "episodes": 10,
+            "per_episode": 23450.0,
+            "per_resolved": 29312.5
+          },
+          "cost_usd": null,
+          "priced": 0,
+          "seconds": {
+            "total": null,
+            "episodes": 0,
+            "per_episode": null,
+            "per_resolved": null
+          },
+          "waiting": {
+            "all": 0.0,
+            "real": 0.0
+          },
+          "rework": 0.2,
+          "unwarranted": 0,
+          "observed_rework": {
+            "all": null,
+            "real": null
+          },
+          "verification": {
+            "all": 0.0,
+            "real": 0.0
+          },
+          "agreement": {
+            "all": null,
+            "real": null
+          },
+          "decided": {
+            "all": null,
+            "real": null
+          },
+          "layers": [
+            {
+              "layer": "environment",
+              "active": 1,
+              "person": 1,
+              "origination": 1.0,
+              "delivered": 0,
+              "reworked": 0,
+              "reworked_real": 0,
+              "artefact_rework": {
+                "all": null,
+                "real": null
+              }
+            }
+          ],
+          "requests": [],
+          "people_cost": null
+        }
+      ],
+      "units": [
+        {
+          "department": "retail",
+          "agents": [
+            "ava"
+          ],
+          "episodes": 10,
+          "passes": 8,
+          "turns": 0,
+          "tool_calls": 0,
+          "counted": 0,
+          "journeys": 0
+        }
+      ],
+      "arms": [],
+      "decisions": [
+        {
+          "layer": "prompt",
+          "decision": "graduated",
+          "tasks": 5,
+          "wins": 5,
+          "losses": 0
+        }
+      ],
+      "spend_usd": null,
+      "stop": null
+    },
+    {
+      "run": "exp-layers-test-layers-s0",
+      "kind": "experiment",
+      "workspace": "commerce-demo",
+      "profile": "fast",
+      "started": "2026-10-12T19:00:00Z",
+      "last": "2026-10-12T20:08:00Z",
+      "events": 69,
+      "episodes": 10,
+      "passed": 7,
+      "experiment": "layers-test",
+      "seed": 0,
+      "baseline": null,
+      "departments": [
+        "retail"
+      ],
+      "scorecard": {
+        "scope": "environment",
+        "id": "environment",
+        "episodes": 10,
+        "passes": 7,
+        "graded": 10,
+        "success": 0.7,
+        "completion": {
+          "mean": 0.72,
+          "judged": 10
+        },
+        "quality": {
+          "mean": 0.7000000000000001,
+          "judged": 10
+        },
+        "closure": 1.0,
+        "tokens": {
+          "input": 220500,
+          "cached_input": 60000,
+          "output": 14000,
+          "total": 234500,
+          "episodes": 10,
+          "per_episode": 23450.0,
+          "per_resolved": 33500.0
+        },
+        "cost_usd": null,
+        "priced": 0,
+        "seconds": {
+          "total": null,
+          "episodes": 0,
+          "per_episode": null,
+          "per_resolved": null
+        },
+        "waiting": {
+          "all": 0.0,
+          "real": 0.0
+        },
+        "rework": 0.3,
+        "unwarranted": 0,
+        "observed_rework": {
+          "all": null,
+          "real": null
+        },
+        "verification": {
+          "all": 0.0,
+          "real": 0.0
+        },
+        "agreement": {
+          "all": null,
+          "real": null
+        },
+        "decided": {
+          "all": null,
+          "real": null
+        },
+        "layers": [
+          {
+            "layer": "environment",
+            "active": 1,
+            "person": 1,
+            "origination": 1.0,
+            "delivered": 0,
+            "reworked": 0,
+            "reworked_real": 0,
+            "artefact_rework": {
+              "all": null,
+              "real": null
+            }
+          }
+        ],
+        "requests": [],
+        "people_cost": null
+      },
+      "scorecards": [
+        {
+          "scope": "department",
+          "id": "retail",
+          "episodes": 10,
+          "passes": 7,
+          "graded": 10,
+          "success": 0.7,
+          "completion": {
+            "mean": 0.72,
+            "judged": 10
+          },
+          "quality": {
+            "mean": 0.7000000000000001,
+            "judged": 10
+          },
+          "closure": 1.0,
+          "tokens": {
+            "input": 220500,
+            "cached_input": 60000,
+            "output": 14000,
+            "total": 234500,
+            "episodes": 10,
+            "per_episode": 23450.0,
+            "per_resolved": 33500.0
+          },
+          "cost_usd": null,
+          "priced": 0,
+          "seconds": {
+            "total": null,
+            "episodes": 0,
+            "per_episode": null,
+            "per_resolved": null
+          },
+          "waiting": {
+            "all": 0.0,
+            "real": 0.0
+          },
+          "rework": 0.3,
+          "unwarranted": 0,
+          "observed_rework": {
+            "all": null,
+            "real": null
+          },
+          "verification": {
+            "all": 0.0,
+            "real": 0.0
+          },
+          "agreement": {
+            "all": null,
+            "real": null
+          },
+          "decided": {
+            "all": null,
+            "real": null
+          },
+          "layers": [
+            {
+              "layer": "environment",
+              "active": 1,
+              "person": 1,
+              "origination": 1.0,
+              "delivered": 0,
+              "reworked": 0,
+              "reworked_real": 0,
+              "artefact_rework": {
+                "all": null,
+                "real": null
+              }
+            }
+          ],
+          "requests": [],
+          "people_cost": null
+        }
+      ],
+      "units": [
+        {
+          "department": "retail",
+          "agents": [
+            "ava"
+          ],
+          "episodes": 10,
+          "passes": 7,
+          "turns": 0,
+          "tool_calls": 0,
+          "counted": 0,
+          "journeys": 0
+        }
+      ],
+      "arms": [
+        {
+          "label": "baseline",
+          "episodes": 10,
+          "passes": 4,
+          "rate": 0.4
+        },
+        {
+          "label": "final",
+          "episodes": 10,
+          "passes": 7,
+          "rate": 0.7
+        }
+      ],
+      "decisions": [],
+      "spend_usd": 7.5,
+      "stop": "every layer stopped"
+    },
+    {
+      "run": "baseline-retail-v1",
+      "kind": "baseline",
+      "workspace": "commerce-demo",
+      "profile": "local_smoke",
+      "started": "2026-10-15T14:00:00Z",
+      "last": "2026-10-15T14:16:00Z",
+      "events": 17,
+      "episodes": 4,
+      "passed": 4,
+      "experiment": null,
+      "seed": null,
+      "baseline": {
+        "baseline": "retail",
+        "version": 1
+      },
+      "departments": [
+        "retail"
+      ],
+      "scorecard": {
+        "scope": "environment",
+        "id": "environment",
+        "episodes": 4,
+        "passes": 4,
+        "graded": 4,
+        "success": 1.0,
+        "completion": {
+          "mean": null,
+          "judged": 0
+        },
+        "quality": {
+          "mean": null,
+          "judged": 0
+        },
+        "closure": 1.0,
+        "tokens": {
+          "input": 77400,
+          "cached_input": 24000,
+          "output": 5600,
+          "total": 83000,
+          "episodes": 4,
+          "per_episode": 20750.0,
+          "per_resolved": 20750.0
+        },
+        "cost_usd": null,
+        "priced": 0,
+        "seconds": {
+          "total": null,
+          "episodes": 0,
+          "per_episode": null,
+          "per_resolved": null
+        },
+        "waiting": {
+          "all": 0.0,
+          "real": 0.0
+        },
+        "rework": 0.0,
+        "unwarranted": 0,
+        "observed_rework": {
+          "all": null,
+          "real": null
+        },
+        "verification": {
+          "all": 0.0,
+          "real": 0.0
+        },
+        "agreement": {
+          "all": null,
+          "real": null
+        },
+        "decided": {
+          "all": null,
+          "real": null
+        },
+        "layers": [
+          {
+            "layer": "environment",
+            "active": 1,
+            "person": 1,
+            "origination": 1.0,
+            "delivered": 0,
+            "reworked": 0,
+            "reworked_real": 0,
+            "artefact_rework": {
+              "all": null,
+              "real": null
+            }
+          }
+        ],
+        "requests": [],
+        "people_cost": null
+      },
+      "scorecards": [
+        {
+          "scope": "department",
+          "id": "retail",
+          "episodes": 4,
+          "passes": 4,
+          "graded": 4,
+          "success": 1.0,
+          "completion": {
+            "mean": null,
+            "judged": 0
+          },
+          "quality": {
+            "mean": null,
+            "judged": 0
+          },
+          "closure": 1.0,
+          "tokens": {
+            "input": 77400,
+            "cached_input": 24000,
+            "output": 5600,
+            "total": 83000,
+            "episodes": 4,
+            "per_episode": 20750.0,
+            "per_resolved": 20750.0
+          },
+          "cost_usd": null,
+          "priced": 0,
+          "seconds": {
+            "total": null,
+            "episodes": 0,
+            "per_episode": null,
+            "per_resolved": null
+          },
+          "waiting": {
+            "all": 0.0,
+            "real": 0.0
+          },
+          "rework": 0.0,
+          "unwarranted": 0,
+          "observed_rework": {
+            "all": null,
+            "real": null
+          },
+          "verification": {
+            "all": 0.0,
+            "real": 0.0
+          },
+          "agreement": {
+            "all": null,
+            "real": null
+          },
+          "decided": {
+            "all": null,
+            "real": null
+          },
+          "layers": [
+            {
+              "layer": "environment",
+              "active": 1,
+              "person": 1,
+              "origination": 1.0,
+              "delivered": 0,
+              "reworked": 0,
+              "reworked_real": 0,
+              "artefact_rework": {
+                "all": null,
+                "real": null
+              }
+            }
+          ],
+          "requests": [],
+          "people_cost": null
+        }
+      ],
+      "units": [
+        {
+          "department": "retail",
+          "agents": [
+            "ava"
+          ],
+          "episodes": 4,
+          "passes": 4,
+          "turns": 0,
+          "tool_calls": 0,
+          "counted": 0,
+          "journeys": 0
+        }
+      ],
+      "arms": [],
+      "decisions": [],
+      "spend_usd": null,
+      "stop": null
+    }
+  ]
+}

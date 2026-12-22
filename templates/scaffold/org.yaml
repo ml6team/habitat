@@ -1,0 +1,5 @@
+version: 0
+departments:
+  - {id: desk, name: Library front desk, pack: library, domain: library, seats: 1}
+allocation: fixed
+human_desk: true

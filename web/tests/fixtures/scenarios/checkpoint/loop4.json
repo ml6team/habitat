@@ -1,0 +1,5559 @@
+{
+ "card": {
+  "run": "exp-layers-commerce-workstation-layers-s3",
+  "kind": "experiment",
+  "workspace": "commerce-demo",
+  "profile": "local",
+  "started": "2026-10-26T18:59:15.332991Z",
+  "last": "2026-10-26T18:59:15.409488Z",
+  "events": 31,
+  "episodes": 0,
+  "passed": 0,
+  "experiment": "layers-commerce-workstation",
+  "seed": 3,
+  "baseline": null,
+  "departments": [],
+  "scorecard": {
+   "scope": "environment",
+   "id": "environment",
+   "episodes": 0,
+   "passes": 0,
+   "graded": 0,
+   "success": null,
+   "completion": {
+    "mean": null,
+    "judged": 0
+   },
+   "quality": {
+    "mean": null,
+    "judged": 0
+   },
+   "closure": null,
+   "tokens": {
+    "input": 0,
+    "cached_input": 0,
+    "output": 0,
+    "total": 0,
+    "episodes": 0,
+    "per_episode": null,
+    "per_resolved": null
+   },
+   "cost_usd": null,
+   "priced": 0,
+   "seconds": {
+    "total": null,
+    "episodes": 0,
+    "per_episode": null,
+    "per_resolved": null
+   },
+   "waiting": {
+    "all": 0.0,
+    "real": 0.0
+   },
+   "rework": null,
+   "unwarranted": 0,
+   "observed_rework": {
+    "all": null,
+    "real": null
+   },
+   "verification": {
+    "all": null,
+    "real": null
+   },
+   "agreement": {
+    "all": null,
+    "real": null
+   },
+   "decided": {
+    "all": null,
+    "real": null
+   },
+   "layers": [
+    {
+     "layer": "environment",
+     "active": 5,
+     "person": 5,
+     "origination": 1.0,
+     "delivered": 0,
+     "reworked": 0,
+     "reworked_real": 0,
+     "artefact_rework": {
+      "all": null,
+      "real": null
+     }
+    }
+   ],
+   "requests": [],
+   "people_cost": null
+  },
+  "scorecards": [
+   {
+    "scope": "department",
+    "id": "retail",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   {
+    "scope": "department",
+    "id": "telecom",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   {
+    "scope": "department",
+    "id": "airline",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   {
+    "scope": "department",
+    "id": "banking_knowledge",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   {
+    "scope": "department",
+    "id": "commerce",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   }
+  ],
+  "units": [],
+  "arms": [],
+  "decisions": [],
+  "spend_usd": 0.0,
+  "stop": "the run has not finished",
+  "loop": {
+   "loop": 4,
+   "layer": null,
+   "name": "Learning loop 4: Dev, the Airline",
+   "running": true,
+   "adopted": null,
+   "measured_by": null,
+   "measured_phase": null,
+   "gain": null,
+   "low": null,
+   "high": null,
+   "detectable": null,
+   "finding": null,
+   "minutes": null,
+   "episodes": null,
+   "agent": "dev",
+   "store": "airline",
+   "processes": [
+    {
+     "purpose": "start",
+     "layout": "scenarios",
+     "runs": [
+      "exp-layers-commerce-workstation-layers-s1"
+     ],
+     "journeys": 3,
+     "passed": 1,
+     "stores": [
+      {
+       "store": "retail",
+       "agents": [
+        "gus",
+        "jun",
+        "lena"
+       ],
+       "visits": 2,
+       "passed": 1,
+       "failures": {
+        "missing_write": 1
+       },
+       "handovers": 2,
+       "misroutes": 0
+      },
+      {
+       "store": "airline",
+       "agents": [
+        "dev"
+       ],
+       "visits": 3,
+       "passed": 2,
+       "failures": {
+        "wrong_write": 1
+       },
+       "handovers": 0,
+       "misroutes": 0
+      },
+      {
+       "store": "banking_knowledge",
+       "agents": [
+        "fatima"
+       ],
+       "visits": 1,
+       "passed": 1,
+       "failures": {},
+       "handovers": 0,
+       "misroutes": 0
+      },
+      {
+       "store": "telecom",
+       "agents": [
+        "kai"
+       ],
+       "visits": 1,
+       "passed": 1,
+       "failures": {},
+       "handovers": 0,
+       "misroutes": 0
+      }
+     ],
+     "units": [],
+     "scorecards": []
+    },
+    {
+     "purpose": "after",
+     "layout": "scenarios",
+     "runs": [
+      "exp-layers-commerce-workstation-layers-s3"
+     ],
+     "journeys": 3,
+     "passed": 1,
+     "stores": [
+      {
+       "store": "retail",
+       "agents": [
+        "gus",
+        "jun",
+        "lena"
+       ],
+       "visits": 2,
+       "passed": 1,
+       "failures": {
+        "missing_write": 1
+       },
+       "handovers": 2,
+       "misroutes": 0
+      },
+      {
+       "store": "airline",
+       "agents": [
+        "dev"
+       ],
+       "visits": 3,
+       "passed": 2,
+       "failures": {
+        "wrong_write": 1
+       },
+       "handovers": 0,
+       "misroutes": 0
+      },
+      {
+       "store": "banking_knowledge",
+       "agents": [
+        "fatima"
+       ],
+       "visits": 1,
+       "passed": 1,
+       "failures": {},
+       "handovers": 0,
+       "misroutes": 0
+      },
+      {
+       "store": "telecom",
+       "agents": [
+        "kai"
+       ],
+       "visits": 1,
+       "passed": 1,
+       "failures": {},
+       "handovers": 0,
+       "misroutes": 0
+      }
+     ],
+     "units": [],
+     "scorecards": [
+      {
+       "scope": "department",
+       "id": "retail",
+       "episodes": 0,
+       "passes": 0,
+       "graded": 0,
+       "success": null,
+       "completion": {
+        "mean": null,
+        "judged": 0
+       },
+       "quality": {
+        "mean": null,
+        "judged": 0
+       },
+       "closure": null,
+       "tokens": {
+        "input": 0,
+        "cached_input": 0,
+        "output": 0,
+        "total": 0,
+        "episodes": 0,
+        "per_episode": null,
+        "per_resolved": null
+       },
+       "cost_usd": null,
+       "priced": 0,
+       "seconds": {
+        "total": null,
+        "episodes": 0,
+        "per_episode": null,
+        "per_resolved": null
+       },
+       "waiting": {
+        "all": 0.0,
+        "real": 0.0
+       },
+       "rework": null,
+       "unwarranted": 0,
+       "observed_rework": {
+        "all": null,
+        "real": null
+       },
+       "verification": {
+        "all": null,
+        "real": null
+       },
+       "agreement": {
+        "all": null,
+        "real": null
+       },
+       "decided": {
+        "all": null,
+        "real": null
+       },
+       "layers": [
+        {
+         "layer": "environment",
+         "active": 1,
+         "person": 1,
+         "origination": 1.0,
+         "delivered": 0,
+         "reworked": 0,
+         "reworked_real": 0,
+         "artefact_rework": {
+          "all": null,
+          "real": null
+         }
+        }
+       ],
+       "requests": [],
+       "people_cost": null
+      },
+      {
+       "scope": "department",
+       "id": "telecom",
+       "episodes": 0,
+       "passes": 0,
+       "graded": 0,
+       "success": null,
+       "completion": {
+        "mean": null,
+        "judged": 0
+       },
+       "quality": {
+        "mean": null,
+        "judged": 0
+       },
+       "closure": null,
+       "tokens": {
+        "input": 0,
+        "cached_input": 0,
+        "output": 0,
+        "total": 0,
+        "episodes": 0,
+        "per_episode": null,
+        "per_resolved": null
+       },
+       "cost_usd": null,
+       "priced": 0,
+       "seconds": {
+        "total": null,
+        "episodes": 0,
+        "per_episode": null,
+        "per_resolved": null
+       },
+       "waiting": {
+        "all": 0.0,
+        "real": 0.0
+       },
+       "rework": null,
+       "unwarranted": 0,
+       "observed_rework": {
+        "all": null,
+        "real": null
+       },
+       "verification": {
+        "all": null,
+        "real": null
+       },
+       "agreement": {
+        "all": null,
+        "real": null
+       },
+       "decided": {
+        "all": null,
+        "real": null
+       },
+       "layers": [
+        {
+         "layer": "environment",
+         "active": 1,
+         "person": 1,
+         "origination": 1.0,
+         "delivered": 0,
+         "reworked": 0,
+         "reworked_real": 0,
+         "artefact_rework": {
+          "all": null,
+          "real": null
+         }
+        }
+       ],
+       "requests": [],
+       "people_cost": null
+      },
+      {
+       "scope": "department",
+       "id": "airline",
+       "episodes": 0,
+       "passes": 0,
+       "graded": 0,
+       "success": null,
+       "completion": {
+        "mean": null,
+        "judged": 0
+       },
+       "quality": {
+        "mean": null,
+        "judged": 0
+       },
+       "closure": null,
+       "tokens": {
+        "input": 0,
+        "cached_input": 0,
+        "output": 0,
+        "total": 0,
+        "episodes": 0,
+        "per_episode": null,
+        "per_resolved": null
+       },
+       "cost_usd": null,
+       "priced": 0,
+       "seconds": {
+        "total": null,
+        "episodes": 0,
+        "per_episode": null,
+        "per_resolved": null
+       },
+       "waiting": {
+        "all": 0.0,
+        "real": 0.0
+       },
+       "rework": null,
+       "unwarranted": 0,
+       "observed_rework": {
+        "all": null,
+        "real": null
+       },
+       "verification": {
+        "all": null,
+        "real": null
+       },
+       "agreement": {
+        "all": null,
+        "real": null
+       },
+       "decided": {
+        "all": null,
+        "real": null
+       },
+       "layers": [
+        {
+         "layer": "environment",
+         "active": 1,
+         "person": 1,
+         "origination": 1.0,
+         "delivered": 0,
+         "reworked": 0,
+         "reworked_real": 0,
+         "artefact_rework": {
+          "all": null,
+          "real": null
+         }
+        }
+       ],
+       "requests": [],
+       "people_cost": null
+      },
+      {
+       "scope": "department",
+       "id": "banking_knowledge",
+       "episodes": 0,
+       "passes": 0,
+       "graded": 0,
+       "success": null,
+       "completion": {
+        "mean": null,
+        "judged": 0
+       },
+       "quality": {
+        "mean": null,
+        "judged": 0
+       },
+       "closure": null,
+       "tokens": {
+        "input": 0,
+        "cached_input": 0,
+        "output": 0,
+        "total": 0,
+        "episodes": 0,
+        "per_episode": null,
+        "per_resolved": null
+       },
+       "cost_usd": null,
+       "priced": 0,
+       "seconds": {
+        "total": null,
+        "episodes": 0,
+        "per_episode": null,
+        "per_resolved": null
+       },
+       "waiting": {
+        "all": 0.0,
+        "real": 0.0
+       },
+       "rework": null,
+       "unwarranted": 0,
+       "observed_rework": {
+        "all": null,
+        "real": null
+       },
+       "verification": {
+        "all": null,
+        "real": null
+       },
+       "agreement": {
+        "all": null,
+        "real": null
+       },
+       "decided": {
+        "all": null,
+        "real": null
+       },
+       "layers": [
+        {
+         "layer": "environment",
+         "active": 1,
+         "person": 1,
+         "origination": 1.0,
+         "delivered": 0,
+         "reworked": 0,
+         "reworked_real": 0,
+         "artefact_rework": {
+          "all": null,
+          "real": null
+         }
+        }
+       ],
+       "requests": [],
+       "people_cost": null
+      }
+     ]
+    }
+   ],
+   "now": {
+    "layer": "baseline",
+    "step": 7,
+    "option": null,
+    "round": null,
+    "started": 0,
+    "completed": 0,
+    "passed": 0,
+    "label": "the checkpoint: the evaluation layout, once",
+    "attempt": null,
+    "of": null,
+    "items": 7,
+    "since": "2026-10-26T18:59:15.409488Z",
+    "aborted": 0
+   }
+  }
+ },
+ "following": true,
+ "episodes": [],
+ "lab": {
+  "exploratory": "Exploratory (note 098's runner): the panel selects and scores, the probe order is fixed and the incumbent's episodes are reused, so no gain here is a finding (review of 15 Oct 2026).",
+  "experiment": "layers-commerce-workstation",
+  "seed": 3,
+  "agent": "",
+  "departments": [],
+  "profile": "synthetic",
+  "publishable": false,
+  "synthetic": true,
+  "commit": null,
+  "prices": null,
+  "models": {
+   "agent.*": "synthetic"
+  },
+  "options": {
+   "e4b-low": "synthetic",
+   "e4b-none": "synthetic",
+   "qwen2b-low": "synthetic",
+   "qwen4b-none": "synthetic"
+  },
+  "usd_per_eur": 1.1,
+  "rate_date": null,
+  "budget_eur": null,
+  "budget_usd": null,
+  "budget_tokens": 90000000,
+  "spent": {
+   "usd": 0.0,
+   "tokens": 0,
+   "unpriced_tokens": 0,
+   "by_family": {}
+  },
+  "stop": null,
+  "stop_text": "the run has not finished",
+  "baseline": null,
+  "final": null,
+  "final_config": {
+   "context": "",
+   "harness": null,
+   "option": null,
+   "curriculum": [],
+   "agents": {
+    "dev": {
+     "context": "synthetic:context:2.5000:0.0000:dev-4-v2",
+     "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+     "option": "e4b-low"
+    },
+    "fatima": {
+     "context": "synthetic:context:0.0000:0.0000:fatima-0",
+     "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+     "option": null
+    },
+    "gus": {
+     "context": "synthetic:context:0.0000:0.0000:gus-0",
+     "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+     "option": null
+    },
+    "jun": {
+     "context": "synthetic:context:0.0000:0.0000:jun-0",
+     "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+     "option": null
+    },
+    "kai": {
+     "context": "synthetic:context:0.0000:0.0000:kai-0",
+     "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+     "option": null
+    },
+    "lena": {
+     "context": "synthetic:context:10.0000:0.0000:lena-4",
+     "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+     "option": null
+    }
+   }
+  },
+  "baseline_config": {
+   "context": "",
+   "harness": null,
+   "option": null,
+   "curriculum": [],
+   "agents": {
+    "dev": {
+     "context": "synthetic:context:0.0000:0.0000:dev-0",
+     "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+     "option": null
+    },
+    "fatima": {
+     "context": "synthetic:context:0.0000:0.0000:fatima-0",
+     "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+     "option": null
+    },
+    "gus": {
+     "context": "synthetic:context:0.0000:0.0000:gus-0",
+     "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+     "option": null
+    },
+    "jun": {
+     "context": "synthetic:context:0.0000:0.0000:jun-0",
+     "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+     "option": null
+    },
+    "kai": {
+     "context": "synthetic:context:0.0000:0.0000:kai-0",
+     "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+     "option": null
+    },
+    "lena": {
+     "context": "synthetic:context:0.0000:0.0000:lena-0",
+     "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+     "option": null
+    }
+   }
+  },
+  "panel_gain": 0.0,
+  "sealed": null,
+  "layers": [
+   {
+    "layer": "model",
+    "steps": 4,
+    "promotions": 0,
+    "regressions": 3,
+    "spend_usd": 0.0,
+    "spend_share": null,
+    "gain": 0.0,
+    "gain_share": null,
+    "points_per_eur": null,
+    "best_rejected": null,
+    "cost_change": null,
+    "stopped": null,
+    "first_gain": null,
+    "first_cost_change": null,
+    "mean_gain": null
+   },
+   {
+    "layer": "prompt",
+    "steps": 1,
+    "promotions": 1,
+    "regressions": 0,
+    "spend_usd": 0.0,
+    "spend_share": null,
+    "gain": 0.0,
+    "gain_share": null,
+    "points_per_eur": null,
+    "best_rejected": null,
+    "cost_change": null,
+    "stopped": null,
+    "first_gain": null,
+    "first_cost_change": null,
+    "mean_gain": null
+   },
+   {
+    "layer": "harness",
+    "steps": 1,
+    "promotions": 0,
+    "regressions": 0,
+    "spend_usd": 0.0,
+    "spend_share": null,
+    "gain": 0.0,
+    "gain_share": null,
+    "points_per_eur": null,
+    "best_rejected": null,
+    "cost_change": null,
+    "stopped": null,
+    "first_gain": null,
+    "first_cost_change": null,
+    "mean_gain": null
+   },
+   {
+    "layer": "environment",
+    "steps": 1,
+    "promotions": 0,
+    "regressions": 0,
+    "spend_usd": 0.0,
+    "spend_share": null,
+    "gain": 0.0,
+    "gain_share": null,
+    "points_per_eur": null,
+    "best_rejected": null,
+    "cost_change": null,
+    "stopped": null,
+    "first_gain": null,
+    "first_cost_change": null,
+    "mean_gain": null
+   }
+  ],
+  "steps": [
+   {
+    "step": 0,
+    "layer": "model",
+    "phase": "planned",
+    "outcome": "no_gain",
+    "gain": null,
+    "p_better": null,
+    "spend_usd": 0.0,
+    "minutes": 0.0,
+    "reasons": [
+     "no gain: won 3, lost 1 of 20 paired asks at 1 failure point and 1 canary, p = 0.312; fixed 0, broke none; 20.1 s a decision against 12.0, not faster (p = 1.000)"
+    ],
+    "chosen_by": "thompson",
+    "change": "model the profile's route -> the profile's route",
+    "candidate_config": {
+     "context": "",
+     "harness": null,
+     "option": null,
+     "curriculum": [],
+     "agents": {
+      "dev": {
+       "context": "synthetic:context:0.0000:0.0000:dev-0",
+       "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+       "option": null
+      },
+      "fatima": {
+       "context": "synthetic:context:0.0000:0.0000:fatima-0",
+       "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+       "option": null
+      },
+      "gus": {
+       "context": "synthetic:context:0.0000:0.0000:gus-0",
+       "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+       "option": null
+      },
+      "jun": {
+       "context": "synthetic:context:0.0000:0.0000:jun-0",
+       "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+       "option": null
+      },
+      "kai": {
+       "context": "synthetic:context:0.0000:0.0000:kai-0",
+       "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+       "option": null
+      },
+      "lena": {
+       "context": "synthetic:context:10.0000:0.0000:lena-4",
+       "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+       "option": null
+      }
+     }
+    },
+    "incumbent_config": {
+     "context": "",
+     "harness": null,
+     "option": null,
+     "curriculum": [],
+     "agents": {
+      "dev": {
+       "context": "synthetic:context:0.0000:0.0000:dev-0",
+       "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+       "option": "e4b-low"
+      },
+      "fatima": {
+       "context": "synthetic:context:0.0000:0.0000:fatima-0",
+       "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+       "option": null
+      },
+      "gus": {
+       "context": "synthetic:context:0.0000:0.0000:gus-0",
+       "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+       "option": null
+      },
+      "jun": {
+       "context": "synthetic:context:0.0000:0.0000:jun-0",
+       "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+       "option": null
+      },
+      "kai": {
+       "context": "synthetic:context:0.0000:0.0000:kai-0",
+       "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+       "option": null
+      },
+      "lena": {
+       "context": "synthetic:context:10.0000:0.0000:lena-4",
+       "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+       "option": null
+      }
+     }
+    },
+    "attempt": 1,
+    "label": "Qwen3.5 4B, low reasoning",
+    "agent": "dev",
+    "screen": {
+     "points": [
+      {
+       "episode": "processes-repeat-2-cancelled_trip-0",
+       "department": "airline",
+       "task_id": "42",
+       "seed": 0,
+       "turn": {
+        "kind": "wrong_write",
+        "action": 4,
+        "turn": 7,
+        "seat": null,
+        "tool": null,
+        "text": "synthetic: went wrong at action 4, a wrong write"
+       },
+       "failure": true,
+       "run": "exp-layers-commerce-workstation-layers-s1",
+       "journey": "cancelled_trip~scenarios",
+       "visit": 0,
+       "agent": "dev"
+      },
+      {
+       "episode": "processes-repeat-2-shopping_trip-1",
+       "department": "airline",
+       "task_id": "20",
+       "seed": 0,
+       "turn": {
+        "kind": "decisive_write",
+        "action": 5,
+        "turn": 9,
+        "seat": null,
+        "tool": null,
+        "text": "synthetic: decided at action 5, an expected write"
+       },
+       "failure": false,
+       "run": "exp-layers-commerce-workstation-layers-s1",
+       "journey": "shopping_trip~scenarios",
+       "visit": 1,
+       "agent": "dev"
+      }
+     ],
+     "answers": [
+      {
+       "point": 0,
+       "asks": 10,
+       "start_right": 1,
+       "candidate_right": 3,
+       "start_classes": [
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "read",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write"
+       ],
+       "candidate_classes": [
+        "read",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "read",
+        "read",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write"
+       ],
+       "start_tokens": 4000,
+       "candidate_tokens": 4000,
+       "start_seconds": [
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0
+       ],
+       "candidate_seconds": [
+        20.0,
+        20.1,
+        20.2,
+        20.0,
+        20.1,
+        20.2,
+        20.0,
+        20.1,
+        20.2,
+        20.0
+       ]
+      },
+      {
+       "point": 1,
+       "asks": 10,
+       "start_right": 10,
+       "candidate_right": 10,
+       "start_classes": [
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write"
+       ],
+       "candidate_classes": [
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write"
+       ],
+       "start_tokens": 4000,
+       "candidate_tokens": 4000,
+       "start_seconds": [
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0
+       ],
+       "candidate_seconds": [
+        20.0,
+        20.1,
+        20.2,
+        20.0,
+        20.1,
+        20.2,
+        20.0,
+        20.1,
+        20.2,
+        20.0
+       ]
+      }
+     ],
+     "asks": 10,
+     "wins": 3,
+     "losses": 1,
+     "p_better": 0.3125,
+     "p_worse": 0.9375,
+     "fixed": 0,
+     "broken": 0,
+     "start_seconds": 12.0,
+     "candidate_seconds": 20.09,
+     "p_faster": 1.0,
+     "positive": false,
+     "route": null,
+     "reason": "no gain: won 3, lost 1 of 20 paired asks at 1 failure point and 1 canary, p = 0.312; fixed 0, broke none; 20.1 s a decision against 12.0, not faster (p = 1.000)"
+    }
+   },
+   {
+    "step": 1,
+    "layer": "model",
+    "phase": "planned",
+    "outcome": "regressed",
+    "gain": null,
+    "p_better": null,
+    "spend_usd": 0.0,
+    "minutes": 0.0,
+    "reasons": [
+     "worse, wrong more often at its decisions (p < 0.001): won 0, lost 11 of 20 paired asks at 1 failure point and 1 canary, p = 1.000; fixed 0, broke 1; 4.1 s a decision against 12.0, faster (p < 0.001)"
+    ],
+    "chosen_by": "thompson",
+    "change": "model the profile's route -> the profile's route",
+    "candidate_config": {
+     "context": "",
+     "harness": null,
+     "option": null,
+     "curriculum": [],
+     "agents": {
+      "dev": {
+       "context": "synthetic:context:0.0000:0.0000:dev-0",
+       "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+       "option": "e4b-none"
+      },
+      "fatima": {
+       "context": "synthetic:context:0.0000:0.0000:fatima-0",
+       "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+       "option": null
+      },
+      "gus": {
+       "context": "synthetic:context:0.0000:0.0000:gus-0",
+       "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+       "option": null
+      },
+      "jun": {
+       "context": "synthetic:context:0.0000:0.0000:jun-0",
+       "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+       "option": null
+      },
+      "kai": {
+       "context": "synthetic:context:0.0000:0.0000:kai-0",
+       "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+       "option": null
+      },
+      "lena": {
+       "context": "synthetic:context:10.0000:0.0000:lena-4",
+       "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+       "option": null
+      }
+     }
+    },
+    "incumbent_config": {
+     "context": "",
+     "harness": null,
+     "option": null,
+     "curriculum": [],
+     "agents": {
+      "dev": {
+       "context": "synthetic:context:0.0000:0.0000:dev-0",
+       "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+       "option": "e4b-low"
+      },
+      "fatima": {
+       "context": "synthetic:context:0.0000:0.0000:fatima-0",
+       "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+       "option": null
+      },
+      "gus": {
+       "context": "synthetic:context:0.0000:0.0000:gus-0",
+       "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+       "option": null
+      },
+      "jun": {
+       "context": "synthetic:context:0.0000:0.0000:jun-0",
+       "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+       "option": null
+      },
+      "kai": {
+       "context": "synthetic:context:0.0000:0.0000:kai-0",
+       "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+       "option": null
+      },
+      "lena": {
+       "context": "synthetic:context:10.0000:0.0000:lena-4",
+       "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+       "option": null
+      }
+     }
+    },
+    "attempt": 2,
+    "label": "Gemma 4 E4B, no reasoning",
+    "agent": "dev",
+    "screen": {
+     "points": [
+      {
+       "episode": "processes-repeat-2-cancelled_trip-0",
+       "department": "airline",
+       "task_id": "42",
+       "seed": 0,
+       "turn": {
+        "kind": "wrong_write",
+        "action": 4,
+        "turn": 7,
+        "seat": null,
+        "tool": null,
+        "text": "synthetic: went wrong at action 4, a wrong write"
+       },
+       "failure": true,
+       "run": "exp-layers-commerce-workstation-layers-s1",
+       "journey": "cancelled_trip~scenarios",
+       "visit": 0,
+       "agent": "dev"
+      },
+      {
+       "episode": "processes-repeat-2-shopping_trip-1",
+       "department": "airline",
+       "task_id": "20",
+       "seed": 0,
+       "turn": {
+        "kind": "decisive_write",
+        "action": 5,
+        "turn": 9,
+        "seat": null,
+        "tool": null,
+        "text": "synthetic: decided at action 5, an expected write"
+       },
+       "failure": false,
+       "run": "exp-layers-commerce-workstation-layers-s1",
+       "journey": "shopping_trip~scenarios",
+       "visit": 1,
+       "agent": "dev"
+      }
+     ],
+     "answers": [
+      {
+       "point": 0,
+       "asks": 10,
+       "start_right": 1,
+       "candidate_right": 0,
+       "start_classes": [
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "read",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write"
+       ],
+       "candidate_classes": [
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write"
+       ],
+       "start_tokens": 4000,
+       "candidate_tokens": 4000,
+       "start_seconds": [
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0
+       ],
+       "candidate_seconds": [
+        4.0,
+        4.1,
+        4.2,
+        4.0,
+        4.1,
+        4.2,
+        4.0,
+        4.1,
+        4.2,
+        4.0
+       ]
+      },
+      {
+       "point": 1,
+       "asks": 10,
+       "start_right": 10,
+       "candidate_right": 0,
+       "start_classes": [
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write"
+       ],
+       "candidate_classes": [
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write"
+       ],
+       "start_tokens": 4000,
+       "candidate_tokens": 4000,
+       "start_seconds": [
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0
+       ],
+       "candidate_seconds": [
+        4.0,
+        4.1,
+        4.2,
+        4.0,
+        4.1,
+        4.2,
+        4.0,
+        4.1,
+        4.2,
+        4.0
+       ]
+      }
+     ],
+     "asks": 10,
+     "wins": 0,
+     "losses": 11,
+     "p_better": 1.0,
+     "p_worse": 0.000488,
+     "fixed": 0,
+     "broken": 1,
+     "start_seconds": 12.0,
+     "candidate_seconds": 4.09,
+     "p_faster": 1e-06,
+     "positive": false,
+     "route": null,
+     "reason": "worse, wrong more often at its decisions (p < 0.001): won 0, lost 11 of 20 paired asks at 1 failure point and 1 canary, p = 1.000; fixed 0, broke 1; 4.1 s a decision against 12.0, faster (p < 0.001)"
+    }
+   },
+   {
+    "step": 2,
+    "layer": "model",
+    "phase": "planned",
+    "outcome": "regressed",
+    "gain": null,
+    "p_better": null,
+    "spend_usd": 0.0,
+    "minutes": 0.0,
+    "reasons": [
+     "worse, wrong more often at its decisions (p = 0.004): won 0, lost 8 of 20 paired asks at 1 failure point and 1 canary, p = 1.000; fixed 0, broke 1; 14.1 s a decision against 12.0, not faster (p = 1.000)"
+    ],
+    "chosen_by": "thompson",
+    "change": "model the profile's route -> the profile's route",
+    "candidate_config": {
+     "context": "",
+     "harness": null,
+     "option": null,
+     "curriculum": [],
+     "agents": {
+      "dev": {
+       "context": "synthetic:context:0.0000:0.0000:dev-0",
+       "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+       "option": "qwen2b-low"
+      },
+      "fatima": {
+       "context": "synthetic:context:0.0000:0.0000:fatima-0",
+       "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+       "option": null
+      },
+      "gus": {
+       "context": "synthetic:context:0.0000:0.0000:gus-0",
+       "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+       "option": null
+      },
+      "jun": {
+       "context": "synthetic:context:0.0000:0.0000:jun-0",
+       "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+       "option": null
+      },
+      "kai": {
+       "context": "synthetic:context:0.0000:0.0000:kai-0",
+       "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+       "option": null
+      },
+      "lena": {
+       "context": "synthetic:context:10.0000:0.0000:lena-4",
+       "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+       "option": null
+      }
+     }
+    },
+    "incumbent_config": {
+     "context": "",
+     "harness": null,
+     "option": null,
+     "curriculum": [],
+     "agents": {
+      "dev": {
+       "context": "synthetic:context:0.0000:0.0000:dev-0",
+       "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+       "option": "e4b-low"
+      },
+      "fatima": {
+       "context": "synthetic:context:0.0000:0.0000:fatima-0",
+       "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+       "option": null
+      },
+      "gus": {
+       "context": "synthetic:context:0.0000:0.0000:gus-0",
+       "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+       "option": null
+      },
+      "jun": {
+       "context": "synthetic:context:0.0000:0.0000:jun-0",
+       "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+       "option": null
+      },
+      "kai": {
+       "context": "synthetic:context:0.0000:0.0000:kai-0",
+       "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+       "option": null
+      },
+      "lena": {
+       "context": "synthetic:context:10.0000:0.0000:lena-4",
+       "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+       "option": null
+      }
+     }
+    },
+    "attempt": 3,
+    "label": "Qwen3.5 2B, low reasoning",
+    "agent": "dev",
+    "screen": {
+     "points": [
+      {
+       "episode": "processes-repeat-2-cancelled_trip-0",
+       "department": "airline",
+       "task_id": "42",
+       "seed": 0,
+       "turn": {
+        "kind": "wrong_write",
+        "action": 4,
+        "turn": 7,
+        "seat": null,
+        "tool": null,
+        "text": "synthetic: went wrong at action 4, a wrong write"
+       },
+       "failure": true,
+       "run": "exp-layers-commerce-workstation-layers-s1",
+       "journey": "cancelled_trip~scenarios",
+       "visit": 0,
+       "agent": "dev"
+      },
+      {
+       "episode": "processes-repeat-2-shopping_trip-1",
+       "department": "airline",
+       "task_id": "20",
+       "seed": 0,
+       "turn": {
+        "kind": "decisive_write",
+        "action": 5,
+        "turn": 9,
+        "seat": null,
+        "tool": null,
+        "text": "synthetic: decided at action 5, an expected write"
+       },
+       "failure": false,
+       "run": "exp-layers-commerce-workstation-layers-s1",
+       "journey": "shopping_trip~scenarios",
+       "visit": 1,
+       "agent": "dev"
+      }
+     ],
+     "answers": [
+      {
+       "point": 0,
+       "asks": 10,
+       "start_right": 1,
+       "candidate_right": 0,
+       "start_classes": [
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "read",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write"
+       ],
+       "candidate_classes": [
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write"
+       ],
+       "start_tokens": 4000,
+       "candidate_tokens": 4000,
+       "start_seconds": [
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0
+       ],
+       "candidate_seconds": [
+        14.0,
+        14.1,
+        14.2,
+        14.0,
+        14.1,
+        14.2,
+        14.0,
+        14.1,
+        14.2,
+        14.0
+       ]
+      },
+      {
+       "point": 1,
+       "asks": 10,
+       "start_right": 10,
+       "candidate_right": 3,
+       "start_classes": [
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write"
+       ],
+       "candidate_classes": [
+        "expected_write",
+        "expected_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "expected_write"
+       ],
+       "start_tokens": 4000,
+       "candidate_tokens": 4000,
+       "start_seconds": [
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0
+       ],
+       "candidate_seconds": [
+        14.0,
+        14.1,
+        14.2,
+        14.0,
+        14.1,
+        14.2,
+        14.0,
+        14.1,
+        14.2,
+        14.0
+       ]
+      }
+     ],
+     "asks": 10,
+     "wins": 0,
+     "losses": 8,
+     "p_better": 1.0,
+     "p_worse": 0.003906,
+     "fixed": 0,
+     "broken": 1,
+     "start_seconds": 12.0,
+     "candidate_seconds": 14.09,
+     "p_faster": 1.0,
+     "positive": false,
+     "route": null,
+     "reason": "worse, wrong more often at its decisions (p = 0.004): won 0, lost 8 of 20 paired asks at 1 failure point and 1 canary, p = 1.000; fixed 0, broke 1; 14.1 s a decision against 12.0, not faster (p = 1.000)"
+    }
+   },
+   {
+    "step": 3,
+    "layer": "model",
+    "phase": "planned",
+    "outcome": "regressed",
+    "gain": null,
+    "p_better": null,
+    "spend_usd": 0.0,
+    "minutes": 0.0,
+    "reasons": [
+     "worse, wrong more often at its decisions (p = 0.004): won 0, lost 8 of 20 paired asks at 1 failure point and 1 canary, p = 1.000; fixed 0, broke 1; 6.1 s a decision against 12.0, faster (p < 0.001)"
+    ],
+    "chosen_by": "thompson",
+    "change": "model the profile's route -> the profile's route",
+    "candidate_config": {
+     "context": "",
+     "harness": null,
+     "option": null,
+     "curriculum": [],
+     "agents": {
+      "dev": {
+       "context": "synthetic:context:0.0000:0.0000:dev-0",
+       "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+       "option": "qwen4b-none"
+      },
+      "fatima": {
+       "context": "synthetic:context:0.0000:0.0000:fatima-0",
+       "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+       "option": null
+      },
+      "gus": {
+       "context": "synthetic:context:0.0000:0.0000:gus-0",
+       "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+       "option": null
+      },
+      "jun": {
+       "context": "synthetic:context:0.0000:0.0000:jun-0",
+       "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+       "option": null
+      },
+      "kai": {
+       "context": "synthetic:context:0.0000:0.0000:kai-0",
+       "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+       "option": null
+      },
+      "lena": {
+       "context": "synthetic:context:10.0000:0.0000:lena-4",
+       "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+       "option": null
+      }
+     }
+    },
+    "incumbent_config": {
+     "context": "",
+     "harness": null,
+     "option": null,
+     "curriculum": [],
+     "agents": {
+      "dev": {
+       "context": "synthetic:context:0.0000:0.0000:dev-0",
+       "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+       "option": "e4b-low"
+      },
+      "fatima": {
+       "context": "synthetic:context:0.0000:0.0000:fatima-0",
+       "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+       "option": null
+      },
+      "gus": {
+       "context": "synthetic:context:0.0000:0.0000:gus-0",
+       "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+       "option": null
+      },
+      "jun": {
+       "context": "synthetic:context:0.0000:0.0000:jun-0",
+       "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+       "option": null
+      },
+      "kai": {
+       "context": "synthetic:context:0.0000:0.0000:kai-0",
+       "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+       "option": null
+      },
+      "lena": {
+       "context": "synthetic:context:10.0000:0.0000:lena-4",
+       "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+       "option": null
+      }
+     }
+    },
+    "attempt": 4,
+    "label": "Qwen3.5 4B, no reasoning",
+    "agent": "dev",
+    "screen": {
+     "points": [
+      {
+       "episode": "processes-repeat-2-cancelled_trip-0",
+       "department": "airline",
+       "task_id": "42",
+       "seed": 0,
+       "turn": {
+        "kind": "wrong_write",
+        "action": 4,
+        "turn": 7,
+        "seat": null,
+        "tool": null,
+        "text": "synthetic: went wrong at action 4, a wrong write"
+       },
+       "failure": true,
+       "run": "exp-layers-commerce-workstation-layers-s1",
+       "journey": "cancelled_trip~scenarios",
+       "visit": 0,
+       "agent": "dev"
+      },
+      {
+       "episode": "processes-repeat-2-shopping_trip-1",
+       "department": "airline",
+       "task_id": "20",
+       "seed": 0,
+       "turn": {
+        "kind": "decisive_write",
+        "action": 5,
+        "turn": 9,
+        "seat": null,
+        "tool": null,
+        "text": "synthetic: decided at action 5, an expected write"
+       },
+       "failure": false,
+       "run": "exp-layers-commerce-workstation-layers-s1",
+       "journey": "shopping_trip~scenarios",
+       "visit": 1,
+       "agent": "dev"
+      }
+     ],
+     "answers": [
+      {
+       "point": 0,
+       "asks": 10,
+       "start_right": 1,
+       "candidate_right": 0,
+       "start_classes": [
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "read",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write"
+       ],
+       "candidate_classes": [
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write"
+       ],
+       "start_tokens": 4000,
+       "candidate_tokens": 4000,
+       "start_seconds": [
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0
+       ],
+       "candidate_seconds": [
+        6.0,
+        6.1,
+        6.2,
+        6.0,
+        6.1,
+        6.2,
+        6.0,
+        6.1,
+        6.2,
+        6.0
+       ]
+      },
+      {
+       "point": 1,
+       "asks": 10,
+       "start_right": 10,
+       "candidate_right": 3,
+       "start_classes": [
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write"
+       ],
+       "candidate_classes": [
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "expected_write",
+        "wrong_write",
+        "expected_write",
+        "wrong_write",
+        "wrong_write",
+        "expected_write",
+        "wrong_write"
+       ],
+       "start_tokens": 4000,
+       "candidate_tokens": 4000,
+       "start_seconds": [
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0
+       ],
+       "candidate_seconds": [
+        6.0,
+        6.1,
+        6.2,
+        6.0,
+        6.1,
+        6.2,
+        6.0,
+        6.1,
+        6.2,
+        6.0
+       ]
+      }
+     ],
+     "asks": 10,
+     "wins": 0,
+     "losses": 8,
+     "p_better": 1.0,
+     "p_worse": 0.003906,
+     "fixed": 0,
+     "broken": 1,
+     "start_seconds": 12.0,
+     "candidate_seconds": 6.09,
+     "p_faster": 1e-06,
+     "positive": false,
+     "route": null,
+     "reason": "worse, wrong more often at its decisions (p = 0.004): won 0, lost 8 of 20 paired asks at 1 failure point and 1 canary, p = 1.000; fixed 0, broke 1; 6.1 s a decision against 12.0, faster (p < 0.001)"
+    }
+   },
+   {
+    "step": 4,
+    "layer": "prompt",
+    "phase": "planned",
+    "outcome": "promoted",
+    "gain": null,
+    "p_better": null,
+    "spend_usd": 0.0,
+    "minutes": 0.00011666666666666667,
+    "reasons": [
+     "a new playbook (variant 2 of 2): positive, better at its decisions: won 9, lost 1 of 20 paired asks at 1 failure point and 1 canary, p = 0.011; fixed 1, broke 1"
+    ],
+    "chosen_by": "thompson",
+    "change": "prompt candidate from GEPA (round synthetic-prompt-4)",
+    "candidate_config": {
+     "context": "",
+     "harness": null,
+     "option": null,
+     "curriculum": [],
+     "agents": {
+      "dev": {
+       "context": "synthetic:context:2.5000:0.0000:dev-4-v2",
+       "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+       "option": "e4b-low"
+      },
+      "fatima": {
+       "context": "synthetic:context:0.0000:0.0000:fatima-0",
+       "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+       "option": null
+      },
+      "gus": {
+       "context": "synthetic:context:0.0000:0.0000:gus-0",
+       "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+       "option": null
+      },
+      "jun": {
+       "context": "synthetic:context:0.0000:0.0000:jun-0",
+       "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+       "option": null
+      },
+      "kai": {
+       "context": "synthetic:context:0.0000:0.0000:kai-0",
+       "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+       "option": null
+      },
+      "lena": {
+       "context": "synthetic:context:10.0000:0.0000:lena-4",
+       "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+       "option": null
+      }
+     }
+    },
+    "incumbent_config": {
+     "context": "",
+     "harness": null,
+     "option": null,
+     "curriculum": [],
+     "agents": {
+      "dev": {
+       "context": "synthetic:context:0.0000:0.0000:dev-0",
+       "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+       "option": "e4b-low"
+      },
+      "fatima": {
+       "context": "synthetic:context:0.0000:0.0000:fatima-0",
+       "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+       "option": null
+      },
+      "gus": {
+       "context": "synthetic:context:0.0000:0.0000:gus-0",
+       "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+       "option": null
+      },
+      "jun": {
+       "context": "synthetic:context:0.0000:0.0000:jun-0",
+       "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+       "option": null
+      },
+      "kai": {
+       "context": "synthetic:context:0.0000:0.0000:kai-0",
+       "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+       "option": null
+      },
+      "lena": {
+       "context": "synthetic:context:10.0000:0.0000:lena-4",
+       "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+       "option": null
+      }
+     }
+    },
+    "attempt": 1,
+    "label": "a new playbook",
+    "analysis": {
+     "pattern": "synthetic: dev's located failure",
+     "evidence": [],
+     "surface": "playbook",
+     "aim": "synthetic aim for dev at the prompt step"
+    },
+    "aim": "synthetic aim for dev at the prompt step",
+    "surface": "playbook",
+    "lines": [
+     "a weaker synthetic variant"
+    ],
+    "screens": [
+     {
+      "variant": 1,
+      "candidate": {
+       "context": "synthetic:context:10.0000:-12.0000:dev-4",
+       "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+       "option": "e4b-low",
+       "curriculum": []
+      },
+      "points": [
+       {
+        "episode": "processes-repeat-2-cancelled_trip-0",
+        "department": "airline",
+        "task_id": "42",
+        "seed": 0,
+        "turn": {
+         "kind": "wrong_write",
+         "action": 4,
+         "turn": 7,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: went wrong at action 4, a wrong write"
+        },
+        "failure": true,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "cancelled_trip~scenarios",
+        "visit": 0,
+        "agent": "dev"
+       },
+       {
+        "episode": "processes-repeat-2-shopping_trip-1",
+        "department": "airline",
+        "task_id": "20",
+        "seed": 0,
+        "turn": {
+         "kind": "decisive_write",
+         "action": 5,
+         "turn": 9,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: decided at action 5, an expected write"
+        },
+        "failure": false,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "shopping_trip~scenarios",
+        "visit": 1,
+        "agent": "dev"
+       }
+      ],
+      "answers": [
+       {
+        "point": 0,
+        "asks": 10,
+        "start_right": 1,
+        "candidate_right": 10,
+        "start_classes": [
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "read",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write"
+        ],
+        "candidate_classes": [
+         "read",
+         "read",
+         "read",
+         "read",
+         "read",
+         "read",
+         "read",
+         "read",
+         "read",
+         "read"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000
+       },
+       {
+        "point": 1,
+        "asks": 10,
+        "start_right": 10,
+        "candidate_right": 8,
+        "start_classes": [
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write"
+        ],
+        "candidate_classes": [
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "wrong_write",
+         "expected_write",
+         "expected_write",
+         "wrong_write",
+         "expected_write"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000
+       }
+      ],
+      "fixes": 1,
+      "breaks": 1,
+      "screened_out": false,
+      "chosen": false,
+      "tokens": 0,
+      "minutes": 0.02,
+      "reason": "positive, better at its decisions: won 9, lost 2 of 20 paired asks at 1 failure point and 1 canary, p = 0.033; fixed 1, broke 1"
+     },
+     {
+      "variant": 2,
+      "candidate": {
+       "context": "synthetic:context:2.5000:0.0000:dev-4-v2",
+       "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+       "option": "e4b-low",
+       "curriculum": []
+      },
+      "points": [
+       {
+        "episode": "processes-repeat-2-cancelled_trip-0",
+        "department": "airline",
+        "task_id": "42",
+        "seed": 0,
+        "turn": {
+         "kind": "wrong_write",
+         "action": 4,
+         "turn": 7,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: went wrong at action 4, a wrong write"
+        },
+        "failure": true,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "cancelled_trip~scenarios",
+        "visit": 0,
+        "agent": "dev"
+       },
+       {
+        "episode": "processes-repeat-2-shopping_trip-1",
+        "department": "airline",
+        "task_id": "20",
+        "seed": 0,
+        "turn": {
+         "kind": "decisive_write",
+         "action": 5,
+         "turn": 9,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: decided at action 5, an expected write"
+        },
+        "failure": false,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "shopping_trip~scenarios",
+        "visit": 1,
+        "agent": "dev"
+       }
+      ],
+      "answers": [
+       {
+        "point": 0,
+        "asks": 10,
+        "start_right": 1,
+        "candidate_right": 10,
+        "start_classes": [
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "read",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write"
+        ],
+        "candidate_classes": [
+         "read",
+         "read",
+         "read",
+         "read",
+         "read",
+         "read",
+         "read",
+         "read",
+         "read",
+         "read"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000
+       },
+       {
+        "point": 1,
+        "asks": 10,
+        "start_right": 10,
+        "candidate_right": 9,
+        "start_classes": [
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write"
+        ],
+        "candidate_classes": [
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "wrong_write",
+         "expected_write",
+         "expected_write"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000
+       }
+      ],
+      "fixes": 1,
+      "breaks": 1,
+      "screened_out": false,
+      "chosen": true,
+      "tokens": 0,
+      "minutes": 0.0,
+      "reason": "positive, better at its decisions: won 9, lost 1 of 20 paired asks at 1 failure point and 1 canary, p = 0.011; fixed 1, broke 1"
+     }
+    ],
+    "agent": "dev",
+    "screen": {
+     "points": [
+      {
+       "episode": "processes-repeat-2-cancelled_trip-0",
+       "department": "airline",
+       "task_id": "42",
+       "seed": 0,
+       "turn": {
+        "kind": "wrong_write",
+        "action": 4,
+        "turn": 7,
+        "seat": null,
+        "tool": null,
+        "text": "synthetic: went wrong at action 4, a wrong write"
+       },
+       "failure": true,
+       "run": "exp-layers-commerce-workstation-layers-s1",
+       "journey": "cancelled_trip~scenarios",
+       "visit": 0,
+       "agent": "dev"
+      },
+      {
+       "episode": "processes-repeat-2-shopping_trip-1",
+       "department": "airline",
+       "task_id": "20",
+       "seed": 0,
+       "turn": {
+        "kind": "decisive_write",
+        "action": 5,
+        "turn": 9,
+        "seat": null,
+        "tool": null,
+        "text": "synthetic: decided at action 5, an expected write"
+       },
+       "failure": false,
+       "run": "exp-layers-commerce-workstation-layers-s1",
+       "journey": "shopping_trip~scenarios",
+       "visit": 1,
+       "agent": "dev"
+      }
+     ],
+     "answers": [
+      {
+       "point": 0,
+       "asks": 10,
+       "start_right": 1,
+       "candidate_right": 10,
+       "start_classes": [
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "read",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write"
+       ],
+       "candidate_classes": [
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read",
+        "read"
+       ],
+       "start_tokens": 4000,
+       "candidate_tokens": 4000
+      },
+      {
+       "point": 1,
+       "asks": 10,
+       "start_right": 10,
+       "candidate_right": 9,
+       "start_classes": [
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write"
+       ],
+       "candidate_classes": [
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "wrong_write",
+        "expected_write",
+        "expected_write"
+       ],
+       "start_tokens": 4000,
+       "candidate_tokens": 4000
+      }
+     ],
+     "asks": 10,
+     "wins": 9,
+     "losses": 1,
+     "p_better": 0.010742,
+     "p_worse": 0.999023,
+     "fixed": 1,
+     "broken": 1,
+     "start_seconds": null,
+     "candidate_seconds": null,
+     "p_faster": null,
+     "positive": true,
+     "route": "quality",
+     "reason": "positive, better at its decisions: won 9, lost 1 of 20 paired asks at 1 failure point and 1 canary, p = 0.011; fixed 1, broke 1"
+    }
+   },
+   {
+    "step": 5,
+    "layer": "harness",
+    "phase": "planned",
+    "outcome": "no_gain",
+    "gain": null,
+    "p_better": null,
+    "spend_usd": 0.0,
+    "minutes": 0.00011666666666666667,
+    "reasons": [
+     "new harness settings: no gain: won 2, lost 1 of 20 paired asks at 1 failure point and 1 canary, p = 0.500; fixed 0, broke none; 12.1 s a decision against 12.0, not faster (p = 1.000)"
+    ],
+    "chosen_by": "thompson",
+    "change": "harness candidate from optimize_anything (round synthetic-harness-5)",
+    "candidate_config": {
+     "context": "",
+     "harness": null,
+     "option": null,
+     "curriculum": [],
+     "agents": {
+      "dev": {
+       "context": "synthetic:context:2.5000:0.0000:dev-4-v2",
+       "harness": "synthetic:harness:0.0000:0.0000:dev-5",
+       "option": "e4b-low"
+      },
+      "fatima": {
+       "context": "synthetic:context:0.0000:0.0000:fatima-0",
+       "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+       "option": null
+      },
+      "gus": {
+       "context": "synthetic:context:0.0000:0.0000:gus-0",
+       "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+       "option": null
+      },
+      "jun": {
+       "context": "synthetic:context:0.0000:0.0000:jun-0",
+       "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+       "option": null
+      },
+      "kai": {
+       "context": "synthetic:context:0.0000:0.0000:kai-0",
+       "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+       "option": null
+      },
+      "lena": {
+       "context": "synthetic:context:10.0000:0.0000:lena-4",
+       "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+       "option": null
+      }
+     }
+    },
+    "incumbent_config": {
+     "context": "",
+     "harness": null,
+     "option": null,
+     "curriculum": [],
+     "agents": {
+      "dev": {
+       "context": "synthetic:context:2.5000:0.0000:dev-4-v2",
+       "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+       "option": "e4b-low"
+      },
+      "fatima": {
+       "context": "synthetic:context:0.0000:0.0000:fatima-0",
+       "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+       "option": null
+      },
+      "gus": {
+       "context": "synthetic:context:0.0000:0.0000:gus-0",
+       "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+       "option": null
+      },
+      "jun": {
+       "context": "synthetic:context:0.0000:0.0000:jun-0",
+       "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+       "option": null
+      },
+      "kai": {
+       "context": "synthetic:context:0.0000:0.0000:kai-0",
+       "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+       "option": null
+      },
+      "lena": {
+       "context": "synthetic:context:10.0000:0.0000:lena-4",
+       "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+       "option": null
+      }
+     }
+    },
+    "attempt": 1,
+    "label": "new harness settings",
+    "analysis": {
+     "pattern": "synthetic: dev's located failure",
+     "evidence": [],
+     "surface": "settings",
+     "aim": "synthetic aim for dev at the harness step"
+    },
+    "aim": "synthetic aim for dev at the harness step",
+    "surface": "settings",
+    "lines": [
+     "synthetic change for dev, effect +0.00, side +0.00"
+    ],
+    "screens": [
+     {
+      "variant": 1,
+      "candidate": {
+       "context": "synthetic:context:2.5000:0.0000:dev-4-v2",
+       "harness": "synthetic:harness:0.0000:0.0000:dev-5",
+       "option": "e4b-low",
+       "curriculum": []
+      },
+      "points": [
+       {
+        "episode": "processes-repeat-2-cancelled_trip-0",
+        "department": "airline",
+        "task_id": "42",
+        "seed": 0,
+        "turn": {
+         "kind": "wrong_write",
+         "action": 4,
+         "turn": 7,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: went wrong at action 4, a wrong write"
+        },
+        "failure": true,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "cancelled_trip~scenarios",
+        "visit": 0,
+        "agent": "dev"
+       },
+       {
+        "episode": "processes-repeat-2-shopping_trip-1",
+        "department": "airline",
+        "task_id": "20",
+        "seed": 0,
+        "turn": {
+         "kind": "decisive_write",
+         "action": 5,
+         "turn": 9,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: decided at action 5, an expected write"
+        },
+        "failure": false,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "shopping_trip~scenarios",
+        "visit": 1,
+        "agent": "dev"
+       }
+      ],
+      "answers": [
+       {
+        "point": 0,
+        "asks": 10,
+        "start_right": 1,
+        "candidate_right": 2,
+        "start_classes": [
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "read",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write"
+        ],
+        "candidate_classes": [
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "read",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "read"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000,
+        "start_seconds": [
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0
+        ],
+        "candidate_seconds": [
+         12.0,
+         12.1,
+         12.2,
+         12.0,
+         12.1,
+         12.2,
+         12.0,
+         12.1,
+         12.2,
+         12.0
+        ]
+       },
+       {
+        "point": 1,
+        "asks": 10,
+        "start_right": 10,
+        "candidate_right": 10,
+        "start_classes": [
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write"
+        ],
+        "candidate_classes": [
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000,
+        "start_seconds": [
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0
+        ],
+        "candidate_seconds": [
+         12.0,
+         12.1,
+         12.2,
+         12.0,
+         12.1,
+         12.2,
+         12.0,
+         12.1,
+         12.2,
+         12.0
+        ]
+       }
+      ],
+      "fixes": 0,
+      "breaks": 0,
+      "screened_out": true,
+      "chosen": false,
+      "tokens": 0,
+      "minutes": 0.02,
+      "reason": "no gain: won 2, lost 1 of 20 paired asks at 1 failure point and 1 canary, p = 0.500; fixed 0, broke none; 12.1 s a decision against 12.0, not faster (p = 1.000)"
+     }
+    ],
+    "agent": "dev",
+    "screen": {
+     "points": [
+      {
+       "episode": "processes-repeat-2-cancelled_trip-0",
+       "department": "airline",
+       "task_id": "42",
+       "seed": 0,
+       "turn": {
+        "kind": "wrong_write",
+        "action": 4,
+        "turn": 7,
+        "seat": null,
+        "tool": null,
+        "text": "synthetic: went wrong at action 4, a wrong write"
+       },
+       "failure": true,
+       "run": "exp-layers-commerce-workstation-layers-s1",
+       "journey": "cancelled_trip~scenarios",
+       "visit": 0,
+       "agent": "dev"
+      },
+      {
+       "episode": "processes-repeat-2-shopping_trip-1",
+       "department": "airline",
+       "task_id": "20",
+       "seed": 0,
+       "turn": {
+        "kind": "decisive_write",
+        "action": 5,
+        "turn": 9,
+        "seat": null,
+        "tool": null,
+        "text": "synthetic: decided at action 5, an expected write"
+       },
+       "failure": false,
+       "run": "exp-layers-commerce-workstation-layers-s1",
+       "journey": "shopping_trip~scenarios",
+       "visit": 1,
+       "agent": "dev"
+      }
+     ],
+     "answers": [
+      {
+       "point": 0,
+       "asks": 10,
+       "start_right": 1,
+       "candidate_right": 2,
+       "start_classes": [
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "read",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write"
+       ],
+       "candidate_classes": [
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "read",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "read"
+       ],
+       "start_tokens": 4000,
+       "candidate_tokens": 4000,
+       "start_seconds": [
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0
+       ],
+       "candidate_seconds": [
+        12.0,
+        12.1,
+        12.2,
+        12.0,
+        12.1,
+        12.2,
+        12.0,
+        12.1,
+        12.2,
+        12.0
+       ]
+      },
+      {
+       "point": 1,
+       "asks": 10,
+       "start_right": 10,
+       "candidate_right": 10,
+       "start_classes": [
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write"
+       ],
+       "candidate_classes": [
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write"
+       ],
+       "start_tokens": 4000,
+       "candidate_tokens": 4000,
+       "start_seconds": [
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0,
+        12.0
+       ],
+       "candidate_seconds": [
+        12.0,
+        12.1,
+        12.2,
+        12.0,
+        12.1,
+        12.2,
+        12.0,
+        12.1,
+        12.2,
+        12.0
+       ]
+      }
+     ],
+     "asks": 10,
+     "wins": 2,
+     "losses": 1,
+     "p_better": 0.5,
+     "p_worse": 0.875,
+     "fixed": 0,
+     "broken": 0,
+     "start_seconds": 12.0,
+     "candidate_seconds": 12.09,
+     "p_faster": 1.0,
+     "positive": false,
+     "route": null,
+     "reason": "no gain: won 2, lost 1 of 20 paired asks at 1 failure point and 1 canary, p = 0.500; fixed 0, broke none; 12.1 s a decision against 12.0, not faster (p = 1.000)"
+    }
+   },
+   {
+    "step": 6,
+    "layer": "environment",
+    "phase": "planned",
+    "outcome": "no_gain",
+    "gain": null,
+    "p_better": null,
+    "spend_usd": 0.0,
+    "minutes": 0.00013333333333333334,
+    "reasons": [
+     "a reshaped curriculum and its instructions: no gain: won 0, lost 2 of 20 paired asks at 1 failure point and 1 canary, p = 1.000; fixed 0, broke 1"
+    ],
+    "chosen_by": "thompson",
+    "change": "curriculum of 0 variants (round synthetic-environment-6)",
+    "candidate_config": {
+     "context": "",
+     "harness": null,
+     "option": null,
+     "curriculum": [],
+     "agents": {
+      "dev": {
+       "context": "synthetic:context:2.5000:0.0000:dev-6",
+       "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+       "option": "e4b-low",
+       "curriculum": [
+        "synthetic:variant:dev-6"
+       ]
+      },
+      "fatima": {
+       "context": "synthetic:context:0.0000:0.0000:fatima-0",
+       "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+       "option": null
+      },
+      "gus": {
+       "context": "synthetic:context:0.0000:0.0000:gus-0",
+       "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+       "option": null
+      },
+      "jun": {
+       "context": "synthetic:context:0.0000:0.0000:jun-0",
+       "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+       "option": null
+      },
+      "kai": {
+       "context": "synthetic:context:0.0000:0.0000:kai-0",
+       "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+       "option": null
+      },
+      "lena": {
+       "context": "synthetic:context:10.0000:0.0000:lena-4",
+       "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+       "option": null
+      }
+     }
+    },
+    "incumbent_config": {
+     "context": "",
+     "harness": null,
+     "option": null,
+     "curriculum": [],
+     "agents": {
+      "dev": {
+       "context": "synthetic:context:2.5000:0.0000:dev-4-v2",
+       "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+       "option": "e4b-low"
+      },
+      "fatima": {
+       "context": "synthetic:context:0.0000:0.0000:fatima-0",
+       "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+       "option": null
+      },
+      "gus": {
+       "context": "synthetic:context:0.0000:0.0000:gus-0",
+       "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+       "option": null
+      },
+      "jun": {
+       "context": "synthetic:context:0.0000:0.0000:jun-0",
+       "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+       "option": null
+      },
+      "kai": {
+       "context": "synthetic:context:0.0000:0.0000:kai-0",
+       "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+       "option": null
+      },
+      "lena": {
+       "context": "synthetic:context:10.0000:0.0000:lena-4",
+       "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+       "option": null
+      }
+     }
+    },
+    "attempt": 1,
+    "label": "a reshaped curriculum and its instructions",
+    "analysis": {
+     "pattern": "synthetic: dev's located failure",
+     "evidence": [],
+     "surface": "curriculum",
+     "aim": "synthetic aim for dev at the environment step"
+    },
+    "aim": "synthetic aim for dev at the environment step",
+    "surface": "curriculum",
+    "lines": [
+     "synthetic change for dev, effect +0.00, side +0.00"
+    ],
+    "screens": [
+     {
+      "variant": 1,
+      "candidate": {
+       "context": "synthetic:context:2.5000:0.0000:dev-6",
+       "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+       "option": "e4b-low",
+       "curriculum": [
+        "synthetic:variant:dev-6"
+       ]
+      },
+      "points": [
+       {
+        "episode": "processes-repeat-2-cancelled_trip-0",
+        "department": "airline",
+        "task_id": "42",
+        "seed": 0,
+        "turn": {
+         "kind": "wrong_write",
+         "action": 4,
+         "turn": 7,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: went wrong at action 4, a wrong write"
+        },
+        "failure": true,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "cancelled_trip~scenarios",
+        "visit": 0,
+        "agent": "dev"
+       },
+       {
+        "episode": "processes-repeat-2-shopping_trip-1",
+        "department": "airline",
+        "task_id": "20",
+        "seed": 0,
+        "turn": {
+         "kind": "decisive_write",
+         "action": 5,
+         "turn": 9,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: decided at action 5, an expected write"
+        },
+        "failure": false,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "shopping_trip~scenarios",
+        "visit": 1,
+        "agent": "dev"
+       }
+      ],
+      "answers": [
+       {
+        "point": 0,
+        "asks": 10,
+        "start_right": 1,
+        "candidate_right": 0,
+        "start_classes": [
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "read",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write"
+        ],
+        "candidate_classes": [
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000
+       },
+       {
+        "point": 1,
+        "asks": 10,
+        "start_right": 10,
+        "candidate_right": 9,
+        "start_classes": [
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write"
+        ],
+        "candidate_classes": [
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "wrong_write",
+         "expected_write",
+         "expected_write"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000
+       }
+      ],
+      "fixes": 0,
+      "breaks": 1,
+      "screened_out": true,
+      "chosen": false,
+      "tokens": 0,
+      "minutes": 0.02,
+      "reason": "no gain: won 0, lost 2 of 20 paired asks at 1 failure point and 1 canary, p = 1.000; fixed 0, broke 1"
+     }
+    ],
+    "agent": "dev",
+    "screen": {
+     "points": [
+      {
+       "episode": "processes-repeat-2-cancelled_trip-0",
+       "department": "airline",
+       "task_id": "42",
+       "seed": 0,
+       "turn": {
+        "kind": "wrong_write",
+        "action": 4,
+        "turn": 7,
+        "seat": null,
+        "tool": null,
+        "text": "synthetic: went wrong at action 4, a wrong write"
+       },
+       "failure": true,
+       "run": "exp-layers-commerce-workstation-layers-s1",
+       "journey": "cancelled_trip~scenarios",
+       "visit": 0,
+       "agent": "dev"
+      },
+      {
+       "episode": "processes-repeat-2-shopping_trip-1",
+       "department": "airline",
+       "task_id": "20",
+       "seed": 0,
+       "turn": {
+        "kind": "decisive_write",
+        "action": 5,
+        "turn": 9,
+        "seat": null,
+        "tool": null,
+        "text": "synthetic: decided at action 5, an expected write"
+       },
+       "failure": false,
+       "run": "exp-layers-commerce-workstation-layers-s1",
+       "journey": "shopping_trip~scenarios",
+       "visit": 1,
+       "agent": "dev"
+      }
+     ],
+     "answers": [
+      {
+       "point": 0,
+       "asks": 10,
+       "start_right": 1,
+       "candidate_right": 0,
+       "start_classes": [
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "read",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write"
+       ],
+       "candidate_classes": [
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write",
+        "wrong_write"
+       ],
+       "start_tokens": 4000,
+       "candidate_tokens": 4000
+      },
+      {
+       "point": 1,
+       "asks": 10,
+       "start_right": 10,
+       "candidate_right": 9,
+       "start_classes": [
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write"
+       ],
+       "candidate_classes": [
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "expected_write",
+        "wrong_write",
+        "expected_write",
+        "expected_write"
+       ],
+       "start_tokens": 4000,
+       "candidate_tokens": 4000
+      }
+     ],
+     "asks": 10,
+     "wins": 0,
+     "losses": 2,
+     "p_better": 1.0,
+     "p_worse": 0.25,
+     "fixed": 0,
+     "broken": 1,
+     "start_seconds": null,
+     "candidate_seconds": null,
+     "p_faster": null,
+     "positive": false,
+     "route": null,
+     "reason": "no gain: won 0, lost 2 of 20 paired asks at 1 failure point and 1 canary, p = 1.000; fixed 0, broke 1"
+    }
+   }
+  ],
+  "innovations": [],
+  "learnings": [
+   "Model: no gain in 4 steps for \u20ac0.00.",
+   "Model: 3 candidates regressed, not kept.",
+   "Prompt: 1 of 1 step promoted, +0 pts on the panel for \u20ac0.00.",
+   "Harness: no gain in 1 step for \u20ac0.00.",
+   "Environment: no gain in 1 step for \u20ac0.00."
+  ],
+  "minutes": 0.0,
+  "meter": "archives",
+  "refused_unattributed": 0,
+  "cost_axis": "dollars",
+  "carried": null,
+  "schedule": "thompson",
+  "option_settings": {
+   "e4b-low": {
+    "backend": "ws_e4b",
+    "model": "gemma4:e4b-16k",
+    "reasoning": "low",
+    "temperature": null,
+    "context_window": null
+   },
+   "e4b-none": {
+    "backend": "ws_e4b",
+    "model": "gemma4:e4b-16k",
+    "reasoning": "none",
+    "temperature": null,
+    "context_window": null
+   },
+   "qwen2b-low": {
+    "backend": "ws_q2b",
+    "model": "qwen3.5:2b-16k",
+    "reasoning": "low",
+    "temperature": null,
+    "context_window": null
+   },
+   "qwen4b-none": {
+    "backend": "ws_q4b",
+    "model": "qwen3.5:4b-16k",
+    "reasoning": "none",
+    "temperature": null,
+    "context_window": null
+   }
+  },
+  "option_labels": {
+   "e4b-low": "Gemma 4 E4B, low reasoning",
+   "e4b-none": "Gemma 4 E4B, no reasoning",
+   "qwen2b-low": "Qwen3.5 2B, low reasoning",
+   "qwen4b-none": "Qwen3.5 4B, no reasoning"
+  },
+  "start_label": "Qwen3.5 4B, low reasoning",
+  "plan": {
+   "loop": 4,
+   "phase": null,
+   "attempts": 4,
+   "options": [
+    "e4b-none",
+    "qwen2b-low",
+    "qwen4b-none"
+   ],
+   "skipped": [],
+   "summary": "Synthetic plan for dev: write for its located failures.",
+   "focus": "the synthetic failure",
+   "hypotheses": [
+    "synthetic hypothesis 1",
+    "synthetic hypothesis 2",
+    "synthetic hypothesis 3"
+   ],
+   "avoid": [],
+   "source": "planner",
+   "discarded": "",
+   "dossier": [
+    "This learning loop changes one agent: Dev at the Airline, at four steps in order: models, context, harness, environment.",
+    "The start, one run of every scenario: 1 of 3 journeys passed; 5 of 7 visits.",
+    "the shopping trip: fail; Shop (Gus, Jun): fail at Jun, synthetic: went wrong at action 4, a missing write; Airline (Dev): pass",
+    "the cancelled trip: fail; Airline (Dev): fail at Dev, synthetic: went wrong at action 4, a wrong write; Shop (Gus, Lena): pass; Bank (Fatima): pass",
+    "travel abroad: pass; Airline (Dev): pass; Telco (Kai): pass",
+    "Dev's learning loop 2: Learning loop 2: Dev, the Airline: Dev had 1 located failure in its start. The models step: Gemma 4 E4B, low reasoning, adopted; positive, as right and faster: won 3, lost 2 of 20 paired asks at 1 failure point and 1 canary, p = 0.500; fixed 0, broke 1; 12.1 s a decision against 20.0, faster (p < 0.001). The context step: a new playbook, not adopted; positive, better at its decisions: won 9, lost 0 of 20 paired asks at 1 failure point and 1 canary, p = 0.002; fixed 1, broke none. The harness step: new harness settings, not adopted; no gain: won 1, lost 2 of 20 paired asks at 1 failure point and 1 canary, p = 0.875; fixed 0, broke 1; 12.1 s a decision against 12.0, not faster (p = 1.000). The environment step: a reshaped curriculum and its instructions, not adopted; no gain: won 1, lost 2 of 20 paired asks at 1 failure point and 1 canary, p = 0.875; fixed 0, broke 1. In the run of the processes after it, the shopping trip failed again; the cancelled trip failed again; travel abroad passed again. Withdrawn after a settled break: intervention 5.",
+    "The models step screens these options for this agent: Qwen3.5 4B, low reasoning; Gemma 4 E4B, no reasoning; Qwen3.5 2B, low reasoning; Qwen3.5 4B, no reasoning.",
+    "The context, harness and environment steps each write one change for this agent's failures; each is measured at the agent's failure decisions and canaries."
+   ],
+   "expected_minutes": null,
+   "agent": "dev",
+   "store": "airline"
+  },
+  "diagnosis": null,
+  "phases": [],
+  "policy": {
+   "asks": 10,
+   "checkpoint_every": 4,
+   "cost": {
+    "max_increase": 0.25
+   },
+   "efficiency": {
+    "confidence": 0.9,
+    "cost": "resolution",
+    "margin": 0.05,
+    "min_saving": 0.2,
+    "tie": true
+   },
+   "loops": 4,
+   "max_steps": 4,
+   "min_gain": 0.05,
+   "patience": 2,
+   "prior_sd": 0.1,
+   "promote_probability": 0.8,
+   "step_sd": 0.05,
+   "stop_probability": 0.25
+  },
+  "scenarios": {
+   "loop": 4,
+   "agent": "dev",
+   "store": "airline",
+   "name": "Learning loop 4: Dev, the Airline",
+   "ranks": [
+    {
+     "agent": "dev",
+     "store": "airline",
+     "failures": 1,
+     "seconds": 192.0,
+     "set_aside": false,
+     "why": "1 located failure, 192 s a visit"
+    },
+    {
+     "agent": "fatima",
+     "store": "banking_knowledge",
+     "failures": 0,
+     "seconds": 420.0,
+     "set_aside": false,
+     "why": "0 located failures, 420 s a visit"
+    },
+    {
+     "agent": "kai",
+     "store": "telecom",
+     "failures": 0,
+     "seconds": 360.0,
+     "set_aside": false,
+     "why": "0 located failures, 360 s a visit"
+    },
+    {
+     "agent": "lena",
+     "store": "retail",
+     "failures": 0,
+     "seconds": 360.0,
+     "set_aside": false,
+     "why": "0 located failures, 360 s a visit"
+    },
+    {
+     "agent": "gus",
+     "store": "retail",
+     "failures": 0,
+     "seconds": 330.0,
+     "set_aside": false,
+     "why": "0 located failures, 330 s a visit"
+    },
+    {
+     "agent": "jun",
+     "store": "retail",
+     "failures": 1,
+     "seconds": 300.0,
+     "set_aside": true,
+     "why": "set aside: its last loop adopted nothing and its failures are unchanged"
+    }
+   ],
+   "reason": "Dev has the most located failures (1)",
+   "summary": "Synthetic plan for dev: write for its located failures.",
+   "start": {
+    "purpose": "start",
+    "layout": "scenarios",
+    "journeys": [
+     {
+      "scenario": "shopping_trip",
+      "journey": "shopping_trip~scenarios",
+      "outcome": "fail",
+      "visits": [
+       {
+        "store": "retail",
+        "task": "22",
+        "agent": "gus",
+        "episode": "processes-repeat-2-shopping_trip-0",
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "outcome": "fail",
+        "seconds": 300.0,
+        "seats": [
+         "gus",
+         "jun"
+        ],
+        "handovers": 1,
+        "misroutes": 0,
+        "failure": {
+         "agent": "jun",
+         "turn": {
+          "kind": "missing_write",
+          "action": 4,
+          "turn": 7,
+          "seat": "jun",
+          "tool": null,
+          "text": "synthetic: went wrong at action 4, a missing write"
+         }
+        },
+        "tokens": 40000
+       },
+       {
+        "store": "airline",
+        "task": "20",
+        "agent": "dev",
+        "episode": "processes-repeat-2-shopping_trip-1",
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "outcome": "pass",
+        "seconds": 216.0,
+        "seats": [],
+        "handovers": 0,
+        "misroutes": 0,
+        "failure": null,
+        "tokens": 40000
+       }
+      ],
+      "seconds": 516.0
+     },
+     {
+      "scenario": "cancelled_trip",
+      "journey": "cancelled_trip~scenarios",
+      "outcome": "fail",
+      "visits": [
+       {
+        "store": "airline",
+        "task": "42",
+        "agent": "dev",
+        "episode": "processes-repeat-2-cancelled_trip-0",
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "outcome": "fail",
+        "seconds": 180.0,
+        "seats": [],
+        "handovers": 0,
+        "misroutes": 0,
+        "failure": {
+         "agent": "dev",
+         "turn": {
+          "kind": "wrong_write",
+          "action": 4,
+          "turn": 7,
+          "seat": null,
+          "tool": null,
+          "text": "synthetic: went wrong at action 4, a wrong write"
+         }
+        },
+        "tokens": 40000
+       },
+       {
+        "store": "retail",
+        "task": "16",
+        "agent": "gus",
+        "episode": "processes-repeat-2-cancelled_trip-1",
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "outcome": "pass",
+        "seconds": 360.0,
+        "seats": [
+         "gus",
+         "lena"
+        ],
+        "handovers": 1,
+        "misroutes": 0,
+        "failure": null,
+        "tokens": 40000
+       },
+       {
+        "store": "banking_knowledge",
+        "task": "task_038",
+        "agent": "fatima",
+        "episode": "processes-repeat-2-cancelled_trip-2",
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "outcome": "pass",
+        "seconds": 420.0,
+        "seats": [],
+        "handovers": 0,
+        "misroutes": 0,
+        "failure": null,
+        "tokens": 40000
+       }
+      ],
+      "seconds": 960.0
+     },
+     {
+      "scenario": "travel_abroad",
+      "journey": "travel_abroad~scenarios",
+      "outcome": "pass",
+      "visits": [
+       {
+        "store": "airline",
+        "task": "15",
+        "agent": "dev",
+        "episode": "processes-repeat-2-travel_abroad-0",
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "outcome": "pass",
+        "seconds": 180.0,
+        "seats": [],
+        "handovers": 0,
+        "misroutes": 0,
+        "failure": null,
+        "tokens": 40000
+       },
+       {
+        "store": "telecom",
+        "task": "mobile",
+        "agent": "kai",
+        "episode": "processes-repeat-2-travel_abroad-1",
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "outcome": "pass",
+        "seconds": 360.0,
+        "seats": [],
+        "handovers": 0,
+        "misroutes": 0,
+        "failure": null,
+        "tokens": 40000
+       }
+      ],
+      "seconds": 540.0
+     }
+    ],
+    "scenarios": [
+     {
+      "scenario": "shopping_trip",
+      "journey": "shopping_trip~scenarios",
+      "outcome": "fail",
+      "passed_visits": 1,
+      "visits": 2,
+      "failed_at": [
+       "retail: jun (missing write)"
+      ],
+      "handovers": 1,
+      "misroutes": 0,
+      "resolution_seconds": null
+     },
+     {
+      "scenario": "cancelled_trip",
+      "journey": "cancelled_trip~scenarios",
+      "outcome": "fail",
+      "passed_visits": 2,
+      "visits": 3,
+      "failed_at": [
+       "airline: dev (wrong write)"
+      ],
+      "handovers": 1,
+      "misroutes": 0,
+      "resolution_seconds": null
+     },
+     {
+      "scenario": "travel_abroad",
+      "journey": "travel_abroad~scenarios",
+      "outcome": "pass",
+      "passed_visits": 2,
+      "visits": 2,
+      "failed_at": [],
+      "handovers": 0,
+      "misroutes": 0,
+      "resolution_seconds": 540.0
+     }
+    ],
+    "passed": 1,
+    "visits_passed": 5,
+    "visits": 7,
+    "handovers": 2,
+    "misroutes": 0,
+    "resolution_seconds": 540.0,
+    "seconds": 0.0,
+    "source": "exp-layers-commerce-workstation-layers-s2",
+    "step": null,
+    "breaks": [],
+    "checks": [],
+    "withdrawn": []
+   },
+   "steps": [
+    {
+     "step": 0,
+     "layer": "model",
+     "name": "the models step",
+     "label": "Qwen3.5 4B, low reasoning",
+     "outcome": "no_gain",
+     "adopted": false,
+     "withdrawn": false,
+     "screen": {
+      "points": [
+       {
+        "episode": "processes-repeat-2-cancelled_trip-0",
+        "department": "airline",
+        "task_id": "42",
+        "seed": 0,
+        "turn": {
+         "kind": "wrong_write",
+         "action": 4,
+         "turn": 7,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: went wrong at action 4, a wrong write"
+        },
+        "failure": true,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "cancelled_trip~scenarios",
+        "visit": 0,
+        "agent": "dev"
+       },
+       {
+        "episode": "processes-repeat-2-shopping_trip-1",
+        "department": "airline",
+        "task_id": "20",
+        "seed": 0,
+        "turn": {
+         "kind": "decisive_write",
+         "action": 5,
+         "turn": 9,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: decided at action 5, an expected write"
+        },
+        "failure": false,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "shopping_trip~scenarios",
+        "visit": 1,
+        "agent": "dev"
+       }
+      ],
+      "answers": [
+       {
+        "point": 0,
+        "asks": 10,
+        "start_right": 1,
+        "candidate_right": 3,
+        "start_classes": [
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "read",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write"
+        ],
+        "candidate_classes": [
+         "read",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "read",
+         "read",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000,
+        "start_seconds": [
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0
+        ],
+        "candidate_seconds": [
+         20.0,
+         20.1,
+         20.2,
+         20.0,
+         20.1,
+         20.2,
+         20.0,
+         20.1,
+         20.2,
+         20.0
+        ]
+       },
+       {
+        "point": 1,
+        "asks": 10,
+        "start_right": 10,
+        "candidate_right": 10,
+        "start_classes": [
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write"
+        ],
+        "candidate_classes": [
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000,
+        "start_seconds": [
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0
+        ],
+        "candidate_seconds": [
+         20.0,
+         20.1,
+         20.2,
+         20.0,
+         20.1,
+         20.2,
+         20.0,
+         20.1,
+         20.2,
+         20.0
+        ]
+       }
+      ],
+      "asks": 10,
+      "wins": 3,
+      "losses": 1,
+      "p_better": 0.3125,
+      "p_worse": 0.9375,
+      "fixed": 0,
+      "broken": 0,
+      "start_seconds": 12.0,
+      "candidate_seconds": 20.09,
+      "p_faster": 1.0,
+      "positive": false,
+      "route": null,
+      "reason": "no gain: won 3, lost 1 of 20 paired asks at 1 failure point and 1 canary, p = 0.312; fixed 0, broke none; 20.1 s a decision against 12.0, not faster (p = 1.000)"
+     },
+     "reasons": [
+      "no gain: won 3, lost 1 of 20 paired asks at 1 failure point and 1 canary, p = 0.312; fixed 0, broke none; 20.1 s a decision against 12.0, not faster (p = 1.000)"
+     ],
+     "minutes": 0.0,
+     "attempt": 1
+    },
+    {
+     "step": 1,
+     "layer": "model",
+     "name": "the models step",
+     "label": "Gemma 4 E4B, no reasoning",
+     "outcome": "regressed",
+     "adopted": false,
+     "withdrawn": false,
+     "screen": {
+      "points": [
+       {
+        "episode": "processes-repeat-2-cancelled_trip-0",
+        "department": "airline",
+        "task_id": "42",
+        "seed": 0,
+        "turn": {
+         "kind": "wrong_write",
+         "action": 4,
+         "turn": 7,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: went wrong at action 4, a wrong write"
+        },
+        "failure": true,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "cancelled_trip~scenarios",
+        "visit": 0,
+        "agent": "dev"
+       },
+       {
+        "episode": "processes-repeat-2-shopping_trip-1",
+        "department": "airline",
+        "task_id": "20",
+        "seed": 0,
+        "turn": {
+         "kind": "decisive_write",
+         "action": 5,
+         "turn": 9,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: decided at action 5, an expected write"
+        },
+        "failure": false,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "shopping_trip~scenarios",
+        "visit": 1,
+        "agent": "dev"
+       }
+      ],
+      "answers": [
+       {
+        "point": 0,
+        "asks": 10,
+        "start_right": 1,
+        "candidate_right": 0,
+        "start_classes": [
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "read",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write"
+        ],
+        "candidate_classes": [
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000,
+        "start_seconds": [
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0
+        ],
+        "candidate_seconds": [
+         4.0,
+         4.1,
+         4.2,
+         4.0,
+         4.1,
+         4.2,
+         4.0,
+         4.1,
+         4.2,
+         4.0
+        ]
+       },
+       {
+        "point": 1,
+        "asks": 10,
+        "start_right": 10,
+        "candidate_right": 0,
+        "start_classes": [
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write"
+        ],
+        "candidate_classes": [
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000,
+        "start_seconds": [
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0
+        ],
+        "candidate_seconds": [
+         4.0,
+         4.1,
+         4.2,
+         4.0,
+         4.1,
+         4.2,
+         4.0,
+         4.1,
+         4.2,
+         4.0
+        ]
+       }
+      ],
+      "asks": 10,
+      "wins": 0,
+      "losses": 11,
+      "p_better": 1.0,
+      "p_worse": 0.000488,
+      "fixed": 0,
+      "broken": 1,
+      "start_seconds": 12.0,
+      "candidate_seconds": 4.09,
+      "p_faster": 1e-06,
+      "positive": false,
+      "route": null,
+      "reason": "worse, wrong more often at its decisions (p < 0.001): won 0, lost 11 of 20 paired asks at 1 failure point and 1 canary, p = 1.000; fixed 0, broke 1; 4.1 s a decision against 12.0, faster (p < 0.001)"
+     },
+     "reasons": [
+      "worse, wrong more often at its decisions (p < 0.001): won 0, lost 11 of 20 paired asks at 1 failure point and 1 canary, p = 1.000; fixed 0, broke 1; 4.1 s a decision against 12.0, faster (p < 0.001)"
+     ],
+     "minutes": 0.0,
+     "attempt": 2
+    },
+    {
+     "step": 2,
+     "layer": "model",
+     "name": "the models step",
+     "label": "Qwen3.5 2B, low reasoning",
+     "outcome": "regressed",
+     "adopted": false,
+     "withdrawn": false,
+     "screen": {
+      "points": [
+       {
+        "episode": "processes-repeat-2-cancelled_trip-0",
+        "department": "airline",
+        "task_id": "42",
+        "seed": 0,
+        "turn": {
+         "kind": "wrong_write",
+         "action": 4,
+         "turn": 7,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: went wrong at action 4, a wrong write"
+        },
+        "failure": true,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "cancelled_trip~scenarios",
+        "visit": 0,
+        "agent": "dev"
+       },
+       {
+        "episode": "processes-repeat-2-shopping_trip-1",
+        "department": "airline",
+        "task_id": "20",
+        "seed": 0,
+        "turn": {
+         "kind": "decisive_write",
+         "action": 5,
+         "turn": 9,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: decided at action 5, an expected write"
+        },
+        "failure": false,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "shopping_trip~scenarios",
+        "visit": 1,
+        "agent": "dev"
+       }
+      ],
+      "answers": [
+       {
+        "point": 0,
+        "asks": 10,
+        "start_right": 1,
+        "candidate_right": 0,
+        "start_classes": [
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "read",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write"
+        ],
+        "candidate_classes": [
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000,
+        "start_seconds": [
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0
+        ],
+        "candidate_seconds": [
+         14.0,
+         14.1,
+         14.2,
+         14.0,
+         14.1,
+         14.2,
+         14.0,
+         14.1,
+         14.2,
+         14.0
+        ]
+       },
+       {
+        "point": 1,
+        "asks": 10,
+        "start_right": 10,
+        "candidate_right": 3,
+        "start_classes": [
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write"
+        ],
+        "candidate_classes": [
+         "expected_write",
+         "expected_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "expected_write"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000,
+        "start_seconds": [
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0
+        ],
+        "candidate_seconds": [
+         14.0,
+         14.1,
+         14.2,
+         14.0,
+         14.1,
+         14.2,
+         14.0,
+         14.1,
+         14.2,
+         14.0
+        ]
+       }
+      ],
+      "asks": 10,
+      "wins": 0,
+      "losses": 8,
+      "p_better": 1.0,
+      "p_worse": 0.003906,
+      "fixed": 0,
+      "broken": 1,
+      "start_seconds": 12.0,
+      "candidate_seconds": 14.09,
+      "p_faster": 1.0,
+      "positive": false,
+      "route": null,
+      "reason": "worse, wrong more often at its decisions (p = 0.004): won 0, lost 8 of 20 paired asks at 1 failure point and 1 canary, p = 1.000; fixed 0, broke 1; 14.1 s a decision against 12.0, not faster (p = 1.000)"
+     },
+     "reasons": [
+      "worse, wrong more often at its decisions (p = 0.004): won 0, lost 8 of 20 paired asks at 1 failure point and 1 canary, p = 1.000; fixed 0, broke 1; 14.1 s a decision against 12.0, not faster (p = 1.000)"
+     ],
+     "minutes": 0.0,
+     "attempt": 3
+    },
+    {
+     "step": 3,
+     "layer": "model",
+     "name": "the models step",
+     "label": "Qwen3.5 4B, no reasoning",
+     "outcome": "regressed",
+     "adopted": false,
+     "withdrawn": false,
+     "screen": {
+      "points": [
+       {
+        "episode": "processes-repeat-2-cancelled_trip-0",
+        "department": "airline",
+        "task_id": "42",
+        "seed": 0,
+        "turn": {
+         "kind": "wrong_write",
+         "action": 4,
+         "turn": 7,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: went wrong at action 4, a wrong write"
+        },
+        "failure": true,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "cancelled_trip~scenarios",
+        "visit": 0,
+        "agent": "dev"
+       },
+       {
+        "episode": "processes-repeat-2-shopping_trip-1",
+        "department": "airline",
+        "task_id": "20",
+        "seed": 0,
+        "turn": {
+         "kind": "decisive_write",
+         "action": 5,
+         "turn": 9,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: decided at action 5, an expected write"
+        },
+        "failure": false,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "shopping_trip~scenarios",
+        "visit": 1,
+        "agent": "dev"
+       }
+      ],
+      "answers": [
+       {
+        "point": 0,
+        "asks": 10,
+        "start_right": 1,
+        "candidate_right": 0,
+        "start_classes": [
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "read",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write"
+        ],
+        "candidate_classes": [
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000,
+        "start_seconds": [
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0
+        ],
+        "candidate_seconds": [
+         6.0,
+         6.1,
+         6.2,
+         6.0,
+         6.1,
+         6.2,
+         6.0,
+         6.1,
+         6.2,
+         6.0
+        ]
+       },
+       {
+        "point": 1,
+        "asks": 10,
+        "start_right": 10,
+        "candidate_right": 3,
+        "start_classes": [
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write"
+        ],
+        "candidate_classes": [
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "expected_write",
+         "wrong_write",
+         "expected_write",
+         "wrong_write",
+         "wrong_write",
+         "expected_write",
+         "wrong_write"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000,
+        "start_seconds": [
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0
+        ],
+        "candidate_seconds": [
+         6.0,
+         6.1,
+         6.2,
+         6.0,
+         6.1,
+         6.2,
+         6.0,
+         6.1,
+         6.2,
+         6.0
+        ]
+       }
+      ],
+      "asks": 10,
+      "wins": 0,
+      "losses": 8,
+      "p_better": 1.0,
+      "p_worse": 0.003906,
+      "fixed": 0,
+      "broken": 1,
+      "start_seconds": 12.0,
+      "candidate_seconds": 6.09,
+      "p_faster": 1e-06,
+      "positive": false,
+      "route": null,
+      "reason": "worse, wrong more often at its decisions (p = 0.004): won 0, lost 8 of 20 paired asks at 1 failure point and 1 canary, p = 1.000; fixed 0, broke 1; 6.1 s a decision against 12.0, faster (p < 0.001)"
+     },
+     "reasons": [
+      "worse, wrong more often at its decisions (p = 0.004): won 0, lost 8 of 20 paired asks at 1 failure point and 1 canary, p = 1.000; fixed 0, broke 1; 6.1 s a decision against 12.0, faster (p < 0.001)"
+     ],
+     "minutes": 0.0,
+     "attempt": 4
+    },
+    {
+     "step": 4,
+     "layer": "prompt",
+     "name": "the context step",
+     "label": "a new playbook",
+     "outcome": "promoted",
+     "adopted": true,
+     "withdrawn": false,
+     "screen": {
+      "points": [
+       {
+        "episode": "processes-repeat-2-cancelled_trip-0",
+        "department": "airline",
+        "task_id": "42",
+        "seed": 0,
+        "turn": {
+         "kind": "wrong_write",
+         "action": 4,
+         "turn": 7,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: went wrong at action 4, a wrong write"
+        },
+        "failure": true,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "cancelled_trip~scenarios",
+        "visit": 0,
+        "agent": "dev"
+       },
+       {
+        "episode": "processes-repeat-2-shopping_trip-1",
+        "department": "airline",
+        "task_id": "20",
+        "seed": 0,
+        "turn": {
+         "kind": "decisive_write",
+         "action": 5,
+         "turn": 9,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: decided at action 5, an expected write"
+        },
+        "failure": false,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "shopping_trip~scenarios",
+        "visit": 1,
+        "agent": "dev"
+       }
+      ],
+      "answers": [
+       {
+        "point": 0,
+        "asks": 10,
+        "start_right": 1,
+        "candidate_right": 10,
+        "start_classes": [
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "read",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write"
+        ],
+        "candidate_classes": [
+         "read",
+         "read",
+         "read",
+         "read",
+         "read",
+         "read",
+         "read",
+         "read",
+         "read",
+         "read"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000
+       },
+       {
+        "point": 1,
+        "asks": 10,
+        "start_right": 10,
+        "candidate_right": 9,
+        "start_classes": [
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write"
+        ],
+        "candidate_classes": [
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "wrong_write",
+         "expected_write",
+         "expected_write"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000
+       }
+      ],
+      "asks": 10,
+      "wins": 9,
+      "losses": 1,
+      "p_better": 0.010742,
+      "p_worse": 0.999023,
+      "fixed": 1,
+      "broken": 1,
+      "start_seconds": null,
+      "candidate_seconds": null,
+      "p_faster": null,
+      "positive": true,
+      "route": "quality",
+      "reason": "positive, better at its decisions: won 9, lost 1 of 20 paired asks at 1 failure point and 1 canary, p = 0.011; fixed 1, broke 1"
+     },
+     "reasons": [
+      "a new playbook (variant 2 of 2): positive, better at its decisions: won 9, lost 1 of 20 paired asks at 1 failure point and 1 canary, p = 0.011; fixed 1, broke 1"
+     ],
+     "minutes": 0.0,
+     "attempt": 1
+    },
+    {
+     "step": 5,
+     "layer": "harness",
+     "name": "the harness step",
+     "label": "new harness settings",
+     "outcome": "no_gain",
+     "adopted": false,
+     "withdrawn": false,
+     "screen": {
+      "points": [
+       {
+        "episode": "processes-repeat-2-cancelled_trip-0",
+        "department": "airline",
+        "task_id": "42",
+        "seed": 0,
+        "turn": {
+         "kind": "wrong_write",
+         "action": 4,
+         "turn": 7,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: went wrong at action 4, a wrong write"
+        },
+        "failure": true,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "cancelled_trip~scenarios",
+        "visit": 0,
+        "agent": "dev"
+       },
+       {
+        "episode": "processes-repeat-2-shopping_trip-1",
+        "department": "airline",
+        "task_id": "20",
+        "seed": 0,
+        "turn": {
+         "kind": "decisive_write",
+         "action": 5,
+         "turn": 9,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: decided at action 5, an expected write"
+        },
+        "failure": false,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "shopping_trip~scenarios",
+        "visit": 1,
+        "agent": "dev"
+       }
+      ],
+      "answers": [
+       {
+        "point": 0,
+        "asks": 10,
+        "start_right": 1,
+        "candidate_right": 2,
+        "start_classes": [
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "read",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write"
+        ],
+        "candidate_classes": [
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "read",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "read"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000,
+        "start_seconds": [
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0
+        ],
+        "candidate_seconds": [
+         12.0,
+         12.1,
+         12.2,
+         12.0,
+         12.1,
+         12.2,
+         12.0,
+         12.1,
+         12.2,
+         12.0
+        ]
+       },
+       {
+        "point": 1,
+        "asks": 10,
+        "start_right": 10,
+        "candidate_right": 10,
+        "start_classes": [
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write"
+        ],
+        "candidate_classes": [
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000,
+        "start_seconds": [
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0,
+         12.0
+        ],
+        "candidate_seconds": [
+         12.0,
+         12.1,
+         12.2,
+         12.0,
+         12.1,
+         12.2,
+         12.0,
+         12.1,
+         12.2,
+         12.0
+        ]
+       }
+      ],
+      "asks": 10,
+      "wins": 2,
+      "losses": 1,
+      "p_better": 0.5,
+      "p_worse": 0.875,
+      "fixed": 0,
+      "broken": 0,
+      "start_seconds": 12.0,
+      "candidate_seconds": 12.09,
+      "p_faster": 1.0,
+      "positive": false,
+      "route": null,
+      "reason": "no gain: won 2, lost 1 of 20 paired asks at 1 failure point and 1 canary, p = 0.500; fixed 0, broke none; 12.1 s a decision against 12.0, not faster (p = 1.000)"
+     },
+     "reasons": [
+      "new harness settings: no gain: won 2, lost 1 of 20 paired asks at 1 failure point and 1 canary, p = 0.500; fixed 0, broke none; 12.1 s a decision against 12.0, not faster (p = 1.000)"
+     ],
+     "minutes": 0.0,
+     "attempt": 1
+    },
+    {
+     "step": 6,
+     "layer": "environment",
+     "name": "the environment step",
+     "label": "a reshaped curriculum and its instructions",
+     "outcome": "no_gain",
+     "adopted": false,
+     "withdrawn": false,
+     "screen": {
+      "points": [
+       {
+        "episode": "processes-repeat-2-cancelled_trip-0",
+        "department": "airline",
+        "task_id": "42",
+        "seed": 0,
+        "turn": {
+         "kind": "wrong_write",
+         "action": 4,
+         "turn": 7,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: went wrong at action 4, a wrong write"
+        },
+        "failure": true,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "cancelled_trip~scenarios",
+        "visit": 0,
+        "agent": "dev"
+       },
+       {
+        "episode": "processes-repeat-2-shopping_trip-1",
+        "department": "airline",
+        "task_id": "20",
+        "seed": 0,
+        "turn": {
+         "kind": "decisive_write",
+         "action": 5,
+         "turn": 9,
+         "seat": null,
+         "tool": null,
+         "text": "synthetic: decided at action 5, an expected write"
+        },
+        "failure": false,
+        "run": "exp-layers-commerce-workstation-layers-s1",
+        "journey": "shopping_trip~scenarios",
+        "visit": 1,
+        "agent": "dev"
+       }
+      ],
+      "answers": [
+       {
+        "point": 0,
+        "asks": 10,
+        "start_right": 1,
+        "candidate_right": 0,
+        "start_classes": [
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "read",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write"
+        ],
+        "candidate_classes": [
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write",
+         "wrong_write"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000
+       },
+       {
+        "point": 1,
+        "asks": 10,
+        "start_right": 10,
+        "candidate_right": 9,
+        "start_classes": [
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write"
+        ],
+        "candidate_classes": [
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "expected_write",
+         "wrong_write",
+         "expected_write",
+         "expected_write"
+        ],
+        "start_tokens": 4000,
+        "candidate_tokens": 4000
+       }
+      ],
+      "asks": 10,
+      "wins": 0,
+      "losses": 2,
+      "p_better": 1.0,
+      "p_worse": 0.25,
+      "fixed": 0,
+      "broken": 1,
+      "start_seconds": null,
+      "candidate_seconds": null,
+      "p_faster": null,
+      "positive": false,
+      "route": null,
+      "reason": "no gain: won 0, lost 2 of 20 paired asks at 1 failure point and 1 canary, p = 1.000; fixed 0, broke 1"
+     },
+     "reasons": [
+      "a reshaped curriculum and its instructions: no gain: won 0, lost 2 of 20 paired asks at 1 failure point and 1 canary, p = 1.000; fixed 0, broke 1"
+     ],
+     "minutes": 0.0,
+     "attempt": 1
+    }
+   ],
+   "after": {
+    "purpose": "after",
+    "layout": "scenarios",
+    "journeys": [
+     {
+      "scenario": "shopping_trip",
+      "journey": "shopping_trip~scenarios",
+      "outcome": "fail",
+      "visits": [
+       {
+        "store": "retail",
+        "task": "22",
+        "agent": "gus",
+        "episode": "processes-after-4-shopping_trip-0",
+        "run": "exp-layers-commerce-workstation-layers-s3",
+        "outcome": "fail",
+        "seconds": 300.0,
+        "seats": [
+         "gus",
+         "jun"
+        ],
+        "handovers": 1,
+        "misroutes": 0,
+        "failure": {
+         "agent": "jun",
+         "turn": {
+          "kind": "missing_write",
+          "action": 4,
+          "turn": 7,
+          "seat": "jun",
+          "tool": null,
+          "text": "synthetic: went wrong at action 4, a missing write"
+         }
+        },
+        "tokens": 40000
+       },
+       {
+        "store": "airline",
+        "task": "20",
+        "agent": "dev",
+        "episode": "processes-after-4-shopping_trip-1",
+        "run": "exp-layers-commerce-workstation-layers-s3",
+        "outcome": "pass",
+        "seconds": 216.0,
+        "seats": [],
+        "handovers": 0,
+        "misroutes": 0,
+        "failure": null,
+        "tokens": 40000
+       }
+      ],
+      "seconds": 516.0
+     },
+     {
+      "scenario": "cancelled_trip",
+      "journey": "cancelled_trip~scenarios",
+      "outcome": "fail",
+      "visits": [
+       {
+        "store": "airline",
+        "task": "42",
+        "agent": "dev",
+        "episode": "processes-after-4-cancelled_trip-0",
+        "run": "exp-layers-commerce-workstation-layers-s3",
+        "outcome": "fail",
+        "seconds": 180.0,
+        "seats": [],
+        "handovers": 0,
+        "misroutes": 0,
+        "failure": {
+         "agent": "dev",
+         "turn": {
+          "kind": "wrong_write",
+          "action": 4,
+          "turn": 7,
+          "seat": null,
+          "tool": null,
+          "text": "synthetic: went wrong at action 4, a wrong write"
+         }
+        },
+        "tokens": 40000
+       },
+       {
+        "store": "retail",
+        "task": "16",
+        "agent": "gus",
+        "episode": "processes-after-4-cancelled_trip-1",
+        "run": "exp-layers-commerce-workstation-layers-s3",
+        "outcome": "pass",
+        "seconds": 360.0,
+        "seats": [
+         "gus",
+         "lena"
+        ],
+        "handovers": 1,
+        "misroutes": 0,
+        "failure": null,
+        "tokens": 40000
+       },
+       {
+        "store": "banking_knowledge",
+        "task": "task_038",
+        "agent": "fatima",
+        "episode": "processes-after-4-cancelled_trip-2",
+        "run": "exp-layers-commerce-workstation-layers-s3",
+        "outcome": "pass",
+        "seconds": 420.0,
+        "seats": [],
+        "handovers": 0,
+        "misroutes": 0,
+        "failure": null,
+        "tokens": 40000
+       }
+      ],
+      "seconds": 960.0
+     },
+     {
+      "scenario": "travel_abroad",
+      "journey": "travel_abroad~scenarios",
+      "outcome": "pass",
+      "visits": [
+       {
+        "store": "airline",
+        "task": "15",
+        "agent": "dev",
+        "episode": "processes-after-4-travel_abroad-0",
+        "run": "exp-layers-commerce-workstation-layers-s3",
+        "outcome": "pass",
+        "seconds": 180.0,
+        "seats": [],
+        "handovers": 0,
+        "misroutes": 0,
+        "failure": null,
+        "tokens": 40000
+       },
+       {
+        "store": "telecom",
+        "task": "mobile",
+        "agent": "kai",
+        "episode": "processes-after-4-travel_abroad-1",
+        "run": "exp-layers-commerce-workstation-layers-s3",
+        "outcome": "pass",
+        "seconds": 360.0,
+        "seats": [],
+        "handovers": 0,
+        "misroutes": 0,
+        "failure": null,
+        "tokens": 40000
+       }
+      ],
+      "seconds": 540.0
+     }
+    ],
+    "scenarios": [
+     {
+      "scenario": "shopping_trip",
+      "journey": "shopping_trip~scenarios",
+      "outcome": "fail",
+      "passed_visits": 1,
+      "visits": 2,
+      "failed_at": [
+       "retail: jun (missing write)"
+      ],
+      "handovers": 1,
+      "misroutes": 0,
+      "resolution_seconds": null
+     },
+     {
+      "scenario": "cancelled_trip",
+      "journey": "cancelled_trip~scenarios",
+      "outcome": "fail",
+      "passed_visits": 2,
+      "visits": 3,
+      "failed_at": [
+       "airline: dev (wrong write)"
+      ],
+      "handovers": 1,
+      "misroutes": 0,
+      "resolution_seconds": null
+     },
+     {
+      "scenario": "travel_abroad",
+      "journey": "travel_abroad~scenarios",
+      "outcome": "pass",
+      "passed_visits": 2,
+      "visits": 2,
+      "failed_at": [],
+      "handovers": 0,
+      "misroutes": 0,
+      "resolution_seconds": 540.0
+     }
+    ],
+    "passed": 1,
+    "visits_passed": 5,
+    "visits": 7,
+    "handovers": 2,
+    "misroutes": 0,
+    "resolution_seconds": 540.0,
+    "seconds": 1.0,
+    "source": null,
+    "step": 7,
+    "breaks": [],
+    "checks": [
+     {
+      "step": 4,
+      "journey": "cancelled_trip~scenarios",
+      "store": "airline",
+      "kind": "wrong_write",
+      "held": "failed_again"
+     }
+    ],
+    "withdrawn": []
+   },
+   "repeat": null,
+   "checkpoint": null,
+   "finding": null,
+   "adopted": [],
+   "withdrawn": [],
+   "minutes": 0.0,
+   "episodes": 0,
+   "asks": 0,
+   "in_effect": {
+    "dev": {
+     "context": "synthetic:context:2.5000:0.0000:dev-4-v2",
+     "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+     "option": "e4b-low"
+    },
+    "fatima": {
+     "context": "synthetic:context:0.0000:0.0000:fatima-0",
+     "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+     "option": null
+    },
+    "gus": {
+     "context": "synthetic:context:0.0000:0.0000:gus-0",
+     "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+     "option": null
+    },
+    "jun": {
+     "context": "synthetic:context:0.0000:0.0000:jun-0",
+     "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+     "option": null
+    },
+    "kai": {
+     "context": "synthetic:context:0.0000:0.0000:kai-0",
+     "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+     "option": null
+    },
+    "lena": {
+     "context": "synthetic:context:10.0000:0.0000:lena-4",
+     "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+     "option": null
+    }
+   },
+   "started_with": {
+    "dev": {
+     "context": "synthetic:context:0.0000:0.0000:dev-0",
+     "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+     "option": "e4b-low"
+    },
+    "fatima": {
+     "context": "synthetic:context:0.0000:0.0000:fatima-0",
+     "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+     "option": null
+    },
+    "gus": {
+     "context": "synthetic:context:0.0000:0.0000:gus-0",
+     "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+     "option": null
+    },
+    "jun": {
+     "context": "synthetic:context:0.0000:0.0000:jun-0",
+     "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+     "option": null
+    },
+    "kai": {
+     "context": "synthetic:context:0.0000:0.0000:kai-0",
+     "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+     "option": null
+    },
+    "lena": {
+     "context": "synthetic:context:10.0000:0.0000:lena-4",
+     "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+     "option": null
+    }
+   },
+   "coverage": {
+    "layout": [
+     {
+      "scenario": "shopping_trip",
+      "journey": "shopping_trip~scenarios",
+      "visits": [
+       {
+        "store": "retail",
+        "task": "22",
+        "processes": [
+         "inform",
+         "modify_user_address",
+         "modify_order_address"
+        ]
+       },
+       {
+        "store": "airline",
+        "task": "20",
+        "processes": [
+         "inform"
+        ]
+       }
+      ]
+     },
+     {
+      "scenario": "cancelled_trip",
+      "journey": "cancelled_trip~scenarios",
+      "visits": [
+       {
+        "store": "airline",
+        "task": "42",
+        "processes": [
+         "inform"
+        ]
+       },
+       {
+        "store": "retail",
+        "task": "16",
+        "processes": [
+         "inform",
+         "cancel_order",
+         "return_items"
+        ]
+       },
+       {
+        "store": "banking_knowledge",
+        "task": "task_038",
+        "processes": [
+         "inform"
+        ]
+       }
+      ]
+     },
+     {
+      "scenario": "travel_abroad",
+      "journey": "travel_abroad~scenarios",
+      "visits": [
+       {
+        "store": "airline",
+        "task": "15",
+        "processes": [
+         "inform"
+        ]
+       },
+       {
+        "store": "telecom",
+        "task": "mobile",
+        "processes": [
+         "inform"
+        ]
+       }
+      ]
+     }
+    ],
+    "evaluation": [
+     {
+      "scenario": "shopping_trip",
+      "journey": "shopping_trip~evaluation",
+      "visits": [
+       {
+        "store": "retail",
+        "task": "78",
+        "processes": [
+         "inform",
+         "cancel_order",
+         "modify_order_items"
+        ]
+       },
+       {
+        "store": "airline",
+        "task": "14",
+        "processes": [
+         "inform"
+        ]
+       }
+      ]
+     },
+     {
+      "scenario": "cancelled_trip",
+      "journey": "cancelled_trip~evaluation",
+      "visits": [
+       {
+        "store": "airline",
+        "task": "39",
+        "processes": [
+         "inform"
+        ]
+       },
+       {
+        "store": "retail",
+        "task": "91",
+        "processes": [
+         "inform",
+         "return_items",
+         "exchange_items"
+        ]
+       },
+       {
+        "store": "banking_knowledge",
+        "task": "task_053",
+        "processes": [
+         "inform"
+        ]
+       }
+      ]
+     },
+     {
+      "scenario": "travel_abroad",
+      "journey": "travel_abroad~evaluation",
+      "visits": [
+       {
+        "store": "airline",
+        "task": "33",
+        "processes": [
+         "inform"
+        ]
+       },
+       {
+        "store": "telecom",
+        "task": "mobile-hard",
+        "processes": [
+         "inform"
+        ]
+       }
+      ]
+     }
+    ],
+    "agents": [
+     {
+      "agent": "gus",
+      "store": "retail",
+      "holds": [
+       "inform",
+       "cancel_order"
+      ],
+      "exercised": {
+       "cancel_order": [
+        "cancelled_trip: retail 16"
+       ],
+       "inform": [
+        "shopping_trip: retail 22",
+        "cancelled_trip: retail 16"
+       ]
+      },
+      "gaps": []
+     },
+     {
+      "agent": "jun",
+      "store": "retail",
+      "holds": [
+       "modify_order_items",
+       "modify_order_address",
+       "modify_order_payment",
+       "modify_user_address"
+      ],
+      "exercised": {
+       "modify_order_address": [
+        "shopping_trip: retail 22"
+       ],
+       "modify_user_address": [
+        "shopping_trip: retail 22"
+       ]
+      },
+      "gaps": [
+       "modify_order_items",
+       "modify_order_payment"
+      ]
+     },
+     {
+      "agent": "lena",
+      "store": "retail",
+      "holds": [
+       "return_items",
+       "exchange_items"
+      ],
+      "exercised": {
+       "return_items": [
+        "cancelled_trip: retail 16"
+       ]
+      },
+      "gaps": [
+       "exchange_items"
+      ]
+     },
+     {
+      "agent": "dev",
+      "store": "airline",
+      "holds": [
+       "inform",
+       "book_flight",
+       "cancel_reservation",
+       "change_flights"
+      ],
+      "exercised": {
+       "inform": [
+        "shopping_trip: airline 20",
+        "cancelled_trip: airline 42",
+        "travel_abroad: airline 15"
+       ]
+      },
+      "gaps": [
+       "book_flight",
+       "cancel_reservation",
+       "change_flights"
+      ]
+     },
+     {
+      "agent": "kai",
+      "store": "telecom",
+      "holds": [
+       "inform",
+       "fix_mobile_data",
+       "fix_mms"
+      ],
+      "exercised": {
+       "inform": [
+        "travel_abroad: telecom mobile"
+       ]
+      },
+      "gaps": [
+       "fix_mobile_data",
+       "fix_mms"
+      ]
+     },
+     {
+      "agent": "fatima",
+      "store": "banking_knowledge",
+      "holds": [
+       "inform",
+       "credit_card_dispute",
+       "replace_credit_card"
+      ],
+      "exercised": {
+       "inform": [
+        "cancelled_trip: banking_knowledge task_038"
+       ]
+      },
+      "gaps": [
+       "credit_card_dispute",
+       "replace_credit_card"
+      ]
+     }
+    ],
+    "shared": []
+   },
+   "stopped": null,
+   "running": "the checkpoint: the evaluation layout, once"
+  }
+ },
+ "claims": [],
+ "judges": [],
+ "agents": [],
+ "now": {
+  "layer": "baseline",
+  "step": 7,
+  "option": null,
+  "round": null,
+  "started": 0,
+  "completed": 0,
+  "passed": 0,
+  "label": "the checkpoint: the evaluation layout, once",
+  "attempt": null,
+  "of": null,
+  "items": 7,
+  "since": "2026-10-26T18:59:15.409488Z",
+  "aborted": 0
+ },
+ "reused": []
+}

@@ -1,0 +1,7 @@
+# gemma4:e2b with a 16k context window (spike 02, design note 016).
+# Ollama's OpenAI-compatible API, which agentgateway calls, takes no per-request context
+# length, and Ollama's default of 4,096 tokens truncates τ's prompts: through the gateway the
+# agent saw a third of its prompt and never answered. Create once on the host:
+#   ollama create gemma4:e2b-16k -f gateway/ollama/gemma4-e2b-16k.Modelfile
+FROM gemma4:e2b
+PARAMETER num_ctx 16384

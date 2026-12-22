@@ -1,0 +1,18 @@
+{
+  "departments": [
+    {
+      "function": null,
+      "icon": null,
+      "id": "desk",
+      "name": "Library front desk",
+      "organisation": null,
+      "requester": true,
+      "title": null
+    }
+  ],
+  "environments": [],
+  "looks": {},
+  "processes": [],
+  "scenarios": [],
+  "teams": {}
+}

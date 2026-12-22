@@ -1,0 +1,32 @@
+{
+  "id": "sha256:be32a831f60829b42192656196d12c2fca1b6f514fb87a37e7683a1013823cd1",
+  "context": {
+    "agent": "ava",
+    "harness": "habitat.dspy_react",
+    "instructions": {
+      "triage": "Name what the customer needs.",
+      "resolve": "Follow the policy."
+    },
+    "lessons": [
+      {
+        "text": "Look the customer up before any write.",
+        "cites": [
+          "ep-1"
+        ]
+      },
+      {
+        "text": "Quote order ids with their #.",
+        "cites": [
+          "ep-2",
+          "ep-3"
+        ]
+      },
+      {
+        "text": "Confirm a refund's amount before you issue it.",
+        "cites": [
+          "ep-4"
+        ]
+      }
+    ]
+  }
+}

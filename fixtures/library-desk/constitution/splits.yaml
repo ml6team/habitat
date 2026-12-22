@@ -1,0 +1,9 @@
+# Human-owned. How tasks are split (design note 011). `habitat splits draw` turns this into
+# splits.lock.json; review and commit both. Changing anything here re-draws every split.
+# The pack ships a native split (21 train, 11 test); validation is carved from train.
+version: 0
+seed: 20261008
+# Raised from 0.2 on 9 Oct 2026: four validation tasks (one passable by doing nothing) could not
+# select between harness candidates in the first live rounds (note 023: small validation sets
+# cannot select). The seed is unchanged. A constitution change taken overnight for review.
+validation_fraction: 0.34

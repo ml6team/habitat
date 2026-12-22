@@ -1,0 +1,32 @@
+# Human-owned. The envelope: what each layer may change (design note 040, ADR-014).
+# The gate checks every candidate against it before any episode runs, and `habitat validate`
+# checks this file. A candidate may differ from the agent's active artefact only in what its
+# layer lists under may_change; may_not names invariants the artefact type cannot break at
+# all. A layer whose gate is strict is always decided by a person, even in autonomous mode.
+version: 0
+context:
+  per: agent
+  # Design note 107: context v2's sections; the digests are a person's, never a learner's.
+  may_change: [instructions, lessons, digests, playbook, exemplars, tool_guides]
+  gate: standard
+harness:
+  per: agent
+  # ADR-020 (note 107): tool notes are context, so a harness candidate never changes them;
+  # how many playbook items and exemplars an episode receives is harness.
+  may_change: [instructions_at, max_steps, repeat_limit, result_limit, middleware,
+               hidden_tools, sub_agents, retrieval, plugins, playbook_k, exemplar_k]
+  may_not: [add_tools, widen_badges]
+  # A changed step limit may not exceed this. The harness's default stops at 40 steps, as
+  # every episode before Phase 5 did; keeping the incumbent's limit is not a change.
+  limits: {max_steps: 30}
+  gate: standard
+environment:
+  per: department
+  may_change: [setup, rules, customer_variants, demand]
+  may_not: [verifier, reward_basis, sealed_tasks, baselines]
+  gate: strict
+improvers:
+  may_change: [configs]
+  # Code (plugins, design notes 051 to 053) runs outside a code round only once a person has
+  # approved it: a profile that adds an unapproved plugin is outside the envelope.
+  code: human_approval

@@ -1,0 +1,40 @@
+# Context is the repository root; send only what this image needs.
+*
+!packages/habitat-core
+!packages/habitat-sdk
+!apps/control
+# Design notes 097 and 100: the judge host and the environment search, each in its own
+# environment from its own lock.
+!apps/evalsync
+!apps/envsearch
+!web
+# Design note 057: the whole sample run, its trajectories and artefacts included.
+!fixtures/sample-run
+!examples/commerce-demo
+# The experiment specs only the tests read, copied over the reference workspace's copy.
+!fixtures/commerce-demo-tests
+# Design notes 052 and 053: the plugin tests copy the library desk and run the sandbox's
+# suite runner from its files, as the runner mounts them.
+!fixtures/library-desk
+!apps/sandbox/src/habitat_sandbox/worker.py
+!apps/sandbox/src/habitat_sandbox/plugin_host.py
+!apps/sandbox/src/habitat_sandbox/plugin_suite.py
+# Design notes 108 and 109: the v2 suite, the ladder's rungs, the session server and the pool
+# worker they start (the siblings the sandbox mounts beside the worker).
+!apps/sandbox/src/habitat_sandbox/plugin_suite_v2.py
+!apps/sandbox/src/habitat_sandbox/plugin_ladder.py
+!apps/sandbox/src/habitat_sandbox/session.py
+!apps/sandbox/src/habitat_sandbox/pool_worker.py
+!LICENSE
+!THIRD_PARTY_NOTICES
+web/out
+web/test-results
+web/playwright-report
+**/.venv
+**/node_modules
+**/.next
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/.hypothesis
+**/.import_linter_cache

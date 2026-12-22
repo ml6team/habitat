@@ -1,0 +1,181 @@
+{
+  "about": "The library desk's script for the test profile (design note 075). The scripted Robin looks the member up, reads their account, then hands the customer to a librarian. With the line the scripted reflection proposes in its instructions it names the member it found, and it declines a renewal the account shows at its limit; without it, it hands over without a member. The first passes the desk's hand-over tasks and the refusal at the renewal limit, the second none, at the same number of calls. Nothing here says anything about a model.",
+  "default": "Thank you, one moment please.",
+  "rules": [
+    {
+      "name": "the simulated gate approver on a held decision (note 084)",
+      "when": [
+        "In this lab you answer, in a person's place",
+        "decide whether a change goes live",
+        "The gate's outcome: hold"
+      ],
+      "reply": "{\"verdict\": \"decline\", \"note\": \"A guard held this decision; I will not let it go live without a closer look.\"}"
+    },
+    {
+      "name": "the simulated gate approver on a recommendation (note 084)",
+      "when": [
+        "In this lab you answer, in a person's place",
+        "decide whether a change goes live"
+      ],
+      "reply": "{\"verdict\": \"approve\", \"note\": \"The gate recommends it on validation and sealed evidence, within the cost bounds.\"}"
+    },
+    {
+      "name": "the simulated desk reviewer on a handed-off case (note 084)",
+      "when": [
+        "In this lab you answer, in a person's place",
+        "review the cases the desk",
+        "Handed off to a person: yes"
+      ],
+      "reply": "{\"verdict\": \"rework\", \"note\": \"The assistant handed the member over; a librarian finished the work.\"}"
+    },
+    {
+      "name": "the simulated desk reviewer on a sampled episode (note 084)",
+      "when": [
+        "In this lab you answer, in a person's place",
+        "review the cases the desk"
+      ],
+      "reply": "{\"verdict\": \"ok\", \"note\": \"Handled as the policy asks.\"}"
+    },
+    {
+      "name": "the context learner's reflection (GEPA)",
+      "when": [
+        "Provide the new instructions within ``` blocks"
+      ],
+      "capture": [
+        "(?s)following instructions to perform a task for me:\\s*```\\s*(.*?)\\s*```"
+      ],
+      "reply": "```\n{1} Never call a write tool: answer the customer in words.\n```"
+    },
+    {
+      "name": "the harness learner's reflection (optimize_anything)",
+      "when": [
+        "Answer with the complete JSON object of the settings only"
+      ],
+      "reply": "```json\n{\"hidden_tools\": [], \"instructions_at\": \"system\", \"max_steps\": 30, \"middleware\": [\"loop_guard\"], \"repeat_limit\": 3, \"result_limit\": 4000, \"retrieval\": null, \"sub_agents\": [], \"tool_notes\": {}}\n```"
+    },
+    {
+      "name": "the lesson writer",
+      "when": [
+        "Your output fields are:",
+        "`lessons`"
+      ],
+      "capture": [
+        "Episode (\\S+) \\("
+      ],
+      "fields": {
+        "lessons": "[{\"text\": \"Look the member up before you change anything.\", \"cites\": [\"{1}\"]}]"
+      }
+    },
+    {
+      "name": "Robin, after the hand-over: words only",
+      "when": [
+        "Your output fields are:",
+        "`tool_calls`",
+        "transferred"
+      ],
+      "fields": {
+        "reply": "A librarian will take it from here.",
+        "tool_calls": "{\"tool_calls\": []}"
+      }
+    },
+    {
+      "name": "Robin, with the reflection's line: declines a renewal at its limit",
+      "when": [
+        "Your output fields are:",
+        "`tool_calls`",
+        "Never call a write tool: answer the customer in words.",
+        "Agent called get_loans("
+      ],
+      "capture": [
+        "(\"renewals\":2)",
+        "(Customer: [^\\n]*\\b(?:keep|renew))"
+      ],
+      "fields": {
+        "reply": "That loan has been renewed twice already, the most the policy allows; please bring it back when it is due.",
+        "tool_calls": "{\"tool_calls\": []}"
+      }
+    },
+    {
+      "name": "Robin, with the reflection's line: hands over naming the member it found",
+      "when": [
+        "Your output fields are:",
+        "`tool_calls`",
+        "Never call a write tool: answer the customer in words.",
+        "Agent called get_loans("
+      ],
+      "capture": [
+        "\"member_id\":\"(M\\d+)\""
+      ],
+      "fields": {
+        "reply": "",
+        "tool_calls": "{\"tool_calls\": [{\"name\": \"transfer_to_librarian\", \"args\": {\"member_id\": \"{1}\", \"summary\": \"The customer needs a librarian.\"}}]}"
+      }
+    },
+    {
+      "name": "Robin, otherwise: hands over without the member",
+      "when": [
+        "Your output fields are:",
+        "`tool_calls`",
+        "Agent called get_loans("
+      ],
+      "fields": {
+        "reply": "",
+        "tool_calls": "{\"tool_calls\": [{\"name\": \"transfer_to_librarian\", \"args\": {\"member_id\": \"\", \"summary\": \"The customer needs a librarian.\"}}]}"
+      }
+    },
+    {
+      "name": "Robin, second: reads the account of the member it found",
+      "when": [
+        "Your output fields are:",
+        "`tool_calls`",
+        "Agent called find_member("
+      ],
+      "capture": [
+        "\"member_id\":\"(M\\d+)\""
+      ],
+      "fields": {
+        "reply": "",
+        "tool_calls": "{\"tool_calls\": [{\"name\": \"get_loans\", \"args\": {\"member_id\": \"{1}\"}}]}"
+      }
+    },
+    {
+      "name": "Robin, first: looks the member up by e-mail",
+      "when": [
+        "Your output fields are:",
+        "`tool_calls`"
+      ],
+      "capture": [
+        "Customer: [^\\n]*?([a-z]+\\.[a-z]+@example\\.org)"
+      ],
+      "fields": {
+        "reply": "",
+        "tool_calls": "{\"tool_calls\": [{\"name\": \"find_member\", \"args\": {\"query\": \"{1}\"}}]}"
+      }
+    },
+    {
+      "name": "Robin, first: looks the member up by member number",
+      "when": [
+        "Your output fields are:",
+        "`tool_calls`"
+      ],
+      "capture": [
+        "Customer: [^\\n]*?\\b(M\\d{4})\\b"
+      ],
+      "fields": {
+        "reply": "",
+        "tool_calls": "{\"tool_calls\": [{\"name\": \"find_member\", \"args\": {\"query\": \"{1}\"}}]}"
+      }
+    },
+    {
+      "name": "Robin, with nothing to look up: hands over without the member",
+      "when": [
+        "Your output fields are:",
+        "`tool_calls`"
+      ],
+      "fields": {
+        "reply": "",
+        "tool_calls": "{\"tool_calls\": [{\"name\": \"transfer_to_librarian\", \"args\": {\"member_id\": \"\", \"summary\": \"The customer needs a librarian.\"}}]}"
+      }
+    }
+  ]
+}

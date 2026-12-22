@@ -1,0 +1,2012 @@
+{
+ "card": {
+  "run": "exp-layers-retail-layers-s3",
+  "kind": "experiment",
+  "workspace": "commerce-demo",
+  "profile": "local",
+  "started": "2026-10-25T17:06:15.918956Z",
+  "last": "2026-10-25T17:06:15.961050Z",
+  "events": 18,
+  "episodes": 0,
+  "passed": 0,
+  "experiment": "layers-retail",
+  "seed": 3,
+  "baseline": null,
+  "departments": [
+   "retail"
+  ],
+  "scorecard": {
+   "scope": "environment",
+   "id": "environment",
+   "episodes": 0,
+   "passes": 0,
+   "graded": 0,
+   "success": null,
+   "completion": {
+    "mean": null,
+    "judged": 0
+   },
+   "quality": {
+    "mean": null,
+    "judged": 0
+   },
+   "closure": null,
+   "tokens": {
+    "input": 0,
+    "cached_input": 0,
+    "output": 0,
+    "total": 0,
+    "episodes": 0,
+    "per_episode": null,
+    "per_resolved": null
+   },
+   "cost_usd": null,
+   "priced": 0,
+   "seconds": {
+    "total": null,
+    "episodes": 0,
+    "per_episode": null,
+    "per_resolved": null
+   },
+   "waiting": {
+    "all": 0.0,
+    "real": 0.0
+   },
+   "rework": null,
+   "unwarranted": 0,
+   "observed_rework": {
+    "all": null,
+    "real": null
+   },
+   "verification": {
+    "all": null,
+    "real": null
+   },
+   "agreement": {
+    "all": null,
+    "real": null
+   },
+   "decided": {
+    "all": null,
+    "real": null
+   },
+   "layers": [
+    {
+     "layer": "environment",
+     "active": 5,
+     "person": 5,
+     "origination": 1.0,
+     "delivered": 0,
+     "reworked": 0,
+     "reworked_real": 0,
+     "artefact_rework": {
+      "all": null,
+      "real": null
+     }
+    }
+   ],
+   "requests": [],
+   "people_cost": null
+  },
+  "scorecards": [
+   {
+    "scope": "department",
+    "id": "retail",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   {
+    "scope": "department",
+    "id": "telecom",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   {
+    "scope": "department",
+    "id": "airline",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   {
+    "scope": "department",
+    "id": "banking_knowledge",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   {
+    "scope": "department",
+    "id": "commerce",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   }
+  ],
+  "units": [],
+  "arms": [],
+  "decisions": [],
+  "spend_usd": 1.476,
+  "stop": "early stop: no layer learned enough to promote anything; \u20ac498.66 left unspent for other runs",
+  "loop": {
+   "loop": 4,
+   "layer": "environment",
+   "name": "Learning loop 4: environment",
+   "running": false,
+   "adopted": false,
+   "measured_by": null,
+   "measured_phase": null,
+   "gain": null,
+   "low": null,
+   "high": null,
+   "detectable": 0.236681,
+   "finding": "No intervention was positive: the best, intervention 1 (a reshaped curriculum and its instructions), +0 pts (95% interval -44 to +44 pts) against the start's panel; this scan cannot detect gains below about 24 pts.",
+   "minutes": 0.0,
+   "episodes": 36
+  }
+ },
+ "following": true,
+ "episodes": [],
+ "lab": {
+  "exploratory": "Exploratory (note 098's runner): the panel selects and scores, the probe order is fixed and the incumbent's episodes are reused, so no gain here is a finding (review of 15 Oct 2026).",
+  "experiment": "layers-retail",
+  "seed": 3,
+  "agent": "gus",
+  "departments": [
+   "retail"
+  ],
+  "profile": "synthetic",
+  "publishable": false,
+  "synthetic": true,
+  "commit": null,
+  "prices": null,
+  "models": {
+   "agent.*": "synthetic"
+  },
+  "options": {
+   "flash-low": "synthetic",
+   "lite-high": "synthetic",
+   "lite-low": "synthetic"
+  },
+  "usd_per_eur": 1.1,
+  "rate_date": "2026-10-10",
+  "budget_eur": 500.0,
+  "budget_usd": 550.0,
+  "budget_tokens": null,
+  "spent": {
+   "usd": 1.476,
+   "tokens": 2184000,
+   "unpriced_tokens": 0,
+   "by_family": {
+    "episodes": 1.456,
+    "learners": 0.02
+   }
+  },
+  "stop": "no_learning",
+  "stop_text": "early stop: no layer learned enough to promote anything; \u20ac498.66 left unspent for other runs",
+  "baseline": {
+   "episodes": 39,
+   "passes": 25,
+   "rate": 0.6410256410256411,
+   "spend_usd": 2.184,
+   "tokens": 3276000,
+   "seconds": 2340.0,
+   "usd_per_episode": 0.056,
+   "usd_per_resolved": 0.08736,
+   "tokens_per_episode": 84000.0,
+   "seconds_per_episode": 60.0
+  },
+  "final": {
+   "episodes": 39,
+   "passes": 25,
+   "rate": 0.6410256410256411,
+   "spend_usd": 2.184,
+   "tokens": 3276000,
+   "seconds": 2340.0,
+   "usd_per_episode": 0.056,
+   "usd_per_resolved": 0.08736,
+   "tokens_per_episode": 84000.0,
+   "seconds_per_episode": 60.0
+  },
+  "final_config": {
+   "context": "synthetic:context:2.000000:4",
+   "harness": null,
+   "option": "flash-low",
+   "curriculum": []
+  },
+  "baseline_config": {
+   "context": "synthetic:context:2.000000:4",
+   "harness": null,
+   "option": "flash-low",
+   "curriculum": []
+  },
+  "panel_gain": 0.0,
+  "sealed": null,
+  "layers": [
+   {
+    "layer": "model",
+    "steps": 0,
+    "promotions": 0,
+    "regressions": 0,
+    "spend_usd": 0.0,
+    "spend_share": 0.0,
+    "gain": 0.0,
+    "gain_share": null,
+    "points_per_eur": null,
+    "best_rejected": null,
+    "cost_change": null,
+    "stopped": null,
+    "first_gain": null,
+    "first_cost_change": null,
+    "mean_gain": null
+   },
+   {
+    "layer": "prompt",
+    "steps": 0,
+    "promotions": 0,
+    "regressions": 0,
+    "spend_usd": 0.0,
+    "spend_share": 0.0,
+    "gain": 0.0,
+    "gain_share": null,
+    "points_per_eur": null,
+    "best_rejected": null,
+    "cost_change": null,
+    "stopped": null,
+    "first_gain": null,
+    "first_cost_change": null,
+    "mean_gain": null
+   },
+   {
+    "layer": "harness",
+    "steps": 0,
+    "promotions": 0,
+    "regressions": 0,
+    "spend_usd": 0.0,
+    "spend_share": 0.0,
+    "gain": 0.0,
+    "gain_share": null,
+    "points_per_eur": null,
+    "best_rejected": null,
+    "cost_change": null,
+    "stopped": null,
+    "first_gain": null,
+    "first_cost_change": null,
+    "mean_gain": null
+   },
+   {
+    "layer": "environment",
+    "steps": 2,
+    "promotions": 0,
+    "regressions": 1,
+    "spend_usd": 1.476,
+    "spend_share": 1.0,
+    "gain": 0.0,
+    "gain_share": null,
+    "points_per_eur": null,
+    "best_rejected": 0.0,
+    "cost_change": null,
+    "stopped": null,
+    "first_gain": 0.0,
+    "first_cost_change": 0.0,
+    "mean_gain": -0.038461538461538464
+   }
+  ],
+  "steps": [
+   {
+    "step": 0,
+    "layer": "baseline",
+    "phase": "baseline",
+    "outcome": "measured",
+    "gain": null,
+    "p_better": null,
+    "spend_usd": 0.0,
+    "minutes": 0.0,
+    "reasons": [
+     "baseline: 25 of 39 passed",
+     "39 items reused from exp-layers-retail-layers-s2"
+    ],
+    "chosen_by": "the baseline",
+    "candidate": {
+     "episodes": 39,
+     "passes": 25,
+     "rate": 0.6410256410256411,
+     "spend_usd": 2.184,
+     "tokens": 3276000,
+     "seconds": 2340.0,
+     "usd_per_episode": 0.056,
+     "usd_per_resolved": 0.08736,
+     "tokens_per_episode": 84000.0,
+     "seconds_per_episode": 60.0
+    },
+    "change": "baseline on flash-low",
+    "details": [
+     "39 panel items reused from exp-layers-retail-layers-s2"
+    ],
+    "episodes": [
+     "synthetic-2c4fc560ac54-retail-0-0",
+     "synthetic-2c4fc560ac54-retail-0-1",
+     "synthetic-2c4fc560ac54-retail-0-2",
+     "synthetic-2c4fc560ac54-retail-1-0",
+     "synthetic-2c4fc560ac54-retail-1-1",
+     "synthetic-2c4fc560ac54-retail-1-2",
+     "synthetic-2c4fc560ac54-retail-10-0",
+     "synthetic-2c4fc560ac54-retail-10-1",
+     "synthetic-2c4fc560ac54-retail-10-2",
+     "synthetic-2c4fc560ac54-retail-11-0",
+     "synthetic-2c4fc560ac54-retail-11-1",
+     "synthetic-2c4fc560ac54-retail-11-2",
+     "synthetic-2c4fc560ac54-retail-12-0",
+     "synthetic-2c4fc560ac54-retail-12-1",
+     "synthetic-2c4fc560ac54-retail-12-2",
+     "synthetic-2c4fc560ac54-retail-14-0",
+     "synthetic-2c4fc560ac54-retail-14-1",
+     "synthetic-2c4fc560ac54-retail-14-2",
+     "synthetic-2c4fc560ac54-retail-3-0",
+     "synthetic-2c4fc560ac54-retail-3-1",
+     "synthetic-2c4fc560ac54-retail-3-2",
+     "synthetic-2c4fc560ac54-retail-4-0",
+     "synthetic-2c4fc560ac54-retail-4-1",
+     "synthetic-2c4fc560ac54-retail-4-2",
+     "synthetic-2c4fc560ac54-retail-5-0",
+     "synthetic-2c4fc560ac54-retail-5-1",
+     "synthetic-2c4fc560ac54-retail-5-2",
+     "synthetic-2c4fc560ac54-retail-6-0",
+     "synthetic-2c4fc560ac54-retail-6-1",
+     "synthetic-2c4fc560ac54-retail-6-2",
+     "synthetic-2c4fc560ac54-retail-7-0",
+     "synthetic-2c4fc560ac54-retail-7-1",
+     "synthetic-2c4fc560ac54-retail-7-2",
+     "synthetic-2c4fc560ac54-retail-8-0",
+     "synthetic-2c4fc560ac54-retail-8-1",
+     "synthetic-2c4fc560ac54-retail-8-2",
+     "synthetic-2c4fc560ac54-retail-9-0",
+     "synthetic-2c4fc560ac54-retail-9-1",
+     "synthetic-2c4fc560ac54-retail-9-2"
+    ],
+    "candidate_config": {
+     "context": "synthetic:context:2.000000:4",
+     "harness": null,
+     "option": "flash-low",
+     "curriculum": []
+    },
+    "incumbent_config": {
+     "context": "synthetic:context:2.000000:4",
+     "harness": null,
+     "option": "flash-low",
+     "curriculum": []
+    },
+    "reused_from": "exp-layers-retail-layers-s2"
+   },
+   {
+    "step": 1,
+    "layer": "environment",
+    "phase": "planned",
+    "outcome": "no_gain",
+    "gain": 0.0,
+    "p_better": 0.5,
+    "spend_usd": 0.738,
+    "minutes": 5e-05,
+    "reasons": [
+     "gain +0 pts on 13 finished items (62% against 62%)",
+     "stopped for futility after 13 of 39 items: P(adopted on quality on the full panel) 0.03, the efficiency route closed (not faster)"
+    ],
+    "chosen_by": "thompson",
+    "candidate": {
+     "episodes": 13,
+     "passes": 8,
+     "rate": 0.6153846153846154,
+     "spend_usd": 0.728,
+     "tokens": 1092000,
+     "seconds": 780.0,
+     "usd_per_episode": 0.056,
+     "usd_per_resolved": 0.091,
+     "tokens_per_episode": 84000.0,
+     "seconds_per_episode": 60.0
+    },
+    "incumbent": {
+     "episodes": 13,
+     "passes": 8,
+     "rate": 0.6153846153846154,
+     "spend_usd": 0.728,
+     "tokens": 1092000,
+     "seconds": 780.0,
+     "usd_per_episode": 0.056,
+     "usd_per_resolved": 0.091,
+     "tokens_per_episode": 84000.0,
+     "seconds_per_episode": 60.0
+    },
+    "change": "curriculum of 1 variants (round synthetic-environment-1)",
+    "details": [
+     "stopped for futility after 13 of 39 items: P(adopted on quality on the full panel) 0.03, the efficiency route closed (not faster)"
+    ],
+    "episodes": [
+     "synthetic-6e27ea16463d-retail-0-0",
+     "synthetic-6e27ea16463d-retail-1-0",
+     "synthetic-6e27ea16463d-retail-10-0",
+     "synthetic-6e27ea16463d-retail-11-0",
+     "synthetic-6e27ea16463d-retail-12-0",
+     "synthetic-6e27ea16463d-retail-14-0",
+     "synthetic-6e27ea16463d-retail-3-0",
+     "synthetic-6e27ea16463d-retail-4-0",
+     "synthetic-6e27ea16463d-retail-5-0",
+     "synthetic-6e27ea16463d-retail-6-0",
+     "synthetic-6e27ea16463d-retail-7-0",
+     "synthetic-6e27ea16463d-retail-8-0",
+     "synthetic-6e27ea16463d-retail-9-0"
+    ],
+    "incumbent_episodes": [
+     "synthetic-2c4fc560ac54-retail-0-0",
+     "synthetic-2c4fc560ac54-retail-0-1",
+     "synthetic-2c4fc560ac54-retail-0-2",
+     "synthetic-2c4fc560ac54-retail-1-0",
+     "synthetic-2c4fc560ac54-retail-1-1",
+     "synthetic-2c4fc560ac54-retail-1-2",
+     "synthetic-2c4fc560ac54-retail-10-0",
+     "synthetic-2c4fc560ac54-retail-10-1",
+     "synthetic-2c4fc560ac54-retail-10-2",
+     "synthetic-2c4fc560ac54-retail-11-0",
+     "synthetic-2c4fc560ac54-retail-11-1",
+     "synthetic-2c4fc560ac54-retail-11-2",
+     "synthetic-2c4fc560ac54-retail-12-0",
+     "synthetic-2c4fc560ac54-retail-12-1",
+     "synthetic-2c4fc560ac54-retail-12-2",
+     "synthetic-2c4fc560ac54-retail-14-0",
+     "synthetic-2c4fc560ac54-retail-14-1",
+     "synthetic-2c4fc560ac54-retail-14-2",
+     "synthetic-2c4fc560ac54-retail-3-0",
+     "synthetic-2c4fc560ac54-retail-3-1",
+     "synthetic-2c4fc560ac54-retail-3-2",
+     "synthetic-2c4fc560ac54-retail-4-0",
+     "synthetic-2c4fc560ac54-retail-4-1",
+     "synthetic-2c4fc560ac54-retail-4-2",
+     "synthetic-2c4fc560ac54-retail-5-0",
+     "synthetic-2c4fc560ac54-retail-5-1",
+     "synthetic-2c4fc560ac54-retail-5-2",
+     "synthetic-2c4fc560ac54-retail-6-0",
+     "synthetic-2c4fc560ac54-retail-6-1",
+     "synthetic-2c4fc560ac54-retail-6-2",
+     "synthetic-2c4fc560ac54-retail-7-0",
+     "synthetic-2c4fc560ac54-retail-7-1",
+     "synthetic-2c4fc560ac54-retail-7-2",
+     "synthetic-2c4fc560ac54-retail-8-0",
+     "synthetic-2c4fc560ac54-retail-8-1",
+     "synthetic-2c4fc560ac54-retail-8-2",
+     "synthetic-2c4fc560ac54-retail-9-0",
+     "synthetic-2c4fc560ac54-retail-9-1",
+     "synthetic-2c4fc560ac54-retail-9-2"
+    ],
+    "candidate_config": {
+     "context": "synthetic:context:1.200000:1",
+     "harness": null,
+     "option": "flash-low",
+     "curriculum": [
+      "synthetic:variant:1"
+     ]
+    },
+    "incumbent_config": {
+     "context": "synthetic:context:2.000000:4",
+     "harness": null,
+     "option": "flash-low",
+     "curriculum": []
+    },
+    "attempt": 1,
+    "label": "a reshaped curriculum and its instructions",
+    "early": {
+     "rule": "futility",
+     "finished": 13,
+     "of": 39,
+     "p_quality": 0.027252,
+     "p_efficiency": null,
+     "aborted": 0
+    },
+    "analysis": {
+     "pattern": "the synthetic failure cluster",
+     "evidence": [
+      "synthetic-2c4fc560ac54-retail-train-0-4",
+      "synthetic-2c4fc560ac54-retail-train-1-4"
+     ],
+     "surface": "curriculum",
+     "aim": "synthetic aim of attempt 1"
+    },
+    "aim": "synthetic aim of attempt 1",
+    "surface": "curriculum",
+    "lines": [
+     "synthetic change, effect -0.80 on the logit scale"
+    ],
+    "items": [
+     {
+      "department": "retail",
+      "task_id": "0",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-6e27ea16463d-retail-0-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-0-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "0",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-0-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "0",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-0-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "1",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-6e27ea16463d-retail-1-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-1-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "1",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-1-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "1",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-1-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "3",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-6e27ea16463d-retail-3-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-3-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "3",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-3-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "3",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-3-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "4",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-6e27ea16463d-retail-4-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-4-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "4",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "fail",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-4-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "4",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-4-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "5",
+      "seed": 0,
+      "candidate": "fail",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-6e27ea16463d-retail-5-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-5-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "5",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-5-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "5",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "fail",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-5-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "6",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-6e27ea16463d-retail-6-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-6-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "6",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "fail",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-6-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "6",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "fail",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-6-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "7",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-6e27ea16463d-retail-7-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-7-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "7",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-7-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "7",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-7-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "8",
+      "seed": 0,
+      "candidate": "fail",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-6e27ea16463d-retail-8-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-8-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "8",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-8-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "8",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-8-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "9",
+      "seed": 0,
+      "candidate": "fail",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-6e27ea16463d-retail-9-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-9-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "9",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "fail",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-9-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "9",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "fail",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-9-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "10",
+      "seed": 0,
+      "candidate": "fail",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-6e27ea16463d-retail-10-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-10-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "10",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-10-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "10",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "fail",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-10-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "11",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-6e27ea16463d-retail-11-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-11-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "11",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-11-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "11",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-11-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "12",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-6e27ea16463d-retail-12-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-12-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "12",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "fail",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-12-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "12",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "fail",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-12-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "14",
+      "seed": 0,
+      "candidate": "fail",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-6e27ea16463d-retail-14-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-14-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "14",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-14-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "14",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-14-2"
+     }
+    ],
+    "low": -0.4438525973846815,
+    "high": 0.4438525973846815
+   },
+   {
+    "step": 2,
+    "layer": "environment",
+    "phase": "planned",
+    "outcome": "regressed",
+    "gain": -0.07692307692307693,
+    "p_better": 0.28954987097695944,
+    "spend_usd": 0.738,
+    "minutes": 5e-05,
+    "reasons": [
+     "gain -8 pts on 13 finished items (54% against 62%)",
+     "stopped for futility after 13 of 39 items: P(adopted on quality on the full panel) 0.00, the efficiency route closed (not faster)"
+    ],
+    "chosen_by": "thompson",
+    "candidate": {
+     "episodes": 13,
+     "passes": 7,
+     "rate": 0.5384615384615384,
+     "spend_usd": 0.728,
+     "tokens": 1092000,
+     "seconds": 780.0,
+     "usd_per_episode": 0.056,
+     "usd_per_resolved": 0.104,
+     "tokens_per_episode": 84000.0,
+     "seconds_per_episode": 60.0
+    },
+    "incumbent": {
+     "episodes": 13,
+     "passes": 8,
+     "rate": 0.6153846153846154,
+     "spend_usd": 0.728,
+     "tokens": 1092000,
+     "seconds": 780.0,
+     "usd_per_episode": 0.056,
+     "usd_per_resolved": 0.091,
+     "tokens_per_episode": 84000.0,
+     "seconds_per_episode": 60.0
+    },
+    "change": "curriculum of 1 variants (round synthetic-environment-2)",
+    "details": [
+     "stopped for futility after 13 of 39 items: P(adopted on quality on the full panel) 0.00, the efficiency route closed (not faster)"
+    ],
+    "episodes": [
+     "synthetic-b855641db99e-retail-0-0",
+     "synthetic-b855641db99e-retail-1-0",
+     "synthetic-b855641db99e-retail-10-0",
+     "synthetic-b855641db99e-retail-11-0",
+     "synthetic-b855641db99e-retail-12-0",
+     "synthetic-b855641db99e-retail-14-0",
+     "synthetic-b855641db99e-retail-3-0",
+     "synthetic-b855641db99e-retail-4-0",
+     "synthetic-b855641db99e-retail-5-0",
+     "synthetic-b855641db99e-retail-6-0",
+     "synthetic-b855641db99e-retail-7-0",
+     "synthetic-b855641db99e-retail-8-0",
+     "synthetic-b855641db99e-retail-9-0"
+    ],
+    "incumbent_episodes": [
+     "synthetic-2c4fc560ac54-retail-0-0",
+     "synthetic-2c4fc560ac54-retail-0-1",
+     "synthetic-2c4fc560ac54-retail-0-2",
+     "synthetic-2c4fc560ac54-retail-1-0",
+     "synthetic-2c4fc560ac54-retail-1-1",
+     "synthetic-2c4fc560ac54-retail-1-2",
+     "synthetic-2c4fc560ac54-retail-10-0",
+     "synthetic-2c4fc560ac54-retail-10-1",
+     "synthetic-2c4fc560ac54-retail-10-2",
+     "synthetic-2c4fc560ac54-retail-11-0",
+     "synthetic-2c4fc560ac54-retail-11-1",
+     "synthetic-2c4fc560ac54-retail-11-2",
+     "synthetic-2c4fc560ac54-retail-12-0",
+     "synthetic-2c4fc560ac54-retail-12-1",
+     "synthetic-2c4fc560ac54-retail-12-2",
+     "synthetic-2c4fc560ac54-retail-14-0",
+     "synthetic-2c4fc560ac54-retail-14-1",
+     "synthetic-2c4fc560ac54-retail-14-2",
+     "synthetic-2c4fc560ac54-retail-3-0",
+     "synthetic-2c4fc560ac54-retail-3-1",
+     "synthetic-2c4fc560ac54-retail-3-2",
+     "synthetic-2c4fc560ac54-retail-4-0",
+     "synthetic-2c4fc560ac54-retail-4-1",
+     "synthetic-2c4fc560ac54-retail-4-2",
+     "synthetic-2c4fc560ac54-retail-5-0",
+     "synthetic-2c4fc560ac54-retail-5-1",
+     "synthetic-2c4fc560ac54-retail-5-2",
+     "synthetic-2c4fc560ac54-retail-6-0",
+     "synthetic-2c4fc560ac54-retail-6-1",
+     "synthetic-2c4fc560ac54-retail-6-2",
+     "synthetic-2c4fc560ac54-retail-7-0",
+     "synthetic-2c4fc560ac54-retail-7-1",
+     "synthetic-2c4fc560ac54-retail-7-2",
+     "synthetic-2c4fc560ac54-retail-8-0",
+     "synthetic-2c4fc560ac54-retail-8-1",
+     "synthetic-2c4fc560ac54-retail-8-2",
+     "synthetic-2c4fc560ac54-retail-9-0",
+     "synthetic-2c4fc560ac54-retail-9-1",
+     "synthetic-2c4fc560ac54-retail-9-2"
+    ],
+    "candidate_config": {
+     "context": "synthetic:context:1.800000:2",
+     "harness": null,
+     "option": "flash-low",
+     "curriculum": [
+      "synthetic:variant:2"
+     ]
+    },
+    "incumbent_config": {
+     "context": "synthetic:context:2.000000:4",
+     "harness": null,
+     "option": "flash-low",
+     "curriculum": []
+    },
+    "attempt": 2,
+    "label": "a reshaped curriculum and its instructions",
+    "early": {
+     "rule": "futility",
+     "finished": 13,
+     "of": 39,
+     "p_quality": 0.003783,
+     "p_efficiency": null,
+     "aborted": 0
+    },
+    "analysis": {
+     "pattern": "the synthetic failure cluster",
+     "evidence": [
+      "synthetic-2c4fc560ac54-retail-train-0-4",
+      "synthetic-2c4fc560ac54-retail-train-1-4"
+     ],
+     "surface": "curriculum",
+     "aim": "synthetic aim of attempt 2"
+    },
+    "aim": "synthetic aim of attempt 2",
+    "surface": "curriculum",
+    "lines": [
+     "synthetic change, effect -0.20 on the logit scale"
+    ],
+    "items": [
+     {
+      "department": "retail",
+      "task_id": "0",
+      "seed": 0,
+      "candidate": "fail",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-b855641db99e-retail-0-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-0-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "0",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-0-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "0",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-0-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "1",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-b855641db99e-retail-1-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-1-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "1",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-1-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "1",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-1-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "3",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-b855641db99e-retail-3-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-3-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "3",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-3-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "3",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-3-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "4",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-b855641db99e-retail-4-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-4-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "4",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "fail",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-4-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "4",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-4-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "5",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-b855641db99e-retail-5-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-5-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "5",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-5-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "5",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "fail",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-5-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "6",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-b855641db99e-retail-6-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-6-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "6",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "fail",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-6-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "6",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "fail",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-6-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "7",
+      "seed": 0,
+      "candidate": "fail",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-b855641db99e-retail-7-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-7-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "7",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-7-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "7",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-7-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "8",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-b855641db99e-retail-8-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-8-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "8",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-8-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "8",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-8-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "9",
+      "seed": 0,
+      "candidate": "fail",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-b855641db99e-retail-9-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-9-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "9",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "fail",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-9-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "9",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "fail",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-9-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "10",
+      "seed": 0,
+      "candidate": "fail",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-b855641db99e-retail-10-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-10-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "10",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-10-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "10",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "fail",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-10-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "11",
+      "seed": 0,
+      "candidate": "fail",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-b855641db99e-retail-11-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-11-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "11",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-11-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "11",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-11-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "12",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-b855641db99e-retail-12-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-12-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "12",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "fail",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-12-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "12",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "fail",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-12-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "14",
+      "seed": 0,
+      "candidate": "fail",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-b855641db99e-retail-14-0",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-14-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "14",
+      "seed": 1,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-14-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "14",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-2c4fc560ac54-retail-14-2"
+     }
+    ],
+    "low": -0.3487261730734392,
+    "high": 0.19488001922728537
+   }
+  ],
+  "innovations": [],
+  "learnings": [
+   "Learning loop 4: environment: No intervention was positive: the best, intervention 1 (a reshaped curriculum and its instructions), +0 pts (95% interval -44 to +44 pts) against the start's panel; this scan cannot detect gains below about 24 pts.",
+   "Nothing was promoted, so no sealed measurement ran.",
+   "Spent \u20ac1.34 of \u20ac500.00 (0%); early stop: no layer learned enough to promote anything; \u20ac498.66 left unspent for other runs."
+  ],
+  "minutes": 0.0,
+  "meter": "archives",
+  "refused_unattributed": 0,
+  "cost_axis": "dollars",
+  "carried": {
+   "previous": "exp-layers-retail-layers-s2",
+   "iteration": 4,
+   "start": {
+    "context": "synthetic:context:2.000000:4",
+    "harness": null,
+    "option": "flash-low",
+    "curriculum": []
+   },
+   "pieces": [],
+   "optimism": 1.0,
+   "optimism_reason": "the phased schedule carries every confirmed adoption (note 138)",
+   "priors": {
+    "environment": {
+     "mean": 0.05,
+     "sd": 0.132287
+    },
+    "harness": {
+     "mean": 0.109585,
+     "sd": 0.088452
+    },
+    "model": {
+     "mean": 0.04165,
+     "sd": 0.101241
+    },
+    "prompt": {
+     "mean": 0.151966,
+     "sd": 0.099231
+    }
+   },
+   "settled": [
+    {
+     "option": "lite-low",
+     "against": "sha256:4f863e1880875e8f3868617a138dfaee9f9e2992cd886d89038d746b68abbfa4",
+     "outcome": "regressed"
+    },
+    {
+     "option": "lite-high",
+     "against": "sha256:4f863e1880875e8f3868617a138dfaee9f9e2992cd886d89038d746b68abbfa4",
+     "outcome": "regressed"
+    }
+   ],
+   "failing": []
+  },
+  "schedule": "phases",
+  "option_settings": {
+   "flash-low": {
+    "backend": "ws_e4b",
+    "model": "gemma4:e4b-16k",
+    "reasoning": "low",
+    "temperature": null,
+    "context_window": null
+   },
+   "lite-high": {
+    "backend": "ws_q2b",
+    "model": "qwen3.5:2b-16k",
+    "reasoning": "low",
+    "temperature": null,
+    "context_window": null
+   },
+   "lite-low": {
+    "backend": "ws_e4b",
+    "model": "gemma4:e4b-16k",
+    "reasoning": "none",
+    "temperature": null,
+    "context_window": null
+   }
+  },
+  "option_labels": {
+   "flash-low": "Gemma 4 E4B, low reasoning",
+   "lite-high": "Qwen3.5 2B, low reasoning",
+   "lite-low": "Gemma 4 E4B, no reasoning"
+  },
+  "start_label": "Qwen3.5 4B, low reasoning",
+  "plan": {
+   "loop": 4,
+   "phase": "environment",
+   "attempts": 2,
+   "options": [],
+   "skipped": [],
+   "summary": "Synthetic plan for the environment phase of loop 4.",
+   "focus": "the synthetic failure cluster",
+   "hypotheses": [
+    "synthetic hypothesis 1",
+    "synthetic hypothesis 2"
+   ],
+   "avoid": [],
+   "source": "planner",
+   "discarded": "",
+   "dossier": [
+    "Baseline condition (loop 1): 5 of 39 panel items passed (13%).",
+    "  per task (passed of played): 0: 0 of 3, 1: 2 of 3, 3: 0 of 3, 4: 0 of 3, 5: 0 of 3, 6: 0 of 3, 7: 0 of 3, 8: 0 of 3, 9: 0 of 3, 10: 0 of 3, 11: 2 of 3, 12: 1 of 3, 14: 0 of 3",
+    "Learning loop 1: models. Finding: Learning loop 1: models adopts option 3, Gemma 4 E4B, low reasoning: +15 pts (95% interval -4 to +33 pts) on 34 items, confirmed on 11 fresh pairs.",
+    "  confirmation of option 3 on fresh pairs: adopted (won 4, lost 1)",
+    "Learning loop 2: context. Finding: Learning loop 2: context adopts interventions 1 and 3 together: +31 pts (95% interval -4 to +65 pts) on 13 items against its start; tokens an episode +0%; this scan cannot detect gains below about 23 pts.",
+    "  intervention 1 (resolve): aim: synthetic aim of attempt 1; positive, gain +31 pts (95% interval -4 to +65 pts)",
+    "  intervention 2 (resolve): aim: synthetic aim of attempt 2; regressed, gain -8 pts (95% interval -49 to +34 pts)",
+    "  intervention 3 (resolve): aim: synthetic aim of attempt 3; positive, gain +23 pts (95% interval -4 to +51 pts)",
+    "  validation of intervention 1 and intervention 3 together: adopted, gain +31 pts (95% interval -4 to +65 pts)",
+    "Learning loop 3: harness. Finding: Interventions 1 and 2 were positive alone but not together: -38 pts (95% interval -74 to -3 pts); nothing adopted; the combination lost 4 of the 5 items intervention 1 fixed alone; noted for later loops.",
+    "  intervention 1 (settings): aim: synthetic aim of attempt 1; positive, gain +38 pts (95% interval +11 to +66 pts)",
+    "  intervention 2 (settings): aim: synthetic aim of attempt 2; positive, gain +25 pts (95% interval -3 to +53 pts)",
+    "  intervention 3 (settings): aim: synthetic aim of attempt 3; nothing proposed (refused: every variant was screened out (variant 1: 2 fixes, 4 breaks; variant 2: 1 fixes, 3 breaks; variant 3: 1 fixes, 5 breaks))",
+    "  validation of intervention 1 and intervention 2 together: not confirmed, gain -38 pts (95% interval -74 to -3 pts)",
+    "Learning loop 3: harness: an unconfirmed combination (its validation, step 4); leads, not findings: item counts rest on a few items.",
+    "  Start: 25 of 39 items passed (reused from exp-layers-retail-layers-s1).",
+    "  intervention 1: aim: synthetic aim of attempt 1; pattern: the synthetic failure cluster; +38 pts (95% interval +11 to +66 pts), P(better) 1.00; fixed 5, broke 0.",
+    "    change: synthetic change, effect +1.70 on the logit scale",
+    "  intervention 2: aim: synthetic aim of attempt 2; pattern: the synthetic failure cluster; +25 pts (95% interval -3 to +53 pts), P(better) 0.96; fixed 7, broke 2.",
+    "    change: synthetic change, effect +1.70 on the logit scale",
+    "  The combination: -38 pts (95% interval -74 to -3 pts) on 13 items.",
+    "    took the synthetic change of step 1 from intervention 1",
+    "    took the synthetic change of step 2 from intervention 2",
+    "  intervention 1 fixed 5 items alone; the combination lost 4 of them.",
+    "  intervention 2 fixed 7 items alone; the combination lost 4 of them.",
+    "  The combination broke what no branch broke: task 3 seed 0, task 4 seed 0, task 6 seed 0, task 8 seed 0, task 14 seed 0.",
+    "  Its failures: cluster DB / missing_write / synthetic: 9 episodes; fix surface: context content",
+    "  Its failures: episode synthetic-f8df39915b65-retail-train-0-3: synthetic: the fourth action",
+    "  Its failures: episode synthetic-f8df39915b65-retail-train-1-3: synthetic: the fourth action",
+    "  Its failures: episode synthetic-f8df39915b65-retail-train-2-3: synthetic: the fourth action",
+    "  Its failures: episode synthetic-f8df39915b65-retail-train-3-3: synthetic: the fourth action",
+    "  Its failures: episode synthetic-f8df39915b65-retail-train-4-3: synthetic: the fourth action",
+    "  Its failures: episode synthetic-f8df39915b65-retail-train-5-3: synthetic: the fourth action",
+    "  Its failures: episode synthetic-f8df39915b65-retail-train-6-3: synthetic: the fourth action",
+    "  Its failures: episode synthetic-f8df39915b65-retail-train-7-3: synthetic: the fourth action",
+    "  Its failures: episode synthetic-f8df39915b65-retail-train-8-3: synthetic: the fourth action",
+    "  Its failures: episode synthetic-f8df39915b65-retail-train-9-3: synthetic: the fourth action",
+    "  Met: intervention 1 and intervention 2 addressed the same failure pattern: the synthetic failure cluster",
+    "  Lead: intervention 1 alone, the best positive branch (+38 pts), with its confirmation on fresh pairs",
+    "  Lead: the combination without intervention 1 (it lost 4 of the 5 items intervention 1 fixed alone): intervention 2",
+    "  Lead: the combination without intervention 2's change, which addressed the same failure pattern as intervention 1's (the synthetic failure cluster)",
+    "This loop's start (the last adopted measurement): 25 of 39 panel items passed (64%).",
+    "  per task (passed of played): 0: 2 of 3, 1: 3 of 3, 3: 3 of 3, 4: 2 of 3, 5: 2 of 3, 6: 1 of 3, 7: 2 of 3, 8: 3 of 3, 9: 0 of 3, 10: 2 of 3, 11: 2 of 3, 12: 0 of 3, 14: 3 of 3",
+    "This loop changes the environment layer only.",
+    "Diagnosis on 10 train episodes: 7 passed.",
+    "  cluster DB / missing_write / synthetic: 3 episodes on tasks train-5, train-6, train-8; fix surface: context content"
+   ],
+   "expected_minutes": 3.3
+  },
+  "diagnosis": {
+   "layer": "environment",
+   "episodes": [
+    "synthetic-2c4fc560ac54-retail-train-0-4",
+    "synthetic-2c4fc560ac54-retail-train-1-4",
+    "synthetic-2c4fc560ac54-retail-train-2-4",
+    "synthetic-2c4fc560ac54-retail-train-3-4",
+    "synthetic-2c4fc560ac54-retail-train-4-4",
+    "synthetic-2c4fc560ac54-retail-train-5-4",
+    "synthetic-2c4fc560ac54-retail-train-6-4",
+    "synthetic-2c4fc560ac54-retail-train-7-4",
+    "synthetic-2c4fc560ac54-retail-train-8-4",
+    "synthetic-2c4fc560ac54-retail-train-9-4"
+   ],
+   "passes": 7,
+   "graded": 10,
+   "clusters": [
+    {
+     "signature": "DB / missing_write / synthetic",
+     "surface": "context content",
+     "support": 3,
+     "tasks": [
+      "train-5",
+      "train-6",
+      "train-8"
+     ],
+     "episodes": [
+      "synthetic-2c4fc560ac54-retail-train-5-4",
+      "synthetic-2c4fc560ac54-retail-train-6-4",
+      "synthetic-2c4fc560ac54-retail-train-8-4"
+     ]
+    }
+   ],
+   "minutes": 0.0,
+   "turns": {
+    "synthetic-2c4fc560ac54-retail-train-0-4": {
+     "kind": "decisive_write",
+     "action": 4,
+     "turn": 7,
+     "seat": null,
+     "tool": null,
+     "text": "synthetic: the fourth action"
+    },
+    "synthetic-2c4fc560ac54-retail-train-1-4": {
+     "kind": "decisive_write",
+     "action": 4,
+     "turn": 7,
+     "seat": null,
+     "tool": null,
+     "text": "synthetic: the fourth action"
+    },
+    "synthetic-2c4fc560ac54-retail-train-2-4": {
+     "kind": "decisive_write",
+     "action": 4,
+     "turn": 7,
+     "seat": null,
+     "tool": null,
+     "text": "synthetic: the fourth action"
+    },
+    "synthetic-2c4fc560ac54-retail-train-3-4": {
+     "kind": "decisive_write",
+     "action": 4,
+     "turn": 7,
+     "seat": null,
+     "tool": null,
+     "text": "synthetic: the fourth action"
+    },
+    "synthetic-2c4fc560ac54-retail-train-4-4": {
+     "kind": "decisive_write",
+     "action": 4,
+     "turn": 7,
+     "seat": null,
+     "tool": null,
+     "text": "synthetic: the fourth action"
+    },
+    "synthetic-2c4fc560ac54-retail-train-5-4": {
+     "kind": "wrong_write",
+     "action": 4,
+     "turn": 7,
+     "seat": null,
+     "tool": null,
+     "text": "synthetic: the fourth action"
+    },
+    "synthetic-2c4fc560ac54-retail-train-6-4": {
+     "kind": "wrong_write",
+     "action": 4,
+     "turn": 7,
+     "seat": null,
+     "tool": null,
+     "text": "synthetic: the fourth action"
+    },
+    "synthetic-2c4fc560ac54-retail-train-7-4": {
+     "kind": "decisive_write",
+     "action": 4,
+     "turn": 7,
+     "seat": null,
+     "tool": null,
+     "text": "synthetic: the fourth action"
+    },
+    "synthetic-2c4fc560ac54-retail-train-8-4": {
+     "kind": "wrong_write",
+     "action": 4,
+     "turn": 7,
+     "seat": null,
+     "tool": null,
+     "text": "synthetic: the fourth action"
+    },
+    "synthetic-2c4fc560ac54-retail-train-9-4": {
+     "kind": "decisive_write",
+     "action": 4,
+     "turn": 7,
+     "seat": null,
+     "tool": null,
+     "text": "synthetic: the fourth action"
+    }
+   }
+  },
+  "phases": [
+   {
+    "loop": 4,
+    "layer": "environment",
+    "steps": [
+     1,
+     2
+    ],
+    "adopted": null,
+    "finding": "No intervention was positive: the best, intervention 1 (a reshaped curriculum and its instructions), +0 pts (95% interval -44 to +44 pts) against the start's panel; this scan cannot detect gains below about 24 pts.",
+    "gain": null,
+    "low": null,
+    "high": null,
+    "detectable": 0.236681,
+    "settled": false,
+    "settled_reason": "a environment loop can always try something new, so its layer can be run again by a later loop the spec lists",
+    "minutes": 0.0,
+    "episodes": 36,
+    "name": "Learning loop 4: environment"
+   }
+  ],
+  "policy": {
+   "adoption": "frontier",
+   "confirm": true,
+   "cost": {
+    "max_increase": 0.25
+   },
+   "efficiency": {
+    "confidence": 0.9,
+    "margin": 0.05,
+    "min_saving": 0.2
+   },
+   "max_steps": 4,
+   "min_gain": 0.05,
+   "patience": 2,
+   "prior_sd": 0.1,
+   "promote_probability": 0.9,
+   "schedule": "phases",
+   "step_sd": 0.05,
+   "stop_probability": 0.25,
+   "validate": true
+  }
+ },
+ "claims": [],
+ "judges": [],
+ "agents": [],
+ "now": null,
+ "reused": []
+}

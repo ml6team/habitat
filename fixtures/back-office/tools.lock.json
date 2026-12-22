@@ -1,0 +1,12 @@
+{
+  "departments": {
+    "ledger_office": [
+      "fetch_ledger_document",
+      "match_invoice_lines",
+      "post_ledger_entry",
+      "release_payment_batch"
+    ],
+    "yard_office": ["fetch_yard_document", "raise_change_request", "apply_stock_change"]
+  },
+  "version": 0
+}

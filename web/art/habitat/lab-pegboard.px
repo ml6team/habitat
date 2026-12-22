@@ -1,0 +1,48 @@
+# Habitat: a pegboard of tools on a stand, for the lab.
+sprite lab-pegboard
+size 32 40
+layer object
+footprint 2 1
+origin 0 24
+
+frame default
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+k==============================k
+kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaak
+kaaaaaaaaaaaaaaaaaYYaaaaaaaaaaak
+kaamaam4kkkkkkk4aayyaaa4aaa4aaak
+kaamMMmak55555kaaayyaaaa5a5aaaak
+kaaaMMaak55555kaaayyaaaa5a5aaaak
+kaaaMMaakkkkkkkaaayyaaaa5a5aaaak
+kaa4MMa4aawwaaa4aayyaaa4a5a4aaak
+kaaaMMaaaawwaaaaaayyaaaRR5RRaaak
+kaaaMMaaaawwaaaaaayyaaaRRaRRaaak
+kaaaMMaaaawwaaaaaammaaaRRaRRaaak
+kaa4MMa4aawwaaa4aammaaaRRaRRaaak
+kaaaMMaaaawwaaaaaammaaaRRaRRaaak
+kaaaMMaaaawwaaaaaammaaaRRaRRaaak
+kaaaMMaaaawwaaaaaammaaaRRaRRaaak
+kaa4MMa4aawwaaa4aammaaaRRaRRaaak
+kaaammaaaawwaaaaaammaaaaaaaaaaak
+kaaaaaaaaawwaaaaaammaaaaaaaaaaak
+kaaaaaaaaawwaaaaaa55aaaaaaaaaaak
+kaa4aaTTTTTTTTa4aaa4aaa4aaa4aaak
+kaaaaaTaaaaaaTaaaaaa999999aaaaak
+kaaaaaTaTaaTaTaaaaaa9yyyy9aaaaak
+kaaaaaTaTaaTaTaaaaaa9yaay9aaaaak
+kaa4aaTaaaaaaTa4aaa49yyyy9a4aaak
+kaaaaaTTTTTTTTaaaaaa999999aaaaak
+kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaak
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+...kMk....................kMk...
+...kMk....................kMk...
+...kMk....................kMk...
+...kMk....................kMk...
+...kMk....................kMk...
+...kMk....................kMk...
+...kMk....................kMk...
+...kMk....................kMk...
+...kMk....................kMk...
+...kMk....................kMk...
+.kkkkkkk................kkkkkkk.
+.kkkkkkk................kkkkkkk.

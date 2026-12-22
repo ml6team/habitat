@@ -1,0 +1,623 @@
+{
+  "card": {
+    "run": "exp-layers-test-layers-s0",
+    "kind": "experiment",
+    "workspace": "commerce-demo",
+    "profile": "fast",
+    "started": "2026-10-12T19:00:00Z",
+    "last": "2026-10-12T20:08:00Z",
+    "events": 69,
+    "episodes": 10,
+    "passed": 7,
+    "experiment": "layers-test",
+    "seed": 0,
+    "baseline": null,
+    "departments": [
+      "retail"
+    ],
+    "scorecard": {
+      "scope": "environment",
+      "id": "environment",
+      "episodes": 10,
+      "passes": 7,
+      "graded": 10,
+      "success": 0.7,
+      "completion": {
+        "mean": 0.72,
+        "judged": 10
+      },
+      "quality": {
+        "mean": 0.7000000000000001,
+        "judged": 10
+      },
+      "closure": 1.0,
+      "tokens": {
+        "input": 220500,
+        "cached_input": 60000,
+        "output": 14000,
+        "total": 234500,
+        "episodes": 10,
+        "per_episode": 23450.0,
+        "per_resolved": 33500.0
+      },
+      "cost_usd": null,
+      "priced": 0,
+      "seconds": {
+        "total": null,
+        "episodes": 0,
+        "per_episode": null,
+        "per_resolved": null
+      },
+      "waiting": {
+        "all": 0.0,
+        "real": 0.0
+      },
+      "rework": 0.3,
+      "unwarranted": 0,
+      "observed_rework": {
+        "all": null,
+        "real": null
+      },
+      "verification": {
+        "all": 0.0,
+        "real": 0.0
+      },
+      "agreement": {
+        "all": null,
+        "real": null
+      },
+      "decided": {
+        "all": null,
+        "real": null
+      },
+      "layers": [
+        {
+          "layer": "environment",
+          "active": 1,
+          "person": 1,
+          "origination": 1.0,
+          "delivered": 0,
+          "reworked": 0,
+          "reworked_real": 0,
+          "artefact_rework": {
+            "all": null,
+            "real": null
+          }
+        }
+      ],
+      "requests": [],
+      "people_cost": null
+    },
+    "scorecards": [
+      {
+        "scope": "department",
+        "id": "retail",
+        "episodes": 10,
+        "passes": 7,
+        "graded": 10,
+        "success": 0.7,
+        "completion": {
+          "mean": 0.72,
+          "judged": 10
+        },
+        "quality": {
+          "mean": 0.7000000000000001,
+          "judged": 10
+        },
+        "closure": 1.0,
+        "tokens": {
+          "input": 220500,
+          "cached_input": 60000,
+          "output": 14000,
+          "total": 234500,
+          "episodes": 10,
+          "per_episode": 23450.0,
+          "per_resolved": 33500.0
+        },
+        "cost_usd": null,
+        "priced": 0,
+        "seconds": {
+          "total": null,
+          "episodes": 0,
+          "per_episode": null,
+          "per_resolved": null
+        },
+        "waiting": {
+          "all": 0.0,
+          "real": 0.0
+        },
+        "rework": 0.3,
+        "unwarranted": 0,
+        "observed_rework": {
+          "all": null,
+          "real": null
+        },
+        "verification": {
+          "all": 0.0,
+          "real": 0.0
+        },
+        "agreement": {
+          "all": null,
+          "real": null
+        },
+        "decided": {
+          "all": null,
+          "real": null
+        },
+        "layers": [
+          {
+            "layer": "environment",
+            "active": 1,
+            "person": 1,
+            "origination": 1.0,
+            "delivered": 0,
+            "reworked": 0,
+            "reworked_real": 0,
+            "artefact_rework": {
+              "all": null,
+              "real": null
+            }
+          }
+        ],
+        "requests": [],
+        "people_cost": null
+      }
+    ],
+    "units": [
+      {
+        "department": "retail",
+        "agents": [
+          "ava"
+        ],
+        "episodes": 10,
+        "passes": 7,
+        "turns": 0,
+        "tool_calls": 0,
+        "counted": 0,
+        "journeys": 0
+      }
+    ],
+    "arms": [
+      {
+        "label": "baseline",
+        "episodes": 10,
+        "passes": 4,
+        "rate": 0.4
+      },
+      {
+        "label": "final",
+        "episodes": 10,
+        "passes": 7,
+        "rate": 0.7
+      }
+    ],
+    "decisions": [],
+    "spend_usd": 7.5,
+    "stop": "every layer stopped"
+  },
+  "following": false,
+  "episodes": [
+    {
+      "seq": 11,
+      "episode_id": "e0",
+      "agent": "ava",
+      "department": "retail",
+      "task_id": "0",
+      "split": "evaluation",
+      "outcome": "pass",
+      "basis": [
+        "db"
+      ],
+      "checks": [],
+      "termination": "agent_stop",
+      "governed": true,
+      "trajectory": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "context": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "environment": null,
+      "case": null,
+      "visit": null,
+      "harness": "sha256:hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+    },
+    {
+      "seq": 17,
+      "episode_id": "e1",
+      "agent": "ava",
+      "department": "retail",
+      "task_id": "1",
+      "split": "evaluation",
+      "outcome": "pass",
+      "basis": [
+        "db"
+      ],
+      "checks": [],
+      "termination": "agent_stop",
+      "governed": true,
+      "trajectory": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "context": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "environment": null,
+      "case": null,
+      "visit": null,
+      "harness": "sha256:hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+    },
+    {
+      "seq": 23,
+      "episode_id": "e2",
+      "agent": "ava",
+      "department": "retail",
+      "task_id": "2",
+      "split": "evaluation",
+      "outcome": "pass",
+      "basis": [
+        "db"
+      ],
+      "checks": [],
+      "termination": "agent_stop",
+      "governed": true,
+      "trajectory": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "context": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "environment": null,
+      "case": null,
+      "visit": null,
+      "harness": "sha256:hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+    },
+    {
+      "seq": 29,
+      "episode_id": "e3",
+      "agent": "ava",
+      "department": "retail",
+      "task_id": "3",
+      "split": "evaluation",
+      "outcome": "pass",
+      "basis": [
+        "db"
+      ],
+      "checks": [],
+      "termination": "agent_stop",
+      "governed": true,
+      "trajectory": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "context": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "environment": null,
+      "case": null,
+      "visit": null,
+      "harness": "sha256:hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+    },
+    {
+      "seq": 35,
+      "episode_id": "e4",
+      "agent": "ava",
+      "department": "retail",
+      "task_id": "4",
+      "split": "evaluation",
+      "outcome": "pass",
+      "basis": [
+        "db"
+      ],
+      "checks": [],
+      "termination": "agent_stop",
+      "governed": true,
+      "trajectory": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+      "context": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "environment": null,
+      "case": null,
+      "visit": null,
+      "harness": "sha256:hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+    },
+    {
+      "seq": 41,
+      "episode_id": "e5",
+      "agent": "ava",
+      "department": "retail",
+      "task_id": "5",
+      "split": "evaluation",
+      "outcome": "pass",
+      "basis": [
+        "db"
+      ],
+      "checks": [],
+      "termination": "agent_stop",
+      "governed": true,
+      "trajectory": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "context": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "environment": null,
+      "case": null,
+      "visit": null,
+      "harness": "sha256:hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+    },
+    {
+      "seq": 47,
+      "episode_id": "e6",
+      "agent": "ava",
+      "department": "retail",
+      "task_id": "6",
+      "split": "evaluation",
+      "outcome": "pass",
+      "basis": [
+        "db"
+      ],
+      "checks": [],
+      "termination": "agent_stop",
+      "governed": true,
+      "trajectory": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+      "context": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "environment": null,
+      "case": null,
+      "visit": null,
+      "harness": "sha256:hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+    },
+    {
+      "seq": 53,
+      "episode_id": "e7",
+      "agent": "ava",
+      "department": "retail",
+      "task_id": "7",
+      "split": "evaluation",
+      "outcome": "fail",
+      "basis": [
+        "db"
+      ],
+      "checks": [],
+      "termination": "agent_stop",
+      "governed": true,
+      "trajectory": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+      "context": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "environment": null,
+      "case": null,
+      "visit": null,
+      "harness": "sha256:hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+    },
+    {
+      "seq": 59,
+      "episode_id": "e8",
+      "agent": "ava",
+      "department": "retail",
+      "task_id": "8",
+      "split": "evaluation",
+      "outcome": "fail",
+      "basis": [
+        "db"
+      ],
+      "checks": [],
+      "termination": "agent_stop",
+      "governed": true,
+      "trajectory": "sha256:8888888888888888888888888888888888888888888888888888888888888888",
+      "context": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "environment": null,
+      "case": null,
+      "visit": null,
+      "harness": "sha256:hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+    },
+    {
+      "seq": 65,
+      "episode_id": "e9",
+      "agent": "ava",
+      "department": "retail",
+      "task_id": "9",
+      "split": "evaluation",
+      "outcome": "fail",
+      "basis": [
+        "db"
+      ],
+      "checks": [],
+      "termination": "agent_stop",
+      "governed": true,
+      "trajectory": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
+      "context": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "environment": null,
+      "case": null,
+      "visit": null,
+      "harness": "sha256:hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh"
+    }
+  ],
+  "lab": {
+    "exploratory": "Exploratory (note 098's runner): the panel selects and scores, the probe order is fixed and the incumbent's episodes are reused, so no gain here is a finding (review of 15 Oct 2026).",
+    "experiment": "layers-test",
+    "seed": 0,
+    "agent": "ava",
+    "departments": [
+      "retail"
+    ],
+    "profile": "fast",
+    "publishable": true,
+    "synthetic": false,
+    "commit": "abc1234",
+    "prices": "2026-10-09",
+    "models": {
+      "agent.ava.resolve": "gemini-3.5-flash-lite"
+    },
+    "options": {},
+    "usd_per_eur": 1.1,
+    "rate_date": "2026-10-10",
+    "budget_eur": 8.0,
+    "budget_usd": 8.8,
+    "budget_tokens": null,
+    "spent": {
+      "usd": 7.5,
+      "tokens": 7500000,
+      "unpriced_tokens": 0,
+      "by_family": {
+        "episodes": 5.5,
+        "measurement": 2.0
+      }
+    },
+    "stop": "done",
+    "stop_text": "every layer stopped",
+    "baseline": {
+      "episodes": 10,
+      "passes": 4,
+      "rate": 0.4,
+      "spend_usd": 1.0,
+      "tokens": 1000000,
+      "seconds": 600.0,
+      "usd_per_episode": 0.1,
+      "usd_per_resolved": 0.25,
+      "tokens_per_episode": 100000.0,
+      "seconds_per_episode": 60.0
+    },
+    "final": {
+      "episodes": 10,
+      "passes": 7,
+      "rate": 0.7,
+      "spend_usd": 1.0,
+      "tokens": 1000000,
+      "seconds": 600.0,
+      "usd_per_episode": 0.1,
+      "usd_per_resolved": 0.142857,
+      "tokens_per_episode": 100000.0,
+      "seconds_per_episode": 60.0
+    },
+    "final_config": {
+      "context": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "harness": null,
+      "option": null,
+      "curriculum": []
+    },
+    "baseline_config": {
+      "context": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "harness": null,
+      "option": null,
+      "curriculum": []
+    },
+    "panel_gain": 0.3,
+    "sealed": {
+      "n": 10,
+      "repeats": 1,
+      "sampled": 10,
+      "final": 0.6,
+      "baseline": 0.4,
+      "gain": 0.19999999999999996,
+      "low": -5.551115123125783e-17,
+      "high": 0.39999999999999997,
+      "spend_usd": 2.0
+    },
+    "layers": [
+      {
+        "layer": "prompt",
+        "steps": 1,
+        "promotions": 1,
+        "regressions": 0,
+        "spend_usd": 2.5,
+        "spend_share": 0.3333333333333333,
+        "gain": 0.3,
+        "gain_share": 1.0,
+        "points_per_eur": 13.200000000000001,
+        "best_rejected": null,
+        "cost_change": -0.42857199999999995,
+        "stopped": null,
+        "first_gain": 0.3,
+        "first_cost_change": -0.42857199999999995,
+        "mean_gain": 0.3
+      },
+      {
+        "layer": "harness",
+        "steps": 1,
+        "promotions": 0,
+        "regressions": 1,
+        "spend_usd": 2.0,
+        "spend_share": 0.26666666666666666,
+        "gain": 0.0,
+        "gain_share": 0.0,
+        "points_per_eur": null,
+        "best_rejected": -0.3,
+        "cost_change": null,
+        "stopped": "no_learning",
+        "first_gain": -0.3,
+        "first_cost_change": 0.75000175000175,
+        "mean_gain": -0.3
+      }
+    ],
+    "steps": [
+      {
+        "step": 0,
+        "layer": "baseline",
+        "phase": "baseline",
+        "outcome": "measured",
+        "gain": null,
+        "p_better": null,
+        "spend_usd": 1.0,
+        "minutes": 10.0,
+        "reasons": [
+          "test"
+        ],
+        "chosen_by": "the baseline"
+      },
+      {
+        "step": 1,
+        "layer": "prompt",
+        "phase": "probe",
+        "outcome": "promoted",
+        "gain": 0.3,
+        "p_better": 0.9711102144382013,
+        "spend_usd": 2.5,
+        "minutes": 10.0,
+        "reasons": [
+          "test"
+        ],
+        "chosen_by": "probe: cheapest unmeasured layer"
+      },
+      {
+        "step": 2,
+        "layer": "harness",
+        "phase": "probe",
+        "outcome": "regressed",
+        "gain": -0.3,
+        "p_better": 0.028889785561798664,
+        "spend_usd": 2.0,
+        "minutes": 10.0,
+        "reasons": [
+          "test"
+        ],
+        "chosen_by": "probe: cheapest unmeasured layer"
+      }
+    ],
+    "innovations": [],
+    "learnings": [
+      "Prompt: 1 of 1 step promoted, +30 pts on the panel for €2.27, 13.2 pts per euro; cost per resolved task -43%.",
+      "Harness: no gain in 1 step for €1.82.",
+      "Harness: 1 candidate regressed, not kept.",
+      "Harness stopped: its posterior gave too little chance of the minimum gain.",
+      "On the sealed sample (10 tasks x 1), the final configuration scored 60% against the baseline's 40% (+20 pts, 95% interval -0 to +40); the panel showed +30 pts.",
+      "Cost per resolved task on the panel: €0.23 → €0.13 (-43%).",
+      "Spent €6.82 of €8.00 (85%); every layer stopped."
+    ],
+    "minutes": 68.0,
+    "meter": null,
+    "refused_unattributed": 0
+  },
+  "claims": [],
+  "judges": [
+    {
+      "agent": "ava",
+      "context": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "harness": "sha256:hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+      "model": "flash-lite",
+      "model_option": null,
+      "model_options": {},
+      "episodes": 5,
+      "completion": {
+        "mean": 0.9,
+        "judged": 5
+      },
+      "quality": {
+        "mean": 0.7,
+        "judged": 5
+      }
+    },
+    {
+      "agent": "ava",
+      "context": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "harness": "sha256:hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+      "model": "flash-lite",
+      "model_option": null,
+      "model_options": {},
+      "episodes": 5,
+      "completion": {
+        "mean": 0.54,
+        "judged": 5
+      },
+      "quality": {
+        "mean": 0.7,
+        "judged": 5
+      }
+    }
+  ]
+}

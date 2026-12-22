@@ -1,0 +1,319 @@
+{
+ "departments": [
+  {
+   "department": "retail",
+   "tools": [
+    {
+     "tool": "calculate",
+     "title": "Calculate the result of a mathematical expression",
+     "kind": "read"
+    },
+    {
+     "tool": "cancel_pending_order",
+     "title": "Cancel a pending order",
+     "kind": "irreversible_write"
+    },
+    {
+     "tool": "exchange_delivered_order_items",
+     "title": "Exchange items in a delivered order to new items of the same product type",
+     "kind": "irreversible_write"
+    },
+    {
+     "tool": "find_user_id_by_email",
+     "title": "Find user id by email",
+     "kind": "read"
+    },
+    {
+     "tool": "find_user_id_by_name_zip",
+     "title": "Find user id by first name, last name, and zip code",
+     "kind": "read"
+    },
+    {
+     "tool": "get_item_details",
+     "title": "Get the inventory details of an item",
+     "kind": "read"
+    },
+    {
+     "tool": "get_order_details",
+     "title": "Get the status and details of an order",
+     "kind": "read"
+    },
+    {
+     "tool": "get_product_details",
+     "title": "Get the inventory details of a product",
+     "kind": "read"
+    },
+    {
+     "tool": "get_user_details",
+     "title": "Get the details of a user, including their orders",
+     "kind": "read"
+    },
+    {
+     "tool": "list_all_product_types",
+     "title": "List the name and product id of all product types",
+     "kind": "read"
+    },
+    {
+     "tool": "modify_pending_order_address",
+     "title": "Modify the shipping address of a pending order",
+     "kind": "reversible_write"
+    },
+    {
+     "tool": "modify_pending_order_items",
+     "title": "Modify items in a pending order to new items of the same product type",
+     "kind": "irreversible_write"
+    },
+    {
+     "tool": "modify_pending_order_payment",
+     "title": "Modify the payment method of a pending order",
+     "kind": "irreversible_write"
+    },
+    {
+     "tool": "modify_user_address",
+     "title": "Modify the default address of a user",
+     "kind": "reversible_write"
+    },
+    {
+     "tool": "return_delivered_order_items",
+     "title": "Return some items of a delivered order",
+     "kind": "irreversible_write"
+    },
+    {
+     "tool": "transfer_to_human_agents",
+     "title": "Transfer the user to a human agent, with a summary of the user's issue",
+     "kind": "hand_over"
+    }
+   ]
+  },
+  {
+   "department": "telecom",
+   "tools": [
+    {
+     "tool": "disable_roaming",
+     "title": "Disables international roaming on a line",
+     "kind": "reversible_write"
+    },
+    {
+     "tool": "enable_roaming",
+     "title": "Enables international roaming on a line",
+     "kind": "reversible_write"
+    },
+    {
+     "tool": "get_bills_for_customer",
+     "title": "Retrieves a list of the customer's bills, most recent first",
+     "kind": "read"
+    },
+    {
+     "tool": "get_customer_by_id",
+     "title": "Retrieves a customer directly by their unique ID",
+     "kind": "read"
+    },
+    {
+     "tool": "get_customer_by_name",
+     "title": "Searches for customers by name and DOB",
+     "kind": "read"
+    },
+    {
+     "tool": "get_customer_by_phone",
+     "title": "Finds a customer by their primary contact or line phone number",
+     "kind": "read"
+    },
+    {
+     "tool": "get_data_usage",
+     "title": "Retrieves current billing cycle data usage for a line",
+     "kind": "read"
+    },
+    {
+     "tool": "get_details_by_id",
+     "title": "Retrieves the details for a given ID",
+     "kind": "read"
+    },
+    {
+     "tool": "refuel_data",
+     "title": "Refuels data for a specific line, adding to the customer's bill",
+     "kind": "irreversible_write"
+    },
+    {
+     "tool": "resume_line",
+     "title": "Resumes a suspended line",
+     "kind": "reversible_write"
+    },
+    {
+     "tool": "send_payment_request",
+     "title": "Sends a payment request to the customer for a specific bill",
+     "kind": "irreversible_write"
+    },
+    {
+     "tool": "suspend_line",
+     "title": "Suspends a specific line (max 6 months)",
+     "kind": "reversible_write"
+    },
+    {
+     "tool": "transfer_to_human_agents",
+     "title": "Transfer the user to a human agent, with a summary of the user's issue",
+     "kind": "hand_over"
+    }
+   ]
+  },
+  {
+   "department": "airline",
+   "tools": [
+    {
+     "tool": "book_reservation",
+     "title": "Book a reservation",
+     "kind": "irreversible_write"
+    },
+    {
+     "tool": "calculate",
+     "title": "Calculate the result of a mathematical expression",
+     "kind": "read"
+    },
+    {
+     "tool": "cancel_reservation",
+     "title": "Cancel the whole reservation",
+     "kind": "irreversible_write"
+    },
+    {
+     "tool": "get_flight_status",
+     "title": "Get the status of a flight",
+     "kind": "read"
+    },
+    {
+     "tool": "get_reservation_details",
+     "title": "Get the details of a reservation",
+     "kind": "read"
+    },
+    {
+     "tool": "get_user_details",
+     "title": "Get the details of a user, including their reservations",
+     "kind": "read"
+    },
+    {
+     "tool": "list_all_airports",
+     "title": "Returns a list of all available airports",
+     "kind": "read"
+    },
+    {
+     "tool": "search_direct_flight",
+     "title": "Search for direct flights between two cities on a specific date",
+     "kind": "read"
+    },
+    {
+     "tool": "search_onestop_flight",
+     "title": "Search for one-stop flights between two cities on a specific date",
+     "kind": "read"
+    },
+    {
+     "tool": "send_certificate",
+     "title": "Send a certificate to a user",
+     "kind": "irreversible_write"
+    },
+    {
+     "tool": "transfer_to_human_agents",
+     "title": "Transfer the user to a human agent, with a summary of the user's issue",
+     "kind": "hand_over"
+    },
+    {
+     "tool": "update_reservation_baggages",
+     "title": "Update the baggage information of a reservation",
+     "kind": "irreversible_write"
+    },
+    {
+     "tool": "update_reservation_flights",
+     "title": "Update the flight information of a reservation",
+     "kind": "irreversible_write"
+    },
+    {
+     "tool": "update_reservation_passengers",
+     "title": "Update the passenger information of a reservation",
+     "kind": "reversible_write"
+    }
+   ]
+  },
+  {
+   "department": "banking_knowledge",
+   "tools": [
+    {
+     "tool": "call_discoverable_agent_tool",
+     "title": "Call an agent discoverable tool that you have previously unlocked",
+     "kind": "irreversible_write"
+    },
+    {
+     "tool": "change_user_email",
+     "title": "Change the email address for a user",
+     "kind": "reversible_write"
+    },
+    {
+     "tool": "get_credit_card_accounts_by_user",
+     "title": "Get all credit card accounts for a user",
+     "kind": "read"
+    },
+    {
+     "tool": "get_credit_card_transactions_by_user",
+     "title": "Get all credit card transactions for a user",
+     "kind": "read"
+    },
+    {
+     "tool": "get_current_time",
+     "title": "Get the current time",
+     "kind": "read"
+    },
+    {
+     "tool": "get_referrals_by_user",
+     "title": "Get all referrals made by a user",
+     "kind": "read"
+    },
+    {
+     "tool": "get_user_information_by_email",
+     "title": "Get the information (date of birth, email, phone number, address) for a user by their email",
+     "kind": "read"
+    },
+    {
+     "tool": "get_user_information_by_id",
+     "title": "Get the information (date of birth, email, phone number, address) for a user by their user id",
+     "kind": "read"
+    },
+    {
+     "tool": "get_user_information_by_name",
+     "title": "Get the information (date of birth, email, phone number, address) for a user by their name",
+     "kind": "read"
+    },
+    {
+     "tool": "give_discoverable_user_tool",
+     "title": "Pass a tool to the user so they can execute it themselves",
+     "kind": "read"
+    },
+    {
+     "tool": "grep",
+     "title": "Search for a regex pattern in all knowledge base documents",
+     "kind": "read"
+    },
+    {
+     "tool": "KB_search",
+     "title": "Search the knowledge base for relevant documents",
+     "kind": "read"
+    },
+    {
+     "tool": "list_discoverable_agent_tools",
+     "title": "List all agent discoverable tools that you have called",
+     "kind": "read"
+    },
+    {
+     "tool": "log_verification",
+     "title": "Log a verification record after successfully verifying a user's identity",
+     "kind": "reversible_write"
+    },
+    {
+     "tool": "transfer_to_human_agents",
+     "title": "Transfer the user to a human agent",
+     "kind": "hand_over"
+    },
+    {
+     "tool": "unlock_discoverable_agent_tool",
+     "title": "Unlock an agent discoverable tool that was found in the knowledge base",
+     "kind": "read"
+    }
+   ]
+  }
+ ]
+}

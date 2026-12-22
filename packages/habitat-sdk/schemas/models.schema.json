@@ -1,0 +1,549 @@
+{
+  "$defs": {
+    "Backend": {
+      "additionalProperties": false,
+      "properties": {
+        "api_key_env": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z][A-Z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Api Key Env"
+        },
+        "base_url_env": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z][A-Z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Base Url Env"
+        },
+        "concurrency": {
+          "anyOf": [
+            {
+              "maximum": 256,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Concurrency"
+        },
+        "harness": {
+          "anyOf": [
+            {
+              "enum": [
+                "claude_code",
+                "codex",
+                "cursor"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Harness"
+        },
+        "kind": {
+          "enum": [
+            "ollama",
+            "openai_compatible",
+            "vertex_ai",
+            "agent_harness",
+            "anthropic"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "pacing": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Pacing"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "project_env": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z][A-Z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Env"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region"
+        },
+        "server": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ServerSlots"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "Backend",
+      "type": "object"
+    },
+    "Backoff": {
+      "additionalProperties": false,
+      "description": "How a throttled call (HTTP 429) waits: `min(cap, base * factor**(n - 1) + jitter * u)`\nseconds before retry n, for at most `attempts` attempts in all.",
+      "properties": {
+        "attempts": {
+          "default": 6,
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "base": {
+          "default": 1.0,
+          "maximum": 600,
+          "minimum": 0,
+          "title": "Base",
+          "type": "number"
+        },
+        "cap": {
+          "default": 32.0,
+          "maximum": 3600,
+          "minimum": 0,
+          "title": "Cap",
+          "type": "number"
+        },
+        "factor": {
+          "default": 2.0,
+          "maximum": 10,
+          "minimum": 1,
+          "title": "Factor",
+          "type": "number"
+        },
+        "jitter": {
+          "default": 1.0,
+          "maximum": 600,
+          "minimum": 0,
+          "title": "Jitter",
+          "type": "number"
+        }
+      },
+      "title": "Backoff",
+      "type": "object"
+    },
+    "Pacing": {
+      "additionalProperties": false,
+      "description": "A backend's parallelism: `slots` episodes in flight per process at most, starting at\n`ramp_from`; the slots halve when more than `throttle_ceiling` of the calls of the last\n`window` finished episodes were throttled.",
+      "properties": {
+        "backoff": {
+          "$ref": "#/$defs/Backoff",
+          "default": {
+            "attempts": 6,
+            "base": 1.0,
+            "cap": 32.0,
+            "factor": 2.0,
+            "jitter": 1.0
+          }
+        },
+        "ramp_from": {
+          "anyOf": [
+            {
+              "maximum": 256,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ramp From"
+        },
+        "slots": {
+          "maximum": 256,
+          "minimum": 1,
+          "title": "Slots",
+          "type": "integer"
+        },
+        "throttle_ceiling": {
+          "default": 0.2,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Throttle Ceiling",
+          "type": "number"
+        },
+        "window": {
+          "default": 8,
+          "maximum": 256,
+          "minimum": 1,
+          "title": "Window",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "slots"
+      ],
+      "title": "Pacing",
+      "type": "object"
+    },
+    "Route": {
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "title": "Backend",
+          "type": "string"
+        },
+        "context_window": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Context Window"
+        },
+        "family": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9-]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Family"
+        },
+        "max_tokens": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Tokens"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "reasoning_effort": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "low",
+                "medium",
+                "high"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reasoning Effort"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature"
+        },
+        "thinking_budget": {
+          "anyOf": [
+            {
+              "maximum": 32768,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thinking Budget"
+        },
+        "verify": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verify"
+        }
+      },
+      "required": [
+        "backend",
+        "model"
+      ],
+      "title": "Route",
+      "type": "object"
+    },
+    "ServerSlots": {
+      "additionalProperties": false,
+      "description": "A local server's capacity (design note 124): sequences it keeps per loaded model\n(`OLLAMA_NUM_PARALLEL`, `llama-server -np`) and models it keeps loaded at once. A vLLM\nserver (note 124, amendment \u00a71) declares no sequences: its `--max-num-seqs` is its need in\nthe concurrent plan; it declares what its command needs instead (B124.14).",
+      "properties": {
+        "alone": {
+          "default": false,
+          "title": "Alone",
+          "type": "boolean"
+        },
+        "engine": {
+          "default": "llama",
+          "enum": [
+            "llama",
+            "vllm"
+          ],
+          "title": "Engine",
+          "type": "string"
+        },
+        "family": {
+          "anyOf": [
+            {
+              "enum": [
+                "qwen",
+                "gemma",
+                "gpt-oss"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Family"
+        },
+        "loaded": {
+          "anyOf": [
+            {
+              "maximum": 16,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Loaded"
+        },
+        "parallel": {
+          "anyOf": [
+            {
+              "maximum": 256,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parallel"
+        },
+        "port": {
+          "anyOf": [
+            {
+              "maximum": 65535,
+              "minimum": 1024,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Port"
+        },
+        "quantization": {
+          "anyOf": [
+            {
+              "const": "fp8",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantization"
+        },
+        "weights": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weights"
+        },
+        "weights_gib": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 128,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weights Gib"
+        }
+      },
+      "title": "ServerSlots",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "backends": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*$": {
+          "$ref": "#/$defs/Backend"
+        }
+      },
+      "title": "Backends",
+      "type": "object"
+    },
+    "lab_runners": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*$": {
+          "patternProperties": {
+            "^[a-z0-9][a-z0-9-]*$": {
+              "$ref": "#/$defs/Route"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "title": "Lab Runners",
+      "type": "object"
+    },
+    "options": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*$": {
+          "patternProperties": {
+            "^[a-z0-9][a-z0-9-]*$": {
+              "$ref": "#/$defs/Route"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "title": "Options",
+      "type": "object"
+    },
+    "profiles": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*$": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Route"
+          },
+          "type": "object"
+        }
+      },
+      "title": "Profiles",
+      "type": "object"
+    },
+    "roles": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Roles",
+      "type": "array"
+    },
+    "simulators": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*$": {
+          "patternProperties": {
+            "^[a-z0-9][a-z0-9-]*$": {
+              "$ref": "#/$defs/Route"
+            }
+          },
+          "type": "object"
+        }
+      },
+      "title": "Simulators",
+      "type": "object"
+    },
+    "version": {
+      "const": 0,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "version",
+    "backends",
+    "roles",
+    "profiles"
+  ],
+  "title": "ModelsManifest",
+  "type": "object"
+}

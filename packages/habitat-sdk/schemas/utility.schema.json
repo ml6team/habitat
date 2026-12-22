@@ -1,0 +1,60 @@
+{
+  "$defs": {
+    "Weight": {
+      "additionalProperties": false,
+      "description": "A human-owned value in euros, with the low and high values U is also read at.",
+      "properties": {
+        "eur": {
+          "exclusiveMinimum": 0,
+          "title": "Eur",
+          "type": "number"
+        },
+        "high": {
+          "exclusiveMinimum": 0,
+          "title": "High",
+          "type": "number"
+        },
+        "low": {
+          "exclusiveMinimum": 0,
+          "title": "Low",
+          "type": "number"
+        }
+      },
+      "required": [
+        "eur",
+        "low",
+        "high"
+      ],
+      "title": "Weight",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "`constitution/utility.yaml` (design note 106): the cost of a failed case h and of a\nperson's minute w, and the person-minutes one handoff takes.",
+  "properties": {
+    "h": {
+      "$ref": "#/$defs/Weight"
+    },
+    "handoff_minutes": {
+      "default": 8.0,
+      "exclusiveMinimum": 0,
+      "title": "Handoff Minutes",
+      "type": "number"
+    },
+    "version": {
+      "const": 0,
+      "title": "Version",
+      "type": "integer"
+    },
+    "w": {
+      "$ref": "#/$defs/Weight"
+    }
+  },
+  "required": [
+    "version",
+    "h",
+    "w"
+  ],
+  "title": "UtilityManifest",
+  "type": "object"
+}

@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "experiment": "layers-commerce-workstation",
+  "runs": [
+    "baseline-commerce-demo-v1",
+    "exp-layers-commerce-workstation-layers-s0",
+    "exp-layers-commerce-workstation-layers-s1",
+    "exp-layers-commerce-workstation-layers-s2",
+    "exp-layers-commerce-workstation-layers-s3"
+  ],
+  "counts": {
+    "events": 674,
+    "archives": 61,
+    "artefacts": 39,
+    "spans": 28
+  },
+  "spans": true
+}

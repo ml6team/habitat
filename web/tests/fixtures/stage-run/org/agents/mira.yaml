@@ -1,0 +1,8 @@
+version: 0
+id: mira
+name: Mira
+role_card: >-
+  Matches invoices to their purchase orders and approves payments.
+badges: [accounts]
+harness: habitat.dspy_react
+modules: [triage, resolve]

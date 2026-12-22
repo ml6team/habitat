@@ -1,0 +1,8 @@
+version: 0
+default: {usd: 1.0, tokens: 500000, window: 24h}
+# The most episodes one round of an improver may run (design note 048). Improver configs,
+# which the meta-improver can change, are capped by these; only a person changes this file.
+rounds: {gepa: 200, optimize_anything: 200, envsearch: 64, meta: 120}
+# The most tokens and seconds one gating episode may use (design note 059): a candidate whose
+# costliest gating episode passes either is rejected, whatever its cost per resolved task.
+episode: {tokens: 100000, seconds: 600}

@@ -1,0 +1,41 @@
+# Human-owned. The configuration frontier of cfrontier-workstation.yaml on the workstation's
+# vLLM servers (workstation_fast, note 124's amendment): which configuration of the Shop's
+# agent is cheapest at the quality the work needs, among the four small models it serves.
+#
+# What varies: the model (Qwen3.5 2B and 4B, Gemma 4 E2B and E4B, no reasoning), each plain
+#   and tuned (one context round, then one harness round, on train tasks only).
+# What stays fixed: the agent, the retail department, the customer simulator and the judges.
+# How it decides: as cfrontier-workstation, on retail's held-out evaluation tasks in blocks of
+#   5 up to 15, a configuration stopping when its chance of the frontier falls below 10%.
+# What it costs: local tokens, nothing spent; the cost axis prices them as hosted models
+#   (decision 25; the Model view measures a self-hosted model's cost as its time to
+#   resolution instead, note 129). The cap is 100 million tokens.
+#
+#   make workstation-up EXPERIMENT=cfrontier-workstation-fast
+#   habitat experiment cfrontier-workstation-fast --plan --profile workstation_fast
+#   make lab-jobs EXPERIMENT=cfrontier-workstation-fast PROFILE=workstation_fast
+version: 0
+kind: configuration_frontier
+profile: workstation_fast
+cost_axis: tokens_priced_as_hosted
+budget:
+  tokens: 100000000
+  reserve_share: 0.1
+statistics: {alpha: 0.05, margin: 0.10, futility: 0.1, block: 5, cap: 15}
+seeds: [0]
+dev: true
+agents:
+  - agent: gus
+    department: retail
+    held_out: {split: evaluation}
+    budget_share: 1.0
+    modules: [triage, resolve]
+    baseline: {model: "qwen3.5:4b-16k", reasoning: low}   # the profile's route since note 130 §8
+    models:
+      "qwen3.5:2b-16k": [none]
+      "qwen3.5:4b-16k": [none]
+      "gemma4:e2b-16k": [none]
+      "gemma4:e4b-16k": [none]
+    tuning:
+      context: {episodes: 24, minibatch: 3, validation_limit: 2}
+      harness: {episodes: 24, minibatch: 3, validation_limit: 2}

@@ -1,0 +1,38 @@
+# Hook revisions are pinned to commit SHAs (spike 04). Install with:
+#   uvx pre-commit install
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: a56c0b927e6465d37cae3e97d35d4d18ab2b96cd  # v0.16.9
+    hooks:
+      - id: ruff-format
+      - id: ruff
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: 01886c8a910c64595c47f186ca1ffc0b77fa5458  # v1.5.0
+    hooks:
+      - id: detect-secrets
+        args: ["--baseline", ".secrets.baseline"]
+        exclude: (uv\.lock|pnpm-lock\.yaml|apm\.lock\.yaml|\.terraform\.lock\.hcl|gateway/schema/.*\.json|fixtures/sample-run/.*\.jsonl?|packages/habitat-core/tests/fixtures/.*\.jsonl|web/tests/fixtures/[a-z-]+-run/.*\.jsonl?|\.secrets\.baseline)$
+  - repo: local
+    hooks:
+      - id: no-home-paths
+        name: no absolute home-directory paths
+        language: pygrep
+        entry: '(/Users/[A-Za-z]|/home/[a-z][a-z0-9_-]*/|C:\\Users\\)'
+        # Test fixtures use deliberately fake home paths (sandbox mount rules, the export scan).
+        exclude: (^\.pre-commit-config\.yaml$|/tests/)
+      - id: no-root-dotenv
+        name: no .env files outside gateway/ and langfuse/ examples
+        language: fail
+        entry: provider keys belong only in gateway/.env, which is never committed
+        files: (^|/)\.env$
+      - id: terraform-fmt
+        name: terraform fmt
+        language: system
+        entry: terraform fmt -check -recursive infra/terraform
+        pass_filenames: false
+        files: ^infra/terraform/.*\.tf$
+      - id: python-checks
+        name: format, lint, types, contracts and offline tests of changed projects
+        language: system
+        entry: uv run --script scripts/check.py
+        files: ^(apps|packages|packs|checks)/.*\.(py|toml|lock|feature)$

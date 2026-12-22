@@ -1,0 +1,43 @@
+# Optional: traces to a Langfuse the workspace runs elsewhere, over OTLP/HTTP with the project's
+# keys as basic auth (design note 150 §10). Off by default: no Langfuse is part of the stack.
+#
+# Switch it on by adding this file to the collector's command,
+#   --config=/etc/otelcol/config.yaml --config=/etc/otelcol/pipelines/langfuse.yaml
+# with, in collector/.env (git-ignored, read by the collector alone):
+#   LANGFUSE_OTLP_TRACES_ENDPOINT=https://<your langfuse>/api/public/otel/v1/traces
+#   LANGFUSE_OTLP_AUTH=<base64 of "public key:secret key">
+# and a route from the collector to that address: its only network, `telemetry`, is internal.
+#
+# An episode is one trace, with control's root span above the gateway's spans (note 150 §4), so
+# Langfuse shows it as one trace with nothing added; the statement below names the episode as
+# the trace's session. Nothing is renamed in Habitat's own record.
+#
+# To fill it afterwards with episodes already recorded: `habitat spans replay --run <run>` from
+# the record to a collector that runs this pipeline. No sealed span is in the record to replay.
+processors:
+  # Langfuse groups traces by the attribute `session.id`: the episode, where the span names one.
+  transform/langfuse:
+    error_mode: ignore
+    trace_statements:
+      - context: span
+        statements:
+          - set(attributes["session.id"], attributes["habitat.episode"]) where attributes["habitat.episode"] != nil
+exporters:
+  otlphttp/langfuse:
+    # Langfuse accepts OTLP over HTTP only (protobuf or JSON).
+    traces_endpoint: ${env:LANGFUSE_OTLP_TRACES_ENDPOINT}
+    headers:
+      Authorization: Basic ${env:LANGFUSE_OTLP_AUTH}
+    retry_on_failure:
+      enabled: true
+      max_elapsed_time: 60s
+    sending_queue:
+      enabled: true
+      queue_size: 1000
+service:
+  pipelines:
+    traces/langfuse:
+      receivers: [otlp]
+      # Design notes 067 and 095: no sealed span of any kind leaves for an advisory platform.
+      processors: [memory_limiter, filter/sealed, transform/langfuse, batch]
+      exporters: [otlphttp/langfuse]

@@ -1,0 +1,22 @@
+adapter: langfuse
+version: 1
+interchange: 1
+describes: >
+  Langfuse's export of observations and scores as JSON lines (the blob export's
+  `observations_v2/` and `scores/`, or files named observations*.jsonl and scores*.jsonl),
+  written against langfuse.com's documentation of 10 Dec 2026 (design note 159 §2): the
+  mapping of the dataset's first adapter, `core/export.py`.
+documentation:
+  - https://langfuse.com/docs/observability/data-model
+  - https://langfuse.com/docs/observability/features/observation-types
+  - https://langfuse.com/docs/evaluation/scores/data-model
+  - https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage
+streams:
+  observations:
+    files: ["observations*.jsonl", "observations_v2/**/*.jsonl"]
+    format: jsonl
+    key: traceId
+  scores:
+    files: ["scores*.jsonl", "scores/**/*.jsonl"]
+    format: jsonl
+    key: traceId

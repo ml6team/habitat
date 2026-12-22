@@ -1,0 +1,138 @@
+Third-party notices for Habitat
+================================
+
+Habitat is MIT-licensed (see LICENSE). It contains no copied third-party source
+code or data except what is listed under "Files in this repository". Dependencies are
+installed from their own distributions and keep their own licences; the ones
+shipped in Habitat's images are listed under "Dependencies". ADR-008 sets the
+rules. Licences were read from package metadata or the projects' repositories on
+7 Oct 2026, and checked again for the additions of 22 Dec 2026.
+
+
+Files in this repository
+------------------------
+
+gateway/schema/config-v1.5.0.json
+  The configuration JSON Schema of agentgateway v1.5.0.
+  Source: https://github.com/agentgateway/agentgateway/blob/v1.5.0/schema/config.json
+  Copyright the agentgateway authors. Licensed under the Apache License,
+  Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+
+
+web/art/oddboro/ (27 sprite sources, with LICENSE, NOTICE and SOURCE.json)
+  The floors, the plaster wall, desks, chairs, plants, lounge and lab furniture
+  and the two staff bodies of the map, copied unchanged from
+  Oddboro's packages/sprites/src at commit
+  a132c35a320931b486abfcefc6c23854810c6ae9; SOURCE.json lists each file with
+  its SHA-256. web/art/palette.json is derived from Oddboro's palette files:
+  the colours those sprites use, four of them changed (the wall whites). The
+  sprite format (web/art/ART.md) is Oddboro's; the compiler (web/scripts/art.ts)
+  is Habitat's own.
+  Source: https://github.com/New-Altitude/Oddboro
+  Copyright 2026 New Altitude, Inc. Licensed under the Apache License,
+  Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+  Oddboro's audio is excluded from that licence and is not used. The licence
+  grants no rights to the Oddboro name, which Habitat does not use as its own;
+  it is named here factually and no endorsement is implied.
+
+web/public/fonts/BricolageGrotesque.woff2 (with BricolageGrotesque-OFL.txt)
+  The map's one type family, served from the app's own files.
+  Made from the variable font of the Bricolage Grotesque project, version 1.001,
+  at commit 84745e5b96261ae5f8c6c856e262fe78d1d6efdd: the width axis fixed at
+  100, the glyphs cut down to Latin, saved as WOFF2. The optical size and weight
+  axes are kept.
+  Source: https://github.com/ateliertriay/bricolage
+  Copyright 2022 The Bricolage Grotesque Project Authors. SIL Open Font
+  License, Version 1.1; the licence lies beside the font. It reserves no font
+  name.
+
+Recorded τ-bench cases, in test fixtures and in the demo's recorded experiment
+(web/tests/fixtures/, apps/*/tests/, packages/habitat-core/tests/ and features/,
+packs/tau/)
+  Customers, orders, policies and task texts from tau2-bench (Sierra Research), as
+  they appear in recorded conversations and tool calls with agents. The people in
+  them are invented by the benchmark.
+  Source: https://github.com/sierra-research/tau2-bench, tag v2.0.0
+  Copyright (c) 2025 Sierra Research. Licensed under the MIT License:
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in
+    all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+Data used at run time (not in this repository)
+----------------------------------------------
+
+tau2-bench (Sierra Research), tag v2.0.0: domain code, policies, databases and
+tasks for the retail, telecom, airline and banking_knowledge departments.
+  Source: https://github.com/sierra-research/tau2-bench
+  Copyright (c) 2025 Sierra Research. MIT License. The licence and copyright
+  notice ship with every image that contains tau2 code or data. τ-bench and
+  Sierra are named factually; no endorsement is implied.
+
+
+Dependencies shipped in images
+------------------------------
+
+MIT
+  pydantic, FastAPI, Typer, PyYAML, mcp, mcp-types, DSPy (with its vendored
+  lm15 engine), GEPA, LiteLLM (1.82.6; the wheel contains no enterprise code),
+  langfuse, tau2
+  In the web page: Next.js, React, React DOM, Phaser
+
+BSD-3-Clause
+  httpx, httpx2, uvicorn
+
+Apache-2.0
+  a2a-sdk, openai (a transitive dependency of DSPy and tau2; Habitat does not
+  import it), rank-bm25, pyarrow (apps/dataset)
+
+MPL-2.0
+  certifi, orjson (MPL-2.0 AND (Apache-2.0 OR MIT)), tqdm (MPL-2.0 AND MIT): used
+  unmodified, as indirect dependencies. Hypothesis is used by the tests only.
+
+LGPL-3.0-only
+  psycopg 3.3.6 and psycopg-binary 3.3.6 (control's Postgres adapters, design
+  note 150; licence read from the wheels' metadata on 20 Nov 2026). Used
+  unmodified, as a dynamically loaded dependency installed from its own
+  distribution. The binary wheel bundles libpq (PostgreSQL License) and the
+  libraries it links: OpenSSL, MIT Kerberos, OpenLDAP and com_err, each under
+  its own licence; their notices are to be copied here before an image with
+  the wheel is published outside this repository's own builds.
+
+Images and services run beside Habitat
+--------------------------------------
+
+agentgateway (Apache-2.0), OpenTelemetry Collector contrib distribution
+(Apache-2.0), PostgreSQL (PostgreSQL License), gVisor (Apache-2.0), Python
+(PSF License), Node.js (MIT, build stage only). Since design note 150 no
+Langfuse runs beside Habitat, nor the ClickHouse, Redis and MinIO it needed.
+
+The environment search (apps/envsearch)
+---------------------------------------
+
+Shipped in the control image in its own environment since 10 Oct 2026; installed from their own distributions; licences read from the files
+in the installed wheels on 8 Oct 2026:
+  EnvHarness 0.0.1 at commit fab7d57 (Google Research): Apache-2.0. Used as a
+  library; no EnvHarness file is copied into this repository (ADR-011).
+  TreeQuest 0.3.2 (Sakana AI): Apache-2.0.
+  NumPy: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0.
+  SciPy, joblib: BSD-3-Clause. ulid-py: Apache-2.0.
+
+Not yet shipped (added with the phases that need them)
+------------------------------------------------------
+
+google-cloud-agentplatform (Apache-2.0).

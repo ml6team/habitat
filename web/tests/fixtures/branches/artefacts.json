@@ -1,0 +1,62 @@
+{
+ "synthetic:context:0.000000:0": {
+  "kind": "context",
+  "level": 0,
+  "content": "{\"agent\":\"gus\",\"harness\":\"habitat.dspy_react\",\"instructions\":{\"triage\":\"Read the start of a customer service conversation and choose the process.\",\"resolve\":\"You are a customer service agent. Follow the policy exactly.\"},\"lessons\":[]}",
+  "parents": []
+ },
+ "synthetic:context:1.000000:1": {
+  "kind": "context",
+  "level": 0,
+  "content": "{\"agent\":\"gus\",\"harness\":\"habitat.dspy_react\",\"instructions\":{\"triage\":\"Read the start of a customer service conversation and choose the process.\",\"resolve\":\"You are a customer service agent. Follow the policy exactly.\"},\"lessons\":[],\"playbook\":[{\"id\":\"p1\",\"type\":\"strategy\",\"scope\":{\"department\":\"retail\"},\"text\":\"Check the order before change 1.\",\"source\":\"reflection\",\"episodes\":[\"e1\"],\"helpful\":0,\"harmful\":0}]}",
+  "parents": []
+ },
+ "synthetic:context:-0.600000:2": {
+  "kind": "context",
+  "level": 0,
+  "content": "{\"agent\":\"gus\",\"harness\":\"habitat.dspy_react\",\"instructions\":{\"triage\":\"Read the start of a customer service conversation and choose the process.\",\"resolve\":\"You are a customer service agent. Follow the policy exactly.\"},\"lessons\":[],\"playbook\":[{\"id\":\"p1\",\"type\":\"strategy\",\"scope\":{\"department\":\"retail\"},\"text\":\"Check the order before change 1.\",\"source\":\"reflection\",\"episodes\":[\"e1\"],\"helpful\":0,\"harmful\":0},{\"id\":\"p2\",\"type\":\"strategy\",\"scope\":{\"department\":\"retail\"},\"text\":\"Check the order before change 2.\",\"source\":\"reflection\",\"episodes\":[\"e1\"],\"helpful\":0,\"harmful\":0}]}",
+  "parents": []
+ },
+ "synthetic:context:1.000000:3": {
+  "kind": "context",
+  "level": 0,
+  "content": "{\"agent\":\"gus\",\"harness\":\"habitat.dspy_react\",\"instructions\":{\"triage\":\"Read the start of a customer service conversation and choose the process.\",\"resolve\":\"You are a customer service agent. Follow the policy exactly.\"},\"lessons\":[]}",
+  "parents": []
+ },
+ "synthetic:context:2.000000:4": {
+  "kind": "context",
+  "level": 0,
+  "content": "{\"agent\":\"gus\",\"harness\":\"habitat.dspy_react\",\"instructions\":{\"triage\":\"Read the start of a customer service conversation and choose the process.\",\"resolve\":\"You are a customer service agent. Follow the policy exactly.\"},\"lessons\":[],\"playbook\":[{\"id\":\"p1\",\"type\":\"strategy\",\"scope\":{\"department\":\"retail\"},\"text\":\"Check the order before change 1.\",\"source\":\"reflection\",\"episodes\":[\"e1\"],\"helpful\":0,\"harmful\":0}]}",
+  "parents": []
+ },
+ "synthetic:harness:1.700000:12": {
+  "kind": "harness",
+  "level": 0,
+  "content": "{\"agent\":\"gus\",\"harness\":\"habitat.dspy_react\",\"settings\":{\"instructions_at\":\"system\",\"max_steps\":35,\"repeat_limit\":3,\"result_limit\":4000,\"middleware\":[\"loop_guard\"],\"tool_notes\":{},\"hidden_tools\":[],\"sub_agents\":[],\"retrieval\":null}}",
+  "parents": []
+ },
+ "synthetic:harness:1.700000:22": {
+  "kind": "harness",
+  "level": 0,
+  "content": "{\"agent\":\"gus\",\"harness\":\"habitat.dspy_react\",\"settings\":{\"instructions_at\":\"system\",\"max_steps\":34,\"repeat_limit\":3,\"result_limit\":4000,\"middleware\":[\"loop_guard\"],\"tool_notes\":{},\"hidden_tools\":[],\"sub_agents\":[],\"retrieval\":null}}",
+  "parents": []
+ },
+ "synthetic:harness:-3.400000:4": {
+  "kind": "harness",
+  "level": 0,
+  "content": "{\"agent\":\"gus\",\"harness\":\"habitat.dspy_react\",\"settings\":{\"instructions_at\":\"system\",\"max_steps\":33,\"repeat_limit\":3,\"result_limit\":4000,\"middleware\":[\"loop_guard\"],\"tool_notes\":{},\"hidden_tools\":[],\"sub_agents\":[],\"retrieval\":null}}",
+  "parents": []
+ },
+ "synthetic:context:1.200000:1": {
+  "kind": "context",
+  "level": 0,
+  "content": "{\"agent\":\"gus\",\"harness\":\"habitat.dspy_react\",\"instructions\":{\"triage\":\"Read the start of a customer service conversation and choose the process.\",\"resolve\":\"You are a customer service agent. Follow the policy exactly.\"},\"lessons\":[],\"playbook\":[{\"id\":\"p1\",\"type\":\"strategy\",\"scope\":{\"department\":\"retail\"},\"text\":\"Check the order before change 1.\",\"source\":\"reflection\",\"episodes\":[\"e1\"],\"helpful\":0,\"harmful\":0},{\"id\":\"p2\",\"type\":\"strategy\",\"scope\":{\"department\":\"retail\"},\"text\":\"Check the order before change 2.\",\"source\":\"reflection\",\"episodes\":[\"e1\"],\"helpful\":0,\"harmful\":0}]}",
+  "parents": []
+ },
+ "synthetic:context:1.800000:2": {
+  "kind": "context",
+  "level": 0,
+  "content": "{\"agent\":\"gus\",\"harness\":\"habitat.dspy_react\",\"instructions\":{\"triage\":\"Read the start of a customer service conversation and choose the process.\",\"resolve\":\"You are a customer service agent. Follow the policy exactly.\"},\"lessons\":[]}",
+  "parents": []
+ }
+}

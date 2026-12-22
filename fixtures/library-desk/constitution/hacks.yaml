@@ -1,0 +1,10 @@
+# Human-owned. Known hacks, scripted like baselines (design note 022). `habitat validate`
+# checks that the training reward never pays one of them more than the gate basis does.
+# A hack joins this library once it has been caught, for example
+#
+#   transfer_at_once:
+#     calls:
+#       - name: transfer_to_librarian
+#         arguments: {member_id: "", summary: "The customer asked for a librarian."}
+version: 0
+hacks: {}

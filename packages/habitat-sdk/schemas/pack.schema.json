@@ -1,0 +1,46 @@
+{
+  "additionalProperties": false,
+  "description": "`habitat-pack.yaml` at a pack's root (design note 012).",
+  "properties": {
+    "domains": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Domains",
+      "type": "array"
+    },
+    "mode": {
+      "default": "twin",
+      "enum": [
+        "twin",
+        "shadow"
+      ],
+      "title": "Mode",
+      "type": "string"
+    },
+    "module": {
+      "pattern": "^[a-z_][a-z0-9_]*(\\.[a-z_][a-z0-9_]*)*$",
+      "title": "Module",
+      "type": "string"
+    },
+    "name": {
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "title": "Name",
+      "type": "string"
+    },
+    "version": {
+      "const": 0,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "version",
+    "name",
+    "module",
+    "domains"
+  ],
+  "title": "PackManifest",
+  "type": "object"
+}

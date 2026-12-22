@@ -1,0 +1,13 @@
+# A starting workspace written by `habitat init` (design note 017). It runs on the example
+# library pack; point `packs` at your own pack to bring your own environment.
+version: 0
+name: my_workspace
+packs:
+  library:
+    source: "{{library_pack}}"
+org: org.yaml
+agents: agents
+models: models.yaml
+telemetry: telemetry.yaml
+constitution: constitution
+floor: floor.yaml

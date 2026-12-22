@@ -1,0 +1,9 @@
+{"version": 0, "role": "agent.ava.resolve", "model": "gemini-3.5-flash-lite", "status": 200, "seconds": 2.11, "input_tokens": 5410, "cached_input_tokens": 0, "output_tokens": 520, "reasoning_tokens": 310, "prompt_chars": 21300, "source": "contract"}
+{"version": 0, "role": "agent.ava.resolve", "model": "gemini-3.5-flash-lite", "status": 200, "seconds": 1.62, "input_tokens": 5410, "cached_input_tokens": 4096, "output_tokens": 388, "reasoning_tokens": 251, "prompt_chars": 21300, "source": "contract"}
+{"version": 0, "role": "agent.ava.resolve", "model": "gemini-3.5-flash-lite", "status": 429, "seconds": 0.21, "source": "contract"}
+{"version": 0, "role": "agent.ava.resolve", "model": "gemini-3.5-flash-lite", "status": 200, "seconds": 3.05, "input_tokens": 900, "cached_input_tokens": 0, "output_tokens": 1210, "reasoning_tokens": 1150, "prompt_chars": 3500, "source": "contract"}
+{"version": 0, "role": "customer.retail", "model": "gemini-3.1-flash-lite", "status": 200, "seconds": 0.88, "input_tokens": 870, "cached_input_tokens": 0, "output_tokens": 38, "reasoning_tokens": 0, "prompt_chars": 3400, "source": "contract"}
+{"version": 0, "role": "customer.retail", "model": "gemini-3.1-flash-lite", "status": 200, "seconds": 0.91, "input_tokens": 870, "cached_input_tokens": 0, "output_tokens": 38, "reasoning_tokens": 0, "prompt_chars": 3400, "source": "contract"}
+{"version": 0, "role": "judge.completion", "model": "gemini-3.5-flash", "status": 200, "seconds": 2.74, "input_tokens": 2900, "cached_input_tokens": 0, "output_tokens": 640, "reasoning_tokens": 470, "prompt_chars": 11200, "source": "contract"}
+{"version": 0, "role": "reflect.gepa", "model": "gemini-3.5-flash", "status": 200, "seconds": 4.3, "input_tokens": 3800, "cached_input_tokens": 0, "output_tokens": 1100, "reasoning_tokens": 620, "prompt_chars": 15000, "source": "contract"}
+{"version": 0, "role": "person.reviewer", "model": null, "status": 400, "seconds": 0.33, "source": "contract"}

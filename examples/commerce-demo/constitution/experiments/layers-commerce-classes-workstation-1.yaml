@@ -1,0 +1,61 @@
+# Human-owned. The class loop of note 158 with note 159 step 1's records: the pinned set
+# (`classes.pinned`, note 159 section 6) in place of the canary tasks, time compared over the
+# pairs both arms passed, and a replay recorded when it lands. Numbered 1 because every earlier
+# run was cleared on 10 Dec 2026 and the numbering starts again; the earlier
+# specs (to `-10`) are in the repository's history. Not yet submitted under this name.
+#
+# This loop does not use the harness of note 159 (its agents and servers reach a loop in step
+# 3). Decided 10 Dec 2026: no experiment is run until the harness drives the loop.
+#
+# The starting checkpoint is the 10-play floor (`fixed-commerce-floor-workstation-1`), which
+# must be played first. The first loop measures for about 140 minutes before its learner acts
+# (the reference 43, the survey 39, the pinned set 57), so set `--until` at least five hours
+# ahead: a chain stopped for its deadline is ended and cannot be continued. A later experiment
+# of the same start copies the three measurements with `reference_from` and
+# `classes.survey_from`.
+#
+# The margin: two standard errors of the difference between two arms, at a pass rate of 0.8
+# and on the assumption of six pinned tasks replayed twice a side (12 plays an arm):
+# 2 * sqrt(2 * 0.8 * 0.2 / 12) = 0.33, written 0.3. With fewer pinned tasks the rule is weaker
+# than this; read the pinned set's size in the report.
+#
+#   docker compose exec -T control habitat jobs submit experiment \
+#     layers-commerce-classes-workstation-1 --workspace /workspace --profile workstation_fast \
+#     --until <an ISO time>
+#
+version: 0
+kind: layers
+profile: workstation_fast
+subject: scenarios
+seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+chain: true
+plays: 3
+checkpoint: final
+reference_plays: 3
+starting_checkpoint: exp-fixed-commerce-floor-workstation-1-layers-s0
+baseline: {lineage: commerce-demo, budget_eur: 15}
+budget:
+  tokens: 90000000
+lab_runner: claude-code
+layers:
+  prompt: {budget: 30, minibatch: 3, validation_limit: 6, validation: train, components: [resolve, triage, playbook], attempts: 1}
+  harness: {budget: 30, minibatch: 3, validation_limit: 6, validation: train, components: [settings, bundle], attempts: 1}
+  environment: {targets: 3, rollouts: 6, designs: 3, budget: 30, minibatch: 3, validation_limit: 6, validation: train, attempts: 1}
+screen: {variants: 3, asks: 10, sequential: true, visit_replays: 20}
+out_of_reach:
+  cancelled_trip/banking_knowledge: >-
+    the simulated customer cannot run the card tool the agent gives it, and no visit on record
+    matched more than 3 of its 9 expected actions (0 of 28 passed)
+policy:
+  efficiency: {margin: 0.05, min_saving: 0.2, confidence: 0.9, cost: resolution, tie: true}
+priors: {episode_usd: 0.001, episode_tokens: 200000}
+measure: false
+classes:
+  agents: [kai, dev]
+  survey: 24
+  least: 5
+  learning: 3
+  replays: 6
+  pairs: 18
+  canaries: 2
+  pinned: {plays: 4, least: 3, replays: 2, margin: 0.3}

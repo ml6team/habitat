@@ -1,0 +1,46 @@
+# Proposed by the note 145 build, 16 Nov 2026: not adopted. The proof run's
+# design (design note 145, part 1): the standard rule of comparison.yaml for one candidate, the
+# prompt layer's. Human-owned. The layer comparison's graduation threshold (design note 105 §4),
+# calibrated in simulation by scripts/calibrate_comparison.py; a person reviews it and commits it.
+# A run refuses a threshold calibrated for another block size, cap, futility bound or number of
+# candidates (B105.3), and a file edited by hand no longer matches its digest: run the script
+# again to change it.
+#
+# The rule: after each block of 10 held-out tasks a candidate graduates when P(it wins a
+# discordant pair with probability above 1/2), under a uniform prior, reaches the threshold. It
+# stops for futility when the predictive probability of graduating by the cap of 200 tasks is
+# below 0.1, and ends inconclusive at the cap. The futility estimate takes 200 draws seeded by
+# `seed`, and a run reuses them.
+#
+# Null worlds: 100000 worlds of 1 candidates, 100000 candidate paths, seed 1. A task is discordant
+# with probability 0.28, the disagreement of identical arms, and each arm wins a
+# discordant pair with probability 1/2, whatever the tasks' difficulties. The threshold is the
+# smallest value at which the rule changes whose false graduation per candidate, plus two standard
+# errors, is at most 2.50%.
+#
+# Results, false graduation per candidate:
+# - calibration worlds: 2.36% (standard error 0.05%);
+# - 100000 fresh worlds (seed 2): 2.32% (standard error 0.05%), 44.2 tasks per candidate on
+#   average;
+# - exactly, over the rule's states: 2.36% (probability below the floor 3.8e-10);
+# - the conventional 0.975 on the fresh worlds: 8.61%.
+#
+# For comparison.3 reports about 0.992 per candidate (research 03: looks every 10 tasks
+# from 30, a cap of 150 or 200, 300 futility draws) and 0.996 for a family-wise 5% over four. Here
+# looks start at the first block, which adds looks and so raises the threshold. The target is per
+# candidate: the family is Holm's at the claim (note 105 §5). Calibration and checks took 24 s.
+version: 0
+block: 10
+cap: 200
+futility: 0.1
+candidates: 1
+discordance: 0.28
+threshold: 0.994109787210618
+target: 0.025
+null_worlds: 100000
+seed: 1
+samples: 200
+false_graduation: 0.02356
+error: 0.0004796345108517526
+method: "design note 105, v1"
+digest: "4a3d763b69798b7c40deb8ff1ae155b95290ae23b855af163bbbcfa753ad3dd8"

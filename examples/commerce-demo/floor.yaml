@@ -1,0 +1,9 @@
+# The office floor's hours and demand (design note 031). Environment, not constitution:
+# the environment learner may change it within bounds; experiments override it per arm.
+version: 0
+opens: "09:00"
+closes: "17:00"
+walk_tiles_per_minute: 8
+sla_minutes: 30
+rates: {retail: 6, telecom: 4, airline: 4, banking_knowledge: 4}   # cases per hour
+shocks: []

@@ -1,0 +1,40 @@
+# Habitat: the prop of the sales function, a chart that climbs.
+sprite fn-sales
+size 16 32
+layer object
+footprint 1 1
+origin 0 16
+
+frame default
+................
+................
+................
+.kkkkkkkkkkkkkk.
+k==============k
+k=========R====k
+k========R=====k
+k======RR===GG=k
+k=====R=====GG=k
+k===RR===TT=GG=k
+k==R=====TT=GG=k
+k=====TT=TT=GG=k
+k=====TT=TT=GG=k
+k==TT=TT=TT=GG=k
+k==TT=TT=TT=GG=k
+k==TT=TT=TT=GG=k
+k==TT=TT=TT=GG=k
+kqqqqqqqqqqqqqqk
+.kwwkkkkkkkkwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+.kwwk......kwwk.
+..kk........kk..

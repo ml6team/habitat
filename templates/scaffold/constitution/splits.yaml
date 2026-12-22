@@ -1,0 +1,3 @@
+version: 0
+seed: 1
+validation_fraction: 0.2

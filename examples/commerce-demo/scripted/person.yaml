@@ -1,0 +1,13 @@
+# The scripted person in the stack (design notes 061 and 083): answers, in a person's place,
+# the open requests a simulated person may answer (constitution/people.yaml), recorded as a
+# simulated person with this file's digest, never as a real one. The first rule that matches
+# a request's route, reason and agent answers it. `make autopilot` starts it as a job:
+#   make autopilot PERSON=scripted SIGNALS=<floor run>
+version: 0
+id: person.scripted
+rules:
+  - {route: review_desk, reason: handoff, answer: {kind: review, verdict: ok, note: "The handoff was the right call."}}
+  - {route: review_desk, reason: autonomy_sample, answer: {kind: review, verdict: ok, note: "Checked: resolved as the policy says."}}
+  - {route: gate, reason: supervised_gate, answer: {kind: approve, reason: "Within every bound of the gate."}}
+  - {route: gate, reason: guard_hold, answer: {kind: decline, reason: "A guard held it: not without a closer look."}}
+  - {route: gate, reason: promotion_review, answer: {kind: keep, note: "Holds up on review."}}

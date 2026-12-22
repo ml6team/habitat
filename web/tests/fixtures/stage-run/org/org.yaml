@@ -1,0 +1,18 @@
+version: 0
+# Design note 145 §2e: the declaration the stage's fixture runs (web/tests/fixtures/stage-run/)
+# are drawn from: one invented organisation with four departments of different functions, one
+# agent each, so the replay draws the town from the organisation (`habitat replay --workspace`).
+# Every name here is invented.
+departments:
+  - {id: accounts, name: Accounts, pack: synthetic, domain: synthetic, seats: 2, title: Accounts, function: finance, requester: false, organisation: Alder Works}
+  - {id: service, name: Service desk, pack: synthetic, domain: synthetic, seats: 2, title: Service desk, function: customer_service, organisation: Alder Works}
+  - {id: sales, name: Sales, pack: synthetic, domain: synthetic, seats: 2, title: Sales, function: sales, organisation: Alder Works}
+  - {id: operations, name: Operations, pack: synthetic, domain: synthetic, seats: 2, title: Operations, function: operations, requester: false, organisation: Alder Works}
+allocation: fixed
+human_desk: false
+environments:
+  - id: alder-works
+    name: Alder Works
+    units: [accounts, service, sales, operations]
+    agents: {accounts: mira, service: ola, sales: ines, operations: tom}
+    vocabulary: {case: invoice}

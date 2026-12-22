@@ -1,0 +1,21 @@
+# Human-owned. The stack's end-to-end check (design note 121, `make stack-e2e`): a prompt and
+# a harness layer on the scripted model, small enough to finish in minutes, so a restart lands
+# in the middle of the prompt step's round. It calls no hosted model; its numbers mean nothing.
+# The prompt round's minibatch is the whole train split and its validation every selection
+# task, so the scripted reflection's line meets the tasks it changes (`lost-book`,
+# `waive-too-large`, `membership-change`) and the round puts a context forward for the gate
+# (note 102 keeps only a round's own strict improvement). 42 is its least allowance.
+version: 0
+kind: layers
+profile: test                    # the run's profile (note 123, decision 27)
+agent: robin
+departments: [desk]
+seeds: [0]
+budget: {tokens: 4000000}
+panel: {tasks: 2, repeats: 1}
+layers:
+  # Design note 131: the scripted reflection writes the resolve module's instructions only.
+  prompt: {budget: 42, minibatch: 14, validation_limit: 7, components: [resolve]}
+  harness: {budget: 8, minibatch: 2, validation_limit: 1}
+priors: {episode_usd: 0.01, episode_tokens: 20000, round_tokens: 20000}
+measure: false

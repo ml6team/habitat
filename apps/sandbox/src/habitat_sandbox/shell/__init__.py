@@ -1,0 +1,1 @@
+"""Adapters: the Docker backend."""

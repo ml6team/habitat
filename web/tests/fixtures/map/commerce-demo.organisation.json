@@ -1,0 +1,179 @@
+{
+  "departments": [
+    {
+      "function": "customer_service",
+      "icon": "retail",
+      "id": "retail",
+      "name": "Web shop customer service",
+      "organisation": "Shop",
+      "requester": true,
+      "title": "Shop"
+    },
+    {
+      "function": "customer_service",
+      "icon": "support",
+      "id": "telecom",
+      "name": "Mobile provider technical support",
+      "organisation": "Telco",
+      "requester": true,
+      "title": "Telco"
+    },
+    {
+      "function": "customer_service",
+      "icon": "airline",
+      "id": "airline",
+      "name": "Airline reservations",
+      "organisation": "Airline",
+      "requester": true,
+      "title": "Airline"
+    },
+    {
+      "function": "customer_service",
+      "icon": "finance",
+      "id": "banking_knowledge",
+      "name": "Bank customer service",
+      "organisation": "Bank",
+      "requester": true,
+      "title": "Bank"
+    },
+    {
+      "function": null,
+      "icon": "agent",
+      "id": "commerce",
+      "name": "Journeys",
+      "organisation": null,
+      "requester": true,
+      "title": "Journeys"
+    }
+  ],
+  "environments": [
+    {
+      "agents": {
+        "airline": "dev",
+        "banking_knowledge": "fatima",
+        "retail": "gus",
+        "telecom": "kai"
+      },
+      "demo": true,
+      "id": "commerce-demo",
+      "name": "Agentic commerce (demo)",
+      "process": "commerce",
+      "units": [
+        "retail",
+        "airline",
+        "telecom",
+        "banking_knowledge"
+      ],
+      "vocabulary": {
+        "case": null,
+        "cases": null,
+        "department": null,
+        "person": null,
+        "source": "customer"
+      }
+    }
+  ],
+  "looks": {},
+  "processes": [],
+  "scenarios": [
+    {
+      "id": "shopping_trip",
+      "journey": "",
+      "latest": null,
+      "title": "Shopping trip",
+      "visits": [
+        {
+          "processes": [],
+          "store": "retail",
+          "task": "22",
+          "title": "Shop"
+        },
+        {
+          "processes": [],
+          "store": "airline",
+          "task": "20",
+          "title": "Airline"
+        }
+      ]
+    },
+    {
+      "id": "cancelled_trip",
+      "journey": "",
+      "latest": null,
+      "title": "Cancelled trip",
+      "visits": [
+        {
+          "processes": [],
+          "store": "airline",
+          "task": "42",
+          "title": "Airline"
+        },
+        {
+          "processes": [],
+          "store": "retail",
+          "task": "16",
+          "title": "Shop"
+        },
+        {
+          "processes": [],
+          "store": "banking_knowledge",
+          "task": "task_038",
+          "title": "Bank"
+        }
+      ]
+    },
+    {
+      "id": "travel_abroad",
+      "journey": "",
+      "latest": null,
+      "title": "Travel abroad",
+      "visits": [
+        {
+          "processes": [],
+          "store": "airline",
+          "task": "15",
+          "title": "Airline"
+        },
+        {
+          "processes": [],
+          "store": "telecom",
+          "task": "[mobile_data_issue]bad_network_preference|bad_vpn|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+          "title": "Telco"
+        }
+      ]
+    }
+  ],
+  "teams": {
+    "retail": {
+      "front": "gus",
+      "roles": [
+        {
+          "agent": "gus",
+          "processes": [
+            "inform",
+            "cancel_order"
+          ],
+          "title": "Front desk"
+        },
+        {
+          "agent": "jun",
+          "processes": [
+            "modify_order_items",
+            "modify_order_address",
+            "modify_order_payment",
+            "modify_user_address"
+          ],
+          "title": "Order and account changes"
+        },
+        {
+          "agent": "lena",
+          "processes": [
+            "return_items",
+            "exchange_items"
+          ],
+          "title": "Returns and exchanges"
+        }
+      ]
+    }
+  }
+}

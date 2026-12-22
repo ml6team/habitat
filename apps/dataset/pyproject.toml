@@ -1,0 +1,114 @@
+[project]
+name = "habitat-dataset"
+version = "0.0.1"
+description = "Habitat's dataset: the interactions, traces and metrics servers over one environment's record, and the adapter for an export."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "habitat-core",
+  "httpx>=0.28,<1",
+  "mcp>=2.2,<3",
+  "psycopg[binary]==3.3.6",
+  "pyarrow>=25,<26",
+  "pyyaml>=6.0.2,<7",
+  "uvicorn>=0.54,<0.55",
+]
+
+[project.scripts]
+habitat-dataset = "habitat_dataset.__main__:main"
+
+[dependency-groups]
+dev = [
+  "httpx>=0.28,<1",
+  "import-linter>=2.15",
+  "pyright>=1.1.414",
+  "pytest>=9.1",
+  "pytest-bdd>=9.0",
+  "ruff>=0.16",
+]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+habitat-core = { path = "../../packages/habitat-core", editable = true }
+
+[tool.uv]
+exclude-newer = "2026-09-30T00:00:00Z"
+# Dev-only exception: pytest-bdd 9.0.0 was uploaded on 30 Sep at 18:28 UTC.
+# Security exception: certifi 2026.10.23 drops the compromised eMudhra emSign roots.
+# Security exception: a fixed release of opentelemetry-api.
+exclude-newer-package = { pytest-bdd = "2026-10-01T00:00:00Z", certifi = "2026-10-24T00:00:00Z", opentelemetry-api = "2026-10-30T00:00:00Z" }
+environments = [
+  "sys_platform == 'linux' and platform_machine == 'x86_64'",
+  "sys_platform == 'linux' and platform_machine == 'aarch64'",
+  "sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+required-environments = [
+  "sys_platform == 'linux' and platform_machine == 'x86_64'",
+  "sys_platform == 'linux' and platform_machine == 'aarch64'",
+  "sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+bdd_features_base_dir = "features/"
+addopts = "--strict-markers -m 'not live and not training and not eval and not docker and not tau'"
+markers = [
+  "live: needs model endpoints",
+  "training: needs Metal or CUDA",
+  "eval: statistical, N runs",
+  "docker: needs a Docker engine",
+  "tau: needs the pinned tau2-bench clone",
+]
+
+[tool.pyright]
+pythonVersion = "3.12"
+include = ["src", "tests"]
+typeCheckingMode = "standard"
+strict = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "N", "C4", "PT", "RET", "ARG"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ARG"]
+
+[tool.importlinter]
+root_package = "habitat_dataset"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "The dataset core is pure: no IO modules, no shell"
+type = "forbidden"
+source_modules = ["habitat_dataset.core"]
+forbidden_modules = [
+  "habitat_dataset.shell",
+  "os", "io", "pathlib", "shutil", "tempfile", "subprocess", "socket", "time", "uuid",
+  "httpx", "psycopg", "fastapi", "uvicorn", "starlette", "mcp", "mcp_types", "typer", "yaml",
+  "pyarrow",
+]
+
+[[tool.importlinter.contracts]]
+name = "No provider SDKs"
+type = "forbidden"
+source_modules = ["habitat_dataset"]
+forbidden_modules = ["openai", "anthropic", "google", "vertexai", "boto3", "litellm", "dspy"]
+
+# Design note 163: the dataset reads Habitat's shared domain (`habitat_core`: the adapter kit
+# and rules, the event log's envelope), and still nothing of control, the lab or another app.
+[[tool.importlinter.contracts]]
+name = "Nothing of control, the lab or another app (design note 159, step 2; note 163)"
+type = "forbidden"
+source_modules = ["habitat_dataset"]
+forbidden_modules = [
+  "habitat_sdk", "exporters",
+  "habitat_control", "habitat_env", "habitat_rollout", "habitat_grader", "habitat_learn",
+  "habitat_envsearch", "habitat_evalsync", "habitat_sandbox", "habitat_stub",
+]

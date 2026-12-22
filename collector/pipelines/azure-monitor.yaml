@@ -1,0 +1,12 @@
+# Optional: traces to Azure Monitor (Application Insights), which Microsoft Foundry's tracing and
+# evaluation read (exporter in v1, score adapter later).
+exporters:
+  azuremonitor:
+    connection_string: ${env:APPLICATIONINSIGHTS_CONNECTION_STRING}
+service:
+  pipelines:
+    traces/azure-monitor:
+      receivers: [otlp]
+      # Design notes 067 and 095: no sealed span of any kind leaves for an advisory platform.
+      processors: [memory_limiter, filter/sealed, batch]
+      exporters: [azuremonitor]

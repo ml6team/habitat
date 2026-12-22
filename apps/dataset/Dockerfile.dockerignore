@@ -1,0 +1,15 @@
+# Context is the repository root; send only what this image needs.
+*
+!apps/dataset
+# Design note 163: the kit and the rules the loader shares with the sandbox, and the shipped
+# adapters it runs.
+!packages/habitat-core
+!adapters
+# The adapter template, for the test stage only.
+!templates/adapter
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/.hypothesis
+**/.import_linter_cache

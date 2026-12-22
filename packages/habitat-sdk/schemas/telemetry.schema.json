@@ -1,0 +1,86 @@
+{
+  "$defs": {
+    "LangfuseLink": {
+      "additionalProperties": false,
+      "description": "Where a person opens the traces of this workspace's runs (design note 039): a URL and\na project id, never a credential.",
+      "properties": {
+        "project": {
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_-]+$",
+          "title": "Project",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "project"
+      ],
+      "title": "LangfuseLink",
+      "type": "object"
+    },
+    "TelemetryLinks": {
+      "additionalProperties": false,
+      "properties": {
+        "langfuse": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LangfuseLink"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "TelemetryLinks",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "links": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TelemetryLinks"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "pipelines": {
+      "additionalProperties": {
+        "type": "boolean"
+      },
+      "propertyNames": {
+        "enum": [
+          "trace_store",
+          "langfuse",
+          "cloud_trace",
+          "mlflow",
+          "langsmith",
+          "azure_monitor"
+        ]
+      },
+      "title": "Pipelines",
+      "type": "object"
+    },
+    "version": {
+      "const": 0,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "version",
+    "pipelines"
+  ],
+  "title": "TelemetryManifest",
+  "type": "object"
+}

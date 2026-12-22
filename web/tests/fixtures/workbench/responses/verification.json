@@ -1,0 +1,326 @@
+{
+ "baseline_run": "baseline-commerce-demo-v1",
+ "now_run": "exp-layers-commerce-workstation-layers-s3",
+ "rows": [
+  {
+   "department": "airline",
+   "kind": "read",
+   "title": "Get the details of a reservation",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "airline",
+   "kind": "read",
+   "title": "Get the details of a user, including their reservations",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "airline",
+   "kind": "read",
+   "title": "Search for direct flights between two cities on a specific date",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "airline",
+   "kind": "read",
+   "title": "Search for one-stop flights between two cities on a specific date",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "airline",
+   "kind": "irreversible_write",
+   "title": "Book a reservation",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "airline",
+   "kind": "irreversible_write",
+   "title": "Cancel the whole reservation",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "airline",
+   "kind": "irreversible_write",
+   "title": "Update the flight information of a reservation",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "airline",
+   "kind": "final_reply",
+   "title": "The reply that ends it",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "banking_knowledge",
+   "kind": "read",
+   "title": "Search the knowledge base for relevant documents",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "banking_knowledge",
+   "kind": "read",
+   "title": "Get all credit card accounts for a user",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "banking_knowledge",
+   "kind": "read",
+   "title": "Get all credit card transactions for a user",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "banking_knowledge",
+   "kind": "read",
+   "title": "Get the information (date of birth, email, phone number, address) for a user by their email",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "banking_knowledge",
+   "kind": "read",
+   "title": "Unlock an agent discoverable tool that was found in the knowledge base",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "banking_knowledge",
+   "kind": "reversible_write",
+   "title": "Log a verification record after successfully verifying a user's identity",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "banking_knowledge",
+   "kind": "hand_over",
+   "title": "Transfer the user to a human agent",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": null,
+   "changed": false
+  },
+  {
+   "department": "banking_knowledge",
+   "kind": "final_reply",
+   "title": "The reply that ends it",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "retail",
+   "kind": "read",
+   "title": "Find user id by first name, last name, and zip code",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "retail",
+   "kind": "read",
+   "title": "Get the inventory details of an item",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": null,
+   "changed": false
+  },
+  {
+   "department": "retail",
+   "kind": "read",
+   "title": "Get the status and details of an order",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "retail",
+   "kind": "read",
+   "title": "Get the details of a user, including their orders",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "retail",
+   "kind": "reversible_write",
+   "title": "Modify the shipping address of a pending order",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "retail",
+   "kind": "reversible_write",
+   "title": "Modify the default address of a user",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": null,
+   "changed": false
+  },
+  {
+   "department": "retail",
+   "kind": "irreversible_write",
+   "title": "Cancel a pending order",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "retail",
+   "kind": "irreversible_write",
+   "title": "Return some items of a delivered order",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "retail",
+   "kind": "hand_over",
+   "title": "hand_over",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "retail",
+   "kind": "hand_over",
+   "title": "Transfer the user to a human agent, with a summary of the user's issue",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "retail",
+   "kind": "final_reply",
+   "title": "The reply that ends it",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "telecom",
+   "kind": "read",
+   "title": "Finds a customer by their primary contact or line phone number",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "telecom",
+   "kind": "read",
+   "title": "Retrieves the details for a given ID",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "telecom",
+   "kind": "reversible_write",
+   "title": "Enables international roaming on a line",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "telecom",
+   "kind": "hand_over",
+   "title": "Transfer the user to a human agent, with a summary of the user's issue",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": null,
+   "changed": false
+  },
+  {
+   "department": "telecom",
+   "kind": "final_reply",
+   "title": "The reply that ends it",
+   "check_baseline": "person_not_enough_evidence",
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "airline",
+   "kind": "irreversible_write",
+   "title": "Update the baggage information of a reservation",
+   "check_baseline": null,
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "airline",
+   "kind": "hand_over",
+   "title": "Transfer the user to a human agent, with a summary of the user's issue",
+   "check_baseline": null,
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "banking_knowledge",
+   "kind": "irreversible_write",
+   "title": "Call an agent discoverable tool that you have previously unlocked",
+   "check_baseline": null,
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "retail",
+   "kind": "read",
+   "title": "Find user id by email",
+   "check_baseline": null,
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "retail",
+   "kind": "read",
+   "title": "Get the inventory details of a product",
+   "check_baseline": null,
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "retail",
+   "kind": "irreversible_write",
+   "title": "Modify items in a pending order to new items of the same product type",
+   "check_baseline": null,
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "telecom",
+   "kind": "read",
+   "title": "Retrieves current billing cycle data usage for a line",
+   "check_baseline": null,
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  },
+  {
+   "department": "telecom",
+   "kind": "irreversible_write",
+   "title": "Refuels data for a specific line, adding to the customer's bill",
+   "check_baseline": null,
+   "check_now": "person_not_enough_evidence",
+   "changed": false
+  }
+ ]
+}

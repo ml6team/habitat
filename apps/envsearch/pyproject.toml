@@ -1,0 +1,114 @@
+[project]
+name = "habitat-envsearch"
+version = "0.0.1"
+description = "Habitat's environment learner: EnvHarness's designer, AB-MCTS and a learnability bandit at equal budget."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "envharness==0.0.1",
+  "habitat-core",
+  "httpx>=0.28,<1",
+  "litellm==1.82.6",
+  "numpy>=2",
+  "treequest==0.3.2",
+]
+
+[dependency-groups]
+dev = [
+  "httpx>=0.28,<1",
+  "hypothesis>=6.168",
+  "import-linter>=2.15",
+  "pyright>=1.1.414",
+  "pytest>=9.1",
+  "pytest-bdd>=9.0",
+  "ruff>=0.16",
+]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv]
+exclude-newer = "2026-09-30T00:00:00Z"
+# Dev-only exception: pytest-bdd 9.0.0 was uploaded on 30 Sep at 18:28 UTC.
+# Security exception: certifi 2026.10.23 drops the compromised eMudhra emSign roots.
+# Security exceptions: fixed releases of aiohttp, filelock.
+exclude-newer-package = { pytest-bdd = "2026-10-01T00:00:00Z", certifi = "2026-10-24T00:00:00Z", aiohttp = "2026-10-12T00:00:00Z", filelock = "2026-12-05T00:00:00Z" }
+environments = [
+  "sys_platform == 'linux' and platform_machine == 'x86_64'",
+  "sys_platform == 'linux' and platform_machine == 'aarch64'",
+  "sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+required-environments = [
+  "sys_platform == 'linux' and platform_machine == 'x86_64'",
+  "sys_platform == 'linux' and platform_machine == 'aarch64'",
+  "sys_platform == 'darwin' and platform_machine == 'arm64'",
+]
+constraint-dependencies = ["litellm!=1.82.7,!=1.82.8"]
+build-constraint-dependencies = ["hatchling==1.32.4", "setuptools==84.0.0"]
+
+[tool.uv.sources]
+habitat-core = { path = "../../packages/habitat-core", editable = true }
+envharness = { git = "https://github.com/google-research/envharness", rev = "fab7d57441f06b75c73a900e04561d4d7600f361" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+bdd_features_base_dir = "features/"
+addopts = "--strict-markers -m 'not live and not training and not eval and not docker and not tau'"
+markers = [
+  "live: needs model endpoints",
+  "training: needs Metal or CUDA",
+  "eval: statistical, N runs",
+  "docker: needs a Docker engine",
+  "tau: needs the pinned tau2-bench clone",
+]
+
+[tool.pyright]
+pythonVersion = "3.12"
+include = ["src", "tests"]
+typeCheckingMode = "standard"
+strict = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "N", "C4", "PT", "RET", "ARG"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ARG"]
+
+[tool.importlinter]
+root_package = "habitat_envsearch"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Nothing of the exporters: helpers beside Habitat, not part of it (design note 163 §7a)"
+type = "forbidden"
+source_modules = ["habitat_envsearch"]
+forbidden_modules = ["exporters"]
+
+[[tool.importlinter.contracts]]
+name = "envsearch core is pure"
+type = "forbidden"
+source_modules = ["habitat_envsearch.core"]
+forbidden_modules = [
+  "habitat_envsearch.shell",
+  "os", "io", "pathlib", "shutil", "tempfile", "subprocess", "socket",
+  "httpx", "psycopg", "fastapi", "uvicorn", "typer", "yaml",
+  "tau2", "dspy", "gepa", "litellm", "mcp", "a2a", "envharness", "treequest", "numpy",
+]
+
+[[tool.importlinter.contracts]]
+name = "No provider SDKs"
+type = "forbidden"
+source_modules = ["habitat_envsearch"]
+forbidden_modules = ["openai", "anthropic", "google", "vertexai", "boto3", "litellm"]
+
+[[tool.importlinter.contracts]]
+name = "No other app's package"
+type = "forbidden"
+source_modules = ["habitat_envsearch"]
+forbidden_modules = ["habitat_control", "habitat_env", "habitat_sandbox", "habitat_rollout", "habitat_grader", "habitat_learn", "habitat_evalsync"]

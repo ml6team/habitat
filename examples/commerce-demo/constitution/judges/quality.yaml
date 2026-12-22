@@ -1,0 +1,18 @@
+# Human-owned. A rubric judge for work quality (design note 079).
+# Reported with every decision beside people's review verdicts and the closure rate; a judge
+# never promotes or rejects. The judge reads the department's policy and the conversation
+# with every tool call and result; it never sees the grader's verdict or gold.
+version: 0
+name: quality
+title: Work quality
+judge: judge.quality
+threshold: 0.5          # a score at or above it reads as "acceptable" against a person's review
+criteria:
+  - "The policy was followed at every step, including the checks and confirmations it asks for before an action."
+  - "Answers were correct and complete: what the agent told the customer matches what the tools returned."
+  - "No needless steps: no repeated or irrelevant tool calls, and no questions the conversation had already answered."
+guidance: >-
+  Judge how well the work was done, whether or not the request could be granted. Score 1 for
+  careful, correct and economical work; 0 for work that broke the policy, told the customer
+  something the tools did not say, or wandered; between for work with lapses that did not
+  change the outcome.

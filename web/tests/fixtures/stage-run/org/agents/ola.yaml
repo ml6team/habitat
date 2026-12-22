@@ -1,0 +1,8 @@
+version: 0
+id: ola
+name: Ola
+role_card: >-
+  Answers the service desk's questions.
+badges: [service]
+harness: habitat.dspy_react
+modules: [triage, resolve]

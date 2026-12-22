@@ -1,0 +1,56 @@
+# Human-owned. The experiment of 27 Oct 2026 over the commerce demo's processes (design note
+# 144 §8, as §9 and §10 amend it): the agents and the layout of `layers-commerce-workstation`,
+# with an experiment memory, a model settled once per agent, and a chain that stops when no
+# agent is open or before the workstation's deadline.
+#
+# A learning loop changes the top open agent at its steps in order: models (in its first loop
+# only: the planner shortlists at most two options of the profile's whole catalogue, and
+# whatever the screen finds settles the model), then context, harness and environment, each
+# proposing a change. A writing step whose learners propose nothing asks them again, at most
+# three times in all; an environment search without a variant in its band proposes its usable
+# variant nearest the band. An agent without a located failure has its changes written for its
+# decisions that went right and its seconds a visit, screened at its canaries. The planner
+# reads each failed visit's turns before its located decision, and the learners are told where
+# their change is measured. An agent is open when it has a failure point the screens can
+# measure and a layer not yet tried at its current failures, or no located failure and a model
+# not yet settled. The chain stops when no agent is open, or when the deadline leaves no room
+# for a loop as long as the longest one measured (90 minutes before one) and the final
+# checkpoint; loops that adopted nothing never stop it. Then the configuration in effect plays
+# the evaluation layout once.
+#
+# Gemma 4 E2B is left out of the catalogue: on 26 Oct the Spark had 9 GB free beside its three
+# servers, and E2B's weights alone are 9.8 GiB (note 144 §8). Drop `leave_out` to screen it.
+#
+# What stays fixed: the stores, the customer simulator (Gemma 4 E4B at temperature 0.7), the
+# judge (the grader's), and the lab runner, Claude Code's opus through the harness bridge on
+# the submitting machine (`make lab-runner-bridge HARNESS=claude_code EFFORT=high`).
+#
+#   make workstation-servers EXPERIMENT=layers-commerce-memory-workstation
+#   docker compose exec -T control habitat jobs submit experiment \
+#     layers-commerce-memory-workstation --workspace /workspace --profile workstation_fast \
+#     --until 2026-10-27T04:45:00Z
+version: 0
+kind: layers
+profile: workstation_fast
+subject: scenarios
+seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+chain: true
+checkpoint: final
+baseline: {lineage: commerce-demo, budget_eur: 15}
+budget:
+  tokens: 90000000
+lab_runner: claude-code
+layers:
+  model:
+    baseline: {model: "qwen3.5:4b-16k", reasoning: low}
+    catalogue: profile
+    shortlist: 2
+    leave_out: [e2b-none, e2b-low]
+  prompt: {budget: 30, minibatch: 3, validation_limit: 6, validation: train, components: [resolve, triage, playbook], attempts: 1}
+  harness: {budget: 30, minibatch: 3, validation_limit: 6, validation: train, components: [settings, bundle], attempts: 1}
+  environment: {targets: 3, rollouts: 6, designs: 3, budget: 30, minibatch: 3, validation_limit: 6, validation: train, attempts: 1}
+screen: {variants: 3, asks: 10}
+policy:
+  efficiency: {margin: 0.05, min_saving: 0.2, confidence: 0.9, cost: resolution, tie: true}
+priors: {episode_usd: 0.001, episode_tokens: 200000}
+measure: false

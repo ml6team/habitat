@@ -1,0 +1,11 @@
+# Human-owned. How tasks are split (design note 011). `habitat splits draw` turns this into
+# splits.lock.json; review and commit both. Changing anything here re-draws every split.
+version: 0
+seed: 20261008
+validation_fraction: 0.2          # carved from each department's train tasks
+test_counts:
+  banking_knowledge: 40           # τ ships no split for banking; this one is Habitat's own
+evaluation_counts:                # design note 104: held-out evaluation tasks, carved from the
+  retail: 15                      # train pool after selection; development comparisons only
+# Design note 143: the environment's journeys are its two layouts (habitat.yaml), the
+# scenarios' and the evaluation layout; no held-out journeys are drawn from them.

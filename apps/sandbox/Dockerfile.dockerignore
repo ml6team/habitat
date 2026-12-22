@@ -1,0 +1,18 @@
+# Context is the repository root; send only what this image needs.
+*
+!packages/habitat-core
+!apps/sandbox
+# Design notes 051 and 052: the seed plugin and its suite, for the test stage only.
+!fixtures/library-desk/plugins
+!fixtures/library-desk/constitution/plugins
+# Design notes 108 and 109: commerce-demo's version 2 plugins, their suites and the sealed settings,
+# for the test stage only.
+!examples/commerce-demo/plugins
+!examples/commerce-demo/constitution/plugins
+!examples/commerce-demo/constitution/plugins-sealed
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/.hypothesis
+**/.import_linter_cache

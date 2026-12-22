@@ -1,0 +1,1 @@
+{"content":"{\"agent\":\"ava\",\"harness\":\"habitat.dspy_react\",\"settings\":{\"hidden_tools\":[],\"instructions_at\":\"last_turn\",\"max_steps\":30,\"middleware\":[\"lookup_first\",\"loop_guard\"],\"repeat_limit\":3,\"result_limit\":4000,\"retrieval\":null,\"sub_agents\":[],\"tool_notes\":{}}}","kind":"harness","level":0}

@@ -1,0 +1,40 @@
+# Habitat: the prop of the manufacturing function, a factory.
+sprite fn-manufacturing
+size 16 32
+layer object
+footprint 1 1
+origin 0 16
+
+frame default
+............k...
+...........k=kk.
+..........k====k
+...........k====
+............kk=k
+............kkk.
+...........kRRRk
+...........kRRRk
+...........k888k
+...........kRRRk
+...........kRRRk
+...........kRRRk
+....k...k..kRRRk
+...k5k.k5k.kRRRk
+..k55kk55kk5RRRk
+.k555k555k55RRRk
+k55555555555RRRk
+kmmmmmmmmmmmRRRk
+kMMMMMMMMMMMMMMk
+kMMMMMMMMMMMMMMk
+kMMGGMMGGMMMMMMk
+kMMGGMMGGMMMMMMk
+kMMGGMMGGMM555Mk
+kMMMMMMMMMM555Mk
+kMMMMMMMMMM555Mk
+kMMMMMMMMMM555Mk
+kMMMMMMMMMM555Mk
+kMMMMMMMMMM555Mk
+k55555555555555k
+k55555555555555k
+.kkkkkkkkkkkkkk.
+................

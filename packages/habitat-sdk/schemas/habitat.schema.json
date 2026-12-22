@@ -1,0 +1,111 @@
+{
+  "$defs": {
+    "JsonValue": {},
+    "PackDecl": {
+      "additionalProperties": false,
+      "properties": {
+        "options": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Options",
+          "type": "object"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source"
+      ],
+      "title": "PackDecl",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "agents": {
+      "default": "agents",
+      "title": "Agents",
+      "type": "string"
+    },
+    "constitution": {
+      "default": "constitution",
+      "title": "Constitution",
+      "type": "string"
+    },
+    "floor": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Floor"
+    },
+    "models": {
+      "default": "models.yaml",
+      "title": "Models",
+      "type": "string"
+    },
+    "name": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Name"
+    },
+    "org": {
+      "default": "org.yaml",
+      "title": "Org",
+      "type": "string"
+    },
+    "packs": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*$": {
+          "$ref": "#/$defs/PackDecl"
+        }
+      },
+      "title": "Packs",
+      "type": "object"
+    },
+    "prices": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Prices"
+    },
+    "telemetry": {
+      "default": "telemetry.yaml",
+      "title": "Telemetry",
+      "type": "string"
+    },
+    "version": {
+      "const": 0,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "version",
+    "name",
+    "packs"
+  ],
+  "title": "HabitatManifest",
+  "type": "object"
+}

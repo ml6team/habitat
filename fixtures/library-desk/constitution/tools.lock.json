@@ -1,0 +1,15 @@
+{
+  "departments": {
+    "desk": [
+      "cancel_hold",
+      "find_member",
+      "get_loans",
+      "place_hold",
+      "renew_loan",
+      "search_catalogue",
+      "transfer_to_librarian",
+      "waive_fee"
+    ]
+  },
+  "version": 0
+}

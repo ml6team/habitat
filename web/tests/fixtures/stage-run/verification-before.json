@@ -1,0 +1,84 @@
+{
+  "confidence": 0.95,
+  "episodes": 40,
+  "episodes_digest": "sha256:210c61302be9da238ee186ad5e852faf85b2bdfb4fe6fd5f96b4606a257441ab",
+  "experiment": "stage-fixture",
+  "policy_digest": "sha256:28469e7743d610fa48b97a949d113144aaafeaf1f45a393bad11b8ce6db55ebe",
+  "rows": [
+    {
+      "decisions": 40,
+      "department": "accounts",
+      "failure_upper": 0.15,
+      "failures": 2,
+      "kind": "read",
+      "missing": 0,
+      "recommendation": "none",
+      "risk": "reversible",
+      "tiers": [
+        {
+          "failures": null,
+          "flagged": null,
+          "measured": false,
+          "missed_upper": null,
+          "tier": "judge",
+          "unattributed": null
+        }
+      ],
+      "title": "Find a purchase order",
+      "tolerance": 0.1,
+      "tool": "find_order",
+      "unlocated": 0
+    },
+    {
+      "decisions": 40,
+      "department": "accounts",
+      "failure_upper": 0.15,
+      "failures": 2,
+      "kind": "reversible_write",
+      "missing": 0,
+      "recommendation": "person",
+      "risk": "reversible",
+      "tiers": [
+        {
+          "failures": null,
+          "flagged": null,
+          "measured": false,
+          "missed_upper": null,
+          "tier": "judge",
+          "unattributed": null
+        }
+      ],
+      "title": "Approve a payment",
+      "tolerance": 0.1,
+      "tool": "approve_payment",
+      "unlocated": 0
+    },
+    {
+      "decisions": 40,
+      "department": "accounts",
+      "failure_upper": 0.15,
+      "failures": 2,
+      "kind": "final_reply",
+      "missing": 0,
+      "recommendation": "judge",
+      "risk": "reversible",
+      "tiers": [
+        {
+          "failures": null,
+          "flagged": null,
+          "measured": false,
+          "missed_upper": null,
+          "tier": "judge",
+          "unattributed": null
+        }
+      ],
+      "title": null,
+      "tolerance": 0.1,
+      "tool": null,
+      "unlocated": 0
+    }
+  ],
+  "run": "sim-stage-fixture-baseline",
+  "synthetic": true,
+  "version": 0
+}

@@ -1,0 +1,271 @@
+{
+ "experiment": "layers-commerce-workstation",
+ "agents": [
+  {
+   "agent": "ava",
+   "name": "Ava",
+   "department": "",
+   "title": "",
+   "version": 1,
+   "latest": null,
+   "now": {
+    "right": 0,
+    "of": 0,
+    "cases_right": 0,
+    "cases": 0
+   },
+   "baseline": {
+    "right": 0,
+    "of": 0,
+    "cases_right": 0,
+    "cases": 0
+   }
+  },
+  {
+   "agent": "ben",
+   "name": "Ben",
+   "department": "",
+   "title": "",
+   "version": 1,
+   "latest": null,
+   "now": {
+    "right": 0,
+    "of": 0,
+    "cases_right": 0,
+    "cases": 0
+   },
+   "baseline": {
+    "right": 0,
+    "of": 0,
+    "cases_right": 0,
+    "cases": 0
+   }
+  },
+  {
+   "agent": "cleo",
+   "name": "Cleo",
+   "department": "",
+   "title": "",
+   "version": 1,
+   "latest": null,
+   "now": {
+    "right": 0,
+    "of": 0,
+    "cases_right": 0,
+    "cases": 0
+   },
+   "baseline": {
+    "right": 0,
+    "of": 0,
+    "cases_right": 0,
+    "cases": 0
+   }
+  },
+  {
+   "agent": "dev",
+   "name": "Dev",
+   "department": "airline",
+   "title": "Airline",
+   "version": 3,
+   "latest": {
+    "loop": 3,
+    "sentence": "A new model for Dev: Qwen3.5 2B, low reasoning"
+   },
+   "now": {
+    "right": 0,
+    "of": 3,
+    "cases_right": 0,
+    "cases": 3
+   },
+   "baseline": {
+    "right": 1,
+    "of": 3,
+    "cases_right": 0,
+    "cases": 3
+   }
+  },
+  {
+   "agent": "emre",
+   "name": "Emre",
+   "department": "",
+   "title": "",
+   "version": 1,
+   "latest": null,
+   "now": {
+    "right": 0,
+    "of": 0,
+    "cases_right": 0,
+    "cases": 0
+   },
+   "baseline": {
+    "right": 0,
+    "of": 0,
+    "cases_right": 0,
+    "cases": 0
+   }
+  },
+  {
+   "agent": "fatima",
+   "name": "Fatima",
+   "department": "banking_knowledge",
+   "title": "Bank",
+   "version": 2,
+   "latest": {
+    "loop": 2,
+    "sentence": "A new model for Fatima: Qwen3.5 4B, no reasoning, as right and faster"
+   },
+   "now": {
+    "right": 0,
+    "of": 1,
+    "cases_right": 0,
+    "cases": 1
+   },
+   "baseline": {
+    "right": 0,
+    "of": 1,
+    "cases_right": 0,
+    "cases": 1
+   }
+  },
+  {
+   "agent": "gus",
+   "name": "Gus",
+   "department": "retail",
+   "title": "Front desk",
+   "version": 1,
+   "latest": null,
+   "now": {
+    "right": 1,
+    "of": 2,
+    "cases_right": 0,
+    "cases": 2
+   },
+   "baseline": {
+    "right": 1,
+    "of": 2,
+    "cases_right": 0,
+    "cases": 2
+   }
+  },
+  {
+   "agent": "hana",
+   "name": "Hana",
+   "department": "",
+   "title": "",
+   "version": 1,
+   "latest": null,
+   "now": {
+    "right": 0,
+    "of": 0,
+    "cases_right": 0,
+    "cases": 0
+   },
+   "baseline": {
+    "right": 0,
+    "of": 0,
+    "cases_right": 0,
+    "cases": 0
+   }
+  },
+  {
+   "agent": "ivo",
+   "name": "Ivo",
+   "department": "",
+   "title": "",
+   "version": 1,
+   "latest": null,
+   "now": {
+    "right": 0,
+    "of": 0,
+    "cases_right": 0,
+    "cases": 0
+   },
+   "baseline": {
+    "right": 0,
+    "of": 0,
+    "cases_right": 0,
+    "cases": 0
+   }
+  },
+  {
+   "agent": "jun",
+   "name": "Jun",
+   "department": "",
+   "title": "Order and account changes",
+   "version": 1,
+   "latest": null,
+   "now": {
+    "right": 0,
+    "of": 0,
+    "cases_right": 0,
+    "cases": 0
+   },
+   "baseline": {
+    "right": 0,
+    "of": 0,
+    "cases_right": 0,
+    "cases": 0
+   }
+  },
+  {
+   "agent": "kai",
+   "name": "Kai",
+   "department": "telecom",
+   "title": "Telco",
+   "version": 1,
+   "latest": null,
+   "now": {
+    "right": 1,
+    "of": 1,
+    "cases_right": 0,
+    "cases": 1
+   },
+   "baseline": {
+    "right": 0,
+    "of": 1,
+    "cases_right": 0,
+    "cases": 1
+   }
+  },
+  {
+   "agent": "lena",
+   "name": "Lena",
+   "department": "",
+   "title": "Returns and exchanges",
+   "version": 1,
+   "latest": null,
+   "now": {
+    "right": 0,
+    "of": 0,
+    "cases_right": 0,
+    "cases": 0
+   },
+   "baseline": {
+    "right": 0,
+    "of": 0,
+    "cases_right": 0,
+    "cases": 0
+   }
+  },
+  {
+   "agent": "human",
+   "name": "Human",
+   "department": "",
+   "title": "",
+   "version": 1,
+   "latest": null,
+   "now": {
+    "right": 0,
+    "of": 0,
+    "cases_right": 0,
+    "cases": 0
+   },
+   "baseline": {
+    "right": 0,
+    "of": 0,
+    "cases_right": 0,
+    "cases": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+# Habitat: a server rack with its lights on, for the lab.
+sprite lab-rack
+size 16 32
+layer object
+footprint 1 1
+origin 0 16
+
+frame default
+.kkkkkkkkkkkkkk.
+.kmmmmmmmmmmmmk.
+.kMMMMMMMMMMMMk.
+.k555555555555k.
+.k5GG555g55y55k.
+.k555555555555k.
+.kMMMMMMMMMMMMk.
+.k555555555555k.
+.k5555GG5gj555k.
+.k555555555555k.
+.kMMMMMMMMMMMMk.
+.k555555555555k.
+.k55GG55gy5555k.
+.k555555555555k.
+.kMMMMMMMMMMMMk.
+.k555555555555k.
+.k55555GGg5j55k.
+.k555555555555k.
+.k555555555555k.
+.k555555555555k.
+.k5KKKKKKKKKK5k.
+.k555555555555k.
+.k5KKKKKKKKKK5k.
+.k555555555555k.
+.k5KKKKKKKKKK5k.
+.k555555555555k.
+.kMMMMMMMMMMMMk.
+.k555555555555k.
+.kkkkkkkkkkkkkk.
+..kk........kk..
+..kk........kk..
+................

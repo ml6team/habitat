@@ -1,0 +1,20 @@
+# Copy to terraform.tfvars (gitignored) and fill in. Placeholders only.
+project_id      = "habitat-experiments-example"
+region          = "europe-west4"
+billing_account = "000000-000000-000000"
+# The monthly budget: alerts at 50, 90 and 100%; it never stops spending (design note 089).
+budget_amount  = 200
+operator_group = "group:habitat-operators@example.com"
+
+# v1 (M2b): the gateway runs locally; nothing below is needed (design note 089).
+cloud_gateway = false
+# extra_services = ["cloudcommerceconsumerprocurement.googleapis.com"]
+
+# After v1, agentgateway on Cloud Run (note 010). Pin images by digest. Mirror agentgateway
+# into this project's Artifact Registry first (infra/README.md); Cloud Run pulls from Artifact
+# Registry and Docker Hub.
+# cloud_gateway   = true
+# gateway_image   = "europe-west4-docker.pkg.dev/habitat-experiments-example/habitat/agentgateway@sha256:<digest>"
+# collector_image = "docker.io/otel/opentelemetry-collector-contrib@sha256:<digest>"
+# Second apply, after the rendered configuration is in the config secret:
+# deploy_gateway = true

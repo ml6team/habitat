@@ -1,0 +1,40 @@
+# The commerce-demo environment: four companies on the τ-bench domains and the journeys
+# between them (design notes 002 and 126).
+version: 0
+name: commerce-demo
+packs:
+  tau:
+    source: ../../packs/tau
+    options:
+      # Design note 143 §2a (26 Oct 2026): the three scenarios laid out as fixed journeys,
+      # each visit an open base task of its store (never a sealed test task) in note 117's
+      # one-customer form, chosen so the seven visits exercise every agent: the front desk's
+      # cancellations (16), Jun's account and order addresses (22), Lena's returns (16), the
+      # Airline's booking (20), cancellation (42) and flight change (15), the Telco's mobile
+      # data abroad and the Bank's dispute (task_038). The evaluation layout lays the same
+      # scenarios out a second time with other tasks, for the checkpoint every fourth loop;
+      # the two share no task. `habitat lab plan` prints what each agent's visits exercise
+      # and the gaps.
+      journeys:
+        seed: 20261021
+        layouts:
+          scenarios:
+            shopping_trip: {retail: "22", airline: "20"}
+            cancelled_trip: {airline: "42", retail: "16", banking_knowledge: task_038}
+            travel_abroad:
+              airline: "15"
+              telecom: "[mobile_data_issue]bad_network_preference|bad_vpn|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]"
+          evaluation:
+            shopping_trip: {retail: "78", airline: "14"}
+            cancelled_trip: {airline: "39", retail: "91", banking_knowledge: task_053}
+            travel_abroad:
+              airline: "33"
+              telecom: "[mobile_data_issue]data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]"
+org: org.yaml
+agents: agents
+models: models.yaml
+telemetry: telemetry.yaml
+constitution: constitution
+floor: floor.yaml
+# Design note 071: token prices per model, for the cost of every episode.
+prices: prices.yaml

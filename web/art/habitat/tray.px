@@ -1,0 +1,40 @@
+# Habitat: an in-tray on a stand, where a department's cases arrive.
+sprite tray
+size 16 16
+layer object
+
+frame default
+...kkkkkkkkkk...
+...k========k...
+..kkyyyyyyyykk..
+..k==========k..
+.kkyyyyyyyyyykk.
+.kMMMMMMMMMMMMk.
+.kM5MMMMMMMM5Mk.
+.kMMMMMMMMMMMMk.
+.k555555555555k.
+.kkkkkkkkkkkkkk.
+..k5k......k5k..
+..k5k......k5k..
+..k5k......k5k..
+..k5k......k5k..
+..kkk......kkk..
+................
+
+frame empty
+................
+................
+................
+................
+.kkkkkkkkkkkkkk.
+.kMMMMMMMMMMMMk.
+.kM5MMMMMMMM5Mk.
+.kMMMMMMMMMMMMk.
+.k555555555555k.
+.kkkkkkkkkkkkkk.
+..k5k......k5k..
+..k5k......k5k..
+..k5k......k5k..
+..k5k......k5k..
+..kkk......kkk..
+................

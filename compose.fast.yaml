@@ -1,0 +1,28 @@
+# The Fast profile's override (design note 089): agentgateway calls Google Cloud's `eu`
+# endpoint as the gateway's service account, with application default credentials mounted
+# into its container alone. `make up PROFILE=fast` adds this file; nothing else uses it.
+#
+#   make fast-credentials        once: writes the impersonated credentials to
+#                                $HOME/.config/habitat/gcloud (never the repository)
+#   GOOGLE_CLOUD_PROJECT=<id> make up PROFILE=fast
+#
+# HABITAT_ADC_FILE names another credentials file. The project id is not a credential; the
+# renderer writes it into the configuration as vertexProject (note 070). No other service
+# gets Google credentials: control and the workers reach models through the gateway with
+# their virtual keys. agentgateway reads the file once and keeps a failure until it restarts,
+# so restart it after writing the credentials (`docker compose restart agentgateway`).
+
+services:
+  gateway-config:
+    environment:
+      GOOGLE_CLOUD_PROJECT: ${GOOGLE_CLOUD_PROJECT:?set GOOGLE_CLOUD_PROJECT to the Google Cloud project id}
+
+  agentgateway:
+    environment:
+      # The image sets no HOME, so the library's well-known path cannot be relied on.
+      GOOGLE_APPLICATION_CREDENTIALS: /run/secrets/gcp-adc
+    secrets: [gateway-token, gcp-adc]
+
+secrets:
+  gcp-adc:
+    file: ${HABITAT_ADC_FILE:-${HOME}/.config/habitat/gcloud/application_default_credentials.json}

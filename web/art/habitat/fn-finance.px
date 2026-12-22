@@ -1,0 +1,40 @@
+# Habitat: the prop of the finance function, a euro coin on a stack of coins.
+sprite fn-finance
+size 16 32
+layer object
+footprint 1 1
+origin 0 16
+
+frame default
+................
+........k.......
+.....kkkYkkk....
+....kYYYyYYYk...
+...kYyyyyyyyYk..
+..kYyyyyyyyyyYk.
+.kYyyyy999yyyyYk
+.kYyyy9yyy9yyyYk
+.kYyy9999yyyyyYk
+kYyyyy9yyyyyyyyY
+.kYyy9999yyyyyYk
+.kYyyy9yyy9yyyYk
+.kYyyyy999yyyyYk
+..kYyyyyyyyyyYk.
+...kYyyyyyyyYk..
+....kYYYyYYYk...
+.....kYYYYkk....
+...kkkYYYYkkk...
+..kyyyyyyyyyyk..
+..kyyyyyyyyyyk..
+..kYYYYYYYYYYk..
+.kyyyyyyyyyyyyk.
+.kyyyyyyyyyyyyk.
+.kYYYYYYYYYYYYk.
+..kyyyyyyyyyyk..
+..kyyyyyyyyyyk..
+..kYYYYYYYYYYk..
+.kyyyyyyyyyyyyk.
+.kyyyyyyyyyyyyk.
+.kYYYYYYYYYYYYk.
+..kkkkkkkkkkkk..
+................

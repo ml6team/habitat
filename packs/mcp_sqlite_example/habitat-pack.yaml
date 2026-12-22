@@ -1,0 +1,7 @@
+# A fictional lending library's front desk (design note 019): MCP tools over a SQLite
+# twin, a replayed customer, and SQL assertions as the pack's state check.
+version: 0
+name: library
+module: habitat_pack_library
+mode: twin
+domains: [library]

@@ -1,0 +1,85 @@
+{
+  "$defs": {
+    "Shock": {
+      "additionalProperties": false,
+      "description": "A burst of demand: `multiplier` times the rate from `start` for `minutes`.",
+      "properties": {
+        "department": {
+          "title": "Department",
+          "type": "string"
+        },
+        "minutes": {
+          "minimum": 1,
+          "title": "Minutes",
+          "type": "integer"
+        },
+        "multiplier": {
+          "minimum": 0,
+          "title": "Multiplier",
+          "type": "number"
+        },
+        "start": {
+          "title": "Start",
+          "type": "string"
+        }
+      },
+      "required": [
+        "department",
+        "start",
+        "minutes",
+        "multiplier"
+      ],
+      "title": "Shock",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "closes": {
+      "default": "17:00",
+      "title": "Closes",
+      "type": "string"
+    },
+    "opens": {
+      "default": "09:00",
+      "title": "Opens",
+      "type": "string"
+    },
+    "rates": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Rates",
+      "type": "object"
+    },
+    "shocks": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Shock"
+      },
+      "title": "Shocks",
+      "type": "array"
+    },
+    "sla_minutes": {
+      "default": 30,
+      "minimum": 1,
+      "title": "Sla Minutes",
+      "type": "integer"
+    },
+    "version": {
+      "const": 0,
+      "default": 0,
+      "title": "Version",
+      "type": "integer"
+    },
+    "walk_tiles_per_minute": {
+      "default": 8,
+      "maximum": 64,
+      "minimum": 1,
+      "title": "Walk Tiles Per Minute",
+      "type": "integer"
+    }
+  },
+  "title": "FloorSettings",
+  "type": "object"
+}

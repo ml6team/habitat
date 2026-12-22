@@ -1,0 +1,8 @@
+# The office floor's hours and demand (design note 031): environment, not constitution.
+version: 0
+opens: "09:00"
+closes: "17:00"
+walk_tiles_per_minute: 8
+sla_minutes: 30
+rates: {desk: 3}   # cases per hour
+shocks: []

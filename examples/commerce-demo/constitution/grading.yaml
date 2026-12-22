@@ -1,0 +1,25 @@
+# Human-owned. Which of τ's reward components decide pass or fail at the gate (design note 007).
+#
+# Adopted 8 Oct 2026 as the working setting for Phase 1, replacing plan decision 10
+# ("database state only"). Spike 02 showed that rule cannot grade two departments: telecom
+# scores on state assertions, and 20 telecom and 9 banking tasks need the ACTION check (the
+# correct answer is mostly a transfer to a human agent). Without ACTION, doing nothing passes
+# 12 of 40 telecom test tasks. Revisit once the first runs are in.
+#
+# gate_basis: task
+#   Each task's own τ reward basis, without NL_ASSERTION: DB (retail, airline, banking),
+#   ENV_ASSERTION (telecom), ACTION (20 telecom and 9 banking tasks), COMMUNICATE (airline;
+#   programmatic substring checks on the agent's messages, so it gates too).
+# The alternative lists components explicitly, for example
+#   gate_basis: [DB, ENV_ASSERTION, ACTION]   # COMMUNICATE reported but not gating
+#
+# Under any setting, NL_ASSERTION (LLM-judged) never gates: a basis that lists it is refused,
+# and every component outside the gate basis is still computed and reported in its own column.
+version: 0
+gate_basis: task
+# Design note 132 §5 (23 Oct 2026): passes that are earned. Under `gate_basis: task`,
+# COMMUNICATE also gates wherever τ's task names what the customer must be told (retail 16,
+# 19, 44, 67, 89 and 104 on the panel); and a handoff the gold does not make fails a task
+# whose gold writes nothing (task 67 passed 11 times on transfers before authentication).
+gate_communicate_info: true
+fail_unwarranted_handoff: true

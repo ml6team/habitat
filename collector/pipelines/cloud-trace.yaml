@@ -1,0 +1,13 @@
+# Optional: traces to Cloud Trace, for the Gemini Enterprise Agent Platform evaluation service (v1).
+# Credentials: the collector's own service account with the Cloud Trace agent role only
+# (workload identity in the cloud), never a model-serving credential.
+exporters:
+  googlecloud:
+    project: ${env:GOOGLE_CLOUD_PROJECT}
+service:
+  pipelines:
+    traces/cloud-trace:
+      receivers: [otlp]
+      # Design notes 067 and 095: no sealed span of any kind leaves for an advisory platform.
+      processors: [memory_limiter, filter/sealed, batch]
+      exporters: [googlecloud]

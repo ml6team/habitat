@@ -1,0 +1,6 @@
+# Human-owned. What learners are paid (design note 022): 1 when an episode passes the gate
+# basis (grading.yaml). `handoff_tools` also feeds the gate's handoff-rate guard.
+version: 0
+basis: gate
+handoff_tools: [transfer_to_librarian]
+loopholes: []

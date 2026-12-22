@@ -1,0 +1,8 @@
+version: 0
+pipelines:
+  trace_store: true
+  langfuse: false
+  cloud_trace: false
+  mlflow: false
+  langsmith: false
+  azure_monitor: false

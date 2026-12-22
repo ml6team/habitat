@@ -1,0 +1,22 @@
+# Context is the repository root; send only what this image needs.
+*
+!packages/habitat-core
+!packages/habitat-sdk
+!apps/learn
+# Design note 052: the seed plugin and its suite, for the test stage only.
+!fixtures/library-desk/plugins
+!fixtures/library-desk/constitution/plugins
+# Design note 109: the workshop's example plugins and manifests, for the test stage only.
+!examples/commerce-demo/plugins
+# Design note 159: the sandbox's interpreter server and its pool worker, for the test stage only.
+!apps/sandbox/src/habitat_sandbox/interpreter.py
+!apps/sandbox/src/habitat_sandbox/pool_worker.py
+!apps/sandbox/src/habitat_sandbox/session.py
+**/.venv
+**/node_modules
+**/.next
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/.hypothesis
+**/.import_linter_cache

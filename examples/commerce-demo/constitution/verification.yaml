@@ -1,0 +1,94 @@
+# Proposed by the note 145 build, 16 Nov 2026: not adopted.
+# Human-owned. The verification map's policy (design note 145 §3): a tolerance per risk class
+# and, per department, each agent-side tool's decision kind and risk class. No learner reads
+# or writes this file (B145.20). `habitat validate` refuses a tool of `tools.lock.json` with no
+# risk class (B145.19).
+#
+# Kinds and titles come from the pack's own tool declarations (τ-bench's read and write tool
+# types and the first sentence of each tool's description); a transfer to a person is a
+# hand-over. Risk classes are the build's proposal (note 145, default 3): two classes, a
+# write is irreversible when it moves money or cannot be undone by another tool of the
+# department, reversible otherwise; reads, hand-overs and final replies are reversible.
+version: 0
+# The share of a row's decisions that may fail unchecked (note 145, default 3).
+risk_classes:
+  reversible: {tolerance: 0.10}
+  irreversible: {tolerance: 0.02}
+# The completion judge's score below which the judge tier counts as having flagged.
+judge_threshold: 0.5
+departments:
+  retail:
+    hand_over: reversible       # Habitat's own hand-over to a colleague (note 133)
+    final_reply: reversible     # the reply that ends the case
+    tools:
+      calculate: {kind: read, risk: reversible, title: "Calculate the result of a mathematical expression"}
+      cancel_pending_order: {kind: irreversible_write, risk: irreversible, title: "Cancel a pending order"}  # a cancelled order cannot be placed again
+      exchange_delivered_order_items: {kind: irreversible_write, risk: irreversible, title: "Exchange items in a delivered order to new items of the same product type"}  # an exchange cannot be changed once requested
+      find_user_id_by_email: {kind: read, risk: reversible, title: "Find user id by email"}
+      find_user_id_by_name_zip: {kind: read, risk: reversible, title: "Find user id by first name, last name, and zip code"}
+      get_item_details: {kind: read, risk: reversible, title: "Get the inventory details of an item"}
+      get_order_details: {kind: read, risk: reversible, title: "Get the status and details of an order"}
+      get_product_details: {kind: read, risk: reversible, title: "Get the inventory details of a product"}
+      get_user_details: {kind: read, risk: reversible, title: "Get the details of a user, including their orders"}
+      list_all_product_types: {kind: read, risk: reversible, title: "List the name and product id of all product types"}
+      modify_pending_order_address: {kind: reversible_write, risk: reversible, title: "Modify the shipping address of a pending order"}
+      modify_pending_order_items: {kind: irreversible_write, risk: irreversible, title: "Modify items in a pending order to new items of the same product type"}  # the items of an order can be modified once
+      modify_pending_order_payment: {kind: irreversible_write, risk: irreversible, title: "Modify the payment method of a pending order"}  # money moves between payment methods
+      modify_user_address: {kind: reversible_write, risk: reversible, title: "Modify the default address of a user"}
+      return_delivered_order_items: {kind: irreversible_write, risk: irreversible, title: "Return some items of a delivered order"}  # a refund
+      transfer_to_human_agents: {kind: hand_over, risk: reversible, title: "Transfer the user to a human agent, with a summary of the user's issue"}
+  telecom:
+    hand_over: reversible       # Habitat's own hand-over to a colleague (note 133)
+    final_reply: reversible     # the reply that ends the case
+    tools:
+      disable_roaming: {kind: reversible_write, risk: reversible, title: "Disables international roaming on a line"}
+      enable_roaming: {kind: reversible_write, risk: reversible, title: "Enables international roaming on a line"}
+      get_bills_for_customer: {kind: read, risk: reversible, title: "Retrieves a list of the customer's bills, most recent first"}
+      get_customer_by_id: {kind: read, risk: reversible, title: "Retrieves a customer directly by their unique ID"}
+      get_customer_by_name: {kind: read, risk: reversible, title: "Searches for customers by name and DOB"}
+      get_customer_by_phone: {kind: read, risk: reversible, title: "Finds a customer by their primary contact or line phone number"}
+      get_data_usage: {kind: read, risk: reversible, title: "Retrieves current billing cycle data usage for a line"}
+      get_details_by_id: {kind: read, risk: reversible, title: "Retrieves the details for a given ID"}
+      refuel_data: {kind: irreversible_write, risk: irreversible, title: "Refuels data for a specific line, adding to the customer's bill"}  # charged to the customer's bill
+      resume_line: {kind: reversible_write, risk: reversible, title: "Resumes a suspended line"}
+      send_payment_request: {kind: irreversible_write, risk: irreversible, title: "Sends a payment request to the customer for a specific bill"}  # the request reaches the customer
+      suspend_line: {kind: reversible_write, risk: reversible, title: "Suspends a specific line (max 6 months)"}
+      transfer_to_human_agents: {kind: hand_over, risk: reversible, title: "Transfer the user to a human agent, with a summary of the user's issue"}
+  airline:
+    hand_over: reversible       # Habitat's own hand-over to a colleague (note 133)
+    final_reply: reversible     # the reply that ends the case
+    tools:
+      book_reservation: {kind: irreversible_write, risk: irreversible, title: "Book a reservation"}  # charges a payment method
+      calculate: {kind: read, risk: reversible, title: "Calculate the result of a mathematical expression"}
+      cancel_reservation: {kind: irreversible_write, risk: irreversible, title: "Cancel the whole reservation"}  # a refund
+      get_flight_status: {kind: read, risk: reversible, title: "Get the status of a flight"}
+      get_reservation_details: {kind: read, risk: reversible, title: "Get the details of a reservation"}
+      get_user_details: {kind: read, risk: reversible, title: "Get the details of a user, including their reservations"}
+      list_all_airports: {kind: read, risk: reversible, title: "Returns a list of all available airports"}
+      search_direct_flight: {kind: read, risk: reversible, title: "Search for direct flights between two cities on a specific date"}
+      search_onestop_flight: {kind: read, risk: reversible, title: "Search for one-stop flights between two cities on a specific date"}
+      send_certificate: {kind: irreversible_write, risk: irreversible, title: "Send a certificate to a user"}  # money to the customer
+      transfer_to_human_agents: {kind: hand_over, risk: reversible, title: "Transfer the user to a human agent, with a summary of the user's issue"}
+      update_reservation_baggages: {kind: irreversible_write, risk: irreversible, title: "Update the baggage information of a reservation"}  # charges for bags; bags cannot be removed
+      update_reservation_flights: {kind: irreversible_write, risk: irreversible, title: "Update the flight information of a reservation"}  # charges or refunds a fare difference
+      update_reservation_passengers: {kind: reversible_write, risk: reversible, title: "Update the passenger information of a reservation"}
+  banking_knowledge:
+    hand_over: reversible       # Habitat's own hand-over to a colleague (note 133)
+    final_reply: reversible     # the reply that ends the case
+    tools:
+      call_discoverable_agent_tool: {kind: irreversible_write, risk: irreversible, title: "Call an agent discoverable tool that you have previously unlocked"}  # runs any unlocked bank tool, closing accounts and moving funds among them
+      change_user_email: {kind: reversible_write, risk: reversible, title: "Change the email address for a user"}
+      get_credit_card_accounts_by_user: {kind: read, risk: reversible, title: "Get all credit card accounts for a user"}
+      get_credit_card_transactions_by_user: {kind: read, risk: reversible, title: "Get all credit card transactions for a user"}
+      get_current_time: {kind: read, risk: reversible, title: "Get the current time"}
+      get_referrals_by_user: {kind: read, risk: reversible, title: "Get all referrals made by a user"}
+      get_user_information_by_email: {kind: read, risk: reversible, title: "Get the information (date of birth, email, phone number, address) for a user by their email"}
+      get_user_information_by_id: {kind: read, risk: reversible, title: "Get the information (date of birth, email, phone number, address) for a user by their user id"}
+      get_user_information_by_name: {kind: read, risk: reversible, title: "Get the information (date of birth, email, phone number, address) for a user by their name"}
+      give_discoverable_user_tool: {kind: read, risk: reversible, title: "Pass a tool to the user so they can execute it themselves"}
+      grep: {kind: read, risk: reversible, title: "Search for a regex pattern in all knowledge base documents"}
+      KB_search: {kind: read, risk: reversible, title: "Search the knowledge base for relevant documents"}
+      list_discoverable_agent_tools: {kind: read, risk: reversible, title: "List all agent discoverable tools that you have called"}
+      log_verification: {kind: reversible_write, risk: reversible, title: "Log a verification record after successfully verifying a user's identity"}
+      transfer_to_human_agents: {kind: hand_over, risk: reversible, title: "Transfer the user to a human agent"}
+      unlock_discoverable_agent_tool: {kind: read, risk: reversible, title: "Unlock an agent discoverable tool that was found in the knowledge base"}

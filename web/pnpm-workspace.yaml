@@ -1,0 +1,5 @@
+# pnpm settings for this single-package project.
+# Supply-chain cooldown: resolve only versions published at least seven days ago (minutes).
+minimumReleaseAge: 10080
+# No dependency may run install scripts unless listed here.
+onlyBuiltDependencies: []

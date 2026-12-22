@@ -1,0 +1,7 @@
+# The τ-bench reference pack (design note 012). Four fictional businesses from Sierra
+# Research's tau2-bench (MIT), at tag v2.0.0.
+version: 0
+name: tau
+module: habitat_pack_tau
+mode: twin
+domains: [retail, telecom, airline, banking_knowledge, commerce]

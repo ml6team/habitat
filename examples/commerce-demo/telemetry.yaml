@@ -1,0 +1,15 @@
+# Collector pipelines switched on for this workspace (design note 009). Telemetry is for
+# evaluation, monitoring and logging only, never for communication between apps.
+version: 0
+pipelines:
+  trace_store: true
+  langfuse: false
+  cloud_trace: false
+  mlflow: false
+  langsmith: false
+  azure_monitor: false
+# No link to a trace platform: the trace is Habitat's own page, read from the record (design
+# note 150 §10). A workspace that also sends its open spans to a Langfuse it runs elsewhere
+# (collector/pipelines/langfuse.yaml) may name it here, as a URL and a project id, never a key:
+#   links:
+#     langfuse: {url: "https://langfuse.example", project: habitat}

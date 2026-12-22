@@ -1,0 +1,17 @@
+# Human-owned. Who decides which agent works which case (design note 032, `demo-world-view.md`
+# §8): fixed, dispatcher and self-organised regimes on the same case stream and seeds, over one
+# score matrix of real attempts per configuration class. A retail shock tests whether help
+# arrives. The market regime is deferred (8 Oct 2026).
+version: 0
+kind: allocation
+departments: [retail, telecom, airline, banking_knowledge]
+seeds: [0, 1, 2]
+days: 1
+matrix: {tasks: 3, k: 2, by: behaviour}
+floor:
+  shocks: [{department: retail, start: "11:00", minutes: 120, multiplier: 3}]
+budget: {plans: 4}
+arms:
+  fixed: {regime: fixed}
+  dispatcher: {regime: dispatcher}
+  self_organised: {regime: self_organised}

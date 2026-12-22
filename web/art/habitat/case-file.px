@@ -1,0 +1,16 @@
+# Habitat: a case, drawn as a manila file with a sheet showing.
+sprite case-file
+size 12 10
+layer object
+
+frame default
+.kkkk.......
+kyyyyk......
+kyyyykkkkkk.
+k=========k.
+kyyyyyyyyyyk
+kyyyyyyyyyYk
+kyyyyyyyyyYk
+kyyyyyyyyyYk
+kYYYYYYYYYYk
+kkkkkkkkkkkk

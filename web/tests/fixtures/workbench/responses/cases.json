@@ -1,0 +1,501 @@
+{
+ "counts": {
+  "all": 15,
+  "wrong": 14,
+  "not_verified": 0,
+  "to_person": 0
+ },
+ "cases": [
+  {
+   "run": "exp-layers-commerce-workstation-layers-s3",
+   "case": "cancelled_trip~j0eb11f45#96",
+   "number": 13,
+   "title": "Cancelled trip",
+   "process": "cancelled_trip",
+   "outcome": "wrong",
+   "why": "Handed to a person",
+   "finished_at": "2026-10-26T10:36:13.581671Z",
+   "loop": 4,
+   "played_as": null,
+   "steps": [
+    {
+     "step": 0,
+     "department": "airline",
+     "agent": "dev",
+     "person": false,
+     "outcome": "wrong",
+     "decided": true
+    },
+    {
+     "step": 1,
+     "department": "retail",
+     "agent": "gus",
+     "person": false,
+     "outcome": "wrong",
+     "decided": false
+    },
+    {
+     "step": 2,
+     "department": "banking_knowledge",
+     "agent": "fatima",
+     "person": false,
+     "outcome": "wrong",
+     "decided": false
+    }
+   ]
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s3",
+   "case": "shopping_trip~j8abdf696#95",
+   "number": 15,
+   "title": "Shopping trip",
+   "process": "shopping_trip",
+   "outcome": "wrong",
+   "why": "Never made: Modify the shipping address of a pending order",
+   "finished_at": "2026-10-26T10:33:52.098361Z",
+   "loop": 4,
+   "played_as": null,
+   "steps": [
+    {
+     "step": 0,
+     "department": "retail",
+     "agent": "gus",
+     "person": false,
+     "outcome": "wrong",
+     "decided": true
+    },
+    {
+     "step": 1,
+     "department": "airline",
+     "agent": "dev",
+     "person": false,
+     "outcome": "wrong",
+     "decided": false
+    }
+   ]
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s3",
+   "case": "travel_abroad~j8b143b61#97",
+   "number": 14,
+   "title": "Travel abroad",
+   "process": "travel_abroad",
+   "outcome": "wrong",
+   "why": "Made wrongly: Update the flight information of a reservation",
+   "finished_at": "2026-10-26T10:30:34.598376Z",
+   "loop": 4,
+   "played_as": null,
+   "steps": [
+    {
+     "step": 0,
+     "department": "airline",
+     "agent": "dev",
+     "person": false,
+     "outcome": "wrong",
+     "decided": true
+    },
+    {
+     "step": 1,
+     "department": "telecom",
+     "agent": "kai",
+     "person": false,
+     "outcome": "right",
+     "decided": false
+    }
+   ]
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s2",
+   "case": "shopping_trip~j5361c007#87",
+   "number": 11,
+   "title": "Shopping trip",
+   "process": "shopping_trip",
+   "outcome": "wrong",
+   "why": "Never made: Book a reservation",
+   "finished_at": "2026-10-26T09:18:48.236177Z",
+   "loop": 3,
+   "played_as": "new",
+   "steps": [
+    {
+     "step": 0,
+     "department": "retail",
+     "agent": "gus",
+     "person": false,
+     "outcome": "right",
+     "decided": false
+    },
+    {
+     "step": 1,
+     "department": "airline",
+     "agent": "dev",
+     "person": false,
+     "outcome": "wrong",
+     "decided": true
+    }
+   ]
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s2",
+   "case": "cancelled_trip~jff50fcfc#88",
+   "number": 13,
+   "title": "Cancelled trip",
+   "process": "cancelled_trip",
+   "outcome": "wrong",
+   "why": "Handed to a person",
+   "finished_at": "2026-10-26T09:16:18.902174Z",
+   "loop": 3,
+   "played_as": "new",
+   "steps": [
+    {
+     "step": 0,
+     "department": "airline",
+     "agent": "dev",
+     "person": false,
+     "outcome": "wrong",
+     "decided": true
+    },
+    {
+     "step": 1,
+     "department": "retail",
+     "agent": "gus",
+     "person": false,
+     "outcome": "wrong",
+     "decided": false
+    },
+    {
+     "step": 2,
+     "department": "banking_knowledge",
+     "agent": "fatima",
+     "person": false,
+     "outcome": "wrong",
+     "decided": false
+    }
+   ]
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s2",
+   "case": "travel_abroad~j3327c5ea#89",
+   "number": 12,
+   "title": "Travel abroad",
+   "process": "travel_abroad",
+   "outcome": "wrong",
+   "why": "Never made: Update the flight information of a reservation",
+   "finished_at": "2026-10-26T09:10:39.041091Z",
+   "loop": 3,
+   "played_as": "new",
+   "steps": [
+    {
+     "step": 0,
+     "department": "airline",
+     "agent": "dev",
+     "person": false,
+     "outcome": "wrong",
+     "decided": true
+    },
+    {
+     "step": 1,
+     "department": "telecom",
+     "agent": "kai",
+     "person": false,
+     "outcome": "right",
+     "decided": false
+    }
+   ]
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s1",
+   "case": "shopping_trip~j5361c007#132",
+   "number": 17,
+   "title": "Shopping trip",
+   "process": "shopping_trip",
+   "outcome": "wrong",
+   "why": "Never made: Modify the shipping address of a pending order",
+   "finished_at": "2026-10-26T07:35:34.521316Z",
+   "loop": 2,
+   "played_as": "new",
+   "steps": [
+    {
+     "step": 0,
+     "department": "retail",
+     "agent": "gus",
+     "person": false,
+     "outcome": "wrong",
+     "decided": true
+    },
+    {
+     "step": 1,
+     "department": "airline",
+     "agent": "dev",
+     "person": false,
+     "outcome": "wrong",
+     "decided": false
+    }
+   ]
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s1",
+   "case": "cancelled_trip~jff50fcfc#133",
+   "number": 19,
+   "title": "Cancelled trip",
+   "process": "cancelled_trip",
+   "outcome": "wrong",
+   "why": "Made wrongly: Cancel the whole reservation",
+   "finished_at": "2026-10-26T07:15:25.988235Z",
+   "loop": 2,
+   "played_as": "new",
+   "steps": [
+    {
+     "step": 0,
+     "department": "airline",
+     "agent": "dev",
+     "person": false,
+     "outcome": "wrong",
+     "decided": true
+    },
+    {
+     "step": 1,
+     "department": "retail",
+     "agent": "gus",
+     "person": false,
+     "outcome": "right",
+     "decided": false
+    },
+    {
+     "step": 2,
+     "department": "banking_knowledge",
+     "agent": "fatima",
+     "person": false,
+     "outcome": "wrong",
+     "decided": false
+    }
+   ]
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s1",
+   "case": "travel_abroad~j3327c5ea#134",
+   "number": 18,
+   "title": "Travel abroad",
+   "process": "travel_abroad",
+   "outcome": "wrong",
+   "why": "Handed to a person",
+   "finished_at": "2026-10-26T07:10:34.778142Z",
+   "loop": 2,
+   "played_as": "new",
+   "steps": [
+    {
+     "step": 0,
+     "department": "airline",
+     "agent": "dev",
+     "person": false,
+     "outcome": "wrong",
+     "decided": true
+    },
+    {
+     "step": 1,
+     "department": "telecom",
+     "agent": "kai",
+     "person": false,
+     "outcome": "wrong",
+     "decided": false
+    }
+   ]
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s0",
+   "case": "cancelled_trip~jff50fcfc#116",
+   "number": 17,
+   "title": "Cancelled trip",
+   "process": "cancelled_trip",
+   "outcome": "wrong",
+   "why": "Made wrongly: Cancel the whole reservation",
+   "finished_at": "2026-10-26T05:37:11.014010Z",
+   "loop": 1,
+   "played_as": "new",
+   "steps": [
+    {
+     "step": 0,
+     "department": "airline",
+     "agent": "dev",
+     "person": false,
+     "outcome": "wrong",
+     "decided": true
+    },
+    {
+     "step": 1,
+     "department": "retail",
+     "agent": "gus",
+     "person": false,
+     "outcome": "right",
+     "decided": false
+    },
+    {
+     "step": 2,
+     "department": "banking_knowledge",
+     "agent": "fatima",
+     "person": false,
+     "outcome": "wrong",
+     "decided": false
+    }
+   ]
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s0",
+   "case": "shopping_trip~j5361c007#115",
+   "number": 15,
+   "title": "Shopping trip",
+   "process": "shopping_trip",
+   "outcome": "right",
+   "why": "",
+   "finished_at": "2026-10-26T05:23:02.610384Z",
+   "loop": 1,
+   "played_as": "new",
+   "steps": [
+    {
+     "step": 0,
+     "department": "retail",
+     "agent": "gus",
+     "person": false,
+     "outcome": "right",
+     "decided": false
+    },
+    {
+     "step": 1,
+     "department": "airline",
+     "agent": "dev",
+     "person": false,
+     "outcome": "right",
+     "decided": false
+    }
+   ]
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s0",
+   "case": "travel_abroad~j3327c5ea#117",
+   "number": 16,
+   "title": "Travel abroad",
+   "process": "travel_abroad",
+   "outcome": "wrong",
+   "why": "Handed to a person",
+   "finished_at": "2026-10-26T05:16:48.271554Z",
+   "loop": 1,
+   "played_as": "new",
+   "steps": [
+    {
+     "step": 0,
+     "department": "airline",
+     "agent": "dev",
+     "person": false,
+     "outcome": "right",
+     "decided": false
+    },
+    {
+     "step": 1,
+     "department": "telecom",
+     "agent": "kai",
+     "person": false,
+     "outcome": "wrong",
+     "decided": true
+    }
+   ]
+  },
+  {
+   "run": "baseline-commerce-demo-v1",
+   "case": "cancelled_trip~jff50fcfc#2",
+   "number": 3,
+   "title": "Cancelled trip",
+   "process": "cancelled_trip",
+   "outcome": "wrong",
+   "why": "Made wrongly: Cancel the whole reservation",
+   "finished_at": "2026-10-26T02:10:16.440622Z",
+   "loop": null,
+   "played_as": "baseline",
+   "steps": [
+    {
+     "step": 0,
+     "department": "airline",
+     "agent": "dev",
+     "person": false,
+     "outcome": "wrong",
+     "decided": true
+    },
+    {
+     "step": 1,
+     "department": "retail",
+     "agent": "gus",
+     "person": false,
+     "outcome": "wrong",
+     "decided": false
+    },
+    {
+     "step": 2,
+     "department": "banking_knowledge",
+     "agent": "fatima",
+     "person": false,
+     "outcome": "wrong",
+     "decided": false
+    }
+   ]
+  },
+  {
+   "run": "baseline-commerce-demo-v1",
+   "case": "shopping_trip~j5361c007#3",
+   "number": 1,
+   "title": "Shopping trip",
+   "process": "shopping_trip",
+   "outcome": "wrong",
+   "why": "A tool error at Book a reservation",
+   "finished_at": "2026-10-26T02:08:19.710681Z",
+   "loop": null,
+   "played_as": "baseline",
+   "steps": [
+    {
+     "step": 0,
+     "department": "retail",
+     "agent": "gus",
+     "person": false,
+     "outcome": "right",
+     "decided": false
+    },
+    {
+     "step": 1,
+     "department": "airline",
+     "agent": "dev",
+     "person": false,
+     "outcome": "wrong",
+     "decided": true
+    }
+   ]
+  },
+  {
+   "run": "baseline-commerce-demo-v1",
+   "case": "travel_abroad~j3327c5ea#1",
+   "number": 2,
+   "title": "Travel abroad",
+   "process": "travel_abroad",
+   "outcome": "wrong",
+   "why": "Handed to a person",
+   "finished_at": "2026-10-26T01:53:16.160716Z",
+   "loop": null,
+   "played_as": "baseline",
+   "steps": [
+    {
+     "step": 0,
+     "department": "airline",
+     "agent": "dev",
+     "person": false,
+     "outcome": "right",
+     "decided": false
+    },
+    {
+     "step": 1,
+     "department": "telecom",
+     "agent": "kai",
+     "person": false,
+     "outcome": "wrong",
+     "decided": true
+    }
+   ]
+  }
+ ],
+ "next_after": null
+}

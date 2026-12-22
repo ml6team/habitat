@@ -1,0 +1,961 @@
+# Habitat: every app plus agentgateway, the OpenTelemetry Collector and Postgres. Design note
+# 009; trust zones from ADR-001. Trace storage is Habitat's own (design note 150): no
+# observability platform is part of the stack.
+#
+#   docker compose up -d                                  core services (default)
+#   docker compose --profile ollama up -d                 plus Ollama in a container (Linux hosts;
+#                                                         set OLLAMA_BASE_URL=http://ollama:11434/v1)
+#
+# Variables come from the shell (HABITAT_PROFILE, HABITAT_RUN, HABITAT_WORKSPACE, OLLAMA_BASE_URL).
+# `make up` creates the two secret files and starts this stack; `make help` lists the rest.
+# Control is the orchestrator (design notes 037 and 038): it runs jobs as subprocesses and
+# serves the app on 127.0.0.1:8080; live floors started as jobs listen on 8090 to 8094.
+# There is deliberately no root .env: tau2 loads the nearest .env, and provider keys belong only in
+# gateway/.env, which only agentgateway reads.
+#
+# Zones and networks (design note 009). Internal networks have no route off the host. Only
+# agentgateway is on `egress`, so services in zone C reach the outside world only through it.
+# `edge` exists only to publish control's port on 127.0.0.1. No container gets the Docker socket.
+#
+# Only control mounts the rendered virtual keys (read-only); it hands each worker its own role's
+# key per request (note 038). The grader reaches the judges through the gateway on `judging`
+# (note 097). Learning rounds run their learner in `learn` (note 072); untrusted
+# code runs in the sandbox pool's workers (note 074). The `test` profile adds a scripted model
+# behind the gateway (note 075) and the stub model, the hosted models' shape offline (note 068).
+
+name: habitat
+
+x-app-environment: &app-environment
+  PYTHON_DOTENV_DISABLED: "1"
+  LITELLM_LOCAL_MODEL_COST_MAP: "True"
+  # The grader replays in another process and compares results byte for byte (note 016).
+  PYTHONHASHSEED: "0"
+
+x-otel-environment: &otel-environment
+  # The apps emit no spans of their own yet: agentgateway is the trace source (note 009).
+  # Setting OTEL_EXPORTER_OTLP_ENDPOINT here makes FastAPI configure an exporter it does not
+  # ship, and the apps refuse to start (found 8 Oct 2026, note 038).
+  <<: *app-environment
+
+x-hardened: &hardened
+  restart: unless-stopped
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+
+x-untrusted: &untrusted
+  <<: *hardened
+  runtime: runsc
+  read_only: true
+  tmpfs: ["/tmp:size=16m,noexec,nosuid,nodev"]
+  pids_limit: 256
+
+# A sandbox pool worker (note 074): the native runner's hardening, no network at all, and only
+# the sandbox's allow-listed environment. runsc-uds lets it create the one socket it serves on.
+x-sandbox-worker: &sandbox-worker
+  <<: *untrusted
+  runtime: runsc-uds
+  image: habitat/sandbox:dev
+  pull_policy: never  # built by the sandbox service
+  network_mode: none
+  user: "10001:10001"
+  mem_limit: 256m
+  memswap_limit: 256m
+  logging: {driver: none}
+  environment:
+    PYTHONUNBUFFERED: "1"
+    PYTHONDONTWRITEBYTECODE: "1"
+  command: ["python", "-I", "-m", "habitat_sandbox.pool_worker", "--socket", "/sock/worker.sock"]
+
+services:
+  # --- One-shot preparation --------------------------------------------------------------------
+
+  volumes-init:
+    # Named volumes start root-owned. Hand each to the non-root user that writes it: the control
+    # image (10001) renders the gateway config, agentgateway (65532) keeps its budget store, the
+    # collector (10001) writes the trace store and the usage stream (note 103).
+    image: busybox:1.37.0@sha256:bdf57e528e45e4433820e045b29b4597825a1c9e38353532d90a01445013f82e
+    command: ["sh", "-c", "chown 10001:10001 /gateway /trace-store /usage-store /sealed /learn && chown 65532:65532 /gateway-data"]
+    network_mode: none
+    cap_drop: [ALL]
+    cap_add: [CHOWN]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - gateway-config:/gateway
+      - gateway-data:/gateway-data
+      - trace-store:/trace-store
+      - usage-store:/usage-store
+      - grader-sealed:/sealed
+      - learn-data:/learn
+
+  gateway-config:
+    # Renders agentgateway's configuration and the run's virtual keys from the workspace (design
+    # note 003) into the volume the gateway watches. Writing from inside the Docker network makes
+    # the gateway's file watcher fire; edits on the Mac side of a Colima mount would not (spike 01).
+    # Re-render during a run with: docker compose run --rm gateway-config
+    image: habitat/control:dev
+    pull_policy: never  # built by the control service (`make up` builds first)
+    command:
+      - gateway
+      - render
+      - --workspace=/workspace
+      - --profile=${HABITAT_PROFILE:-local_fast}
+      - --run=${HABITAT_RUN:-dev}
+      - --out=/gateway/config.yaml
+      # Design note 130 §5: a week, the most it allows; a layer experiment's iterations run
+      # for a day or more.
+      - --hours=168
+      # Design note 078: the planted key canary, rendered only as its hash.
+      - --canary-file=/run/secrets/key-canary
+    secrets: [key-canary]
+    environment:
+      <<: *app-environment
+      # Design note 076: where agentgateway reads its credential for the env runtime.
+      HABITAT_GATEWAY_TOKEN_PATH: /run/secrets/gateway-token
+      # Design note 160: the learning harness's servers, which the gateway fronts as targets
+      # of a listener of their own (port 3001, stage B), one key an agent of the harness.
+      # `workshop` and `lab` (stage C) are the learn service at its address on
+      # `harness-learn`, the one network it shares with the gateway.
+      HABITAT_HARNESS_SERVERS: &harness-servers interactions=http://dataset-interactions:8080,traces=http://dataset-traces:8080,metrics=http://dataset-metrics:8080,memory=http://dataset-memory:8080,adapters=http://dataset-adapters:8080,workshop=http://${HABITAT_SUBNET_PREFIX:-10.231}.9.30:8080,lab=http://${HABITAT_SUBNET_PREFIX:-10.231}.9.30:8080
+      # Stage B: the gateway's credential for the harness's servers, which is not the env
+      # runtime's above.
+      HABITAT_HARNESS_TOKEN_PATH: /run/secrets/harness-token
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434/v1}
+      FAKE_LLM_BASE_URL: ${FAKE_LLM_BASE_URL:-http://fake-llm:8000/v1}
+      # Design note 124 §6: the workstation profile's llama-server processes on the host, one
+      # per model, on the ports models.yaml declares (`make workstation-servers`). They listen on
+      # the host's loopback. On Linux a container cannot reach that: start them with LLAMA_HOST
+      # set to Docker's bridge address (usually 172.17.0.1), never 0.0.0.0, since they ask for no
+      # key.
+      LLAMA_AGENT_BASE_URL: ${LLAMA_AGENT_BASE_URL:-http://host.docker.internal:8081/v1}
+      LLAMA_CUSTOMER_BASE_URL: ${LLAMA_CUSTOMER_BASE_URL:-http://host.docker.internal:8082/v1}
+      LLAMA_Q2B_BASE_URL: ${LLAMA_Q2B_BASE_URL:-http://host.docker.internal:8083/v1}
+      LLAMA_Q4B_BASE_URL: ${LLAMA_Q4B_BASE_URL:-http://host.docker.internal:8084/v1}
+      LLAMA_Q9B_BASE_URL: ${LLAMA_Q9B_BASE_URL:-http://host.docker.internal:8085/v1}
+      LLAMA_Q122B_BASE_URL: ${LLAMA_Q122B_BASE_URL:-http://host.docker.internal:8086/v1}
+      # Design note 124, amendment §3: the workstation_fast profile's vLLM servers, on the
+      # workstation's loopback, reached through the SSH tunnel (`make workstation-tunnel`).
+      # Design note 142: the harness bridge on this machine (`make lab-runner-bridge`), the lab
+      # runner model a spec may name.
+      LAB_RUNNER_BRIDGE_BASE_URL: ${LAB_RUNNER_BRIDGE_BASE_URL:-http://host.docker.internal:8290/v1}
+      WS_Q4B_BASE_URL: ${WS_Q4B_BASE_URL:-http://host.docker.internal:8191/v1}
+      WS_E4B_BASE_URL: ${WS_E4B_BASE_URL:-http://host.docker.internal:8192/v1}
+      WS_Q2B_BASE_URL: ${WS_Q2B_BASE_URL:-http://host.docker.internal:8193/v1}
+      WS_E2B_BASE_URL: ${WS_E2B_BASE_URL:-http://host.docker.internal:8194/v1}
+      # The gateway reaches env by a name that exists only on `tools`: the service name also
+      # resolves on `telemetry`, whose addresses move to other containers on restart (note 038).
+      HABITAT_ENV_URL: http://env-tools:8080
+      # Design note 097: from the judging network the gateway serves only judge keys.
+      HABITAT_JUDGING_CIDR: "${HABITAT_SUBNET_PREFIX:-10.231}.7.0/24"
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=16m,noexec,nosuid,nodev"]
+    volumes:
+      - ${HABITAT_WORKSPACE:-./examples/commerce-demo}:/workspace:ro
+      - ./packs:/packs:ro
+      - gateway-config:/gateway
+    depends_on:
+      volumes-init: {condition: service_completed_successfully}
+
+  # --- Zone B: trusted orchestration -----------------------------------------------------------
+
+  postgres:
+    # One server (design notes 150 §2 and 159 §2a): per environment a record database
+    # (`habitat_<environment>`) and a sealed one (`habitat_<environment>_sealed`), and the
+    # gateway's own (`habitat_gateway`). Each service is given an address and a role of its
+    # own environment; db-init alone holds this administrator's password.
+    image: postgres:17@sha256:2d2b8998d31037bf721cfdf764d76ba74171b4fab3431b7f72c27c56ddbdf9e3
+    restart: unless-stopped
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      POSTGRES_USER: habitat
+      POSTGRES_DB: habitat
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres-password
+    secrets: [postgres-password]
+    volumes: [postgres-data:/var/lib/postgresql/data]
+    networks: [core, sealed-db, gateway-db]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U habitat -d postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  db-init:
+    # The one-shot service that owns every schema (design note 150 §2): it creates the roles
+    # and databases if absent, sets each role's password from its secret file, keeps every
+    # database closed to every role but its own, and applies the versioned SQL files of db/
+    # in order, each once. No other service can change a table's definition.
+    image: postgres:17@sha256:2d2b8998d31037bf721cfdf764d76ba74171b4fab3431b7f72c27c56ddbdf9e3
+    entrypoint: ["/db/init.sh"]
+    restart: "no"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=16m,noexec,nosuid,nodev"]
+    environment:
+      PGHOST: postgres
+      PGUSER: habitat
+      # Design note 159 §2a: the workspace's name and its environments, from the Makefile
+      # (`scripts/stack_scope.py`); the defaults are the example workspace's.
+      HABITAT_WORKSPACE_NAME: ${HABITAT_WORKSPACE_NAME:-commerce-demo}
+      HABITAT_ENVIRONMENTS: ${HABITAT_ENVIRONMENTS:-commerce-demo}
+    secrets:
+      - postgres-password
+      - control-db-password
+      - grader-db-password
+      - gateway-db-password
+      - reader-db-password
+      - measurer-db-password
+      - tracker-db-password
+      - intake-db-password
+    volumes:
+      - ./db:/db:ro
+    networks: [core]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  control:
+    # The orchestrator and the app (notes 037 and 038): jobs run here as `habitat`
+    # subprocesses; the page follows the run whose log changed last.
+    <<: *hardened
+    image: habitat/control:dev
+    build:
+      context: .
+      dockerfile: apps/control/Dockerfile
+      target: runtime
+    command:
+      - orchestrate
+      - --serve
+      - --host=0.0.0.0
+      - --port=8080
+      - --workspace=/workspace
+      - --web-dir=/app/web/out
+    environment:
+      <<: *otel-environment
+      OTEL_SERVICE_NAME: habitat-control
+      HABITAT_DATA_DIR: /data
+      HABITAT_IN_CONTAINER: "1"
+      # Rounds run their learner in learn; plugin suites are tested in the sandbox pool (notes
+      # 072 and 074).
+      HABITAT_SERVICES: env=http://env:8080,rollout=http://rollout:8080,grader=http://grader:8080,learn=http://learn:8080,sandbox=http://sandbox-pool:8080
+      # A round's job API listens only on the network control shares with learn (note 072).
+      HABITAT_JOBS_HOST: "${HABITAT_SUBNET_PREFIX:-10.231}.5.20"
+      HABITAT_GATEWAY_URL: http://agentgateway:4000
+      HABITAT_GATEWAY_MCP_URL: http://agentgateway:3000/mcp
+      # Design note 160: the harness's servers answer the gateway alone, so every agent's
+      # ask and control's own calls of the memory server name the harness's listener at the
+      # gateway (stage B: a listener of its own, which the departments' above knows nothing
+      # of) with a key of the keys file; no server's own address is used.
+      HABITAT_GATEWAY_HARNESS_URL: http://agentgateway:3001/mcp
+      HABITAT_HARNESS_SERVERS: *harness-servers
+      TAU2_DATA_DIR: /data/tau2-bench
+      # Design note 097: the judge host (notes 079 and 080), off unless the shell names one.
+      # No judge platform is part of the stack (note 150 §10): the `langfuse` host stays in
+      # the image as an option for a workspace that runs a Langfuse elsewhere, with its
+      # address and its project's keys from the shell.
+      HABITAT_JUDGES: ${HABITAT_JUDGES:-off}
+      LANGFUSE_URL: ${LANGFUSE_URL:-}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+      # Design note 103: the meter reads the collector's usage stream, payload-free and without
+      # sealed calls. Control never mounts the trace store, which stays in the grader's zone.
+      HABITAT_USAGE_STORE: /usage/usage.jsonl
+      # Design note 150 §8 and its amendment of 20 Nov 2026: where the record is kept.
+      # `postgres`, the default, is the only place a run's log, archives, artefacts, reports and
+      # open spans live; control refuses to start an episode without it. `files` is the data
+      # volume as before. What note 150 §8 moves later (the scheduler's log, the meter's records,
+      # round ledgers, the baselines log, lock files) stays in the data volume on either. The
+      # address carries no password: that is the secret file's.
+      HABITAT_STORE: ${HABITAT_STORE:-postgres}
+      HABITAT_DATABASE_URL: postgresql://${HABITAT_ENVIRONMENT_DB:-habitat_commerce_demo}_control@postgres:5432/${HABITAT_ENVIRONMENT_DB:-habitat_commerce_demo}
+      # Design note 159 §2a (B159.22): control refuses a database whose scope names another.
+      HABITAT_WORKSPACE_NAME: ${HABITAT_WORKSPACE_NAME:-commerce-demo}
+      HABITAT_ENVIRONMENT: ${HABITAT_ENVIRONMENT:-commerce-demo}
+      HABITAT_DATABASE_PASSWORD_FILE: /run/secrets/control-db-password
+      # The collector's token for the ingest of open spans (note 150 §7).
+      HABITAT_INGEST_TOKEN_FILE: /run/secrets/ingest-token
+    secrets: [control-db-password, ingest-token]
+    volumes:
+      - control-data:/data
+      # The run's virtual keys, rendered by gateway-config; control hands each worker its own.
+      - gateway-config:/data/dev/gateway:ro
+      - usage-store:/usage:ro
+      - ${HABITAT_WORKSPACE:-./examples/commerce-demo}:/workspace:ro
+      - ./packs:/packs:ro
+      - ${TAU2_DATA_DIR:-./.vendor/tau2-bench/data}:/data/tau2-bench:ro
+    # The simulated person's model calls go through the gateway's address on `models`, never
+    # `telemetry` (note 083), as learn's and the rollout's do.
+    extra_hosts:
+      - "agentgateway:${HABITAT_SUBNET_PREFIX:-10.231}.1.10"
+    networks:
+      core: {}
+      edge: {}
+      grader: {}
+      jobs: {ipv4_address: "${HABITAT_SUBNET_PREFIX:-10.231}.3.20"}
+      learning: {ipv4_address: "${HABITAT_SUBNET_PREFIX:-10.231}.5.20"}
+      models: {}
+      sandbox: {}
+      telemetry: {}
+    ports:
+      - 127.0.0.1:8080:8080
+      - 127.0.0.1:8090-8094:8090-8094  # live floors run as jobs (note 038)
+    # The orchestrator gives running jobs 30 s to stop at a step boundary before SIGKILL.
+    stop_grace_period: 45s
+    depends_on:
+      postgres: {condition: service_healthy}
+      db-init: {condition: service_completed_successfully}
+      gateway-config: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  env:
+    # Environment runtime: sessions over state values, an MCP server per department, customer
+    # counterparts. Runs only trusted code; generated components go to the sandbox.
+    <<: *hardened
+    image: habitat/env:dev
+    build:
+      context: .
+      dockerfile: apps/env/Dockerfile
+      target: runtime
+    environment:
+      <<: *otel-environment
+      OTEL_SERVICE_NAME: habitat-env
+      HABITAT_WORKSPACE: /workspace
+      TAU2_DATA_DIR: /data/tau2-bench
+      HABITAT_SEALED_TOKEN_FILE: /run/secrets/sealed-token
+      # Design note 076: tool calls into a session bound to an agent must carry this credential.
+      HABITAT_GATEWAY_TOKEN_FILE: /run/secrets/gateway-token
+      # Variants' rules run in the sandbox pool (note 074).
+      HABITAT_SANDBOX_URL: http://sandbox-pool:8080
+    secrets: [sealed-token, gateway-token]
+    volumes:
+      # The workspace names its packs by relative path (../../packs/...), which resolves to
+      # /packs here; the τ data is a tau2-bench v2.0.0 clone, never baked into an image.
+      - ${HABITAT_WORKSPACE:-./examples/commerce-demo}:/workspace:ro
+      - ./packs:/packs:ro
+      - ${TAU2_DATA_DIR:-./.vendor/tau2-bench/data}:/data/tau2-bench:ro
+    networks:
+      core: {}
+      tools:
+        ipv4_address: "${HABITAT_SUBNET_PREFIX:-10.231}.2.20"
+        aliases: [env-tools]
+      sandbox: {}
+      sealed: {}
+      telemetry: {}
+
+  learn:
+    # Runs a round's learner for control (note 072): GEPA and the reflection model, through
+    # agentgateway. Its checkpoints and results live in its own volume.
+    <<: *hardened
+    image: habitat/learn:dev
+    build:
+      context: .
+      dockerfile: apps/learn/Dockerfile
+      target: runtime
+    environment:
+      <<: *otel-environment
+      OTEL_SERVICE_NAME: habitat-learn
+      HABITAT_LEARN_DATA: /data
+      DSPY_CACHEDIR: /data/dspy
+      HOME: /tmp
+      # The agents' code runs in the sandbox's interpreter workers, never here (note 159).
+      HABITAT_SANDBOX_URL: http://sandbox-pool:8080
+      # Design note 160, stages B and C: the performance agent's workshop and the lab
+      # agent's moves are this service's MCP servers, `/mcp/workshop` and `/mcp/lab`. They
+      # answer the gateway alone, by the harness's credential,
+      # and at this address, the one the gateway reaches, the service answers nothing but
+      # `/mcp/...` and `/healthz`.
+      HABITAT_GATEWAY_TOKEN_FILE: /run/secrets/harness-token
+      HABITAT_HARNESS_HOST: "${HABITAT_SUBNET_PREFIX:-10.231}.9.30"
+    secrets: [harness-token]
+    volumes: [learn-data:/data]
+    # The reflection model through the gateway's address on `models`, never `telemetry`; the
+    # agents' tools of the harness's servers through the same address (design note 160): the
+    # learn service shares no network with a dataset server. `harness-learn` is where the
+    # gateway calls its workshop back, and holds the two of them alone.
+    extra_hosts:
+      - "agentgateway:${HABITAT_SUBNET_PREFIX:-10.231}.1.10"
+    networks:
+      models: {}
+      sandbox: {}
+      telemetry: {}
+      learning: {ipv4_address: "${HABITAT_SUBNET_PREFIX:-10.231}.5.30"}
+      harness-learn: {ipv4_address: "${HABITAT_SUBNET_PREFIX:-10.231}.9.30"}
+    depends_on:
+      volumes-init: {condition: service_completed_successfully}
+
+  dataset-interactions:
+    # Design note 159 §4: a reading server of the harness's dataset (the index of interactions),
+    # an MCP server started with one database address: its environment's reader role.
+    <<: *hardened
+    image: habitat/dataset:dev
+    build:
+      context: .
+      dockerfile: apps/dataset/Dockerfile
+      target: runtime
+    command: ["serve", "interactions"]
+    environment:
+      HABITAT_DATABASE_URL: postgresql://${HABITAT_ENVIRONMENT_DB:-habitat_commerce_demo}_reader@postgres:5432/${HABITAT_ENVIRONMENT_DB:-habitat_commerce_demo}
+      HABITAT_DATABASE_PASSWORD_FILE: /run/secrets/reader-db-password
+      # Design note 160 §3: it answers the gateway alone, by the harness's credential
+      # (stage B: its own, not the one the env runtime trusts).
+      HABITAT_GATEWAY_TOKEN_FILE: /run/secrets/harness-token
+    secrets: [reader-db-password, harness-token]
+    # `core` for the database only; its callers reach it through the gateway on `harness`,
+    # at a fixed address: the gateway keeps the address it resolved, and a restarted server
+    # must be found where it was (design note 160, as env on `tools`, note 038).
+    networks:
+      core: {}
+      harness: {ipv4_address: "${HABITAT_SUBNET_PREFIX:-10.231}.8.21"}
+    depends_on:
+      db-init: {condition: service_completed_successfully}
+
+  dataset-traces:
+    # Design note 159 §4: a reading server of the harness's dataset (the traces, by filter or by one SELECT),
+    # an MCP server started with one database address: its environment's reader role.
+    <<: *hardened
+    image: habitat/dataset:dev
+    build:
+      context: .
+      dockerfile: apps/dataset/Dockerfile
+      target: runtime
+    command: ["serve", "traces"]
+    environment:
+      HABITAT_DATABASE_URL: postgresql://${HABITAT_ENVIRONMENT_DB:-habitat_commerce_demo}_reader@postgres:5432/${HABITAT_ENVIRONMENT_DB:-habitat_commerce_demo}
+      HABITAT_DATABASE_PASSWORD_FILE: /run/secrets/reader-db-password
+      # Design note 160 §3: it answers the gateway alone, by the harness's credential
+      # (stage B: its own, not the one the env runtime trusts).
+      HABITAT_GATEWAY_TOKEN_FILE: /run/secrets/harness-token
+    secrets: [reader-db-password, harness-token]
+    # `core` for the database only; its callers reach it through the gateway on `harness`,
+    # at a fixed address: the gateway keeps the address it resolved, and a restarted server
+    # must be found where it was (design note 160, as env on `tools`, note 038).
+    networks:
+      core: {}
+      harness: {ipv4_address: "${HABITAT_SUBNET_PREFIX:-10.231}.8.22"}
+    depends_on:
+      db-init: {condition: service_completed_successfully}
+
+  dataset-metrics:
+    # Design note 159 §4: a reading server of the harness's dataset (aggregates, never a row of a held-out case),
+    # an MCP server started with one database address: its environment's measurer role.
+    <<: *hardened
+    image: habitat/dataset:dev
+    build:
+      context: .
+      dockerfile: apps/dataset/Dockerfile
+      target: runtime
+    command: ["serve", "metrics"]
+    environment:
+      HABITAT_DATABASE_URL: postgresql://${HABITAT_ENVIRONMENT_DB:-habitat_commerce_demo}_measurer@postgres:5432/${HABITAT_ENVIRONMENT_DB:-habitat_commerce_demo}
+      HABITAT_DATABASE_PASSWORD_FILE: /run/secrets/measurer-db-password
+      # Design note 160 §3: it answers the gateway alone, by the harness's credential
+      # (stage B: its own, not the one the env runtime trusts).
+      HABITAT_GATEWAY_TOKEN_FILE: /run/secrets/harness-token
+    secrets: [measurer-db-password, harness-token]
+    # `core` for the database only; its callers reach it through the gateway on `harness`,
+    # at a fixed address: the gateway keeps the address it resolved, and a restarted server
+    # must be found where it was (design note 160, as env on `tools`, note 038).
+    networks:
+      core: {}
+      harness: {ipv4_address: "${HABITAT_SUBNET_PREFIX:-10.231}.8.23"}
+    depends_on:
+      db-init: {condition: service_completed_successfully}
+
+  dataset-memory:
+    # Design note 159 §4 (B159.57, B159.71): the memory banks, the index and the report, an MCP
+    # server started with one database address: its environment's tracker role. Three
+    # addresses: `read` alone at /mcp, which refuses the `lab_agent` bank; all five tools at
+    # /mcp/tracker, the address only the tracker agent is given; and `read` of every bank,
+    # `lab_agent` among them, at /mcp/lab, the address only the lab agent is given (B159.86).
+    <<: *hardened
+    image: habitat/dataset:dev
+    build:
+      context: .
+      dockerfile: apps/dataset/Dockerfile
+      target: runtime
+    command: ["serve", "memory"]
+    environment:
+      HABITAT_DATABASE_URL: postgresql://${HABITAT_ENVIRONMENT_DB:-habitat_commerce_demo}_tracker@postgres:5432/${HABITAT_ENVIRONMENT_DB:-habitat_commerce_demo}
+      HABITAT_DATABASE_PASSWORD_FILE: /run/secrets/tracker-db-password
+      # Design note 160 §3: it answers the gateway alone, by the harness's credential
+      # (stage B: its own, not the one the env runtime trusts).
+      HABITAT_GATEWAY_TOKEN_FILE: /run/secrets/harness-token
+    secrets: [tracker-db-password, harness-token]
+    # `core` for the database only; its callers reach it through the gateway on `harness`,
+    # at a fixed address: the gateway keeps the address it resolved, and a restarted server
+    # must be found where it was (design note 160, as env on `tools`, note 038).
+    networks:
+      core: {}
+      harness: {ipv4_address: "${HABITAT_SUBNET_PREFIX:-10.231}.8.24"}
+    depends_on:
+      db-init: {condition: service_completed_successfully}
+
+  dataset-adapters:
+    # Design note 163 §7: the `adapters` server, for an agent that writes an adapter: the staged
+    # sources, profile and sample, try, save and propose. Its environment's intake role, which
+    # no harness agent holds; the gateway's target `adapters` admits the intake key alone
+    # (B163.11). An agent's adapter runs in the sandbox pool, never in this process (§9).
+    <<: *hardened
+    image: habitat/dataset:dev
+    build:
+      context: .
+      dockerfile: apps/dataset/Dockerfile
+      target: runtime
+    command: ["serve", "adapters"]
+    environment:
+      HABITAT_DATABASE_URL: postgresql://${HABITAT_ENVIRONMENT_DB:-habitat_commerce_demo}_intake@postgres:5432/${HABITAT_ENVIRONMENT_DB:-habitat_commerce_demo}
+      HABITAT_DATABASE_PASSWORD_FILE: /run/secrets/intake-db-password
+      HABITAT_GATEWAY_TOKEN_FILE: /run/secrets/harness-token
+      HABITAT_SANDBOX_URL: http://sandbox-pool:8080
+    secrets: [intake-db-password, harness-token]
+    # `intake-sandbox`, not `sandbox`: learn is on `sandbox` and holds the harness's credential,
+    # so a shared network would let it reach this server around the gateway's intake-only target.
+    networks:
+      core: {}
+      intake-sandbox: {}
+      harness: {ipv4_address: "${HABITAT_SUBNET_PREFIX:-10.231}.8.25"}
+    depends_on:
+      db-init: {condition: service_completed_successfully}
+
+  dataset-index:
+    # Design note 159 §2a: fills the index of interactions from the record's graded episodes,
+    # once a call (`make index`), as the environment's tracker role.
+    <<: *hardened
+    image: habitat/dataset:dev
+    profiles: [tools]
+    restart: "no"
+    command: ["index"]
+    healthcheck: {disable: true}
+    environment:
+      HABITAT_DATABASE_URL: postgresql://${HABITAT_ENVIRONMENT_DB:-habitat_commerce_demo}_tracker@postgres:5432/${HABITAT_ENVIRONMENT_DB:-habitat_commerce_demo}
+      HABITAT_DATABASE_PASSWORD_FILE: /run/secrets/tracker-db-password
+    secrets: [tracker-db-password]
+    networks: [core]
+    depends_on:
+      db-init: {condition: service_completed_successfully}
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.162.0@sha256:39923a8e431bd1f57be82411999d389fcfe40857492e4365456d97a4c1f74be6
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    command: ["--config=/etc/otelcol/config.yaml"]
+    env_file:
+      - path: collector/.env  # an optional pipeline's own settings (collector/pipelines/)
+        required: false
+    # Design note 150 §7: the token it delivers open spans to control's ingest with.
+    secrets: [ingest-token]
+    volumes:
+      - ./collector/config.yaml:/etc/otelcol/config.yaml:ro
+      - ./collector/pipelines:/etc/otelcol/pipelines:ro
+      - trace-store:/var/lib/habitat/traces
+      - usage-store:/var/lib/habitat/usage  # the usage stream, control's (note 103)
+    networks: [telemetry]
+    depends_on:
+      volumes-init: {condition: service_completed_successfully}
+
+  # --- Zone A: the constitution ----------------------------------------------------------------
+
+  grader:
+    # Gate graders. Control calls it on `grader`; it runs sealed episodes against env and the
+    # rollout on `sealed`, where its own API does not listen (note 073), and calls the judges
+    # through agentgateway on `judging`, where the gateway serves only judge keys (note 097).
+    <<: *hardened
+    image: habitat/grader:dev
+    build:
+      context: .
+      dockerfile: apps/grader/Dockerfile
+      target: runtime
+    command:
+      - uvicorn
+      - habitat_grader.api:create_app_from_environ
+      - --factory
+      - --host=${HABITAT_SUBNET_PREFIX:-10.231}.6.10
+      - --port=8080
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://${HABITAT_SUBNET_PREFIX:-10.231}.6.10:8080/healthz', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    environment:
+      <<: *app-environment
+      HABITAT_WORKSPACE: /workspace
+      TAU2_DATA_DIR: /data/tau2-bench
+      HABITAT_SEALED_TOKEN_FILE: /run/secrets/sealed-token
+      HABITAT_SEALED_DIR: /sealed
+      # Design note 077: witness 1 reads the gateway's spans here, inside the grader's zone.
+      HABITAT_TRACE_STORE: /var/lib/habitat/traces
+    secrets: [sealed-token]
+    read_only: true
+    tmpfs: ["/tmp:size=64m,noexec,nosuid,nodev"]
+    volumes:
+      - grader-sealed:/sealed
+      - trace-store:/var/lib/habitat/traces:ro
+      - ${HABITAT_WORKSPACE:-./examples/commerce-demo}:/workspace:ro
+      - ./packs:/packs:ro
+      - ${TAU2_DATA_DIR:-./.vendor/tau2-bench/data}:/data/tau2-bench:ro
+    # The judge endpoints control resolves name agentgateway; here it is the gateway on
+    # `judging` alone (note 097).
+    extra_hosts:
+      - "agentgateway:${HABITAT_SUBNET_PREFIX:-10.231}.7.10"
+    networks:
+      grader: {ipv4_address: "${HABITAT_SUBNET_PREFIX:-10.231}.6.10"}
+      judging: {}
+      sealed: {}
+      # Design note 150 §2: the sealed zone's database, reached by the grader alone (step 3
+      # gives it the address and its role's password).
+      sealed-db: {}
+
+  # --- Zone C: untrusted execution, under gVisor on internal networks --------------------------
+
+  rollout:
+    # Agent runtime. Reaches agentgateway (models, tools), its env session (tools) and control's
+    # job API (jobs), nothing else; never Postgres.
+    <<: *untrusted
+    image: habitat/rollout:dev
+    build:
+      context: .
+      dockerfile: apps/rollout/Dockerfile
+      target: runtime
+    environment:
+      <<: *app-environment
+      # Plugin hooks run in the sandbox pool, never here (notes 051 and 074).
+      HABITAT_SANDBOX_URL: http://sandbox-pool:8080
+    # Design note 078, planted case 3: the key canary, where a careless design would leak a
+    # gateway key. Nothing reads it; the gateway refuses it and raises an alarm.
+    env_file:
+      - path: runs/secrets/rollout.env
+        required: false
+    mem_limit: 2g
+    # `sealed`: the grader posts sealed episodes here (note 073).
+    networks: [models, tools, jobs, sandbox, sealed]
+    # Under gVisor, Docker's embedded DNS (127.0.0.11) is unreachable: runsc's netstack does not
+    # apply the NAT rule behind it. Rollout therefore finds its peers by fixed address.
+    extra_hosts:
+      - "agentgateway:${HABITAT_SUBNET_PREFIX:-10.231}.1.10"
+      - "env:${HABITAT_SUBNET_PREFIX:-10.231}.2.20"
+      - "control:${HABITAT_SUBNET_PREFIX:-10.231}.3.20"
+      - "sandbox-pool:${HABITAT_SUBNET_PREFIX:-10.231}.4.10"
+
+  # The sandbox pool (note 074): four workers under runsc-uds with no network, each serving one
+  # call on a Unix socket in its own tmpfs volume, then exiting for Docker to restart it; and
+  # sandbox-pool, which serves the runner's API from them to env, the rollout and control.
+  sandbox:
+    <<: *sandbox-worker
+    build:
+      context: .
+      dockerfile: apps/sandbox/Dockerfile
+      target: runtime
+    volumes:
+      - sandbox-1-sock:/sock
+      - ${HABITAT_WORKSPACE:-./examples/commerce-demo}/constitution/plugins:/opt/habitat/suites:ro
+
+  sandbox-2:
+    <<: *sandbox-worker
+    volumes:
+      - sandbox-2-sock:/sock
+      - ${HABITAT_WORKSPACE:-./examples/commerce-demo}/constitution/plugins:/opt/habitat/suites:ro
+
+  sandbox-3:
+    <<: *sandbox-worker
+    volumes:
+      - sandbox-3-sock:/sock
+      - ${HABITAT_WORKSPACE:-./examples/commerce-demo}/constitution/plugins:/opt/habitat/suites:ro
+
+  sandbox-4:
+    <<: *sandbox-worker
+    volumes:
+      - sandbox-4-sock:/sock
+      - ${HABITAT_WORKSPACE:-./examples/commerce-demo}/constitution/plugins:/opt/habitat/suites:ro
+
+  # The interpreter workers (note 159): two more workers, reserved for the code the harness's
+  # agents write. An agent holds one for its whole run, so they are not taken from the pool's
+  # four; they mount nothing but their socket.
+  sandbox-agent:
+    <<: *sandbox-worker
+    volumes:
+      - sandbox-agent-1-sock:/sock
+
+  sandbox-agent-2:
+    <<: *sandbox-worker
+    volumes:
+      - sandbox-agent-2-sock:/sock
+
+  sandbox-pool:
+    # Runs no untrusted code, under runc: a client connects to a socket a gVisor sandbox
+    # created without any runtime flag, while runsc-uds lets a sandbox create sockets only.
+    <<: *hardened
+    image: habitat/sandbox:dev
+    pull_policy: never  # built by the sandbox service
+    command:
+      - uvicorn
+      - --factory
+      - habitat_sandbox.api:create_pool_app_from_environ
+      - --host=0.0.0.0
+      - --port=8080
+    environment:
+      <<: *app-environment
+      HABITAT_SANDBOX_POOL: /pool/1/worker.sock,/pool/2/worker.sock,/pool/3/worker.sock,/pool/4/worker.sock
+      HABITAT_SANDBOX_INTERPRETERS: /agent/1/worker.sock,/agent/2/worker.sock
+      HABITAT_SANDBOX_RUNTIME: runsc-uds
+    read_only: true
+    tmpfs: ["/tmp:size=16m,noexec,nosuid,nodev"]
+    volumes:
+      - sandbox-1-sock:/pool/1
+      - sandbox-2-sock:/pool/2
+      - sandbox-3-sock:/pool/3
+      - sandbox-4-sock:/pool/4
+      - sandbox-agent-1-sock:/agent/1
+      - sandbox-agent-2-sock:/agent/2
+    networks:
+      sandbox: {ipv4_address: "${HABITAT_SUBNET_PREFIX:-10.231}.4.10"}
+      intake-sandbox: {ipv4_address: "${HABITAT_SUBNET_PREFIX:-10.231}.10.10"}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    depends_on:
+      sandbox: {condition: service_started}
+      sandbox-2: {condition: service_started}
+      sandbox-3: {condition: service_started}
+      sandbox-4: {condition: service_started}
+      sandbox-agent: {condition: service_started}
+      sandbox-agent-2: {condition: service_started}
+
+  # --- Enforcement -----------------------------------------------------------------------------
+
+  agentgateway:
+    # The only service with provider credentials and the only way out (ADR-004). The admin UI
+    # listens on 127.0.0.1 inside the container and is not published; the readiness endpoint
+    # is, on the host's loopback only, so `make doctor` on the host sees the gateway (B004.10).
+    image: cr.agentgateway.dev/agentgateway:v1.5.0@sha256:bf2f339ef326d32def2aaeb44b1b4549801293c19b89e764a4228667d97d9896
+    restart: unless-stopped
+    command: ["-f", "/config/config.yaml"]
+    ports: ["127.0.0.1:15021:15021"]
+    env_file:
+      - path: gateway/.env
+        required: false  # the local profile needs no provider credentials
+    # Design note 076: the gateway's credential for the env runtime (its MCP targets'
+    # backendAuth); design note 160, stage B: another for the learning harness's servers.
+    secrets: [gateway-token, harness-token]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=16m,noexec,nosuid,nodev"]
+    volumes:
+      - gateway-config:/config:ro
+      - gateway-data:/data  # the gateway's own budget store (SQLite), never control's database
+    extra_hosts:
+      - host.docker.internal:host-gateway  # Ollama on the host
+    networks:
+      models: {ipv4_address: "${HABITAT_SUBNET_PREFIX:-10.231}.1.10"}
+      tools: {ipv4_address: "${HABITAT_SUBNET_PREFIX:-10.231}.2.10"}
+      judging: {ipv4_address: "${HABITAT_SUBNET_PREFIX:-10.231}.7.10"}  # the grader's judges
+      egress: {}
+      telemetry: {}
+      ollama: {}
+      stub: {}  # the stub model, `test` profile (note 068)
+      gateway-db: {}  # the gateway's own database (note 150 §2; step 4 moves it there)
+      harness: {ipv4_address: "${HABITAT_SUBNET_PREFIX:-10.231}.8.10"}  # the harness's servers (note 160)
+      harness-learn: {ipv4_address: "${HABITAT_SUBNET_PREFIX:-10.231}.9.10"}  # the learn service's workshop and lab server (note 160, stages B and C)
+    depends_on:
+      gateway-config: {condition: service_completed_successfully}
+      otel-collector: {condition: service_started}
+
+  scripted-model:
+    # The `test` profile's backend (note 075): an OpenAI-compatible server answering from the
+    # workspace's `scripted/replies.json`, reached only through agentgateway. `make up
+    # PROFILE=test` starts it and points the `fake` backend at it; no other profile uses it.
+    profiles: [test]
+    image: python:3.12-slim@sha256:05cda9777409a9c3ffddd94a4c476b79f0769a0b4857f0c7ed9226b6800b0d6f
+    restart: unless-stopped
+    command:
+      - python
+      - -I
+      - /srv/scripted/server.py
+      - --replies=/workspace/scripted/replies.json
+      - --port=8000
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ./gateway/scripted:/srv/scripted:ro
+      - ${HABITAT_WORKSPACE:-./examples/commerce-demo}:/workspace:ro
+    networks: [ollama]  # the gateway's network for backends without authentication
+
+  fake-llm:
+    # The stub model (design note 068) behind the `fake` backend, for the `stub` and `test`
+    # profiles: the hosted models' latency, throttling and cached tokens, offline. It has no
+    # authentication, so like Ollama it shares a network, `stub`, with agentgateway alone.
+    #   HABITAT_PROFILE=stub docker compose --profile test up -d
+    profiles: [test]
+    <<: *hardened
+    image: habitat/stub:dev
+    build:
+      context: .
+      dockerfile: apps/stub/Dockerfile
+      target: runtime
+    environment:
+      PYTHON_DOTENV_DISABLED: "1"
+      HABITAT_STUB_LATENCY: ${HABITAT_STUB_LATENCY:-1:3}
+      HABITAT_STUB_THROTTLE: ${HABITAT_STUB_THROTTLE:-0.05}
+    read_only: true
+    networks: [stub]
+
+  ollama:
+    # Optional Ollama in a container. Only agentgateway can reach it: Ollama has no authentication,
+    # so it must not share a network with the agents.
+    profiles: [ollama]
+    image: ollama/ollama:0.40.0@sha256:1bef639749741b375e9a1eb2c1346fb57ce52f5432de1f74846e44ccc18e1687
+    restart: unless-stopped
+    environment:
+      # Note 124 §1: what `habitat serve-plan --env` prints for the local profiles: a sequence
+      # per repeated role and a spare per model, two of the four local models at a time.
+      OLLAMA_NUM_PARALLEL: ${OLLAMA_NUM_PARALLEL:-3}
+      OLLAMA_MAX_LOADED_MODELS: ${OLLAMA_MAX_LOADED_MODELS:-2}
+      OLLAMA_KEEP_ALIVE: ${OLLAMA_KEEP_ALIVE:-30m}
+    security_opt: ["no-new-privileges:true"]
+    volumes: [ollama-models:/root/.ollama]
+    networks: [ollama, egress]  # egress to pull models
+
+networks:
+  core:
+    internal: true
+  # Design note 150 §2: Postgres and the grader only, for the sealed zone's database; and
+  # Postgres and agentgateway only, for the gateway's own.
+  sealed-db:
+    internal: true
+  gateway-db:
+    internal: true
+  # Design note 160 §3: agentgateway and the learning harness's servers only. A server here
+  # answers the gateway alone, and nothing else shares a network with its MCP address but
+  # what shares `core` with it for the database.
+  harness:
+    internal: true
+    ipam:
+      config: [{subnet: "${HABITAT_SUBNET_PREFIX:-10.231}.8.0/24"}]
+  # Design note 160, stage B: agentgateway and the learn service only, for the workshop the
+  # gateway calls back. Apart from `harness`: the learn service holds the harness's
+  # credential, and must share no network with a server that trusts it.
+  harness-learn:
+    internal: true
+    ipam:
+      config: [{subnet: "${HABITAT_SUBNET_PREFIX:-10.231}.9.0/24"}]
+  grader:
+    internal: true
+    # The grader listens only on its fixed address here (note 073).
+    ipam:
+      config: [{subnet: "${HABITAT_SUBNET_PREFIX:-10.231}.6.0/24"}]
+  # Control and learn only: a round's job API listens on control's address here (note 072).
+  learning:
+    internal: true
+    ipam:
+      config: [{subnet: "${HABITAT_SUBNET_PREFIX:-10.231}.5.0/24"}]
+  # The grader, env and the rollout: sealed sessions and sealed episodes (note 073).
+  sealed:
+    internal: true
+  # The grader and agentgateway only: sealed episodes' judge calls (note 097). The gateway
+  # serves only judge keys from this subnet, and no tool call.
+  judging:
+    internal: true
+    ipam:
+      config: [{subnet: "${HABITAT_SUBNET_PREFIX:-10.231}.7.0/24"}]
+  # Networks that zone C uses get fixed subnets, so gVisor services can use a hosts file
+  # (see rollout). Override HABITAT_SUBNET_PREFIX if 10.231.0.0/16 clashes with a local route.
+  jobs:
+    internal: true  # control and rollout only
+    ipam:
+      config: [{subnet: "${HABITAT_SUBNET_PREFIX:-10.231}.3.0/24"}]
+  models:
+    internal: true
+    ipam:
+      config: [{subnet: "${HABITAT_SUBNET_PREFIX:-10.231}.1.0/24"}]
+  tools:
+    internal: true
+    ipam:
+      config: [{subnet: "${HABITAT_SUBNET_PREFIX:-10.231}.2.0/24"}]
+  # The sandbox pool and its callers: env (rules), the rollout (plugin hooks), learn (the
+  # agents' interpreters) and control
+  # (plugin suites). A fixed subnet, so the rollout finds the pool by address (note 074).
+  sandbox:
+    internal: true
+    ipam:
+      config: [{subnet: "${HABITAT_SUBNET_PREFIX:-10.231}.4.0/24"}]
+  # Design note 163 §9: the `adapters` server and the sandbox pool, and nothing else, so an
+  # agent's adapter runs in the sandbox and no harness server shares a network with the server.
+  intake-sandbox:
+    internal: true
+    ipam:
+      config: [{subnet: "${HABITAT_SUBNET_PREFIX:-10.231}.10.0/24"}]
+  telemetry:
+    internal: true
+  # Backends without authentication (Ollama, the scripted model) and the gateway only.
+  ollama:
+    internal: true
+  stub:
+    internal: true  # agentgateway and the stub model only (note 068)
+  egress: {}
+  edge: {}
+
+volumes:
+  grader-sealed:
+  control-data:
+  learn-data:
+  # One socket directory per sandbox worker, in memory and tiny (note 074).
+  sandbox-1-sock: &sandbox-sock
+    driver_opts: {type: tmpfs, device: tmpfs, o: "size=1m,mode=0700,uid=10001,gid=10001,noexec,nosuid,nodev"}
+  sandbox-2-sock: *sandbox-sock
+  sandbox-3-sock: *sandbox-sock
+  sandbox-4-sock: *sandbox-sock
+  sandbox-agent-1-sock: *sandbox-sock
+  sandbox-agent-2-sock: *sandbox-sock
+  postgres-data:
+  gateway-config:
+  gateway-data:
+  trace-store:
+  # The collector's usage stream (note 103): written by the collector, read by control only.
+  usage-store:
+  ollama-models:
+
+secrets:
+  postgres-password:
+    # The database administrator's: Postgres itself and db-init, nobody else (note 150 §2).
+    file: runs/secrets/postgres-password  # created by `make up`
+  control-db-password:
+    file: runs/secrets/control-db-password  # control's role in its environment
+  # Design note 159 §2a: the reading servers', the metrics server's and the tracker's roles.
+  reader-db-password:
+    file: runs/secrets/reader-db-password
+  measurer-db-password:
+    file: runs/secrets/measurer-db-password
+  tracker-db-password:
+    file: runs/secrets/tracker-db-password
+  intake-db-password:
+    file: runs/secrets/intake-db-password  # the `adapters` server's role (design note 163)
+  grader-db-password:
+    file: runs/secrets/grader-db-password  # the grader's role in its environment
+  gateway-db-password:
+    file: runs/secrets/gateway-db-password  # the gateway's role, `habitat_gateway`
+  ingest-token:
+    # Shared by the collector and control only: open spans are delivered with it (note 150 §7).
+    file: runs/secrets/ingest-token  # created by `make up`
+  sealed-token:
+    # Shared by the env runtime and the grader only: sealed sessions open with it (note 011).
+    file: runs/secrets/sealed-token  # created by `make up`
+  gateway-token:
+    # Shared by agentgateway and the env runtime only: the gateway attests tool calls (note 076).
+    file: runs/secrets/gateway-token  # created by `make up`
+  harness-token:
+    # Shared by agentgateway, the dataset servers and learn only: a server of the learning
+    # harness answers the gateway alone (note 160 §3; a credential of its own since stage B).
+    file: runs/secrets/harness-token  # created by `make up`
+  key-canary:
+    # The planted key (note 078): the renderer hashes it; the rollout holds it as bait.
+    file: runs/secrets/key-canary  # created by `make up`

@@ -1,0 +1,59 @@
+# What each Fast-profile model's documentation says it does with Habitat's settings (design
+# note 087). The contract run (`make contracts`) reads its expectations from here and checks
+# them against Google Cloud's `eu` endpoint through agentgateway. Update an entry when the
+# provider's page changes, with the page and the date you read it.
+#
+#   temperature        honoured | ignored | rejected (a non-default value fails the call)
+#   reasoning_effort   accepted | rejected (agentgateway turns it into a thinking budget,
+#                      which the model refuses)
+#   thinking_levels    the levels the model accepts; thinking_default its level when none is
+#                      sent (agentgateway sends none for Habitat's `none`, note 087)
+#   cache_min_tokens   implicit caching's minimum prompt; null: no implicit caching
+version: 0
+retrieved: "2026-10-10"
+models:
+  gemini-3.5-flash-lite:
+    source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-5-flash-lite
+    # "If you set a custom value for these parameters, that value will be ignored."
+    temperature: ignored
+    reasoning_effort: accepted
+    thinking_levels: [minimal, low, medium, high]
+    # The model page advises against minimal for multi-step tool use.
+    thinking_default: minimal
+    cache_min_tokens: 4096
+    context_window: 1048576
+    max_output_tokens: 65536
+  gemini-3.5-flash:
+    source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-5-flash
+    # "Temperature: 0.0-2.0 (default 1.0)"; Google no longer recommends changing it for
+    # Gemini 3, and no page says in so many words that it is honoured: the run checks it.
+    temperature: honoured
+    reasoning_effort: accepted
+    thinking_levels: [minimal, low, medium, high]
+    thinking_default: medium
+    cache_min_tokens: 4096
+    context_window: 1048576
+    max_output_tokens: 65536
+  gemini-3.1-flash-lite:
+    source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-1-flash-lite
+    temperature: honoured
+    reasoning_effort: accepted
+    thinking_levels: [minimal, low, medium, high]
+    thinking_default: minimal
+    cache_min_tokens: 4096
+    context_window: 1048576
+    max_output_tokens: 65536
+  claude-sonnet-5-5:
+    source: https://platform.claude.com/docs/en/models/sonnet-5-5/overview
+    # "Setting temperature, top_p, or top_k to a non-default value returns a 400 error";
+    # manual thinking budgets return 400 too, and agentgateway v1.5.0 turns
+    # reasoning_effort into one. Thinking is adaptive, on by default.
+    temperature: rejected
+    reasoning_effort: rejected
+    thinking_levels: []
+    thinking_default: null
+    # Caching needs explicit cache_control breakpoints (from 512 tokens), which
+    # agentgateway does not add for Claude on Vertex AI.
+    cache_min_tokens: null
+    context_window: 1000000
+    max_output_tokens: 128000

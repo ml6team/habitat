@@ -1,0 +1,16 @@
+# Reference workspace for fast local optimiser runs on the library desk (design note 019,
+# "Extended on 8 Oct 2026"). The customer is scripted, so an episode costs only the agent's
+# model calls: about 15 seconds on the local model, against minutes for a τ episode.
+version: 0
+name: library-desk
+packs:
+  library:
+    source: ../../packs/mcp_sqlite_example
+org: org.yaml
+agents: agents
+models: models.yaml
+telemetry: telemetry.yaml
+constitution: constitution
+floor: floor.yaml
+# Design note 071: token prices per model, for the cost of every episode.
+prices: prices.yaml

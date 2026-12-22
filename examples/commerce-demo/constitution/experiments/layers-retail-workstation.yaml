@@ -1,0 +1,72 @@
+# Human-owned. The layer experiment of layers-retail.yaml on the workstation (note 124's
+# amendment), as one baseline and three iterations that learn from each other (note 131): the
+# same question for Gus on the retail desk, on the small models the workstation_fast profile
+# serves from its vLLM servers.
+#
+# What varies: one layer per step, starting from Qwen3.5 4B with low reasoning: the calibration
+#   of 23 Oct played the 15 validation tasks at 2 seeds on the profile's route (4B, no
+#   reasoning: 2 of 30) and on 4B low (14 of 30), so 4B low starts, inside the 20 to 60 % band
+#   that leaves every layer room. The model layer tries its options strongest first, Gemma 4
+#   E4B at low and at no reasoning, the 2B at low, then the 4B without reasoning (faster, for
+#   the frontier to judge), and stops when they run out. Prompt rounds, and the environment
+#   step's, search the resolve and triage instructions before the playbook; harness rounds
+#   search the settings (argument repair, lookup first, retry before reply, planner, verifier,
+#   where the instructions go), no code; the environment step reshapes the train tasks the
+#   incumbent fails first, keeping variants inside the band.
+# What stays fixed: the agent, the retail department, the customer simulator and the judges
+#   (Gemma 4 E4B), and the learners' and designer's model, Qwen3.5 4B at low reasoning
+#   (`reflect.*` and `design.*` in models.yaml).
+# How it decides: every configuration plays the same 15 validation tasks at 2 seeds (one
+#   panel for the whole chain). In each iteration every layer probes once against the same
+#   start, and only the probe with the largest relative gain on the frontier of pass rate
+#   against time and tokens is adopted; later steps are adopted when the rule promotes them
+#   and they move the frontier outward (note 131 §6). Iteration 2 and 3 each decide what to
+#   take from the one before: a change is carried when its frontier gain, discounted by how
+#   much of the panel's gain the sealed sample kept, still holds (§7); they start from the
+#   layers' learning rates the iteration before measured, skip model options it already
+#   rejected against the same configuration, and target the train tasks still failing.
+# What it costs: no money (local models carry no price), so time to resolution is the cost
+#   axis; the cap is tokens, every role counted (the customer simulator and cached input
+#   included), per iteration. Measured on 23 Oct: about 160,000 tokens an episode, all roles
+#   (the agent's share alone is 44,000 to 66,000). The baseline panel is 30 episodes, a model
+#   step 30, a prompt or harness step 60 plus reflection, an environment step 84 plus the
+#   designer's, and the sealed reserve 20: probing every layer once is about 284 episodes,
+#   45M tokens, 50M with the 10% headroom. 60 million tokens an iteration pays for that and a
+#   second step of some layers; 180 million for the chain. Time is the real cost: about 3 to 4
+#   hours an iteration on the workstation.
+#
+#   make workstation-up EXPERIMENT=layers-retail-workstation   (only the servers it needs)
+#   make lab-plan EXPERIMENT=layers-retail-workstation PROFILE=workstation_fast
+#   make lab-jobs EXPERIMENT=layers-retail-workstation PROFILE=workstation_fast
+version: 0
+kind: layers
+profile: workstation_fast        # vLLM servers on the workstation (models.yaml, note 124)
+agent: gus
+departments: [retail]
+seeds: [0, 1, 2]                 # three iterations, in order (chain, below)
+chain: true                      # each iteration learns from the one before it (note 131)
+budget:
+  tokens: 60000000          # per iteration: all model calls of a run, every role
+panel: {tasks: 15, repeats: 2}      # all 15 retail validation tasks at 2 seeds, paired
+layers:
+  model:
+    baseline: {model: "qwen3.5:4b-16k", reasoning: low}
+    # Strongest first: the layer stops when its options run out (note 131 §1).
+    models: {"gemma4:e4b-16k": [low, none], "qwen3.5:2b-16k": [low], "qwen3.5:4b-16k": [none]}
+  prompt: {budget: 30, minibatch: 2, validation_limit: 3, components: [resolve, triage, playbook]}
+  harness: {budget: 30, minibatch: 2, validation_limit: 3, components: [settings]}
+  environment: {targets: 3, rollouts: 6, designs: 3, budget: 30, minibatch: 2, validation_limit: 3}
+policy:
+  min_gain: 0.05
+  promote_probability: 0.8
+  stop_probability: 0.25
+  patience: 2
+  max_steps: 4
+  cost: {max_increase: 0.25}       # on seconds per resolved task: the run is unpriced
+  efficiency: {margin: 0.05, min_saving: 0.2}   # on seconds per episode
+  adoption: frontier               # only the largest outward move on the frontier (note 131)
+  carry: {optimism: 0.5, min_gain: 0.05, widen: 0.05}
+# Tokens an episode takes before the run has measured one, every role (measured: ~160,000).
+# A local episode carries no price: the dollar prior only has to be positive.
+priors: {episode_usd: 0.001, episode_tokens: 160000}
+measure: true

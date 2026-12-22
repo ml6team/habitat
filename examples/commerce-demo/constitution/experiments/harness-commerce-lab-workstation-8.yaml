@@ -1,0 +1,71 @@
+# Human-owned. The harness's eighth experiment: `harness-commerce-lab-workstation-7` with
+# design note 166 (16 Dec 2026): a change set is screened at recorded decisions before any
+# episode is played, the lab agent decides what is in effect, and control says what is
+# verified.
+#
+# What changed against experiment 7:
+#   - `harness.screen`: the move `screen` (5 asks a point in a first round, at most 8 guard
+#     points, a break at 3 fewer of ten), the arm without the change read from the record, and
+#     every reading counted by task.
+#   - With `harness.lab` beside it the lab agent decides: `run_loop` measures at the sizes it
+#     asks for and ends nothing, and a loop ends on `adopt`, `refuse` or `revert`.
+#   - `held_out.tasks: 12` and `held_out.replays: 3` are the ceilings of one change set's
+#     measurement: the lab agent may ask for up to 12 held-out tasks at up to 3 replays a
+#     side, and a class with fewer held-out tasks gives what it has. `pairs` is read only when
+#     control's fixed order measures in the lab agent's place (B159.82): it then replays so
+#     that at least 18 pairs are pooled. The lab agent's own sizes do not read it.
+#   - No `harness.ahead` (design note 165): the arm without the change is read from the
+#     record instead of played ahead.
+#   - `lab.moves: 16`: a loop now holds a screen, one or more measurements and a decision.
+#
+# What it tests, each read from its record against experiment 7's:
+#   1. the output tokens to read one decision of a class (an episode against one ask);
+#   2. the minutes to refuse a harmful change (a screen's break read, against a check);
+#   3. the minutes from a diagnosis chosen to a verdict;
+#   4. the verified gain in points an hour: a gain counts when it passes control's test by
+#      task and a check of the processes covers it with no readable visit broken.
+#
+#   docker compose exec -T control habitat jobs submit experiment \
+#     harness-commerce-lab-workstation-8 --workspace /workspace --profile workstation_fast \
+#     --until <an ISO time>
+#
+version: 0
+kind: layers
+profile: workstation_fast
+subject: scenarios
+seeds: [0, 1]
+chain: true
+plays: 3
+checkpoint: final
+reference_plays: 10
+starting_checkpoint: exp-fixed-commerce-floor-workstation-1-layers-s0
+baseline: {lineage: commerce-demo, budget_eur: 15}
+budget:
+  tokens: 90000000
+lab_runner: claude-code
+layers:
+  prompt: {budget: 30, minibatch: 3, validation_limit: 6, validation: train, components: [resolve, triage, playbook], attempts: 1}
+  harness: {budget: 30, minibatch: 3, validation_limit: 6, validation: train, components: [settings, bundle], attempts: 1}
+  environment: {targets: 3, rollouts: 6, designs: 3, budget: 30, minibatch: 3, validation_limit: 6, validation: train, attempts: 1}
+screen: {variants: 3, asks: 10, sequential: true, visit_replays: 20}
+out_of_reach:
+  cancelled_trip/banking_knowledge: >-
+    the simulated customer cannot run the card tool the agent gives it, and no visit on record
+    matched more than 3 of its 9 expected actions (0 of 28 passed)
+policy:
+  efficiency: {margin: 0.05, min_saving: 0.2, confidence: 0.9, cost: resolution, tie: true}
+priors: {episode_usd: 0.001, episode_tokens: 200000}
+measure: false
+harness:
+  agents: [kai, dev]
+  survey: 24
+  pinned: {plays: 4, least: 3, replays: 2, margin: 0.3}
+  trial: {tasks: 3, plays: 2}
+  # Design note 166: the lab agent's ceilings for one change set's measurement; `pairs` is
+  # the fixed order's alone.
+  held_out: {tasks: 12, replays: 3, pairs: 18}
+  # Design note 166: a change set asked at recorded decisions, and with `lab` the lab agent's
+  # decisions.
+  screen: {asks: 5, guard: 8, margin: 3}
+  lab: {max_loops: 2, max_experiment_runs: 1, moves: 16}
+  check: {plays: 5, at_once: true, early: {lost: 2, handed: 3}}

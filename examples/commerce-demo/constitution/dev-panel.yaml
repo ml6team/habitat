@@ -1,0 +1,35 @@
+# The dev panel (design note 124 §3): the fixed train episodes `habitat dev` and the
+# bake-off play, and the time they must fit in. Drawn once with `habitat dev-panel --write
+# --seed 0 --size 9` on 20 Oct 2026, in a person's place; from now on a person owns it and
+# changes it only by a reviewed edit. Train tasks only: a dev check never sees the tasks
+# that decide a candidate.
+version: 0
+budget_minutes: 10
+episodes:
+- department: airline
+  task_id: '5'
+  seed: 0
+- department: airline
+  task_id: '36'
+  seed: 0
+- department: airline
+  task_id: '15'
+  seed: 0
+- department: banking_knowledge
+  task_id: task_045
+  seed: 0
+- department: banking_knowledge
+  task_id: task_022
+  seed: 0
+- department: retail
+  task_id: '107'
+  seed: 0
+- department: retail
+  task_id: '105'
+  seed: 0
+- department: telecom
+  task_id: '[mms_issue]airplane_mode_on|bad_network_preference|data_usage_exceeded[PERSONA:None]'
+  seed: 0
+- department: telecom
+  task_id: '[mms_issue]airplane_mode_on|bad_network_preference|break_apn_mms_setting|break_app_both_permissions|data_mode_off|data_usage_exceeded|user_abroad_roaming_enabled_off[PERSONA:None]'
+  seed: 0

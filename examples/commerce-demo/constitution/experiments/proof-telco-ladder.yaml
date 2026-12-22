@@ -1,0 +1,25 @@
+# Proposed by the note 145 build, 16 Nov 2026: not adopted.
+# Human-owned once adopted.
+#
+# The proof run's calibration ladder (design note 145 §1, B145.3): which model Kai runs on.
+# Each rung is a profile of models.yaml, smallest model first; a rung plays the Telco's
+# validation tasks at two seeds, on that profile. The smallest rung that passes 30 to 70%
+# overall and at least one task whose gold makes a write is the proof run's profile. Tasks
+# that need a write are reported apart from the others: grading on the database alone rewards
+# doing nothing on a task whose gold writes nothing. If no rung lands in the band, nothing is
+# picked and the report says which came nearest: a finding about the Telco, not a failed build.
+# A ladder's numbers choose a profile; none is a finding (ADR-019).
+#
+# One rung at a time, the stack up on the rung's profile:
+#   make lab EXPERIMENT=proof-telco-ladder PROFILE=workstation_fast    (Qwen3.5 4B, low reasoning)
+#   make lab EXPERIMENT=proof-telco-ladder PROFILE=workstation_9b      (Qwen3.5 9B)
+#   make lab EXPERIMENT=proof-telco-ladder PROFILE=workstation_35b     (Qwen3.5 35B-A3B)
+#   make lab-report EXPERIMENT=proof-telco-ladder PROFILE=workstation_fast   (the ladder's report)
+version: 0
+kind: ladder
+agent: kai
+department: telecom
+split: validation
+seeds: [0, 1]
+rungs: [workstation_fast, workstation_9b, workstation_35b]
+band: {low: 0.30, high: 0.70}

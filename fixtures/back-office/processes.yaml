@@ -1,0 +1,17 @@
+version: 0
+# Design note 145 §2f: the back office's processes as routes of hand-overs. One inside the
+# ledger office (desk to desk), one across the two departments, and one with a person's step,
+# which stops at your desk. Each carries its case type, the label on the tray.
+processes:
+  - id: invoice_match
+    title: Invoice matching
+    type: invoice match
+    steps: [{agent: mira}, {agent: pell}]
+  - id: change_request
+    title: Change requests
+    type: change request
+    steps: [{agent: odo}, {agent: mira}]
+  - id: payment_release
+    title: Payment release
+    type: payment
+    steps: [{agent: pell}, {person: controller}, {agent: odo}]

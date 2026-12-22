@@ -1,0 +1,45 @@
+version: 0
+# Design note 145 §2f (default 10): four organisations, each with one customer service
+# department; the town draws each as a wing under its organisation's sign, a customer service
+# room named for it. `function` sets the room's glyph and nothing else.
+# Four workstations per room: three home agents and one hot desk, so a badge holder from
+# another department can help (design note 030). `title`, `sign` and `icon` are how a room
+# presents itself on the office floor.
+departments:
+  - {id: retail, name: Web shop customer service, pack: tau, domain: retail, seats: 4, title: Shop, function: customer_service, organisation: Shop, sign: RETURNS / ORDERS, icon: retail}
+  - {id: telecom, name: Mobile provider technical support, pack: tau, domain: telecom, seats: 4, title: Telco, function: customer_service, organisation: Telco, sign: NETWORK SUPPORT, icon: support}
+  - {id: airline, name: Airline reservations, pack: tau, domain: airline, seats: 4, title: Airline, function: customer_service, organisation: Airline, sign: RESERVATIONS, icon: airline}
+  - {id: banking_knowledge, name: Bank customer service, pack: tau, domain: banking_knowledge, seats: 4, title: Bank, function: customer_service, organisation: Bank, sign: ACCOUNT GUIDANCE, icon: finance}
+  # Design notes 126 and 127 (21 Oct 2026): the environment's processes. Its tasks are journeys:
+  # a customer's agent visiting the companies above in turn. It has no agent of its own; the
+  # four rooms' titles name them as companies, their ids stay as they were.
+  - {id: commerce, name: Journeys, pack: tau, domain: commerce, seats: 1, title: Journeys, sign: ERRAND LISTS, icon: agent}
+allocation: fixed
+human_desk: true
+# Design note 126 (21 Oct 2026): an environment is units working together. The demo's
+# is agentic commerce: four companies from τ-bench's datasets, and its processes, journeys in
+# which a customer's agent visits the companies in turn (the shopping trip, the cancelled trip,
+# travel abroad). A demo environment, built to show what Habitat does.
+environments:
+  - id: commerce-demo
+    name: Agentic commerce (demo)
+    demo: true
+    units: [retail, airline, telecom, banking_knowledge]
+    process: commerce
+    agents: {retail: gus, airline: dev, telecom: kai, banking_knowledge: fatima}
+    # Design note 145 §2f: the floor's words for where its cases come from.
+    vocabulary: {source: customer}
+# Design notes 133 and 143 (25 Oct 2026): the Shop is a team of three; the Airline, the
+# Telco and the Bank each have one agent with every tool of its domain and its whole policy.
+# Gus at the front desk takes every conversation, verifies the customer, answers and cancels
+# pending orders, and hands every other request to the colleague who owns it; Jun owns order
+# and account changes, Lena returns and exchanges. There is no team lead: every seat may
+# transfer to a person when τ's policy says so, so no role lists `transfer`. Each agent's
+# prompt says what it can and cannot do, and each "cannot" names the colleague who can.
+teams:
+  retail:
+    front: gus
+    roles:
+      - {agent: gus, title: Front desk, processes: [inform, cancel_order]}
+      - {agent: jun, title: Order and account changes, processes: [modify_order_items, modify_order_address, modify_order_payment, modify_user_address]}
+      - {agent: lena, title: Returns and exchanges, processes: [return_items, exchange_items]}

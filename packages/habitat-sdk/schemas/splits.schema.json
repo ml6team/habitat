@@ -1,0 +1,41 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "evaluation_counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Evaluation Counts",
+      "type": "object"
+    },
+    "seed": {
+      "title": "Seed",
+      "type": "integer"
+    },
+    "test_counts": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Test Counts",
+      "type": "object"
+    },
+    "validation_fraction": {
+      "exclusiveMaximum": 1,
+      "exclusiveMinimum": 0,
+      "title": "Validation Fraction",
+      "type": "number"
+    },
+    "version": {
+      "const": 0,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "version",
+    "seed",
+    "validation_fraction"
+  ],
+  "title": "SplitPolicy",
+  "type": "object"
+}

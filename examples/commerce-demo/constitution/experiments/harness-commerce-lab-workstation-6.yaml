@@ -1,0 +1,55 @@
+# Human-owned. The harness's sixth experiment: `harness-commerce-lab-workstation-5` with two
+# changes to the harness (15 Dec 2026):
+#
+# - `harness.ahead` (design note 165): the arm without the change of a loop's trial and of its
+#   held-out replays starts playing when the plan is asked for, and the trial and the gate
+#   play the changed arm alone;
+# - an answer the record refuses is returned to the agent once (design note 159, B159.126 to
+#   B159.131). Experiment 5's first loop lost a diagnose move and a plan move to fields
+#   nobody asked for.
+#
+# What it tests: the minutes of the trial and of `run_loop` against experiment 5's, from the
+# record's clock; that no move is lost to a refused answer; and the two figures, verified
+# gain in points an hour and minutes from a diagnosis chosen to a verdict.
+#
+#   docker compose exec -T control habitat jobs submit experiment \
+#     harness-commerce-lab-workstation-6 --workspace /workspace --profile workstation_fast \
+#     --until <an ISO time>
+#
+version: 0
+kind: layers
+profile: workstation_fast
+subject: scenarios
+seeds: [0, 1]
+chain: true
+plays: 3
+checkpoint: final
+reference_plays: 10
+starting_checkpoint: exp-fixed-commerce-floor-workstation-1-layers-s0
+baseline: {lineage: commerce-demo, budget_eur: 15}
+budget:
+  tokens: 90000000
+lab_runner: claude-code
+layers:
+  prompt: {budget: 30, minibatch: 3, validation_limit: 6, validation: train, components: [resolve, triage, playbook], attempts: 1}
+  harness: {budget: 30, minibatch: 3, validation_limit: 6, validation: train, components: [settings, bundle], attempts: 1}
+  environment: {targets: 3, rollouts: 6, designs: 3, budget: 30, minibatch: 3, validation_limit: 6, validation: train, attempts: 1}
+screen: {variants: 3, asks: 10, sequential: true, visit_replays: 20}
+out_of_reach:
+  cancelled_trip/banking_knowledge: >-
+    the simulated customer cannot run the card tool the agent gives it, and no visit on record
+    matched more than 3 of its 9 expected actions (0 of 28 passed)
+policy:
+  efficiency: {margin: 0.05, min_saving: 0.2, confidence: 0.9, cost: resolution, tie: true}
+priors: {episode_usd: 0.001, episode_tokens: 200000}
+measure: false
+harness:
+  agents: [kai, dev]
+  survey: 24
+  pinned: {plays: 4, least: 3, replays: 2, margin: 0.3}
+  trial: {tasks: 3, plays: 2}
+  held_out: {tasks: 6, replays: 3, pairs: 18}
+  # Design note 165: the arm without the change starts playing when the plan is asked for.
+  ahead: true
+  lab: {max_loops: 2, max_experiment_runs: 1, moves: 12}
+  check: {plays: 5, early: {lost: 2, handed: 3}}

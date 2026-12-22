@@ -1,0 +1,40 @@
+# Habitat: a tinkerer's workbench, with a board, an iron, a scope and a laptop.
+sprite lab-bench
+size 48 32
+layer object
+footprint 3 1
+origin 0 16
+
+frame default
+................................................
+.......................kkkkkkkkkkkk.............
+.......................kmmmmmmmmmmk..5555555555.
+.......................k55555555MMk..5GGGGGGGG5.
+.......................k5GGgGGG5Myk..5GgggGGGG5.
+.......................k5GgGGGg5MMk..5GGGGGGGG5.
+.......................k5gGGgGG5Myk..5GggGggGG5.
+.......................k5GGGGgG5MMk..5GGGGGGGG5.
+.......................k55555555MRk..5GGGGGGGG5.
+kkkkkkkkkkkkkkkkkkkkkkkkMMMMMMMMMMkkk5555555555k
+kookkkkkkkkkkkkkooooooRkM555555MMMkokkkkkkkkkkkk
+kookVVVVVVVVVVVkoooooRokkkkkkkkkkkkokm55555555mk
+kookVgV!VVVgVVVkoooomoooooooooooooookmmmmmmmmmmk
+kookVVVVgVVV!VVkooomooooooooooooooookkkkkkkkkkkk
+kookVVyVVVVVVgVkoomooooooooooooooooooooooooooook
+kookVVVVVVyVVVVkomooRooooooooooooooooooooooooook
+kookkkkkkkkkkkkkRooRoRoooooooooooooooooooooooook
+kOOOOOOOOOOOOOOOOROOOOOOOOOOOOOOOOOOOOOOOOOOOOOk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+k1111111111111111111111111111111111111111111111k
+kOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOk
+kOOOkkkkkkkkkkkkOOkkkkkkkkkkkkOOkkkkkkkkkkkkOOOk
+kOOOk1111111111kOOk1111111111kOOk1111111111kOOOk
+kOOOk111mmmm111kOOk111mmmm111kOOk111mmmm111kOOOk
+kOOOk1111111111kOOk1111111111kOOk1111111111kOOOk
+kOOOkkkkkkkkkkkkOOkkkkkkkkkkkkOOkkkkkkkkkkkkOOOk
+kOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+.k1k........................................k1k.
+.k1k........................................k1k.
+.k1k........................................k1k.
+.kkk........................................kkk.

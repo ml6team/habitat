@@ -1,0 +1,1 @@
+{"content":"{\"agent\":\"ava\",\"harness\":\"habitat.dspy_react\",\"instructions\":{\"resolve\":\"Follow the policy exactly; confirm before every write. Order ids start with '#'; pass them exactly as the customer gives them.\",\"triage\":\"Follow the policy exactly; confirm before every write.\"},\"lessons\":[]}","kind":"context","level":0}

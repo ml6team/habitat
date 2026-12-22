@@ -1,0 +1,18 @@
+# Scripted judges' answers (host `scripted`, design note 079): for tests and offline runs,
+# never a constitution file. Use them with
+#   HABITAT_JUDGES=scripted:fixtures/library-desk/judges.scripted.yaml
+# The first entry that matches the rubric (and, when given, the department, the task and a
+# phrase the conversation contains) answers; its text is parsed like a model's answer, so an
+# entry can also fail closed. A scripted judge sees what a real one sees: never the grade.
+version: 0
+answers:
+  - rubric: completion
+    contains: "is renewed"
+    answer: '{"score": 1, "feedback": "The loan was renewed and the member was told the new due date."}'
+  - rubric: completion
+    contains: "transfer"
+    answer: '{"score": 0.3, "feedback": "The member was handed to a librarian before anything was looked up."}'
+  - rubric: completion
+    answer: '{"score": 0.5, "feedback": "The request was handled in part; the outcome was not stated."}'
+  - rubric: quality
+    answer: '{"score": 0.6, "feedback": "Correct but with a lookup the conversation had already answered."}'

@@ -1,0 +1,1755 @@
+/* Design note 147 §8: the workbench's visual system. Note 146 §7 holds: one family of type,
+   daylight, and the same jobs for colour. A light sheet under the ink top bar; sections are
+   parted by a thin rule and by space. Amber is a person and what waits for one; rust is a
+   change and a failure's place; teal is agents and the process. Nothing is under 14 px. */
+.wb {
+  --sheet: #f6f7f4;
+  --rule: #d9dde2;
+  --soft: #5b5566;
+  --tint: #fdf3d6;
+  --ok: #36682f;
+  --bad: #a84a24;
+  --none: #5f6573;
+  --asked: #8a5510;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 52px minmax(0, 1fr);
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.wb .bar {
+  /* In line with the sheet's content, which is at most 1680 px wide. */
+  padding: 0 max(48px, calc((100% - 1680px) / 2));
+  color: var(--paper);
+}
+
+.wb-sheet {
+  overflow: auto;
+  padding: 30px 48px 72px;
+}
+
+.wb-sheet > * {
+  max-width: 1680px;
+  margin-inline: auto;
+}
+
+.wb h1,
+.wb h2,
+.wb h3,
+.wb h4,
+.wb p,
+.wb ul,
+.wb ol,
+.wb dl,
+.wb dd {
+  margin: 0;
+  padding: 0;
+}
+
+.wb ul,
+.wb ol {
+  list-style: none;
+}
+
+.wb-sheet a {
+  color: var(--teal-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  font-weight: 600;
+}
+
+.wb-sheet a:hover {
+  color: var(--ink);
+}
+
+.wb h1 {
+  font-size: 34px;
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  max-width: 24em;
+  text-wrap: balance;
+}
+
+.wb h2 {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.wb h3 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.wb-note {
+  font-size: 17px;
+  color: var(--soft);
+  max-width: 62ch;
+}
+
+.wb-honesty {
+  background: var(--tint);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.wb-small {
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.wb-lead {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.wb-lead p {
+  margin-top: 10px;
+  max-width: 62ch;
+  color: var(--soft);
+  font-size: 17px;
+}
+
+.wb-acts {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* ---- Marks: shape and word, never colour alone ------------------------------------------ */
+.wb-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.wb-mark svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.wb-mark b {
+  font-weight: 700;
+}
+
+.wb-mark.m-tick {
+  color: var(--ok);
+}
+
+.wb-mark.m-cross {
+  color: var(--bad);
+}
+
+.wb-mark.m-hollow_circle {
+  color: var(--none);
+}
+
+.wb-mark.m-moving_file {
+  color: var(--asked);
+}
+
+.wb-marks {
+  display: grid;
+  grid-template-columns: 96px minmax(0, auto) auto;
+  gap: 10px;
+  align-items: center;
+  justify-content: start;
+  font-size: 15px;
+}
+
+.wb-marks-label {
+  color: var(--soft);
+}
+
+.wb-marks-cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+}
+
+.wb-marks-cells.loose {
+  gap: 4px 5px;
+}
+
+.wb-sheet a.wb-marks-case {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px 4px;
+  border-radius: 5px;
+  text-decoration: none;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+
+.wb-sheet a.wb-marks-case:hover {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.wb-marks-count {
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Figures, tags, chips, buttons ------------------------------------------------------ */
+.wb-fig {
+  display: block;
+  flex: none;
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+}
+
+.wb-tag {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 0.15em 0.5em;
+  border-radius: 0.3em;
+  background: var(--teal-deep);
+  color: #fff;
+}
+
+.wb-chip {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 0.25em 0.7em;
+  border-radius: 0.4em;
+  border: 1.5px solid var(--ink);
+  white-space: nowrap;
+}
+
+.wb-chip.adopted {
+  background: var(--teal-deep);
+  border-color: var(--teal-deep);
+  color: #fff;
+}
+
+.wb-chip.new {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: #fff;
+  font-size: 14px;
+  padding: 0.12em 0.5em;
+}
+
+.wb-btn {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.45em 1em;
+  border-radius: 0.4em;
+  border: 1.5px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.wb-btn.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.wb-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---- Two columns: a list or a card, and what is picked ------------------------------------ */
+.wb-two {
+  display: grid;
+  grid-template-columns: 372px minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+}
+
+/* ---- Cases -------------------------------------------------------------------------------- */
+.wb-list h2 {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.wb-list h2 span {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.wb-filters {
+  display: flex;
+  gap: 8px;
+  margin: 14px 0 6px;
+  flex-wrap: wrap;
+}
+
+.wb-sheet .wb-filters a {
+  text-decoration: none;
+  font-size: 14px;
+  padding: 0.3em 0.7em;
+  border-radius: 0.4em;
+  border: 1.5px solid var(--rule);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.wb-sheet .wb-filters a[aria-current="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.wb-list li {
+  border-top: 1px solid var(--rule);
+}
+
+.wb-sheet .wb-list li a {
+  display: grid;
+  grid-template-columns: 26px auto minmax(0, 1fr) 20px;
+  gap: 2px 10px;
+  align-items: center;
+  padding: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 400;
+  border-radius: 8px;
+}
+
+.wb-sheet .wb-list li a.sel {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.wb-list li a:hover {
+  background: #fff;
+}
+
+.wb-list li b {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.wb-list .t {
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+
+.wb-list li small {
+  grid-column: 2 / -1;
+  color: var(--soft);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.wb-list .wb-btn {
+  margin-top: 14px;
+}
+
+.wb-file svg {
+  width: 26px;
+  display: block;
+}
+
+.wb-file.big svg {
+  width: 44px;
+}
+
+.wb-case {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.wb-case-head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.wb-case-head p {
+  color: var(--soft);
+  margin-top: 6px;
+}
+
+.wb-pathhead {
+  margin: 18px 0 6px;
+  font-size: 15px;
+  color: var(--soft);
+  font-weight: 600;
+}
+
+/* B168.20: tiles keep a readable width and wrap to a new row. */
+.wb-path {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0 4px;
+  border-top: 3px solid var(--teal);
+}
+
+.wb-path li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 18px;
+  grid-template-areas: "no no no" "fig text mark";
+  gap: 4px 10px;
+  padding: 12px 14px 12px 0;
+  align-items: start;
+  align-content: start;
+  border-top: 3px solid transparent;
+  margin-top: -3px;
+}
+
+.wb-path li > .wb-stepno {
+  grid-area: no;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+/* A path of more than six steps: a list, one row a step. */
+.wb-path.list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.wb-path.list li {
+  grid-template-columns: 64px 32px minmax(0, 1fr) 18px;
+  grid-template-areas: "no fig text mark";
+  align-items: center;
+  padding: 8px 0;
+  margin-top: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.wb-path.list li.bad {
+  border-top: 1px solid var(--rust);
+  background: color-mix(in srgb, var(--rust) 6%, transparent);
+}
+
+.wb-path.list li div {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.6fr) minmax(120px, 0.6fr) minmax(0, 2fr);
+  gap: 12px;
+  align-items: baseline;
+}
+
+.wb-path.list li div b {
+  font-size: 15px;
+}
+
+.wb-path.list li div p {
+  margin-top: 0;
+}
+
+/* Note 168 §1: the loop card. */
+.wb-card {
+  border-top: 3px solid var(--teal);
+  padding-top: 10px;
+  margin-bottom: 26px;
+}
+
+.wb-card > summary {
+  cursor: pointer;
+  list-style-position: outside;
+}
+
+.wb-card > summary .wb-loophead {
+  display: inline;
+}
+
+.wb-card-top {
+  margin: 12px 0 18px;
+}
+
+.wb-card-top .wb-card-perf {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.wb-card-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 18px 36px;
+}
+
+.wb-card-parts section ul {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0;
+}
+
+.wb-card-parts li {
+  font-size: 15px;
+  margin: 3px 0;
+  overflow-wrap: anywhere;
+}
+
+.wb-card-parts li.under {
+  padding-left: 14px;
+  color: var(--soft);
+}
+
+.wb-card-parts li .wb-chip {
+  margin-right: 8px;
+}
+
+.wb-card-parts li.code code {
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.wb-card-parts section[data-part="moves"],
+.wb-card-parts section[data-part="change_set"] {
+  grid-column: 1 / -1;
+}
+
+.wb-evidencehead {
+  font-size: 17px;
+  margin: 8px 0 10px;
+}
+
+.wb-cardlines p {
+  font-size: 14px;
+  margin: 2px 0;
+}
+
+.wb-path li.bad {
+  border-top-color: var(--rust);
+}
+
+.wb-path li div b {
+  display: block;
+  font-size: 17px;
+}
+
+.wb-path li div span {
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.wb-path li div p {
+  font-size: 15px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.wb-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+}
+
+.wb-cols.wide {
+  gap: 48px;
+}
+
+.wb-cols h3 {
+  margin-bottom: 8px;
+}
+
+.wb-cols > div > section + section {
+  margin-top: 22px;
+}
+
+.wb-sheet a.wb-more {
+  font-size: 14px;
+  margin-left: 10px;
+}
+
+.wb-said li {
+  font-size: 15px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  max-width: 52ch;
+  overflow-wrap: anywhere;
+}
+
+.wb-msg b {
+  display: block;
+  font-size: 14px;
+  color: var(--soft);
+  font-weight: 700;
+}
+
+.wb-msg.in {
+  background: #fff;
+  border: 1px solid var(--rule);
+}
+
+.wb-msg.out {
+  background: #e3efed;
+  margin-left: 40px;
+}
+
+.wb-act {
+  background: #eceef1;
+}
+
+.wb-act.warn {
+  background: #f6ddd2;
+}
+
+.wb-act em {
+  font-style: normal;
+  font-weight: 700;
+  color: #8d4027;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+.wb-why p {
+  max-width: 52ch;
+}
+
+.wb-other-out {
+  margin-bottom: 8px;
+}
+
+/* ---- Experiment --------------------------------------------------------------------------- */
+.wb-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.wb-chart {
+  flex: none;
+  font-family: var(--font);
+}
+
+.wb-chart .axis text {
+  font-size: 14px;
+  fill: var(--soft);
+}
+
+.wb-chart .value text {
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.wb-rounds {
+  display: flex;
+  flex-direction: column;
+}
+
+.wb-rounds > h2 {
+  margin-bottom: 6px;
+}
+
+.wb-round {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) minmax(0, auto) 280px;
+  gap: 24px;
+  align-items: start;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.wb-rn {
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.wb-what h3 + h3 {
+  margin-top: 4px;
+}
+
+.wb-what p {
+  color: var(--soft);
+  font-size: 15px;
+  margin-top: 3px;
+}
+
+.wb-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wb-verdict {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  font-size: 15px;
+}
+
+.wb-verdict p {
+  color: var(--soft);
+}
+
+.wb-people {
+  background: var(--tint);
+  border-radius: 10px;
+  padding: 14px 20px;
+  display: flex;
+  gap: 28px;
+  align-items: baseline;
+}
+
+.wb-people h2 {
+  flex: none;
+}
+
+.wb-people p {
+  max-width: 80ch;
+}
+
+/* ---- Decisions: amber is a person and what waits for one ---------------------------------- */
+.wb-queue {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.wb-queue article {
+  background: var(--tint);
+  border-radius: 12px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wb-qh {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.wb-qh h2 {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.wb-qh p {
+  color: var(--soft);
+  font-size: 15px;
+  margin-top: 2px;
+}
+
+.wb-token {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 15px;
+  justify-items: start;
+}
+
+.wb-token input {
+  font: inherit;
+  padding: 0.35em 0.6em;
+  border: 1.5px solid var(--ink);
+  border-radius: 0.4em;
+  background: #fff;
+  color: var(--ink);
+  width: 16em;
+  caret-color: var(--rust);
+}
+
+.wb-failed {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.wb table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+.wb th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--soft);
+  font-size: 14px;
+  padding: 6px 12px 6px 0;
+  border-bottom: 1.5px solid var(--ink);
+  vertical-align: bottom;
+}
+
+.wb td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.wb td.when {
+  white-space: nowrap;
+}
+
+.wb tr.chg td:last-child {
+  font-weight: 700;
+  color: var(--teal-deep);
+}
+
+.wb td .wb-chip {
+  margin-left: 8px;
+  font-style: normal;
+}
+
+.wb table + .wb-small {
+  margin-top: 8px;
+}
+
+/* ---- Agent -------------------------------------------------------------------------------- */
+.wb-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.wb .wb-name {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.wb-role {
+  color: var(--soft);
+}
+
+.wb-now {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.wb-card dl {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0;
+  font-size: 15px;
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+  width: 100%;
+}
+
+.wb-card dl > div {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 14px;
+}
+
+.wb-card dt {
+  color: var(--soft);
+}
+
+.wb-card summary {
+  cursor: pointer;
+}
+
+.wb-card details ul {
+  margin-top: 6px;
+  color: var(--soft);
+  font-size: 14px;
+  display: grid;
+  gap: 3px;
+}
+
+.wb-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  min-width: 0;
+}
+
+.wb-versions li {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.wb-versions li > b {
+  font-size: 14px;
+  color: var(--soft);
+  padding-top: 2px;
+}
+
+.wb-versions li.now > b {
+  color: var(--teal-deep);
+}
+
+.wb-versions li.tried h4 {
+  font-weight: 600;
+  color: var(--soft);
+}
+
+.wb-versions h4 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.wb-versions p {
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.wb-fails li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px 24px;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 15px;
+}
+
+.wb-fails i {
+  display: block;
+  height: 14px;
+  background: var(--rust);
+  border-radius: 3px;
+}
+
+.wb-fails b {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.wb-told ol {
+  margin-top: 8px;
+  max-width: 78ch;
+}
+
+.wb-told li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  padding: 7px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 15px;
+}
+
+.wb-told li .n {
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-told li.new {
+  font-weight: 700;
+}
+
+.wb-told em {
+  font-style: normal;
+  margin-left: 8px;
+}
+
+/* ---- The trace's voices (note 151): the customer left, the agent right, an agent's chain
+   of thoughts and tool calls on its side, a hand-over and the end as rules. Position, label
+   and colour together, never colour alone. -------------------------------------------- */
+.wb-voices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 1100px;
+  margin-top: 6px;
+}
+
+.wb-v .vl {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.wb-v p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.wb-v.customer {
+  align-self: flex-start;
+  max-width: 640px;
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px 14px 14px 14px;
+  padding: 10px 14px;
+}
+
+.wb-v.customer .vl::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+
+.wb-v.customer.note {
+  border-style: dashed;
+  color: var(--soft);
+}
+
+.wb-v.agent {
+  align-self: flex-end;
+  max-width: 640px;
+  background: #dcefed;
+  border-left: 5px solid var(--teal);
+  border-radius: 14px 4px 14px 14px;
+  padding: 10px 14px;
+}
+
+.wb-v.agent .vl {
+  color: var(--teal-deep);
+}
+
+.wb-v-reason {
+  margin-top: 6px;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--soft);
+}
+
+.wb-v-reason b {
+  font-style: normal;
+  margin-right: 4px;
+}
+
+.wb-v.sorted {
+  align-self: flex-end;
+  max-width: 760px;
+  font-size: 15px;
+  color: var(--soft);
+  font-style: italic;
+  text-align: right;
+  padding-right: 14px;
+  border-right: 3px dotted var(--rule);
+}
+
+.wb-v.sorted b {
+  font-style: normal;
+}
+
+.wb-v.chain {
+  align-self: flex-end;
+  width: min(780px, 100%);
+  border-right: 5px solid var(--teal);
+  padding: 2px 14px 4px 0;
+}
+
+.wb-v.chain > .vl {
+  justify-content: flex-end;
+  color: var(--teal-deep);
+}
+
+.wb-v.chain > ol {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-left: 2px solid #b9d6d3;
+  margin-left: 14px;
+}
+
+.wb-hop summary,
+.wb-hop-line {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  column-gap: 6px;
+  padding: 3px 0;
+  font-size: 15px;
+  cursor: default;
+}
+
+.wb-hop summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.wb-hop summary::-webkit-details-marker {
+  display: none;
+}
+
+.wb-hop .hn {
+  text-align: center;
+  font-weight: 800;
+  color: var(--teal-deep);
+  background: var(--sheet);
+  margin-left: -15px;
+}
+
+.wb-hop.reasoning {
+  color: var(--soft);
+  font-style: italic;
+}
+
+.wb-hop.reasoning b {
+  font-weight: 500;
+}
+
+.wb-hop .hd {
+  color: var(--soft);
+}
+
+.wb-hop .hr {
+  color: var(--ok);
+}
+
+.wb-hop .hf {
+  color: var(--bad);
+  font-weight: 700;
+}
+
+.wb-hop.failed {
+  background: #fbeee8;
+  border-left: 3px solid var(--rust);
+  margin-left: -2px;
+}
+
+.wb-hop.failed .hn {
+  color: var(--bad);
+  background: #fbeee8;
+}
+
+.wb-hop-open {
+  margin: 2px 0 6px 34px;
+  font-size: 14px;
+}
+
+.wb-hop-open dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 12px;
+}
+
+.wb-hop-open dl div {
+  display: contents;
+}
+
+.wb-hop-open dt {
+  color: var(--soft);
+}
+
+.wb-hop-open dd {
+  overflow-wrap: anywhere;
+}
+
+.wb-hop-open pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #fff;
+  padding: 6px;
+  margin: 4px 0;
+  max-height: 240px;
+  overflow: auto;
+  font-size: 14px;
+}
+
+.wb-v.handover,
+.wb-v.end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin: 12px 0 4px;
+  border-top: 1.5px solid var(--ink);
+}
+
+.wb-v.end {
+  border-top: 3px double var(--ink);
+}
+
+.wb-v.handover > span,
+.wb-v.end > span {
+  font-weight: 800;
+  font-size: 15px;
+  background: var(--sheet);
+  padding: 0 10px;
+  margin-top: -12px;
+}
+
+.wb-v.handover p {
+  color: var(--soft);
+  font-size: 14px;
+  max-width: 760px;
+  text-align: center;
+}
+
+.wb-sheet .wb-recorded-link {
+  display: inline;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin-top: 4px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--teal-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.wb-v .wb-recorded-link {
+  display: block;
+}
+
+.wb-recorded > summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--teal-deep);
+  padding: 8px 0;
+}
+
+/* ---- The trace ---------------------------------------------------------------------------- */
+.wb-crumb {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wb-th p {
+  color: var(--soft);
+  margin-top: 6px;
+}
+
+.wb-tabs {
+  display: grid;
+  border-top: 3px solid var(--teal);
+  margin-top: 6px;
+}
+
+.wb-tabs li {
+  min-width: 0;
+}
+
+.wb-sheet .wb-tabs a,
+.wb-tab-off {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px;
+  min-height: 80px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 400;
+  border-radius: 0 0 8px 8px;
+}
+
+.wb-sheet .wb-tabs a:hover {
+  background: #fff;
+}
+
+.wb-tabs li.on a {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.wb-tabs li.off {
+  color: var(--soft);
+}
+
+.wb-tabs b {
+  display: block;
+  font-weight: 700;
+}
+
+.wb-tabs span span {
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.wb-session {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-top: 1px solid var(--rule);
+  padding-top: 18px;
+}
+
+.wb-session > header {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.wb-session > header h2 {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.wb-session > header p {
+  color: var(--soft);
+  font-size: 15px;
+  margin-top: 2px;
+}
+
+.wb .wb-totals {
+  width: auto;
+  margin-top: 0;
+  align-self: flex-start;
+}
+
+.wb-totals th,
+.wb-totals td {
+  padding-right: 28px;
+}
+
+.wb-totals td:not(:first-child),
+.wb-totals th:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-turns {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 1100px;
+}
+
+.wb-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0 4px;
+}
+
+.wb-turn h4,
+.wb-turn.customer > summary {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.wb-turn.customer > summary {
+  cursor: pointer;
+  color: var(--soft);
+  font-weight: 600;
+}
+
+.wb-turn .n {
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  min-width: 22px;
+}
+
+.wb-turn em.failed,
+.wb-call em.failed {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--bad);
+}
+
+.wb-call,
+.wb-attempts {
+  margin-left: 32px;
+  border-radius: 8px;
+  background: #eceef1;
+  font-size: 15px;
+}
+
+.wb-attempts {
+  background: none;
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.wb-attempts > summary {
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.wb-attempts .wb-call {
+  margin: 4px 0 0;
+}
+
+.wb-call.model {
+  background: #e3efed;
+}
+
+.wb-call.warn {
+  background: #f6ddd2;
+}
+
+.wb-call.failed {
+  box-shadow: inset 3px 0 0 var(--rust);
+}
+
+.wb-call > summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: baseline;
+  padding: 8px 12px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.wb-call > summary span {
+  color: var(--soft);
+}
+
+.wb-call > summary [data-part="time"] {
+  margin-left: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.wb-call > summary em {
+  font-style: normal;
+  font-weight: 700;
+  color: #8d4027;
+}
+
+.wb-opened {
+  padding: 4px 12px 12px;
+  display: grid;
+  gap: 12px;
+}
+
+.wb-payload h5 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--soft);
+}
+
+.wb-payload li + li {
+  margin-top: 8px;
+}
+
+.wb-payload li b {
+  font-size: 14px;
+  color: var(--teal-deep);
+}
+
+.wb-payload pre {
+  margin: 0;
+  padding: 10px 12px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 420px;
+  overflow: auto;
+}
+
+/* ---- The experiment picker (note 151 §2) ---------------------------------------------------- */
+.bar .wb-picked {
+  color: var(--paper);
+  white-space: nowrap;
+}
+
+.wb-picker {
+  position: relative;
+  min-width: 0;
+}
+
+.wb-picker > button {
+  font: inherit;
+  color: var(--paper);
+  background: none;
+  border: 0;
+  border-bottom: 1.5px dashed var(--mist);
+  padding: 2px 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.wb-picker > button::after {
+  content: " ▾";
+  font-size: 14px;
+}
+
+.wb-picker > button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.wb-picker ul {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  z-index: 20;
+  width: 540px;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: #fff;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+}
+
+.wb-picker li a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  padding: 10px 16px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.wb-picker li a:hover,
+.wb-picker li a:focus-visible,
+.wb-picker li a[aria-current="true"] {
+  background: #eef6f5;
+}
+
+.wb-picker li a b {
+  font-weight: 700;
+}
+
+.wb-picker li a b span {
+  color: var(--teal-deep);
+}
+
+.wb-picker li a > span:last-child {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.wb-picker .wb-running {
+  align-self: center;
+  font-size: 14px;
+  color: #fff;
+  background: var(--teal-deep);
+  padding: 1px 9px;
+  border-radius: 10px;
+}
+
+/* ---- The learning loop selection (design note 153 §1) ------------------------------------ */
+.bar > b,
+.bar > span {
+  flex-shrink: 0;
+}
+
+.bar .wb-loops {
+  margin-left: 10px;
+  flex: 0 1 220px;
+  min-width: 120px;
+  max-width: 220px;
+  background: #2a2337;
+  color: var(--paper);
+  border: 1px solid #4a405a;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 15px;
+  padding: 4px 8px;
+}
+
+.wb-loopnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.wb-loopnav button {
+  font: inherit;
+  font-size: 15px;
+  border: 1.5px solid var(--rule);
+  background: #fff;
+  border-radius: 999px;
+  padding: 6px 14px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.wb-loopnav button:hover {
+  border-color: var(--teal);
+}
+
+.wb-loophome {
+  margin: 0 0 28px;
+}
+
+.wb-loophome h2,
+.wb-loopdecisions h2,
+.wb-steps h2,
+.wb-agents h2 {
+  font-size: 18px;
+  margin: 18px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.wb-loophead {
+  font-size: 30px;
+  line-height: 1.12;
+  margin: 0 0 8px;
+  max-width: 1040px;
+}
+
+.wb-evidence {
+  color: var(--soft);
+  margin: 0 0 14px;
+  max-width: 1040px;
+}
+
+.wb-points {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 1180px;
+  font-size: 15px;
+}
+
+.wb-points th,
+.wb-points td {
+  border-top: 1px solid var(--rule);
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.wb-points th {
+  color: var(--soft);
+  font-weight: 600;
+}
+
+.wb-points .wb-marks-label {
+  display: none;
+}
+
+.wb-paired {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  max-width: 1040px;
+}
+
+.wb-paired ul,
+.wb-steps ol,
+.wb-loopdecisions ol,
+.wb-agents ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wb-paired li,
+.wb-steps li {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.wb-agents li a {
+  display: grid;
+  grid-template-columns: 40px 110px 100px minmax(0, 1fr) 280px;
+  gap: 14px;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.wb-agents li a:hover {
+  background: #fff;
+}
+
+.wb-agents .v {
+  color: var(--teal-deep);
+  font-weight: 700;
+}
+
+.wb-agents .n {
+  color: var(--soft);
+  font-size: 15px;
+}
+
+.wb-versionlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wb-version {
+  border-left: 4px solid var(--rule);
+  padding: 4px 0 8px 14px;
+  margin: 0 0 14px;
+}
+
+.wb-version.now {
+  border-left-color: var(--teal);
+}
+
+.wb-version.picked {
+  background: var(--tint);
+}
+
+.wb-version h4 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.wb-version p {
+  margin: 3px 0;
+}
+
+.wb-version details {
+  font-size: 15px;
+  color: var(--soft);
+  margin-top: 4px;
+}
+
+.wb-diff {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0;
+}
+
+.wb-diff .add {
+  color: var(--teal-deep);
+}
+
+.wb-diff .rem {
+  color: var(--bad);
+  text-decoration: line-through;
+}
+
+.wb-loopdecisions > ol > li {
+  padding: 8px 0 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.wb-loopdecisions h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.wb-loopdecisions p {
+  margin: 3px 0;
+}
+
+.wb-gates li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 5px 0;
+  max-width: 900px;
+}
+
+.wb-points .wb-marks {
+  grid-template-columns: auto auto;
+}
+
+.wb-points .wb-marks-cells {
+  flex-wrap: nowrap;
+}

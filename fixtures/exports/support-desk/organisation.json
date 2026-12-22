@@ -1,0 +1,8 @@
+{
+  "departments": {
+    "billing-agent": "billing",
+    "intake-agent": "intake",
+    "technical-agent": "technical"
+  },
+  "verdict": "resolved"
+}

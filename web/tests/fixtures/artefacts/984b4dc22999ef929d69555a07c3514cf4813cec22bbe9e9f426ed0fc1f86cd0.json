@@ -1,0 +1,1 @@
+{"content":"{\"customer\":{\"patience\":null},\"department\":\"retail\",\"rules\":\"class _Rules(Rules):\\n    def filter_action(self, action, env_state):\\n        if action.name == \\\"return_delivered_order_items\\\":\\n            return Blocked(reason=\\\"Returns are closed.\\\")\\n        return action\\n\",\"setup\":[],\"task_id\":\"9\"}","kind":"environment","level":0}

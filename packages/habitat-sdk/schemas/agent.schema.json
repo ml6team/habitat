@@ -1,0 +1,72 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "badges": {
+      "items": {
+        "pattern": "^[a-z][a-z0-9_]*$",
+        "type": "string"
+      },
+      "title": "Badges",
+      "type": "array"
+    },
+    "harness": {
+      "title": "Harness",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "title": "Id",
+      "type": "string"
+    },
+    "look": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Look"
+    },
+    "modules": {
+      "items": {
+        "pattern": "^[a-z][a-z0-9_]*$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Modules",
+      "type": "array"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "retrieves": {
+      "default": false,
+      "title": "Retrieves",
+      "type": "boolean"
+    },
+    "role_card": {
+      "title": "Role Card",
+      "type": "string"
+    },
+    "version": {
+      "const": 0,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "version",
+    "id",
+    "name",
+    "role_card",
+    "badges",
+    "harness",
+    "modules"
+  ],
+  "title": "AgentManifest",
+  "type": "object"
+}

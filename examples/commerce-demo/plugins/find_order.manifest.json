@@ -1,0 +1,35 @@
+{
+  "kind": "composite_tool",
+  "tools": [
+    "find_user_id_by_email",
+    "get_order_details"
+  ],
+  "provides": [
+    {
+      "name": "find_order",
+      "description": "Look a customer and one of their orders up in one call: the customer's email and the order id they gave. Returns their user id and the order's details.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "order_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "order_id"
+        ]
+      },
+      "effect": "read"
+    }
+  ],
+  "writes": 0,
+  "state_bytes": 1024,
+  "predicts": {
+    "fixes": [],
+    "risks": "An agent that already knows the user id spends one extra lookup."
+  }
+}

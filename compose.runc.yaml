@@ -1,0 +1,24 @@
+# Only for an engine without gVisor, and only when asked for: `make up SANDBOX_RUNTIME=runc`
+# (design note 074, ADR-007). The rollout and the sandbox pool's workers then run under runc with
+# the same hardening (no network for the workers, read-only root, no capabilities, no new
+# privileges, a non-root user, process and memory limits). The pool reports `runc` as the
+# runtime on every call, so the record never claims a boundary the stack did not have.
+
+services:
+  rollout:
+    runtime: runc
+  sandbox:
+    runtime: runc
+  sandbox-2:
+    runtime: runc
+  sandbox-3:
+    runtime: runc
+  sandbox-4:
+    runtime: runc
+  sandbox-agent:
+    runtime: runc
+  sandbox-agent-2:
+    runtime: runc
+  sandbox-pool:
+    environment:
+      HABITAT_SANDBOX_RUNTIME: runc

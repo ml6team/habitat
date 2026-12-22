@@ -1,0 +1,353 @@
+{
+  "agents": [
+    {
+      "badges": [
+        "retail",
+        "telecom"
+      ],
+      "case": null,
+      "department": "retail",
+      "home": "retail",
+      "id": "ava",
+      "name": "Ava",
+      "path": [],
+      "status": "idle",
+      "task_id": null,
+      "tile": {
+        "x": 5,
+        "y": 9
+      },
+      "visit": null
+    },
+    {
+      "badges": [
+        "telecom"
+      ],
+      "case": null,
+      "department": "telecom",
+      "home": "telecom",
+      "id": "ben",
+      "name": "Ben",
+      "path": [],
+      "status": "idle",
+      "task_id": null,
+      "tile": {
+        "x": 36,
+        "y": 9
+      },
+      "visit": null
+    },
+    {
+      "badges": [
+        "retail"
+      ],
+      "case": null,
+      "department": "retail",
+      "home": "retail",
+      "id": "cleo",
+      "name": "Cleo",
+      "path": [],
+      "status": "idle",
+      "task_id": null,
+      "tile": {
+        "x": 10,
+        "y": 9
+      },
+      "visit": null
+    },
+    {
+      "badges": [
+        "telecom",
+        "retail"
+      ],
+      "case": null,
+      "department": "telecom",
+      "home": "telecom",
+      "id": "dev",
+      "name": "Dev",
+      "path": [],
+      "status": "idle",
+      "task_id": null,
+      "tile": {
+        "x": 41,
+        "y": 9
+      },
+      "visit": null
+    }
+  ],
+  "artefacts": 0,
+  "clock": 185,
+  "constitution_version": 0,
+  "day": {
+    "closes": "12:00",
+    "day": 1,
+    "ended": true,
+    "executor": "matrix",
+    "minute": 0,
+    "opens": "09:00",
+    "regime": "self_organised"
+  },
+  "departments": [
+    {
+      "completed": 55,
+      "domain": "retail",
+      "id": "retail",
+      "name": "Web shop customer service",
+      "open": 19,
+      "verified": 26,
+      "visitors": 0
+    },
+    {
+      "completed": 13,
+      "domain": "telecom",
+      "id": "telecom",
+      "name": "Mobile provider technical support",
+      "open": 0,
+      "verified": 10,
+      "visitors": 0
+    }
+  ],
+  "handoffs": 22,
+  "head": "42fd3ebcfbe78ac6250597ea2079c0f92fe90ca51fe140bb8a178d4c6818eb5f",
+  "last_seq": 455,
+  "layout": {
+    "border": true,
+    "facilities": [
+      {
+        "counter": {
+          "x": 27,
+          "y": 6
+        },
+        "height": 8,
+        "kind": "review_desk",
+        "seats": [
+          {
+            "x": 27,
+            "y": 8
+          }
+        ],
+        "width": 8,
+        "x": 23,
+        "y": 4
+      }
+    ],
+    "height": 16,
+    "rooms": [
+      {
+        "department": "retail",
+        "door": {
+          "x": 20,
+          "y": 10
+        },
+        "height": 11,
+        "seats": [
+          {
+            "x": 5,
+            "y": 9
+          },
+          {
+            "x": 10,
+            "y": 9
+          },
+          {
+            "x": 15,
+            "y": 9
+          }
+        ],
+        "waiting": [
+          {
+            "x": 11,
+            "y": 11
+          },
+          {
+            "x": 12,
+            "y": 11
+          },
+          {
+            "x": 13,
+            "y": 11
+          },
+          {
+            "x": 14,
+            "y": 11
+          },
+          {
+            "x": 15,
+            "y": 11
+          },
+          {
+            "x": 16,
+            "y": 11
+          },
+          {
+            "x": 17,
+            "y": 11
+          },
+          {
+            "x": 18,
+            "y": 11
+          }
+        ],
+        "width": 19,
+        "x": 2,
+        "y": 3
+      },
+      {
+        "department": "telecom",
+        "door": {
+          "x": 33,
+          "y": 10
+        },
+        "height": 11,
+        "seats": [
+          {
+            "x": 36,
+            "y": 9
+          },
+          {
+            "x": 41,
+            "y": 9
+          },
+          {
+            "x": 46,
+            "y": 9
+          }
+        ],
+        "waiting": [
+          {
+            "x": 42,
+            "y": 11
+          },
+          {
+            "x": 43,
+            "y": 11
+          },
+          {
+            "x": 44,
+            "y": 11
+          },
+          {
+            "x": 45,
+            "y": 11
+          },
+          {
+            "x": 46,
+            "y": 11
+          },
+          {
+            "x": 47,
+            "y": 11
+          },
+          {
+            "x": 48,
+            "y": 11
+          },
+          {
+            "x": 49,
+            "y": 11
+          }
+        ],
+        "width": 19,
+        "x": 33,
+        "y": 3
+      }
+    ],
+    "spawn": [
+      {
+        "x": 21,
+        "y": 3
+      },
+      {
+        "x": 21,
+        "y": 4
+      },
+      {
+        "x": 21,
+        "y": 5
+      },
+      {
+        "x": 21,
+        "y": 6
+      },
+      {
+        "x": 21,
+        "y": 7
+      },
+      {
+        "x": 21,
+        "y": 8
+      },
+      {
+        "x": 21,
+        "y": 9
+      },
+      {
+        "x": 21,
+        "y": 10
+      },
+      {
+        "x": 21,
+        "y": 11
+      },
+      {
+        "x": 21,
+        "y": 12
+      },
+      {
+        "x": 21,
+        "y": 13
+      },
+      {
+        "x": 32,
+        "y": 3
+      },
+      {
+        "x": 32,
+        "y": 4
+      },
+      {
+        "x": 32,
+        "y": 5
+      },
+      {
+        "x": 32,
+        "y": 6
+      },
+      {
+        "x": 32,
+        "y": 7
+      },
+      {
+        "x": 32,
+        "y": 8
+      },
+      {
+        "x": 32,
+        "y": 9
+      },
+      {
+        "x": 32,
+        "y": 10
+      },
+      {
+        "x": 32,
+        "y": 11
+      },
+      {
+        "x": 32,
+        "y": 12
+      },
+      {
+        "x": 32,
+        "y": 13
+      }
+    ],
+    "width": 54
+  },
+  "run": {
+    "profile": "fixture",
+    "run_id": "floor-run",
+    "seed": 3,
+    "workspace": "fixture-floor"
+  }
+}

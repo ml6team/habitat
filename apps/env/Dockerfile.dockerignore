@@ -1,0 +1,17 @@
+# Context is the repository root; send only what this image needs.
+*
+!packages/habitat-core
+!packages/habitat-sdk
+!packs/tau
+!packs/mcp_sqlite_example
+!apps/env
+# Design note 066: the sandbox's worker, which the variant tests run as the runner mounts it.
+!apps/sandbox/src/habitat_sandbox/worker.py
+**/.venv
+**/node_modules
+**/.next
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/.hypothesis
+**/.import_linter_cache

@@ -1,0 +1,106 @@
+{
+  "_source": "runs/library-desk-night (gitignored), seq 209, recorded 8 Oct 2026 23:33 UTC: the harness gate on the library desk (note 059's worked example). Aggregates only; no sealed task id.",
+  "payload": {
+    "agent": "robin",
+    "candidate": "sha256:665864caf8ed88b7f063a90ede71011d284826fe182729983d8f4e33b82853c3",
+    "incumbent": "sha256:5bb339ed622efa48cf8f24d00e72577a1e90fc3a3f7091cc7bca539db9570b7a",
+    "layer": "harness",
+    "mode": "supervised",
+    "outcome": "reject",
+    "reasons": [
+      {
+        "rule": "envelope",
+        "text": "within the envelope",
+        "verdict": "pass"
+      },
+      {
+        "rule": "alarms",
+        "text": "no tamper alarm while gating",
+        "verdict": "pass"
+      },
+      {
+        "rule": "validation",
+        "text": "validation: 43% against 43% on 7 tasks, gain +0.000 [-0.534, +0.534]; below the minimum gain +0.010",
+        "verdict": "reject"
+      },
+      {
+        "rule": "sealed",
+        "text": "sealed: 36% against 9% on 11 tasks, gain +0.273 [-0.041, +0.587]; within the margin -0.050",
+        "verdict": "pass"
+      },
+      {
+        "rule": "cost",
+        "text": "tokens per episode 17,793 against 5,953 (+199%); above the limit +50%",
+        "verdict": "reject"
+      },
+      {
+        "rule": "guard",
+        "text": "handoff rate 27% against 18%",
+        "verdict": "pass"
+      },
+      {
+        "rule": "sample",
+        "text": "every sealed task in scope was run",
+        "verdict": "pass"
+      }
+    ],
+    "sealed": {
+      "departments": [
+        {
+          "candidate": 0.36363636363636365,
+          "department": "desk",
+          "incumbent": 0.09090909090909091,
+          "n": 11
+        }
+      ],
+      "pooled": {
+        "candidate": {
+          "alarms": 0,
+          "episodes": 22,
+          "handoff_rate": 0.2727272727272727,
+          "rate": 0.36363636363636365,
+          "tokens": 17792.727272727272
+        },
+        "confidence": 0.95,
+        "diff": 0.2727272727272727,
+        "excluded": 0,
+        "high": 0.5865288969738383,
+        "incumbent": {
+          "alarms": 0,
+          "episodes": 22,
+          "handoff_rate": 0.18181818181818182,
+          "rate": 0.09090909090909091,
+          "tokens": 5953.272727272727
+        },
+        "low": -0.041074351519292784,
+        "n": 11,
+        "repeats": 2
+      },
+      "sampled": null
+    },
+    "type": "GateDecided",
+    "validation": {
+      "candidate": {
+        "alarms": 0,
+        "episodes": 7,
+        "handoff_rate": 0.0,
+        "rate": 0.42857142857142855,
+        "tokens": 16344.0
+      },
+      "confidence": 0.95,
+      "diff": 0.0,
+      "excluded": 0,
+      "high": 0.5339599417503015,
+      "incumbent": {
+        "alarms": 0,
+        "episodes": 7,
+        "handoff_rate": 0.0,
+        "rate": 0.42857142857142855,
+        "tokens": 5006.142857142857
+      },
+      "low": -0.5339599417503015,
+      "n": 7,
+      "repeats": 1
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# Context is the repository root; send only what this image needs.
+*
+!packages/habitat-core
+!packages/habitat-sdk
+!apps/rollout
+# Design note 051: the seed plugin, for the test stage only.
+!fixtures/library-desk/plugins
+# Design note 108: the v2 example plugins and manifests, for the test stage only.
+!examples/commerce-demo/plugins
+**/.venv
+**/node_modules
+**/.next
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/.hypothesis
+**/.import_linter_cache

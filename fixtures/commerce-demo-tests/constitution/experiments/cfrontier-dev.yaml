@@ -1,0 +1,32 @@
+# Human-owned. The configuration frontier's first local run (design note 123; plan decision 24):
+# three model arms for Gus on retail, each plain and tuned (a context round, then a harness
+# round from it, at the same episodes per arm), on six held-out evaluation tasks. A dev run:
+# its numbers are for the plumbing and the timing, never for the post. Written on 20 Oct 2026
+# in a person's place.
+#   habitat experiment cfrontier-dev --plan        (what it would do; spends nothing)
+#   habitat experiment cfrontier-dev --simulate    (the synthetic world, in seconds)
+#   make lab-jobs EXPERIMENT=cfrontier-dev PROFILE=local_fast
+version: 0
+kind: configuration_frontier
+profile: local_fast                   # the run's profile (note 123, decision 27)
+cost_axis: tokens_priced_as_hosted    # decision 25: local tokens priced as hosted models
+budget:
+  tokens: 40000000                    # the run's cap, every role counted
+  reserve_share: 0.1                  # infrastructure re-runs only
+statistics: {alpha: 0.05, margin: 0.10, futility: 0.1, block: 3, cap: 6}
+seeds: [0]
+dev: true
+agents:
+  - agent: gus
+    department: retail
+    held_out: {split: evaluation, limit: 6}
+    budget_share: 1.0
+    modules: [triage, resolve]
+    baseline: {model: "qwen3.5:4b-16k", reasoning: none}   # the profile's route, stated
+    models:                                                # the arms: model and reasoning level
+      "qwen3.5:2b-16k": [none]
+      "qwen3.5:4b-16k": [none]
+      "gemma4:e4b-16k": [low]
+    tuning:
+      context: {episodes: 8, minibatch: 2, validation_limit: 1}
+      harness: {episodes: 8, minibatch: 2, validation_limit: 1}

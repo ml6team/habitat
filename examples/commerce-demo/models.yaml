@@ -1,0 +1,403 @@
+# Every model call names a role; profiles map roles to backends (design note 003, ADR-005).
+# Credentials are never written here: backends name the environment variables that only
+# the gateway reads. Fast and Cloud profiles are added once the Google Cloud project exists
+# and the models per role are chosen and verified (question 2).
+# Local models need a 16k context window on the Ollama server, which the agent routes
+# declare as context_window (it bounds a profile's retrieval, note 065). Create it once with
+#   make ollama-models    (pulls the four local models and creates their 16k variants)
+version: 0
+backends:
+  ollama:
+    kind: ollama
+    base_url_env: OLLAMA_BASE_URL
+    # Design note 124: one sequence per repeated role (resolve, the customer) per episode and
+    # a spare for triage and the judges; `local_smoke` puts all on one model, so 3 sequences.
+    # `habitat serve-plan` prints the server settings; `make ollama-env` applies them.
+    server: {parallel: 3, loaded: 2}
+  # Design note 124 §6, research 08: the workstation profile on a DGX Spark-class machine,
+  # llama.cpp's llama-server on the host, one process per model. `make workstation-servers`
+  # prints each command from `server` (weights, port, slots); the gateway reaches them at
+  # host.docker.internal:<port>. Eight episodes at once: nine sequences per server.
+  llama_agent: &llama
+    kind: openai_compatible
+    base_url_env: LLAMA_AGENT_BASE_URL
+    pacing: {slots: 8, ramp_from: 4}
+    server: {parallel: 9, loaded: 1, weights: "unsloth/Qwen3.5-35B-A3B-GGUF:Q4_K_M", port: 8081}
+  llama_customer:
+    <<: *llama
+    base_url_env: LLAMA_CUSTOMER_BASE_URL
+    server: {parallel: 9, loaded: 1, weights: "unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q4_K_M", port: 8082}
+  llama_q2b:
+    <<: *llama
+    base_url_env: LLAMA_Q2B_BASE_URL
+    server: {parallel: 9, loaded: 1, weights: "unsloth/Qwen3.5-2B-GGUF:Q4_K_M", port: 8083}
+  llama_q4b:
+    <<: *llama
+    base_url_env: LLAMA_Q4B_BASE_URL
+    server: {parallel: 9, loaded: 1, weights: "unsloth/Qwen3.5-4B-GGUF:Q4_K_M", port: 8084}
+  llama_q9b:
+    <<: *llama
+    base_url_env: LLAMA_Q9B_BASE_URL
+    server: {parallel: 9, loaded: 1, weights: "unsloth/Qwen3.5-9B-GGUF:Q4_K_M", port: 8085}
+  # 76.5 GB: runs alone with llama_customer, the other agent servers stopped.
+  llama_q122b:
+    <<: *llama
+    base_url_env: LLAMA_Q122B_BASE_URL
+    server: {parallel: 9, loaded: 1, weights: "unsloth/Qwen3.5-122B-A10B-GGUF:Q4_K_M", port: 8086}
+  # Design note 124, amendment §5: `workstation_fast`, the current small models on a DGX
+  # Spark-class workstation, one vLLM process each, bound to its loopback and reached through
+  # an SSH tunnel (`make workstation-tunnel`). The servers declare no sequences: each one's
+  # --max-num-seqs is its need in the concurrent plan, and its memory share follows from that
+  # need and its weights (`habitat serve-plan --profile workstation_fast --commands`).
+  # weights_gib are what vLLM's startup log reported on the workstation on 22 Oct 2026 (step 0),
+  # rounded up to 0.1 GiB.
+  # Design note 137: 32 episodes in flight per arm, ramping from 16, at the knee measured on 24
+  # Oct 2026: about 2x the decode throughput of the 6
+  # in flight loop 1 ran at, for episodes about 2x as long.
+  ws_q4b: &ws
+    kind: openai_compatible
+    base_url_env: WS_Q4B_BASE_URL
+    pacing: {slots: 32, ramp_from: 16}
+    server: {engine: vllm, weights: Qwen/Qwen3.5-4B, port: 8191, weights_gib: 8.6, family: qwen}
+  ws_e4b:
+    <<: *ws
+    base_url_env: WS_E4B_BASE_URL
+    server: {engine: vllm, weights: google/gemma-4-E4B-it, port: 8192, weights_gib: 15.1, family: gemma}
+  ws_q2b:
+    <<: *ws
+    base_url_env: WS_Q2B_BASE_URL
+    server: {engine: vllm, weights: Qwen/Qwen3.5-2B, port: 8193, weights_gib: 4.2, family: qwen}
+  ws_e2b:
+    <<: *ws
+    base_url_env: WS_E2B_BASE_URL
+    server: {engine: vllm, weights: google/gemma-4-E2B-it, port: 8194, weights_gib: 9.8, family: gemma}
+  # Design note 142: the lab runner model's backends, for the lab's own roles only (the
+  # learners and the designer, `reflect.*` and `design.*`), never for the models under test.
+  # A local agent harness, Claude Code, run headless by the harness bridge on this machine
+  # (`make lab-runner-bridge HARNESS=claude_code`); Codex and Cursor are the same backend
+  # with another `harness` and the bridge's port for it.
+  lab_runner_bridge:
+    kind: agent_harness
+    harness: claude_code
+    base_url_env: LAB_RUNNER_BRIDGE_BASE_URL
+    pacing: {slots: 4, ramp_from: 2}
+  # Anthropic's API by key: the gateway alone reads ANTHROPIC_API_KEY from gateway/.env.
+  anthropic:
+    kind: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+    pacing: {slots: 8, ramp_from: 4}
+  fake:
+    kind: openai_compatible
+    base_url_env: FAKE_LLM_BASE_URL
+    # Design note 069: the stub (note 068) takes episodes in parallel like the Fast backend.
+    pacing: {slots: 32, ramp_from: 8}
+  # Design note 070: Gemini on Google Cloud's `eu` multi-region endpoint. Only the project's
+  # variable is named here; agentgateway authenticates with application default credentials
+  # mounted into its own container (M2b), never from a file.
+  vertex_eu:
+    kind: vertex_ai
+    project_env: GOOGLE_CLOUD_PROJECT
+    region: eu
+    pacing: {slots: 32, ramp_from: 8}
+roles:
+  - agent.ava.triage
+  - agent.ava.resolve
+  - agent.ava.plan
+  - agent.ben.triage
+  - agent.ben.resolve
+  - agent.ben.plan
+  - agent.cleo.triage
+  - agent.cleo.resolve
+  - agent.cleo.plan
+  - agent.dev.triage
+  - agent.dev.resolve
+  - agent.dev.plan
+  - agent.emre.triage
+  - agent.emre.resolve
+  - agent.emre.plan
+  - agent.fatima.triage
+  - agent.fatima.resolve
+  - agent.fatima.plan
+  - agent.gus.triage
+  - agent.gus.resolve
+  - agent.gus.plan
+  - agent.hana.triage
+  - agent.hana.resolve
+  - agent.hana.plan
+  - agent.ivo.triage
+  - agent.ivo.resolve
+  - agent.ivo.plan
+  - agent.jun.triage
+  - agent.jun.resolve
+  - agent.jun.plan
+  - agent.kai.triage
+  - agent.kai.resolve
+  - agent.kai.plan
+  - agent.lena.triage
+  - agent.lena.resolve
+  - agent.lena.plan
+  - customer.retail
+  - customer.telecom
+  - customer.airline
+  - customer.banking_knowledge
+  - judge.tone
+  # Design note 079: the rubric judges for task completion and work quality.
+  - judge.completion
+  - judge.quality
+  - reflect.gepa
+  # The harness workshop's coding agent (note 109); `reflect.*` routes it.
+  - reflect.code
+  # Design note 164: the second model of the harness's agents, for reading in bulk. One role
+  # an agent, so each may get its own cap later; `read.*` routes them.
+  - read.diagnostic
+  - read.performance
+  - read.tracker
+  - read.lab
+  - design.envsearch
+  # Design notes 060 and 070: the simulated person who answers requests in the lab.
+  - person.desk_reviewer
+  - person.gate_approver
+profiles:
+  # `family` names a route's model family (note 122 §3): where the judges declare one, every
+  # simulated reviewer's panel needs a member outside the judges' family. The smoke, stub and
+  # test profiles declare none and stay outside that rule (their results are never read).
+  # The four local models (note 122): the agent, reflection and design on Qwen3.5-4B; the
+  # customer simulator and the judges on Gemma 4 E4B, another family than the agent's, so the
+  # judges do not grade their own family; the simulated person on Qwen, another family than
+  # the judges'. Two models at a time, as the host's Ollama loads
+  # (OLLAMA_MAX_LOADED_MODELS=2): about 10 GB with their caches on a 16 GB machine.
+  local:
+    "agent.*": {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, context_window: 16384, family: qwen}
+    "customer.*": {backend: ollama, model: "gemma4:e4b-16k", temperature: 0.7, family: gemma}
+    "judge.*": {backend: ollama, model: "gemma4:e4b-16k", temperature: 0, family: gemma}
+    "reflect.*": {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, family: qwen}
+    "read.*": {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none, max_tokens: 1024, family: qwen}
+    "design.*": {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, family: qwen}
+    "person.*": {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, family: qwen}
+  # The same models with reasoning off: about a tenth of the output tokens per call (note 016).
+  local_fast:
+    "agent.*": {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none, context_window: 16384, family: qwen}
+    "customer.*": {backend: ollama, model: "gemma4:e4b-16k", temperature: 0.7, reasoning_effort: none, family: gemma}
+    "judge.*": {backend: ollama, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: none, family: gemma}
+    "reflect.*": {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none, family: qwen}
+    "read.*": {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none, max_tokens: 1024, family: qwen}
+    "design.*": {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none, family: qwen}
+    "person.*": {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none, family: qwen}
+  # The smoke profile: every role on Qwen3.5-2B, reasoning off. It checks that episodes run,
+  # tool calls parse and answers are read, on the dev model's family; never its pass rate.
+  local_smoke:
+    "*": {backend: ollama, model: "qwen3.5:2b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+  # Design note 124 §6: a DGX Spark-class workstation. The agent, reflection, design and the
+  # person on Qwen3.5-35B-A3B; the customer simulator and the judges on Gemma 4 26B-A4B,
+  # another family. Reasoning off: off Ollama, `low` would mean thinking without a limit.
+  workstation:
+    "agent.*": {backend: llama_agent, model: qwen3.5-35b-a3b, temperature: 0, reasoning_effort: none, context_window: 32768, family: qwen}
+    "customer.*": {backend: llama_customer, model: gemma4-26b-a4b, temperature: 0.7, reasoning_effort: none, family: gemma}
+    "judge.*": {backend: llama_customer, model: gemma4-26b-a4b, temperature: 0, reasoning_effort: none, family: gemma}
+    "reflect.*": {backend: llama_agent, model: qwen3.5-35b-a3b, temperature: 0, reasoning_effort: none, family: qwen}
+    "read.*": {backend: llama_agent, model: qwen3.5-35b-a3b, temperature: 0, reasoning_effort: none, max_tokens: 1024, family: qwen}
+    "design.*": {backend: llama_agent, model: qwen3.5-35b-a3b, temperature: 0, reasoning_effort: none, family: qwen}
+    "person.*": {backend: llama_agent, model: qwen3.5-35b-a3b, temperature: 0, reasoning_effort: none, family: qwen}
+  # Design note 124, amendment §5: local_fast's routes on the workstation's vLLM servers, under
+  # the same model names, so an experiment file carries over by changing its profile. The
+  # weights differ (BF16 here, Q4 GGUF on the Mac): results compare within the profile only.
+  # Design note 130 §3: every answer bounded (vLLM otherwise allows the rest of the window),
+  # and the learners and the designer on the 4B with low reasoning (23 Oct 2026). The
+  # agents too, since the calibration of 23 Oct: Gus on the 15 retail validation tasks at 2
+  # seeds passed 2 of 30 without reasoning and 14 of 30 at low (note 130 §8).
+  workstation_fast:
+    "agent.*": {backend: ws_q4b, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: low, thinking_budget: 512, max_tokens: 2048, context_window: 16384, family: qwen}
+    "customer.*": {backend: ws_e4b, model: "gemma4:e4b-16k", temperature: 0.7, reasoning_effort: none, max_tokens: 1024, family: gemma}
+    "judge.*": {backend: ws_e4b, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: none, max_tokens: 1024, family: gemma}
+    # Design note 138 §9: the reflector gets room to finish its reasoning (the 4B stays);
+    # 6,144 output tokens leave about 10,000 of its 16,384 for the prompt. Design note 144
+    # §3 (26 Oct 2026): without a lab runner the learners reason at medium, 3,072
+    # thinking tokens of the 6,144, so the answer keeps 3,072.
+    "reflect.*": {backend: ws_q4b, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: medium, thinking_budget: 3072, max_tokens: 6144, family: qwen}
+    # Design note 164: the harness's agents read in bulk on the reflector's model with reasoning
+    # off and 1,024 output tokens. Experiment 3's reads on `reflect.*` each reasoned to the cap.
+    "read.*": {backend: ws_q4b, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none, max_tokens: 1024, family: qwen}
+    "design.*": {backend: ws_q4b, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: medium, thinking_budget: 3072, max_tokens: 6144, family: qwen}
+    "person.*": {backend: ws_q4b, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none, max_tokens: 1024, family: qwen}
+  # Design note 145 (proposed 16 Nov 2026): the calibration ladder's larger
+  # rungs. Each is `workstation_fast` with the agent alone on a larger Qwen3.5, from the
+  # workstation's llama.cpp servers (note 124 §6: reasoning off, as off Ollama `low` thinks
+  # without a limit); the customer simulator, the judges, the learners, the designer and the
+  # person are `workstation_fast`'s own routes, so the rungs differ in the agent's model only.
+  # Not verified on the workstation: that a llama.cpp agent server starts beside the vLLM
+  # servers of the other roles (note 145 §8, item 4), and the episodes an hour on each rung.
+  workstation_9b:
+    "agent.*": {backend: llama_q9b, model: qwen3.5-9b, temperature: 0, reasoning_effort: none, context_window: 32768, family: qwen}
+    "customer.*": {backend: ws_e4b, model: "gemma4:e4b-16k", temperature: 0.7, reasoning_effort: none, max_tokens: 1024, family: gemma}
+    "judge.*": {backend: ws_e4b, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: none, max_tokens: 1024, family: gemma}
+    "reflect.*": {backend: ws_q4b, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: medium, thinking_budget: 3072, max_tokens: 6144, family: qwen}
+    "read.*": {backend: ws_q4b, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none, max_tokens: 1024, family: qwen}
+    "design.*": {backend: ws_q4b, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: medium, thinking_budget: 3072, max_tokens: 6144, family: qwen}
+    "person.*": {backend: ws_q4b, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none, max_tokens: 1024, family: qwen}
+  workstation_35b:
+    "agent.*": {backend: llama_agent, model: qwen3.5-35b-a3b, temperature: 0, reasoning_effort: none, context_window: 32768, family: qwen}
+    "customer.*": {backend: ws_e4b, model: "gemma4:e4b-16k", temperature: 0.7, reasoning_effort: none, max_tokens: 1024, family: gemma}
+    "judge.*": {backend: ws_e4b, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: none, max_tokens: 1024, family: gemma}
+    "reflect.*": {backend: ws_q4b, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: medium, thinking_budget: 3072, max_tokens: 6144, family: qwen}
+    "read.*": {backend: ws_q4b, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none, max_tokens: 1024, family: qwen}
+    "design.*": {backend: ws_q4b, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: medium, thinking_budget: 3072, max_tokens: 6144, family: qwen}
+    "person.*": {backend: ws_q4b, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none, max_tokens: 1024, family: qwen}
+  test:
+    "*": {backend: fake, model: fake-model, temperature: 0}
+  # Design note 070: every role on the stub (note 068), which answers offline with the
+  # hosted models' shape: latency, throttling and cached tokens. The price table prices its
+  # models as the Fast models they stand in for (note 071). It proves plumbing only.
+  stub:
+    "agent.*": {backend: fake, model: stub-agent, reasoning_effort: medium, context_window: 1048576}
+    "customer.*": {backend: fake, model: stub-customer, temperature: 0}
+    "judge.*": {backend: fake, model: stub-text, temperature: 0}
+    "reflect.*": {backend: fake, model: stub-text}
+    "read.*": {backend: fake, model: stub-text}
+    "design.*": {backend: fake, model: stub-text}
+    "person.*": {backend: fake, model: stub-person}
+  # Design note 070 (9 Oct 2026): Google Cloud's `eu` multi-region
+  # endpoint. Agents think at medium (the model ignores temperature); reflection and judges
+  # on a pinned flash model; the customer simulator at temperature 0.7 with each repeat's
+  # seed (note 132 §3), fixed by the gateway.
+  # What M2b verifies first is listed in note 070.
+  fast:
+    "agent.*":
+      backend: vertex_eu
+      model: gemini-3.5-flash-lite
+      family: gemini
+      reasoning_effort: medium
+      # Bounds a profile's retrieval (note 065); the 1M-token window is to verify in M2b.
+      context_window: 1048576
+    "customer.*": {backend: vertex_eu, model: gemini-3.1-flash-lite, temperature: 0.7, family: gemini}
+    "judge.*": {backend: vertex_eu, model: gemini-3.5-flash, temperature: 0, family: gemini}
+    "reflect.*": {backend: vertex_eu, model: gemini-3.5-flash, family: gemini}
+    # Design note 164: the reading route, on the reflector's model with a reading task's cap.
+    "read.*": {backend: vertex_eu, model: gemini-3.5-flash, max_tokens: 1024, family: gemini}
+    "design.*": {backend: vertex_eu, model: gemini-3.5-flash, family: gemini}
+    "person.*":
+      backend: vertex_eu
+      model: partner-model-to-verify
+      family: unverified-partner
+      verify: >-
+        a model from another family than the judges': its model id, its
+        availability on the eu endpoint and its terms in Model Garden are not verified (M2b)
+# Design note 142: the lab runner model a layers spec may name (`lab_runner: <name>`): the
+# routes every learner and the designer call instead of the profile's `reflect.*` and
+# `design.*`, served as `<role>@<name>` with the role's own key. A harness or an API on the
+# local and workstation profiles; a cloud profile's lab runner is a model endpoint, its own
+# `reflect.*` routes. The API's model id and its price (prices.yaml) are verified before a
+# run capped in euros; a run capped in tokens needs no price.
+lab_runners:
+  local: &lab_runners
+    # Design note 144 §3 (26 Oct 2026): Claude Code's opus, at the effort the bridge
+    # is started with (`make lab-runner-bridge HARNESS=claude_code EFFORT=high`).
+    claude-code: {backend: lab_runner_bridge, model: opus, max_tokens: 8192}
+    anthropic: {backend: anthropic, model: claude-sonnet-5-5, max_tokens: 8192, verify: "the model id and its price in prices.yaml, before a run capped in euros"}
+  local_fast: *lab_runners
+  workstation: *lab_runners
+  workstation_fast: *lab_runners
+  # Design note 145: the ladder's larger rungs take the same lab runners.
+  workstation_9b: *lab_runners
+  workstation_35b: *lab_runners
+# Design note 099: model options, the model layer's lever in a layer experiment. Per profile,
+# named routes an agent's modules may run on instead of the profile's own; the gateway serves
+# each as `<role>@<option>` for every agent role, called with the role's own key and under its
+# budget. Agent roles only: the customer simulator, the judges and reflection never change
+# within an experiment. On the stub, `stub-agent-flash` is the agent persona under another
+# name, priced as the larger model (prices.yaml): an option changes the cost, not the outcome.
+options:
+  # The model layer's options on the four local models (note 099, note 122): each model at two
+  # reasoning levels, named <model>-<reasoning> (experiments name the model and level, note 123).
+  local:
+    qwen2b-none: {backend: ollama, model: "qwen3.5:2b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    qwen2b-low: {backend: ollama, model: "qwen3.5:2b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+    qwen4b-none: {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    qwen4b-low: {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+    e2b-none: {backend: ollama, model: "gemma4:e2b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    e2b-low: {backend: ollama, model: "gemma4:e2b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+    e4b-none: {backend: ollama, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    e4b-low: {backend: ollama, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+  local_fast:
+    qwen2b-none: {backend: ollama, model: "qwen3.5:2b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    qwen2b-low: {backend: ollama, model: "qwen3.5:2b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+    qwen4b-none: {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    qwen4b-low: {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+    e2b-none: {backend: ollama, model: "gemma4:e2b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    e2b-low: {backend: ollama, model: "gemma4:e2b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+    e4b-none: {backend: ollama, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    e4b-low: {backend: ollama, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+  local_smoke:
+    qwen2b-none: {backend: ollama, model: "qwen3.5:2b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    qwen2b-low: {backend: ollama, model: "qwen3.5:2b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+    qwen4b-none: {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    qwen4b-low: {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+    e2b-none: {backend: ollama, model: "gemma4:e2b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    e2b-low: {backend: ollama, model: "gemma4:e2b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+    e4b-none: {backend: ollama, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    e4b-low: {backend: ollama, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+  # Design note 124 §6: the Qwen3.5 ladder for the configuration frontier, reasoning off.
+  workstation:
+    qwen2b-none: {backend: llama_q2b, model: qwen3.5-2b, temperature: 0, reasoning_effort: none, context_window: 32768}
+    qwen4b-none: {backend: llama_q4b, model: qwen3.5-4b, temperature: 0, reasoning_effort: none, context_window: 32768}
+    qwen9b-none: {backend: llama_q9b, model: qwen3.5-9b, temperature: 0, reasoning_effort: none, context_window: 32768}
+    qwen35b-none: {backend: llama_agent, model: qwen3.5-35b-a3b, temperature: 0, reasoning_effort: none, context_window: 32768}
+    qwen122b-none: {backend: llama_q122b, model: qwen3.5-122b-a10b, temperature: 0, reasoning_effort: none, context_window: 32768}
+  # Design note 124, amendment §5: local_fast's options on the workstation. vLLM's `low` turns
+  # thinking on without a limit, so each `-low` option bounds it at 512 thinking tokens a call
+  # (thinking_token_budget) and its whole answer at 2,048 tokens: the budget caps the thinking
+  # only, and a small model can keep reasoning in its answer (vLLM v0.32.0 on the Mac's CPU,
+  # 22 Oct 2026).
+  workstation_fast:
+    qwen2b-none: {backend: ws_q2b, model: "qwen3.5:2b-16k", temperature: 0, reasoning_effort: none, max_tokens: 1024, context_window: 16384}
+    qwen2b-low: {backend: ws_q2b, model: "qwen3.5:2b-16k", temperature: 0, reasoning_effort: low, thinking_budget: 512, max_tokens: 2048, context_window: 16384}
+    qwen4b-none: {backend: ws_q4b, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none, max_tokens: 1024, context_window: 16384}
+    qwen4b-low: {backend: ws_q4b, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: low, thinking_budget: 512, max_tokens: 2048, context_window: 16384}
+    e2b-none: {backend: ws_e2b, model: "gemma4:e2b-16k", temperature: 0, reasoning_effort: none, max_tokens: 1024, context_window: 16384}
+    e2b-low: {backend: ws_e2b, model: "gemma4:e2b-16k", temperature: 0, reasoning_effort: low, thinking_budget: 512, max_tokens: 2048, context_window: 16384}
+    e4b-none: {backend: ws_e4b, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: none, max_tokens: 1024, context_window: 16384}
+    e4b-low: {backend: ws_e4b, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: low, thinking_budget: 512, max_tokens: 2048, context_window: 16384}
+  # Design note 145: on each of the calibration ladder's larger rungs, the other rungs' models
+  # as options (every profile declares its options, B099.7): the 4B at low reasoning as
+  # `workstation_fast` serves it, and the other llama.cpp rung with reasoning off.
+  workstation_9b:
+    qwen4b-low: {backend: ws_q4b, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: low, thinking_budget: 512, max_tokens: 2048, context_window: 16384}
+    qwen35b-none: {backend: llama_agent, model: qwen3.5-35b-a3b, temperature: 0, reasoning_effort: none, context_window: 32768}
+  workstation_35b:
+    qwen4b-low: {backend: ws_q4b, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: low, thinking_budget: 512, max_tokens: 2048, context_window: 16384}
+    qwen9b-none: {backend: llama_q9b, model: qwen3.5-9b, temperature: 0, reasoning_effort: none, context_window: 32768}
+  # The scripted model answers any name (note 075), so the scripted stack can run an option.
+  test:
+    alt: {backend: fake, model: fake-model, temperature: 0}
+  stub:
+    lite-low: {backend: fake, model: stub-agent, reasoning_effort: low, context_window: 1048576}
+    lite-high: {backend: fake, model: stub-agent, reasoning_effort: high, context_window: 1048576}
+    flash-low: {backend: fake, model: stub-agent-flash, reasoning_effort: low, context_window: 1048576}
+    flash-medium: {backend: fake, model: stub-agent-flash, reasoning_effort: medium, context_window: 1048576}
+  fast:
+    lite-low: {backend: vertex_eu, model: gemini-3.5-flash-lite, reasoning_effort: low, context_window: 1048576}
+    lite-high: {backend: vertex_eu, model: gemini-3.5-flash-lite, reasoning_effort: high, context_window: 1048576}
+    flash-low: {backend: vertex_eu, model: gemini-3.5-flash, reasoning_effort: low, context_window: 1048576}
+    flash-medium: {backend: vertex_eu, model: gemini-3.5-flash, reasoning_effort: medium, context_window: 1048576}
+# Design note 122 §2: customer simulator pools. Per profile, named routes the customer
+# simulator may run on; an experiment names its pool and mode (`customers`), and the gateway
+# serves each as `customer.<department>@<name>` with the customer role's own key. Without a
+# pool, every episode meets the profile's own `customer.*` route. The local pools reuse the
+# two loaded models (Gemma 4 E4B, Qwen3.5-4B): a third would not fit two loaded models on a
+# 16 GB machine (B122.16).
+simulators:
+  local:
+    e4b: {backend: ollama, model: "gemma4:e4b-16k", temperature: 0}
+    qwen4b: {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0}
+  local_fast:
+    e4b: {backend: ollama, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: none}
+    qwen4b: {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none}
+  workstation:
+    gemma26b: {backend: llama_customer, model: gemma4-26b-a4b, temperature: 0.7, reasoning_effort: none}
+    qwen9b: {backend: llama_q9b, model: qwen3.5-9b, temperature: 0, reasoning_effort: none}
+  workstation_fast:
+    e4b: {backend: ws_e4b, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: none}
+    qwen4b: {backend: ws_q4b, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none}
+  # Plumbing only: both members are the stub's customer under two names.
+  stub:
+    alpha: {backend: fake, model: stub-customer, temperature: 0}
+    beta: {backend: fake, model: stub-customer, temperature: 0}

@@ -1,0 +1,696 @@
+{
+ "events": [
+  {
+   "seq": 0,
+   "run": "exp-layers-commerce-workstation-layers-s2",
+   "at": "2026-10-26T07:35:36.541091Z",
+   "actor": {
+    "kind": "system",
+    "id": "control"
+   },
+   "payload": {
+    "type": "RunStarted",
+    "run_id": "exp-layers-commerce-workstation-layers-s2",
+    "workspace": "commerce-demo",
+    "profile": "workstation_fast",
+    "seed": 2,
+    "departments": [
+     {
+      "id": "retail",
+      "name": "Web shop customer service",
+      "domain": "retail",
+      "title": "Shop",
+      "sign": "RETURNS / ORDERS",
+      "icon": "retail"
+     },
+     {
+      "id": "telecom",
+      "name": "Mobile provider technical support",
+      "domain": "telecom",
+      "title": "Telco",
+      "sign": "NETWORK SUPPORT",
+      "icon": "support"
+     },
+     {
+      "id": "airline",
+      "name": "Airline reservations",
+      "domain": "airline",
+      "title": "Airline",
+      "sign": "RESERVATIONS",
+      "icon": "airline"
+     },
+     {
+      "id": "banking_knowledge",
+      "name": "Bank customer service",
+      "domain": "banking_knowledge",
+      "title": "Bank",
+      "sign": "ACCOUNT GUIDANCE",
+      "icon": "finance"
+     },
+     {
+      "id": "commerce",
+      "name": "Journeys",
+      "domain": "commerce",
+      "title": "Journeys",
+      "sign": "ERRAND LISTS",
+      "icon": "agent"
+     }
+    ],
+    "agents": [
+     {
+      "id": "ava",
+      "name": "Ava",
+      "badges": [
+       "retail",
+       "airline"
+      ]
+     },
+     {
+      "id": "ben",
+      "name": "Ben",
+      "badges": [
+       "telecom"
+      ]
+     },
+     {
+      "id": "cleo",
+      "name": "Cleo",
+      "badges": [
+       "banking_knowledge",
+       "retail"
+      ]
+     },
+     {
+      "id": "dev",
+      "name": "Dev",
+      "badges": [
+       "airline"
+      ]
+     },
+     {
+      "id": "emre",
+      "name": "Emre",
+      "badges": [
+       "telecom",
+       "retail"
+      ]
+     },
+     {
+      "id": "fatima",
+      "name": "Fatima",
+      "badges": [
+       "banking_knowledge"
+      ]
+     },
+     {
+      "id": "gus",
+      "name": "Gus",
+      "badges": [
+       "retail"
+      ]
+     },
+     {
+      "id": "hana",
+      "name": "Hana",
+      "badges": [
+       "airline",
+       "telecom"
+      ]
+     },
+     {
+      "id": "ivo",
+      "name": "Ivo",
+      "badges": [
+       "banking_knowledge",
+       "airline"
+      ]
+     },
+     {
+      "id": "jun",
+      "name": "Jun",
+      "badges": [
+       "retail",
+       "telecom"
+      ]
+     },
+     {
+      "id": "kai",
+      "name": "Kai",
+      "badges": [
+       "telecom",
+       "banking_knowledge"
+      ]
+     },
+     {
+      "id": "lena",
+      "name": "Lena",
+      "badges": [
+       "airline",
+       "retail"
+      ]
+     },
+     {
+      "id": "human",
+      "name": "Human",
+      "badges": [
+       "retail",
+       "telecom",
+       "airline",
+       "banking_knowledge",
+       "commerce"
+      ]
+     }
+    ],
+    "layout": {
+     "width": 64,
+     "height": 30,
+     "rooms": [
+      {
+       "department": "retail",
+       "x": 2,
+       "y": 3,
+       "width": 24,
+       "height": 11,
+       "door": {
+        "x": 25,
+        "y": 10
+       },
+       "seats": [
+        {
+         "x": 5,
+         "y": 9
+        },
+        {
+         "x": 10,
+         "y": 9
+        },
+        {
+         "x": 15,
+         "y": 9
+        },
+        {
+         "x": 20,
+         "y": 9
+        }
+       ],
+       "waiting": [
+        {
+         "x": 14,
+         "y": 11
+        },
+        {
+         "x": 15,
+         "y": 11
+        },
+        {
+         "x": 16,
+         "y": 11
+        },
+        {
+         "x": 17,
+         "y": 11
+        },
+        {
+         "x": 18,
+         "y": 11
+        },
+        {
+         "x": 19,
+         "y": 11
+        },
+        {
+         "x": 20,
+         "y": 11
+        },
+        {
+         "x": 21,
+         "y": 11
+        },
+        {
+         "x": 22,
+         "y": 11
+        },
+        {
+         "x": 23,
+         "y": 11
+        }
+       ]
+      },
+      {
+       "department": "telecom",
+       "x": 38,
+       "y": 3,
+       "width": 24,
+       "height": 11,
+       "door": {
+        "x": 38,
+        "y": 10
+       },
+       "seats": [
+        {
+         "x": 41,
+         "y": 9
+        },
+        {
+         "x": 46,
+         "y": 9
+        },
+        {
+         "x": 51,
+         "y": 9
+        },
+        {
+         "x": 56,
+         "y": 9
+        }
+       ],
+       "waiting": [
+        {
+         "x": 50,
+         "y": 11
+        },
+        {
+         "x": 51,
+         "y": 11
+        },
+        {
+         "x": 52,
+         "y": 11
+        },
+        {
+         "x": 53,
+         "y": 11
+        },
+        {
+         "x": 54,
+         "y": 11
+        },
+        {
+         "x": 55,
+         "y": 11
+        },
+        {
+         "x": 56,
+         "y": 11
+        },
+        {
+         "x": 57,
+         "y": 11
+        },
+        {
+         "x": 58,
+         "y": 11
+        },
+        {
+         "x": 59,
+         "y": 11
+        }
+       ]
+      },
+      {
+       "department": "airline",
+       "x": 2,
+       "y": 17,
+       "width": 24,
+       "height": 11,
+       "door": {
+        "x": 25,
+        "y": 24
+       },
+       "seats": [
+        {
+         "x": 5,
+         "y": 23
+        },
+        {
+         "x": 10,
+         "y": 23
+        },
+        {
+         "x": 15,
+         "y": 23
+        },
+        {
+         "x": 20,
+         "y": 23
+        }
+       ],
+       "waiting": [
+        {
+         "x": 14,
+         "y": 25
+        },
+        {
+         "x": 15,
+         "y": 25
+        },
+        {
+         "x": 16,
+         "y": 25
+        },
+        {
+         "x": 17,
+         "y": 25
+        },
+        {
+         "x": 18,
+         "y": 25
+        },
+        {
+         "x": 19,
+         "y": 25
+        },
+        {
+         "x": 20,
+         "y": 25
+        },
+        {
+         "x": 21,
+         "y": 25
+        },
+        {
+         "x": 22,
+         "y": 25
+        },
+        {
+         "x": 23,
+         "y": 25
+        }
+       ]
+      },
+      {
+       "department": "banking_knowledge",
+       "x": 38,
+       "y": 17,
+       "width": 24,
+       "height": 11,
+       "door": {
+        "x": 38,
+        "y": 24
+       },
+       "seats": [
+        {
+         "x": 41,
+         "y": 23
+        },
+        {
+         "x": 46,
+         "y": 23
+        },
+        {
+         "x": 51,
+         "y": 23
+        },
+        {
+         "x": 56,
+         "y": 23
+        }
+       ],
+       "waiting": [
+        {
+         "x": 50,
+         "y": 25
+        },
+        {
+         "x": 51,
+         "y": 25
+        },
+        {
+         "x": 52,
+         "y": 25
+        },
+        {
+         "x": 53,
+         "y": 25
+        },
+        {
+         "x": 54,
+         "y": 25
+        },
+        {
+         "x": 55,
+         "y": 25
+        },
+        {
+         "x": 56,
+         "y": 25
+        },
+        {
+         "x": 57,
+         "y": 25
+        },
+        {
+         "x": 58,
+         "y": 25
+        },
+        {
+         "x": 59,
+         "y": 25
+        }
+       ]
+      }
+     ],
+     "spawn": [
+      {
+       "x": 26,
+       "y": 3
+      },
+      {
+       "x": 26,
+       "y": 4
+      },
+      {
+       "x": 26,
+       "y": 5
+      },
+      {
+       "x": 26,
+       "y": 6
+      },
+      {
+       "x": 26,
+       "y": 7
+      },
+      {
+       "x": 26,
+       "y": 8
+      },
+      {
+       "x": 26,
+       "y": 9
+      },
+      {
+       "x": 26,
+       "y": 10
+      },
+      {
+       "x": 26,
+       "y": 11
+      },
+      {
+       "x": 26,
+       "y": 12
+      },
+      {
+       "x": 26,
+       "y": 13
+      },
+      {
+       "x": 26,
+       "y": 14
+      },
+      {
+       "x": 26,
+       "y": 15
+      },
+      {
+       "x": 26,
+       "y": 16
+      },
+      {
+       "x": 26,
+       "y": 17
+      },
+      {
+       "x": 26,
+       "y": 18
+      },
+      {
+       "x": 26,
+       "y": 19
+      },
+      {
+       "x": 26,
+       "y": 20
+      },
+      {
+       "x": 26,
+       "y": 21
+      },
+      {
+       "x": 26,
+       "y": 22
+      },
+      {
+       "x": 26,
+       "y": 23
+      },
+      {
+       "x": 26,
+       "y": 24
+      },
+      {
+       "x": 26,
+       "y": 25
+      },
+      {
+       "x": 26,
+       "y": 26
+      },
+      {
+       "x": 26,
+       "y": 27
+      },
+      {
+       "x": 37,
+       "y": 3
+      },
+      {
+       "x": 37,
+       "y": 4
+      },
+      {
+       "x": 37,
+       "y": 5
+      },
+      {
+       "x": 37,
+       "y": 6
+      },
+      {
+       "x": 37,
+       "y": 7
+      },
+      {
+       "x": 37,
+       "y": 8
+      },
+      {
+       "x": 37,
+       "y": 9
+      },
+      {
+       "x": 37,
+       "y": 10
+      },
+      {
+       "x": 37,
+       "y": 11
+      },
+      {
+       "x": 37,
+       "y": 12
+      },
+      {
+       "x": 37,
+       "y": 13
+      },
+      {
+       "x": 37,
+       "y": 14
+      },
+      {
+       "x": 37,
+       "y": 15
+      },
+      {
+       "x": 37,
+       "y": 16
+      },
+      {
+       "x": 37,
+       "y": 17
+      },
+      {
+       "x": 37,
+       "y": 18
+      },
+      {
+       "x": 37,
+       "y": 19
+      },
+      {
+       "x": 37,
+       "y": 20
+      },
+      {
+       "x": 37,
+       "y": 21
+      },
+      {
+       "x": 37,
+       "y": 22
+      },
+      {
+       "x": 37,
+       "y": 23
+      },
+      {
+       "x": 37,
+       "y": 24
+      },
+      {
+       "x": 37,
+       "y": 25
+      },
+      {
+       "x": 37,
+       "y": 26
+      },
+      {
+       "x": 37,
+       "y": 27
+      }
+     ],
+     "facilities": [
+      {
+       "kind": "meeting",
+       "x": 28,
+       "y": 3,
+       "width": 8,
+       "height": 6
+      },
+      {
+       "kind": "review_desk",
+       "x": 28,
+       "y": 11,
+       "width": 8,
+       "height": 8,
+       "seats": [
+        {
+         "x": 32,
+         "y": 15
+        }
+       ],
+       "counter": {
+        "x": 32,
+        "y": 13
+       }
+      },
+      {
+       "kind": "coffee",
+       "x": 28,
+       "y": 21,
+       "width": 8,
+       "height": 7
+      }
+     ],
+     "border": true
+    }
+   },
+   "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+   "hash": "da9a48fdba6e8da3d453f9449e3c5a66c081cf9922dbf101b5a8d4a6edfd92f5"
+  }
+ ],
+ "next_after": 0
+}

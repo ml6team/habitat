@@ -1,0 +1,16 @@
+# A stand-in for Langfuse's OTLP endpoint in the docker-marked B067.3 (design note 067): a second
+# collector that receives on Langfuse's traces path and prints every span it gets.
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:3000
+        traces_url_path: /api/public/otel/v1/traces
+exporters:
+  debug:
+    verbosity: detailed
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [debug]

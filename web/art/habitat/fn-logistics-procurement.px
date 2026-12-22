@@ -1,0 +1,40 @@
+# Habitat: the prop of the logistics procurement function, boxes on a pallet.
+sprite fn-logistics-procurement
+size 16 32
+layer object
+footprint 1 1
+origin 0 16
+
+frame default
+................
+................
+...........kkk..
+..........k555k.
+...........kk5k.
+...kkkkkkkkkk5k.
+..kaaaayaaaak5k.
+..kaaaayaaaak5k.
+..kaaaayaaaak5k.
+..kAAAAyAAAAk5k.
+..kaaaayaaaak5k.
+..kaaaayaaaak5k.
+.kkaaaayaaaak5k.
+koooooyyooooo5k.
+koooooyyooooo5k.
+koooooyyooooo5k.
+koooooyyooooo5k.
+k11111yy111115k.
+koooooyyooooo5k.
+koooooyyooooo5k.
+koooooyyooooo5k.
+koooooyyooooo5k.
+kwwwwwwwwwwwwwwk
+kwwwwwwwwwwwwwwk
+.kWWkkkWWkkkWWk.
+.kWWk.kWWk.kWWk.
+.kWWk.kWWk.kW5k.
+..kk...kk..k555k
+..........k55555
+...........k555k
+............k5k.
+.............k..

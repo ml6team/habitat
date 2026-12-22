@@ -1,0 +1,8 @@
+{
+  "kind": "prerequisite_guard",
+  "state_bytes": 4096,
+  "predicts": {
+    "fixes": [],
+    "risks": "A write to an order the customer named but the agent read another way is refused once."
+  }
+}

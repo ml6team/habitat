@@ -1,0 +1,1223 @@
+/* Design note 146 §7: the map's visual system. Daylight, one theme.
+   Colour has jobs: teal is agents and the process line; amber is a person and what waits for
+   one; rust is a change; green and coral appear only on outcome marks. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --ink: #1c1727;
+  --line: #3d3248;
+  --paper: #fbf6ea;
+  --mist: #a9c9c4;
+  --deep: #112f3a;
+  --teal: #2e8c8c;
+  --teal-deep: #1b5c64;
+  --aqua: #63dccf;
+  --amber: #f4c455;
+  --rust: #c2653c;
+  --coral: #f08a6a;
+  --leaf: #a1d872;
+  --font: "Bricolage Grotesque", ui-rounded, "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  /* The page's unit: 1 on a conference screen, 0.64 on a laptop; the page sets it. */
+  --u: 1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--deep);
+  color: var(--paper);
+  font-family: var(--font);
+  line-height: 1.2;
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--aqua);
+  outline-offset: 2px;
+}
+
+/* Read by assistive technology and by the tests, not shown. */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  list-style: none;
+}
+
+.map-note {
+  margin: 0;
+  padding: 48px;
+  font-size: 20px;
+  max-width: 60ch;
+}
+
+/* ---- The page: top bar, strip, floor, band --------------------------------------------- */
+.page {
+  height: 100%;
+  display: grid;
+  grid-template-rows: var(--bar) var(--strip) var(--map) minmax(0, 1fr);
+}
+
+.bar {
+  grid-row: 1;
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 24px;
+  font-size: 16px;
+  min-width: 0;
+}
+
+.bar b {
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+
+.bar > span {
+  color: var(--mist);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bar .process {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mist);
+}
+
+.bar select {
+  appearance: none;
+  background:
+    var(--line)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23fbf6ea' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 10px center / 10px;
+  color: var(--paper);
+  border: 0;
+  border-radius: 6px;
+  padding: 6px 30px 6px 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bar nav {
+  margin-left: auto;
+  display: flex;
+  gap: 22px;
+  font-weight: 600;
+}
+
+.bar nav a,
+.bar nav span {
+  color: var(--mist);
+  padding: 15px 0;
+  text-decoration: none;
+}
+
+.bar nav a[aria-current="page"] {
+  color: var(--paper);
+  box-shadow: inset 0 -3px 0 var(--amber);
+}
+
+.bar nav span {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ---- A station's number and mark ------------------------------------------------------- */
+.num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 1.4em;
+  height: 1.4em;
+  padding: 0 0.3em;
+  border-radius: 0.7em;
+  border: 0.1em solid currentColor;
+  font-size: 0.82em;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.num svg {
+  width: 0.78em;
+  height: 0.78em;
+}
+
+.st-done > .num,
+.st-done .stop > .num,
+.st-done button > .num {
+  background: var(--teal);
+  color: var(--paper);
+  border-color: var(--teal-deep);
+}
+
+.st-now > .num,
+.st-now .stop > .num,
+.st-now button > .num {
+  background: var(--amber);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.st-new > .num,
+.st-trial > .num,
+.st-new button > .num,
+.st-trial button > .num {
+  background: var(--rust);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.sign em,
+.strip em {
+  font-style: normal;
+  font-size: 0.68em;
+  font-weight: 800;
+  background: var(--rust);
+  color: var(--paper);
+  padding: 0.18em 0.45em;
+  border-radius: 0.25em;
+  margin-left: 0.15em;
+}
+
+/* ---- The strip across the top ---------------------------------------------------------- */
+.stripwrap {
+  grid-row: 2;
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  padding: 0 calc(var(--u) * 48px);
+  border-bottom: calc(var(--u) * 4px) solid var(--ink);
+  min-width: 0;
+}
+
+.strip {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  color: var(--ink);
+  font-size: calc(var(--u) * 30px);
+  font-weight: 700;
+}
+
+.strip li {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.strip li::after {
+  content: "";
+  flex: 1;
+  min-width: 0.6em;
+  height: 0.16em;
+  background: var(--teal);
+  margin: 0 0.6em;
+  border-radius: 1em;
+}
+
+.strip li:last-child {
+  flex: 0 0 auto;
+}
+
+.strip li:last-child::after {
+  display: none;
+}
+
+.strip li.st-to_come {
+  color: var(--line);
+}
+
+.strip button,
+.strip .stop {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  background: none;
+  border: 0;
+  padding: 0.15em 0.2em;
+  margin: 0 -0.2em;
+  border-radius: 0.3em;
+  font-weight: inherit;
+}
+
+.strip button {
+  cursor: pointer;
+}
+
+.strip button:hover {
+  background: rgb(28 23 39 / 8%);
+}
+
+/* ---- The floor and what is written over it --------------------------------------------- */
+.floor {
+  grid-row: 3;
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.map-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.map-canvas canvas {
+  display: block;
+}
+
+.over {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.over > * {
+  pointer-events: auto;
+}
+
+.zone-hit {
+  position: absolute;
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 6px;
+  cursor: zoom-in;
+}
+
+.zone-hit:hover {
+  box-shadow: inset 0 0 0 3px var(--amber);
+}
+
+.sign {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  font-size: var(--sign);
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.28em 0.55em 0.28em 0.3em;
+  background: var(--paper);
+  color: var(--ink);
+  border: 0.1em solid var(--ink);
+  border-radius: 0.32em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.sign.st-place {
+  background: #e7d9bf;
+  color: var(--line);
+  font-weight: 600;
+  padding-left: 0.55em;
+  border-color: #a08b6d;
+}
+
+.sign.st-now {
+  box-shadow: 0 0 0 0.16em var(--amber);
+}
+
+.tag {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  font-size: var(--tag);
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.22em 0.5em 0.26em;
+  border: 0;
+  border-radius: 0.3em;
+  white-space: nowrap;
+}
+
+.tag.below {
+  transform: translate(-50%, 0);
+}
+
+.tag.agent {
+  background: var(--teal-deep);
+  color: var(--paper);
+}
+
+a.tag {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+a.tag[aria-current="true"] {
+  box-shadow: 0 0 0 0.14em var(--amber);
+}
+
+.tag.person {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 0.1em var(--ink);
+}
+
+.bubble {
+  position: absolute;
+  width: max-content;
+  max-width: 15em;
+  font-size: var(--bub);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+  background: #fff;
+  border: 0.1em solid var(--ink);
+  border-radius: 0.5em;
+  padding: 0.4em 0.65em;
+  text-wrap: balance;
+  box-shadow: 0 0.12em 0.3em rgb(28 23 39 / 25%);
+  pointer-events: none;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  width: 0.6em;
+  height: 0.6em;
+  background: #fff;
+  border: 0.1em solid var(--ink);
+  border-top: 0;
+  border-left: 0;
+}
+
+.bubble.right {
+  transform: translate(0.5em, -50%);
+}
+
+.bubble.right::after {
+  left: -0.36em;
+  top: 50%;
+  transform: translateY(-50%) rotate(135deg);
+}
+
+.bubble.left {
+  transform: translate(calc(-100% - 0.5em), -50%);
+}
+
+.bubble.left::after {
+  right: -0.36em;
+  top: 50%;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.mode {
+  position: absolute;
+  left: calc(var(--u) * 24px);
+  bottom: calc(var(--u) * 24px);
+  margin: 0;
+  display: flex;
+  align-items: stretch;
+  font-size: calc(var(--u) * 22px);
+  border-radius: 0.3em;
+  overflow: hidden;
+  box-shadow: 0 calc(var(--u) * 4px) calc(var(--u) * 12px) rgb(28 23 39 / 30%);
+  pointer-events: none;
+}
+
+.mode b {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.3em 0.6em;
+}
+
+.mode.replay b {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+.mode span {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+  padding: 0.3em 0.7em;
+}
+
+.mini {
+  position: absolute;
+  padding: 0;
+  background: none;
+  border: calc(var(--u) * 4px) solid var(--ink);
+  border-radius: calc(var(--u) * 10px);
+  overflow: hidden;
+  box-shadow: 0 calc(var(--u) * 6px) calc(var(--u) * 18px) rgb(28 23 39 / 35%);
+  cursor: zoom-out;
+  box-sizing: content-box;
+  margin: calc(var(--u) * -4px);
+}
+
+.mini:disabled {
+  cursor: default;
+}
+
+.mini i {
+  position: absolute;
+  border: calc(var(--u) * 4px) solid var(--amber);
+  border-radius: calc(var(--u) * 4px);
+  box-shadow: 0 0 0 999px rgb(28 23 39 / 38%);
+}
+
+.mini b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: calc(var(--u) * 19px);
+  font-weight: 700;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.2em 0.55em 0.25em;
+  border-bottom-right-radius: 0.4em;
+}
+
+/* ---- The band under the floor ---------------------------------------------------------- */
+.band {
+  grid-row: 4;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: calc(var(--u) * 44px);
+  row-gap: calc(var(--u) * 14px);
+  align-items: center;
+  align-content: center;
+  padding: calc(var(--u) * 12px) calc(var(--u) * 48px);
+  overflow: hidden;
+}
+
+/* When a person is asked something, the ask stands beside the sentence and the cases. */
+.band.asks .panel {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.band.asks .board {
+  grid-column: 1;
+}
+
+.say {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: calc(var(--u) * 28px);
+}
+
+.say h1 {
+  margin: 0;
+  font-size: calc(var(--u) * 36px);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.sub {
+  margin: 0.2em 0 0;
+  font-size: calc(var(--u) * 22px);
+  color: var(--mist);
+}
+
+.panel {
+  font-size: calc(var(--u) * 23px);
+  min-width: 0;
+}
+
+.legend,
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.legend {
+  display: flex;
+  gap: 1.6em;
+  align-items: center;
+}
+
+.legend li,
+.steps li {
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.legend .tag {
+  position: static;
+  transform: none;
+  font-size: 1em;
+}
+
+.legend .ic svg {
+  width: 1.5em;
+  display: block;
+}
+
+.steps {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, auto);
+  gap: 0.45em 1.6em;
+}
+
+.steps.many {
+  grid-template-rows: repeat(3, auto);
+}
+
+.steps b {
+  font-weight: 600;
+}
+
+.steps .agent b {
+  color: var(--aqua);
+}
+
+.steps .person b {
+  color: var(--amber);
+}
+
+.steps .st-now > .num,
+.steps .st-done > .num {
+  border-color: var(--paper);
+}
+
+.board {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 6px);
+  min-width: 0;
+}
+
+.board .row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 18px);
+  min-width: 0;
+}
+
+.board .lab {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: 11em;
+  font-size: calc(var(--u) * 22px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.board .lab em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--mist);
+}
+
+.board .row.fresh .lab em {
+  color: var(--leaf);
+}
+
+.cells {
+  display: flex;
+  gap: calc(var(--u) * 14px);
+  min-width: 0;
+}
+
+.c {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--u) * 4px);
+  width: calc(var(--u) * 44px);
+  flex: 0 1 auto;
+  min-width: 0;
+  font-style: normal;
+}
+
+.c > svg {
+  width: 100%;
+  display: block;
+}
+
+.c b {
+  display: block;
+  width: 72%;
+  aspect-ratio: 1;
+}
+
+.c b svg {
+  display: block;
+  width: 100%;
+}
+
+.c-tick b {
+  color: var(--leaf);
+}
+
+.c-cross b {
+  color: var(--coral);
+}
+
+.c-hollow_circle b,
+.c-moving_file b {
+  color: var(--mist);
+}
+
+.c-moving_file b {
+  color: var(--amber);
+}
+
+.c-wait {
+  opacity: 0.28;
+}
+
+.waiting {
+  background: var(--amber);
+  color: var(--ink);
+  border-radius: calc(var(--u) * 12px);
+  padding: calc(var(--u) * 14px) calc(var(--u) * 22px);
+  max-width: calc(var(--u) * 640px);
+}
+
+.waiting h3 {
+  margin: 0;
+  font-size: calc(var(--u) * 28px);
+  font-weight: 800;
+}
+
+.waiting p {
+  margin: 0.2em 0 0;
+  font-size: calc(var(--u) * 22px);
+  line-height: 1.25;
+  font-weight: 500;
+}
+
+.waiting .more {
+  font-weight: 600;
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: calc(var(--u) * 12px);
+  margin-top: calc(var(--u) * 14px);
+}
+
+.btn {
+  font-size: calc(var(--u) * 22px);
+  font-weight: 700;
+  padding: 0.4em 0.9em;
+  border-radius: 0.4em;
+  border: 0.1em solid var(--ink);
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn:hover:not(:disabled) {
+  background: rgb(28 23 39 / 12%);
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: var(--line);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.token {
+  display: grid;
+  gap: 0.2em;
+  font-size: calc(var(--u) * 18px);
+  font-weight: 600;
+}
+
+.token input {
+  font-size: calc(var(--u) * 22px);
+  padding: 0.3em 0.5em;
+  border: 0.1em solid var(--ink);
+  border-radius: 0.4em;
+  background: var(--paper);
+  color: var(--ink);
+  width: 12em;
+  caret-color: var(--rust);
+}
+
+.waiting .failed {
+  font-weight: 700;
+}
+
+/* ---- A replay's key moments, under the sentence ------------------------------------------- */
+.moments {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 14px);
+  margin-top: calc(var(--u) * 6px);
+  min-width: 0;
+}
+
+.moments ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 8px);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.moments li > * {
+  display: block;
+  font-size: calc(var(--u) * 20px);
+  padding: 0.3em 0.6em;
+  border-radius: 0.3em;
+  border: 0.09em solid rgb(169 201 196 / 40%);
+  background: none;
+  white-space: nowrap;
+  color: var(--mist);
+}
+
+.moments li.past > * {
+  color: var(--paper);
+  border-color: var(--teal);
+}
+
+.moments li.on > * {
+  background: var(--amber);
+  color: var(--ink);
+  border-color: var(--amber);
+  font-weight: 800;
+}
+
+.moments li button {
+  cursor: pointer;
+}
+
+.moments li:not(.on) button:hover {
+  border-color: var(--paper);
+  color: var(--paper);
+}
+
+.play {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 52px);
+  height: calc(var(--u) * 52px);
+  border-radius: 50%;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  flex: none;
+  cursor: pointer;
+}
+
+.play:hover {
+  background: var(--amber);
+}
+
+.play svg {
+  width: 55%;
+}
+
+/* With the moments' row the band holds four lines: the cases are smaller. */
+.band.story .board {
+  gap: calc(var(--u) * 4px);
+}
+
+.band.story .c {
+  width: calc(var(--u) * 34px);
+  gap: calc(var(--u) * 3px);
+}
+
+.band.story .cells {
+  gap: calc(var(--u) * 10px);
+}
+
+/* The room's whole floor leaves its band too low for the row; a laptop's has room for it. */
+.page.room.whole .moments {
+  display: none;
+}
+
+/* ---- An experiment's transport and timeline (design note 152) ---------------------------- */
+.xp-replay {
+  grid-column: 1 / -1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 14px);
+}
+
+.transport {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 14px);
+  min-width: 0;
+}
+
+.transport .tb {
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 46px);
+  height: calc(var(--u) * 46px);
+  border-radius: 50%;
+  border: 2px solid var(--mist);
+  background: none;
+  color: var(--paper);
+  flex: none;
+  cursor: pointer;
+}
+
+.transport .tb:hover:not(:disabled) {
+  border-color: var(--paper);
+}
+
+.transport .tb:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.transport .tb svg {
+  width: calc(var(--u) * 24px);
+  height: calc(var(--u) * 24px);
+}
+
+.transport .play svg {
+  width: calc(var(--u) * 28px);
+  height: calc(var(--u) * 28px);
+}
+
+.transport .speed {
+  display: flex;
+  border: 2px solid var(--mist);
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0 0 0 calc(var(--u) * 8px);
+  padding: 0;
+  flex: none;
+}
+
+.transport .speed button {
+  border: 0;
+  background: none;
+  color: var(--mist);
+  font: inherit;
+  font-size: calc(var(--u) * 22px);
+  font-weight: 700;
+  padding: 0.3em 0.75em;
+  cursor: pointer;
+}
+
+.transport .speed button.on {
+  background: var(--mist);
+  color: var(--deep);
+}
+
+.transport .where {
+  margin: 0 0 0 calc(var(--u) * 14px);
+  font-size: calc(var(--u) * 24px);
+  font-weight: 700;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.transport .livetag,
+.transport .behind {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 12px);
+  color: var(--mist);
+  font-size: calc(var(--u) * 22px);
+  flex: none;
+}
+
+.transport .livetag {
+  color: var(--paper);
+  font-weight: 800;
+}
+
+.transport .livetag::before,
+.transport .golive::before {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: var(--coral);
+  display: inline-block;
+}
+
+.transport .golive {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--deep);
+  font: inherit;
+  font-weight: 800;
+  padding: 0.45em 0.9em;
+  cursor: pointer;
+}
+
+.tl {
+  position: relative;
+  height: calc(var(--u) * 120px);
+  min-height: 84px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.tl:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.tl .seg {
+  position: absolute;
+  top: calc(var(--u) * 30px);
+  height: calc(var(--u) * 46px);
+  min-height: 30px;
+  border-radius: 5px;
+  background: #24525a;
+  overflow: visible;
+}
+
+.tl .seg.run {
+  background: repeating-linear-gradient(135deg, #24525a 0 6px, #1a3f47 6px 12px);
+}
+
+.tl .played {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 5px;
+  background: var(--teal);
+}
+
+.tl .lab {
+  position: absolute;
+  left: 0.5em;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: calc(var(--u) * 21px);
+  font-weight: 700;
+  white-space: nowrap;
+  max-width: calc(100% - 0.8em);
+  overflow: hidden;
+  text-overflow: clip;
+  color: var(--paper);
+  pointer-events: none;
+}
+
+.tl .chip {
+  position: absolute;
+  left: 0;
+  top: calc(100% + var(--u) * 10px);
+  font-size: calc(var(--u) * 20px);
+  font-weight: 700;
+  padding: 0.12em 0.55em;
+  border-radius: 999px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tl .chip.adopted {
+  background: var(--leaf);
+  color: var(--ink);
+}
+
+.tl .chip.no_better {
+  border: 2px solid var(--mist);
+  color: var(--mist);
+}
+
+.tl .chip.not_settled {
+  border: 2px dashed var(--mist);
+  color: var(--mist);
+}
+
+.tl .chip.running {
+  border: 2px solid var(--paper);
+  color: var(--paper);
+}
+
+.tl .mk {
+  position: absolute;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.tl .mk.fails {
+  top: calc(var(--u) * 16px);
+  width: 2px;
+  height: calc(var(--u) * 11px);
+  background: var(--coral);
+  opacity: 0.85;
+}
+
+.tl .mk.written {
+  top: calc(var(--u) * 12px);
+  width: calc(var(--u) * 12px);
+  height: calc(var(--u) * 12px);
+  border-radius: 50%;
+  background: var(--rust);
+  border: 1.5px solid var(--paper);
+}
+
+.tl .mk.verdict {
+  top: calc(var(--u) * 13px);
+  width: 3px;
+  height: calc(var(--u) * 15px);
+  background: var(--paper);
+}
+
+.tl .mk.adopted {
+  top: calc(var(--u) * 9px);
+  width: calc(var(--u) * 15px);
+  height: calc(var(--u) * 15px);
+  background: var(--leaf);
+  transform: translateX(-50%) rotate(45deg);
+  border: 1.5px solid var(--deep);
+}
+
+.tl .head {
+  position: absolute;
+  top: calc(var(--u) * 4px);
+  height: calc(var(--u) * 82px);
+  width: 4px;
+  background: var(--paper);
+  transform: translateX(-50%);
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px var(--deep);
+  pointer-events: none;
+}
+
+.tl .head::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: -5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: 0 0 0 2px var(--deep);
+}
+
+/* ---- The whole floor leaves a lower band: the cases are smaller, each row on one line ---- */
+.page.whole .band {
+  row-gap: calc(var(--u) * 10px);
+  padding-block: calc(var(--u) * 8px);
+}
+
+.page.whole .board {
+  gap: calc(var(--u) * 4px);
+}
+
+.page.whole .board .lab {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.6em;
+  width: 15em;
+}
+
+.page.whole .cells {
+  gap: calc(var(--u) * 6px);
+}
+
+.page.whole .c {
+  width: calc(var(--u) * 26px);
+  gap: calc(var(--u) * 2px);
+}
+
+/* ---- For a room: no control, no text under 28 px but name tags and stations (B146.20) --- */
+.page.room .sub,
+.page.room .panel,
+.page.room .board .lab,
+.page.room .waiting p,
+.page.room .mode,
+.page.room .moments li > *,
+.page.room .mini b {
+  font-size: 28px;
+}
+
+.page.room .band.story .board .lab {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.6em;
+  width: 15em;
+}
+
+/* Design note 147 §1: the map opens the workbench. A case on the board and what waits for a
+   person are links; they look as they did. */
+a.c {
+  color: inherit;
+  text-decoration: none;
+}
+
+.waiting h3 a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}

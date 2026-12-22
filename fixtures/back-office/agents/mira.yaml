@@ -1,0 +1,9 @@
+version: 0
+id: mira
+name: Mira
+role_card: >-
+  Intake at the ledger office: reads each incoming document, matches invoices to their orders
+  and passes matched ones to Payments.
+badges: [ledger_office]
+harness: habitat.dspy_react
+modules: [triage, resolve]

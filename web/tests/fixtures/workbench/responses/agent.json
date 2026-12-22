@@ -1,0 +1,418 @@
+{
+ "agent": "dev",
+ "name": "Dev",
+ "department": "airline",
+ "title": "Airline",
+ "now": null,
+ "model": "Qwen3.5 2B, low reasoning",
+ "tools": [
+  {
+   "tool": "book_reservation",
+   "title": "Book a reservation",
+   "kind": "irreversible_write"
+  },
+  {
+   "tool": "calculate",
+   "title": "Calculate the result of a mathematical expression",
+   "kind": "read"
+  },
+  {
+   "tool": "cancel_reservation",
+   "title": "Cancel the whole reservation",
+   "kind": "irreversible_write"
+  },
+  {
+   "tool": "get_flight_status",
+   "title": "Get the status of a flight",
+   "kind": "read"
+  },
+  {
+   "tool": "get_reservation_details",
+   "title": "Get the details of a reservation",
+   "kind": "read"
+  },
+  {
+   "tool": "get_user_details",
+   "title": "Get the details of a user, including their reservations",
+   "kind": "read"
+  },
+  {
+   "tool": "list_all_airports",
+   "title": "Returns a list of all available airports",
+   "kind": "read"
+  },
+  {
+   "tool": "search_direct_flight",
+   "title": "Search for direct flights between two cities on a specific date",
+   "kind": "read"
+  },
+  {
+   "tool": "search_onestop_flight",
+   "title": "Search for one-stop flights between two cities on a specific date",
+   "kind": "read"
+  },
+  {
+   "tool": "send_certificate",
+   "title": "Send a certificate to a user",
+   "kind": "irreversible_write"
+  },
+  {
+   "tool": "transfer_to_human_agents",
+   "title": "Transfer the user to a human agent, with a summary of the user's issue",
+   "kind": "hand_over"
+  },
+  {
+   "tool": "update_reservation_baggages",
+   "title": "Update the baggage information of a reservation",
+   "kind": "irreversible_write"
+  },
+  {
+   "tool": "update_reservation_flights",
+   "title": "Update the flight information of a reservation",
+   "kind": "irreversible_write"
+  },
+  {
+   "tool": "update_reservation_passengers",
+   "title": "Update the passenger information of a reservation",
+   "kind": "reversible_write"
+  }
+ ],
+ "asks": [],
+ "headline": {
+  "last": {
+   "right": 3,
+   "of": 15,
+   "cases_right": 1,
+   "cases": 15
+  },
+  "baseline": {
+   "right": 1,
+   "of": 3,
+   "cases_right": 0,
+   "cases": 3
+  }
+ },
+ "changes": [
+  {
+   "loop": 4,
+   "what": "model",
+   "sentence": "4 other models for Dev",
+   "mark": "tried"
+  },
+  {
+   "loop": 4,
+   "what": "instructions",
+   "sentence": "New instructions for Dev",
+   "mark": "tried"
+  },
+  {
+   "loop": 3,
+   "what": "model",
+   "sentence": "A new model for Dev: Qwen3.5 2B, low reasoning",
+   "mark": "now"
+  },
+  {
+   "loop": 3,
+   "what": "instructions",
+   "sentence": "New instructions for Dev",
+   "mark": "tried"
+  },
+  {
+   "loop": 3,
+   "what": "tools",
+   "sentence": "A change to Dev's tools",
+   "mark": "now"
+  },
+  {
+   "loop": 1,
+   "what": "model",
+   "sentence": "4 other models for Dev",
+   "mark": "tried"
+  },
+  {
+   "loop": 1,
+   "what": "instructions",
+   "sentence": "New instructions for Dev",
+   "mark": "now"
+  },
+  {
+   "loop": null,
+   "what": "instructions",
+   "sentence": "As declared at the start",
+   "mark": "start"
+  }
+ ],
+ "failures": [
+  {
+   "kind": "transfer",
+   "tool": "transfer_to_human_agents",
+   "title": "Transfer the user to a human agent, with a summary of the user's issue",
+   "count": 3
+  },
+  {
+   "kind": "wrong_write",
+   "tool": "cancel_reservation",
+   "title": "Cancel the whole reservation",
+   "count": 3
+  },
+  {
+   "kind": "tool_error",
+   "tool": "book_reservation",
+   "title": "Book a reservation",
+   "count": 2
+  },
+  {
+   "kind": "missing_write",
+   "tool": "book_reservation",
+   "title": "Book a reservation",
+   "count": 1
+  },
+  {
+   "kind": "missing_write",
+   "tool": "update_reservation_flights",
+   "title": "Update the flight information of a reservation",
+   "count": 1
+  },
+  {
+   "kind": "tool_error",
+   "tool": "update_reservation_flights",
+   "title": "Update the flight information of a reservation",
+   "count": 1
+  },
+  {
+   "kind": "wrong_write",
+   "tool": "update_reservation_flights",
+   "title": "Update the flight information of a reservation",
+   "count": 1
+  }
+ ],
+ "not_located": 0,
+ "last_cases": [
+  {
+   "run": "exp-layers-commerce-workstation-layers-s3",
+   "case": "cancelled_trip~j0eb11f45#96",
+   "outcome": "wrong"
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s3",
+   "case": "shopping_trip~j8abdf696#95",
+   "outcome": "wrong"
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s3",
+   "case": "travel_abroad~j8b143b61#97",
+   "outcome": "wrong"
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s2",
+   "case": "shopping_trip~j5361c007#87",
+   "outcome": "wrong"
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s2",
+   "case": "cancelled_trip~jff50fcfc#88",
+   "outcome": "wrong"
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s2",
+   "case": "travel_abroad~j3327c5ea#89",
+   "outcome": "wrong"
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s1",
+   "case": "shopping_trip~j5361c007#132",
+   "outcome": "wrong"
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s1",
+   "case": "cancelled_trip~jff50fcfc#133",
+   "outcome": "wrong"
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s1",
+   "case": "travel_abroad~j3327c5ea#134",
+   "outcome": "wrong"
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s0",
+   "case": "cancelled_trip~jff50fcfc#116",
+   "outcome": "wrong"
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s0",
+   "case": "shopping_trip~j5361c007#115",
+   "outcome": "right"
+  },
+  {
+   "run": "exp-layers-commerce-workstation-layers-s0",
+   "case": "travel_abroad~j3327c5ea#117",
+   "outcome": "wrong"
+  },
+  {
+   "run": "baseline-commerce-demo-v1",
+   "case": "cancelled_trip~jff50fcfc#2",
+   "outcome": "wrong"
+  },
+  {
+   "run": "baseline-commerce-demo-v1",
+   "case": "shopping_trip~j5361c007#3",
+   "outcome": "wrong"
+  },
+  {
+   "run": "baseline-commerce-demo-v1",
+   "case": "travel_abroad~j3327c5ea#1",
+   "outcome": "wrong"
+  }
+ ],
+ "instructions": [
+  {
+   "n": 1,
+   "text": "You are a customer service agent.",
+   "new_in_loop": null
+  },
+  {
+   "n": 2,
+   "text": "Follow the policy exactly.",
+   "new_in_loop": null
+  },
+  {
+   "n": 3,
+   "text": "In each step either call tools or write one message to the customer, never both.",
+   "new_in_loop": null
+  },
+  {
+   "n": 4,
+   "text": "Look up the customer and the facts you need before changing anything, and confirm consequential changes with the customer first.",
+   "new_in_loop": null
+  },
+  {
+   "n": 5,
+   "text": "Transfer to a human agent only when the policy says so.",
+   "new_in_loop": null
+  },
+  {
+   "n": 6,
+   "text": "If a tool returns a payment validation error, do not simply repeat the error message.",
+   "new_in_loop": 1
+  },
+  {
+   "n": 7,
+   "text": "Instead, attempt to fix the error by offering split payment options (e.g., using a certificate for part of the cost and a card for the remainder) or retrying the tool call with corrected parameters.",
+   "new_in_loop": 1
+  },
+  {
+   "n": 8,
+   "text": "If the customer confirms the split payment or corrected parameters, proceed with the booking or transaction.",
+   "new_in_loop": 1
+  },
+  {
+   "n": 9,
+   "text": "Read the start of a customer service conversation and choose the process that serves what the customer needs.",
+   "new_in_loop": null
+  },
+  {
+   "n": 10,
+   "text": "Do not answer the customer.",
+   "new_in_loop": null
+  }
+ ],
+ "versions": [
+  {
+   "n": 3,
+   "loop": 3,
+   "current": true,
+   "changes": [
+    "A new model for Dev: Qwen3.5 2B, low reasoning",
+    "A change to Dev's tools"
+   ],
+   "evidence": [
+    "The models step: Qwen3.5 2B, low reasoning, adopted; positive, better at its decisions: won 12, lost 0 of 30 paired asks at 3 failure points and 0 canaries, p < 0.001; fixed 1, broke none; 73.0 s a decision against 58.2, not faster (p = 0.997).",
+    "The harness step: new harness settings, adopted; positive, better at its decisions: won 7, lost 1 of 30 paired asks at 3 failure points and 0 canaries, p = 0.035; fixed 1, broke none; 34.5 s a decision against 31.6, not faster (p = 0.428)."
+   ],
+   "added": [],
+   "removed": [],
+   "before": {
+    "right": 0,
+    "of": 3,
+    "cases_right": 0,
+    "cases": 3
+   },
+   "after": {
+    "right": 0,
+    "of": 3,
+    "cases_right": 0,
+    "cases": 3
+   },
+   "tried": [
+    {
+     "loop": 4,
+     "what": "model",
+     "sentence": "4 other models for Dev",
+     "mark": "tried"
+    },
+    {
+     "loop": 4,
+     "what": "instructions",
+     "sentence": "New instructions for Dev",
+     "mark": "tried"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "loop": 1,
+   "current": false,
+   "changes": [
+    "New instructions for Dev"
+   ],
+   "evidence": [
+    "The context step: new resolve instructions, adopted; positive, better at its decisions: won 8, lost 1 of 40 paired asks at 2 failure points and 2 canaries, p = 0.020; fixed 1, broke none."
+   ],
+   "added": [
+    "If a tool returns a payment validation error, do not simply repeat the error message.",
+    "Instead, attempt to fix the error by offering split payment options (e.g., using a certificate for part of the cost and a card for the remainder) or retrying the tool call with corrected parameters.",
+    "If the customer confirms the split payment or corrected parameters, proceed with the booking or transaction."
+   ],
+   "removed": [],
+   "before": {
+    "right": 1,
+    "of": 3,
+    "cases_right": 0,
+    "cases": 3
+   },
+   "after": {
+    "right": 2,
+    "of": 3,
+    "cases_right": 1,
+    "cases": 3
+   },
+   "tried": [
+    {
+     "loop": 3,
+     "what": "instructions",
+     "sentence": "New instructions for Dev",
+     "mark": "tried"
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "loop": null,
+   "current": false,
+   "changes": [],
+   "evidence": [],
+   "added": [],
+   "removed": [],
+   "before": null,
+   "after": null,
+   "tried": [
+    {
+     "loop": 1,
+     "what": "model",
+     "sentence": "4 other models for Dev",
+     "mark": "tried"
+    }
+   ]
+  }
+ ]
+}

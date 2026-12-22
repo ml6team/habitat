@@ -1,0 +1,15 @@
+# Optional: traces to LangSmith's OpenTelemetry endpoint (exporter in v1, score adapter later).
+# Use the region's endpoint (an EU endpoint for EU data); endpoint and headers to verify when enabled.
+exporters:
+  otlphttp/langsmith:
+    traces_endpoint: ${env:LANGSMITH_OTLP_TRACES_ENDPOINT}
+    headers:
+      x-api-key: ${env:LANGSMITH_API_KEY}
+      Langsmith-Project: ${env:LANGSMITH_PROJECT}
+service:
+  pipelines:
+    traces/langsmith:
+      receivers: [otlp]
+      # Design notes 067 and 095: no sealed span of any kind leaves for an advisory platform.
+      processors: [memory_limiter, filter/sealed, batch]
+      exporters: [otlphttp/langsmith]

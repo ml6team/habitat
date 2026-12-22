@@ -1,0 +1,161 @@
+# OpenTelemetry Collector (contrib 0.162.0) for Habitat. Design note 009, ADR-006, ADR-009.
+#
+# Telemetry is for evaluation, monitoring and logging only, never for communication between apps.
+# In: OTLP from agentgateway and the apps. Out, always on:
+#   - the local trace store: JSON lines on the `trace-store` volume, which the grader mounts read-only;
+#     it keeps every span, sealed ones included (witness 1 reads the gateway's tool spans there)
+#   - the usage stream: JSON lines on the `usage-store` volume, which control mounts read-only;
+#     the gateway's model-call spans without sealed calls, cut to an allow-list (note 103)
+#   - the experiment record: the gateway's open spans as OTLP over HTTP (JSON) to control's ingest,
+#     which writes them to Postgres; no sealed span, no outbound span (design note 150) and no
+#     span without its environment (design note 159 §2a). This
+#     is the one place telemetry is a call to an app: one way, with no command in it, and no app
+#     waits on it
+#
+# No observability platform is part of the stack (design note 150 §10): trace storage is Habitat's
+# own, and the trace page reads the record.
+#
+# Sealed traces never reach an advisory platform (design notes 067 and 095, B059.13). The grader marks
+# every model call and every tool call of a sealed run with the `habitat-sealed` header (tool calls
+# through the rollout's MCP client), agentgateway records it as the span attribute `habitat.sealed`,
+# and every pipeline that leaves the trace store runs `filter/sealed` first: it drops marked spans of
+# every kind and the gateway's outbound child spans, which carry no payload and no mark. An open
+# episode's tool spans are unmarked and pass.
+#
+# Off by default, as documented options: pipelines/langfuse.yaml, pipelines/cloud-trace.yaml,
+# pipelines/mlflow.yaml, pipelines/langsmith.yaml and pipelines/azure-monitor.yaml. Each adds its own exporter and a
+# separately named pipeline. Switch one on by adding its file to the collector command, for example
+#   --config=/etc/otelcol/config.yaml --config=/etc/otelcol/pipelines/mlflow.yaml
+# In Phase 0 this file is static; v1 generates the command from the workspace's telemetry.yaml.
+# Each platform's endpoint, authentication and attribute mapping is verified when it is first used.
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 400
+    spike_limit_mib: 100
+  # A batch is at most 1,000 spans (about 14 MB of model calls), under control's ingest limit
+  # of 64 MB: without a cap a backlog leaves as one batch the ingest refuses, and the
+  # exporter drops it (seen on the first replay of the recorded spans, 20 Nov 2026).
+  batch:
+    timeout: 1s
+    send_batch_size: 500
+    send_batch_max_size: 1000
+  # Design notes 067 and 095: before any advisory exporter. A span is dropped when any condition
+  # holds: it is marked sealed (a model call or a tool call), or it is the gateway's outbound span.
+  filter/sealed:
+    error_mode: ignore
+    traces:
+      span:
+        - attributes["habitat.sealed"] == "true"
+        - attributes["agentgateway.outbound.kind"] != nil
+  # Design note 150 §4, the first of four walls: before the record's exporter. A span is dropped
+  # when it carries the sealed mark, whatever its value, or is the gateway's outbound span. An
+  # error drops the batch whole rather than letting a span through (B150.2); the other
+  # pipelines, the trace store among them, still receive it.
+  # Design note 159 §2a (B159.23): a span that names no environment is dropped too. The gateway
+  # records `habitat.environment` on every span it emits, and no app exports spans of its own;
+  # control's ingest refuses a span that names another environment than its own.
+  filter/record:
+    error_mode: propagate
+    traces:
+      span:
+        - attributes["habitat.sealed"] != nil
+        - attributes["agentgateway.outbound.kind"] != nil
+        - attributes["habitat.environment"] == nil
+  # Design note 103: the usage stream keeps the gateway's model-call spans only. A span is
+  # dropped when any condition holds: it is marked sealed, it is the gateway's outbound span,
+  # it is a tool span, or it is not a model call (neither an operation nor input tokens, as
+  # note 088 decides it). An error drops the batch rather than letting a span through; the
+  # meter's coverage then names the records it lost.
+  filter/usage:
+    error_mode: propagate
+    traces:
+      span:
+        - attributes["habitat.sealed"] == "true"
+        - attributes["agentgateway.outbound.kind"] != nil
+        - attributes["mcp.method.name"] != nil
+        - attributes["gen_ai.operation.name"] == nil and attributes["gen_ai.usage.input_tokens"] == nil
+  # Design note 103: an allow-list, after the filter (which reads the marks it removes). It
+  # fails closed: an attribute the gateway records later, payloads included, never reaches
+  # the stream. The meter tag, the role, the models, the four usage counts, the HTTP status.
+  transform/usage:
+    error_mode: propagate
+    trace_statements:
+      - context: span
+        statements:
+          - keep_keys(attributes, ["habitat.meter", "habitat.role", "gen_ai.request.model", "gen_ai.response.model", "gen_ai.usage.input_tokens", "gen_ai.usage.cache_read.input_tokens", "gen_ai.usage.output_tokens", "gen_ai.usage.reasoning_tokens", "http.status", "http.response.status_code"])
+
+exporters:
+  file/traces:
+    path: /var/lib/habitat/traces/traces.jsonl
+    rotation:
+      max_megabytes: 256
+      max_backups: 50
+  file/logs:
+    path: /var/lib/habitat/traces/access-logs.jsonl
+    rotation:
+      max_megabytes: 256
+      max_backups: 50
+  # Design note 103: the usage stream on its own volume, which control mounts read-only.
+  file/usage:
+    path: /var/lib/habitat/usage/usage.jsonl
+    rotation:
+      max_megabytes: 256
+      max_backups: 50
+  # Design note 150 §7: the experiment record. OTLP over HTTP as JSON to control's ingest, with
+  # the token of a secret file only the collector and control mount. No file and no volume: the
+  # memory queue is the only buffer. It retries without limit while control answers 503 or does
+  # not answer, and drops new spans when the queue is full; a session whose record is short
+  # then says so. Control answers 404 when no token is configured there, which is not retried.
+  otlphttp/record:
+    traces_endpoint: ${env:HABITAT_INGEST_TRACES_ENDPOINT:-http://control:8080/ingest/v1/traces}
+    encoding: json
+    compression: none
+    headers:
+      Authorization: Bearer ${file:/run/secrets/ingest-token}
+    retry_on_failure:
+      enabled: true
+      initial_interval: 5s
+      max_interval: 60s
+      max_elapsed_time: 0s
+    sending_queue:
+      enabled: true
+      num_consumers: 2
+      queue_size: 1000
+
+service:
+  pipelines:
+    traces:
+      # The trace store, which the grader reads: every span, unfiltered.
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [file/traces]
+    traces/record:
+      # Control's experiment record: open spans only (design note 150 §4 and §7).
+      receivers: [otlp]
+      # The filter runs after the batch processor: an error then drops that batch from the
+      # record alone. Before it, the error would go back through the receiver to the gateway,
+      # which would send the batch again to every pipeline (B150.2).
+      # `filter/sealed` first, as on every pipeline that leaves the trace store (note 095).
+      processors: [memory_limiter, filter/sealed, batch, filter/record]
+      exporters: [otlphttp/record]
+    traces/usage:
+      # Control's usage stream: model calls only, no sealed call, allow-listed attributes
+      # (design note 103).
+      receivers: [otlp]
+      processors: [memory_limiter, filter/usage, transform/usage, batch]
+      exporters: [file/usage]
+    logs:
+      # agentgateway's OTLP access logs: a second channel with the same trace and span ids.
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [file/logs]

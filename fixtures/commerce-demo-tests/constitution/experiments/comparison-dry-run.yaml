@@ -1,0 +1,37 @@
+# Human-owned. The layer comparison's dry run (design note 105, B105.14): it registers, finds
+# the baseline condition of the pinned `retail` version, optimises the model and prompt layers
+# from that baseline, plays two of retail's three blocks of five evaluation tasks against the
+# condition, claims or reports estimates, and with `--factorial` plays the 2^2 factorial of its
+# two candidates on the third block. On the stub it checks plumbing; on `fast` it is L1's
+# factorial live check. Nothing it measures is a finding. Its design has a threshold of its own
+# (B105.3) in constitution/comparison-dry-run.yaml (scripts/calibrate_comparison.py --block 5
+# --cap 10 --candidates 2); constitution/comparison.yaml holds the standard design's.
+version: 0
+kind: comparison
+profile: fast                    # the run's profile (note 123, decision 27)
+calibration: comparison-dry-run   # the threshold calibrated for this design
+agent: gus
+department: retail
+baseline: retail                 # the baseline lineage (note 119); --plan pins its version
+held_out: {split: evaluation}    # retail's evaluation split, 15 tasks (note 104)
+budget:
+  eur: 3.0                       # the run's cap, every role
+  evaluation_eur: 1.5            # candidates against the baseline condition, held-out tasks
+  reserve_eur: 0.3               # infrastructure re-runs only
+  usd_per_eur: 1.10              # an assumption, below recent market rates so the cap errs safe
+  rate_date: "2026-10-15"
+layers:                          # each from the frozen baseline, at its budget (note 105 §3)
+  model:                                                    # the frontier (note 106)
+    eur: 0.5
+    roles: [resolve]
+    batch: 3
+    baseline: {model: gemini-3.5-flash-lite, reasoning: medium}
+    models: {gemini-3.5-flash-lite: [low, high], gemini-3.5-flash: [low, medium]}
+  prompt: {eur: 0.5, minibatch: 2, validation_limit: 1}     # GEPA (note 102)
+statistics:
+  primary: null                  # none: Holm over both layers
+  alpha: 0.05
+  margin: 0.10                   # "as good, cheaper": success within 10 points
+  futility: 0.1
+  block: 5
+  cap: 10                        # two blocks; the third is the factorial's (--factorial)

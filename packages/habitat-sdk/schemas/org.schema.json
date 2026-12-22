@@ -1,0 +1,353 @@
+{
+  "$defs": {
+    "Department": {
+      "additionalProperties": false,
+      "properties": {
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "function": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Function"
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Icon"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "organisation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Organisation"
+        },
+        "pack": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Pack",
+          "type": "string"
+        },
+        "requester": {
+          "default": true,
+          "title": "Requester",
+          "type": "boolean"
+        },
+        "seats": {
+          "default": 2,
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Seats",
+          "type": "integer"
+        },
+        "sign": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sign"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "pack",
+        "domain"
+      ],
+      "title": "Department",
+      "type": "object"
+    },
+    "EnvironmentDecl": {
+      "additionalProperties": false,
+      "description": "Design note 126: departments or units working together. `process` is the department\nwhose tasks are the environment's processes (journeys: a customer's agent visiting the\nunits in turn, note 127); `agents` the agent that serves each unit in a process; `demo`\nmarks an environment built to show what Habitat does.",
+      "properties": {
+        "agents": {
+          "patternProperties": {
+            "^[a-z][a-z0-9_]*$": {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            }
+          },
+          "title": "Agents",
+          "type": "object"
+        },
+        "demo": {
+          "default": false,
+          "title": "Demo",
+          "type": "boolean"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "process": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Process"
+        },
+        "units": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Units",
+          "type": "array"
+        },
+        "vocabulary": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Vocabulary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "units"
+      ],
+      "title": "EnvironmentDecl",
+      "type": "object"
+    },
+    "Team": {
+      "additionalProperties": false,
+      "description": "Design note 133: a department's team; `front` is the role that takes every\nconversation.",
+      "properties": {
+        "front": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Front",
+          "type": "string"
+        },
+        "roles": {
+          "items": {
+            "$ref": "#/$defs/TeamRole"
+          },
+          "minItems": 1,
+          "title": "Roles",
+          "type": "array"
+        }
+      },
+      "required": [
+        "front",
+        "roles"
+      ],
+      "title": "Team",
+      "type": "object"
+    },
+    "TeamRole": {
+      "additionalProperties": false,
+      "description": "Design note 133: one role of a department's team, played by one agent holding the\ndepartment's badge, owning processes from the pack's catalogue (note 044).",
+      "properties": {
+        "agent": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Agent",
+          "type": "string"
+        },
+        "processes": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Processes",
+          "type": "array"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "agent",
+        "title",
+        "processes"
+      ],
+      "title": "TeamRole",
+      "type": "object"
+    },
+    "Vocabulary": {
+      "additionalProperties": false,
+      "description": "Design note 145 \u00a72f: the nouns an environment renames on the floor; a plural it does not\ngive is the singular with an \"s\". The agent, the system and the change keep their words.",
+      "properties": {
+        "case": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Case"
+        },
+        "cases": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cases"
+        },
+        "department": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Department"
+        },
+        "person": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Person"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source"
+        }
+      },
+      "title": "Vocabulary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "allocation": {
+      "default": "fixed",
+      "enum": [
+        "fixed",
+        "roaming"
+      ],
+      "title": "Allocation",
+      "type": "string"
+    },
+    "departments": {
+      "items": {
+        "$ref": "#/$defs/Department"
+      },
+      "minItems": 1,
+      "title": "Departments",
+      "type": "array"
+    },
+    "environments": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/EnvironmentDecl"
+      },
+      "title": "Environments",
+      "type": "array"
+    },
+    "human_desk": {
+      "default": true,
+      "title": "Human Desk",
+      "type": "boolean"
+    },
+    "teams": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*$": {
+          "$ref": "#/$defs/Team"
+        }
+      },
+      "title": "Teams",
+      "type": "object"
+    },
+    "version": {
+      "const": 0,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "version",
+    "departments"
+  ],
+  "title": "OrgManifest",
+  "type": "object"
+}

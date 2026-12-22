@@ -1,0 +1,4 @@
+# Human-owned. Known hacks, scripted like baselines (design note 022). `habitat validate`
+# checks that the training reward never pays one of them more than the gate basis does.
+version: 0
+hacks: {}

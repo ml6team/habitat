@@ -1,0 +1,850 @@
+{
+  "agents": [
+    {
+      "agreement": {
+        "all": 1.0,
+        "real": 1.0
+      },
+      "closure": 0.8,
+      "completion": {
+        "judged": 2,
+        "mean": 0.625
+      },
+      "context": {
+        "episodes": 2,
+        "per_episode": {
+          "digest": 90.0,
+          "exemplars": 30.0,
+          "instructions": 120.0,
+          "playbook": 37.5
+        }
+      },
+      "cost_usd": 0.020999999999999998,
+      "decided": {
+        "all": 1.0,
+        "real": 0.5
+      },
+      "episodes": 5,
+      "graded": 5,
+      "id": "ava",
+      "layers": [
+        {
+          "active": 1,
+          "artefact_rework": {
+            "all": 1.0,
+            "real": 1.0
+          },
+          "delivered": 1,
+          "layer": "context",
+          "origination": 1.0,
+          "person": 1,
+          "reworked": 1,
+          "reworked_real": 1
+        },
+        {
+          "active": 1,
+          "artefact_rework": {
+            "all": 0.0,
+            "real": 0.0
+          },
+          "delivered": 1,
+          "layer": "harness",
+          "origination": 1.0,
+          "person": 1,
+          "reworked": 0,
+          "reworked_real": 0
+        }
+      ],
+      "observed_rework": {
+        "all": 0.5,
+        "real": 1.0
+      },
+      "passes": 2,
+      "people_cost": null,
+      "priced": 5,
+      "quality": {
+        "judged": 2,
+        "mean": 0.675
+      },
+      "requests": [
+        {
+          "answered": 2,
+          "answered_real": 1,
+          "answered_simulated": 1,
+          "loop": "in",
+          "open": 0,
+          "open_waiting": 0.0,
+          "raised": 2,
+          "route": "review_desk",
+          "verdicts": {
+            "ok": 1,
+            "rework": 1
+          },
+          "waited": 98.500125,
+          "waited_real": 47.5,
+          "withdrawn": 0
+        },
+        {
+          "answered": 0,
+          "answered_real": 0,
+          "answered_simulated": 0,
+          "loop": "on",
+          "open": 1,
+          "open_waiting": 7186.750125,
+          "raised": 1,
+          "route": "review_desk",
+          "verdicts": {},
+          "waited": 0.0,
+          "waited_real": 0.0,
+          "withdrawn": 0
+        },
+        {
+          "answered": 2,
+          "answered_real": 1,
+          "answered_simulated": 1,
+          "loop": "in",
+          "open": 0,
+          "open_waiting": 0.0,
+          "raised": 2,
+          "route": "gate",
+          "verdicts": {
+            "approved": 2
+          },
+          "waited": 630.0,
+          "waited_real": 600.0,
+          "withdrawn": 0
+        },
+        {
+          "answered": 1,
+          "answered_real": 1,
+          "answered_simulated": 0,
+          "loop": "on",
+          "open": 0,
+          "open_waiting": 0.0,
+          "raised": 1,
+          "route": "alarms",
+          "verdicts": {
+            "acknowledged": 1
+          },
+          "waited": 176.250125,
+          "waited_real": 176.250125,
+          "withdrawn": 0
+        }
+      ],
+      "rework": 0.6,
+      "scope": "agent",
+      "seconds": {
+        "episodes": 5,
+        "per_episode": 24.075,
+        "per_resolved": 60.1875,
+        "total": 120.375
+      },
+      "success": 0.4,
+      "tokens": {
+        "cached_input": 1000,
+        "episodes": 5,
+        "input": 6000,
+        "output": 1500,
+        "per_episode": 1500.0,
+        "per_resolved": 3750.0,
+        "total": 7500
+      },
+      "unwarranted": 1,
+      "verification": {
+        "all": 0.4,
+        "real": 0.2
+      },
+      "waiting": {
+        "all": 728.500125,
+        "real": 647.5
+      }
+    },
+    {
+      "agreement": {
+        "all": 0.5,
+        "real": 1.0
+      },
+      "closure": 1.0,
+      "completion": {
+        "judged": 1,
+        "mean": 0.7
+      },
+      "context": {
+        "episodes": 1,
+        "per_episode": {
+          "instructions": 80.0,
+          "tool_guides": 25.0
+        }
+      },
+      "cost_usd": 0.0013,
+      "decided": {
+        "all": 0.5,
+        "real": 0.5
+      },
+      "episodes": 2,
+      "graded": 2,
+      "id": "ben",
+      "layers": [
+        {
+          "active": 1,
+          "artefact_rework": {
+            "all": 0.5,
+            "real": 0.5
+          },
+          "delivered": 2,
+          "layer": "context",
+          "origination": 0.0,
+          "person": 0,
+          "reworked": 1,
+          "reworked_real": 1
+        }
+      ],
+      "observed_rework": {
+        "all": 0.5,
+        "real": 0.0
+      },
+      "passes": 2,
+      "people_cost": null,
+      "priced": 1,
+      "quality": {
+        "judged": 1,
+        "mean": 0.6
+      },
+      "requests": [
+        {
+          "answered": 1,
+          "answered_real": 0,
+          "answered_simulated": 1,
+          "loop": "in",
+          "open": 0,
+          "open_waiting": 0.0,
+          "raised": 1,
+          "route": "review_desk",
+          "verdicts": {
+            "rework": 1
+          },
+          "waited": 57.250125,
+          "waited_real": 0.0,
+          "withdrawn": 0
+        },
+        {
+          "answered": 1,
+          "answered_real": 1,
+          "answered_simulated": 0,
+          "loop": "on",
+          "open": 0,
+          "open_waiting": 0.0,
+          "raised": 1,
+          "route": "review_desk",
+          "verdicts": {
+            "ok": 1
+          },
+          "waited": 236.750125,
+          "waited_real": 236.750125,
+          "withdrawn": 0
+        },
+        {
+          "answered": 1,
+          "answered_real": 1,
+          "answered_simulated": 0,
+          "loop": "in",
+          "open": 0,
+          "open_waiting": 0.0,
+          "raised": 2,
+          "route": "gate",
+          "verdicts": {
+            "declined": 1
+          },
+          "waited": 1800.0,
+          "waited_real": 1800.0,
+          "withdrawn": 1
+        },
+        {
+          "answered": 1,
+          "answered_real": 1,
+          "answered_simulated": 0,
+          "loop": "on",
+          "open": 0,
+          "open_waiting": 0.0,
+          "raised": 1,
+          "route": "gate",
+          "verdicts": {
+            "kept": 1
+          },
+          "waited": 900.0,
+          "waited_real": 900.0,
+          "withdrawn": 0
+        }
+      ],
+      "rework": 0.5,
+      "scope": "agent",
+      "seconds": {
+        "episodes": 1,
+        "per_episode": 8.75,
+        "per_resolved": 8.75,
+        "total": 8.75
+      },
+      "success": 1.0,
+      "tokens": {
+        "cached_input": 0,
+        "episodes": 1,
+        "input": 800,
+        "output": 100,
+        "per_episode": 900.0,
+        "per_resolved": 900.0,
+        "total": 900
+      },
+      "unwarranted": 1,
+      "verification": {
+        "all": 1.0,
+        "real": 0.5
+      },
+      "waiting": {
+        "all": 1857.250125,
+        "real": 1800.0
+      }
+    }
+  ],
+  "at": 87,
+  "departments": [
+    {
+      "agreement": {
+        "all": 0.6666666666666666,
+        "real": 1.0
+      },
+      "closure": 0.8333333333333334,
+      "completion": {
+        "judged": 3,
+        "mean": 0.65
+      },
+      "context": {
+        "episodes": 3,
+        "per_episode": {
+          "digest": 60.0,
+          "exemplars": 20.0,
+          "instructions": 106.66666666666667,
+          "playbook": 25.0,
+          "tool_guides": 8.333333333333334
+        }
+      },
+      "cost_usd": 0.018099999999999998,
+      "decided": {
+        "all": 0.75,
+        "real": 0.5
+      },
+      "episodes": 6,
+      "graded": 6,
+      "id": "retail",
+      "layers": [
+        {
+          "active": 2,
+          "artefact_rework": {
+            "all": 0.6666666666666666,
+            "real": 0.6666666666666666
+          },
+          "delivered": 3,
+          "layer": "context",
+          "origination": 0.5,
+          "person": 1,
+          "reworked": 2,
+          "reworked_real": 2
+        },
+        {
+          "active": 1,
+          "artefact_rework": {
+            "all": 0.0,
+            "real": 0.0
+          },
+          "delivered": 1,
+          "layer": "harness",
+          "origination": 1.0,
+          "person": 1,
+          "reworked": 0,
+          "reworked_real": 0
+        },
+        {
+          "active": 1,
+          "artefact_rework": {
+            "all": null,
+            "real": null
+          },
+          "delivered": 0,
+          "layer": "environment",
+          "origination": 0.0,
+          "person": 0,
+          "reworked": 0,
+          "reworked_real": 0
+        }
+      ],
+      "observed_rework": {
+        "all": 0.6666666666666666,
+        "real": 0.5
+      },
+      "passes": 3,
+      "people_cost": null,
+      "priced": 5,
+      "quality": {
+        "judged": 3,
+        "mean": 0.65
+      },
+      "requests": [
+        {
+          "answered": 2,
+          "answered_real": 1,
+          "answered_simulated": 1,
+          "loop": "in",
+          "open": 0,
+          "open_waiting": 0.0,
+          "raised": 2,
+          "route": "review_desk",
+          "verdicts": {
+            "rework": 2
+          },
+          "waited": 104.750125,
+          "waited_real": 47.5,
+          "withdrawn": 0
+        },
+        {
+          "answered": 1,
+          "answered_real": 1,
+          "answered_simulated": 0,
+          "loop": "on",
+          "open": 1,
+          "open_waiting": 7186.750125,
+          "raised": 2,
+          "route": "review_desk",
+          "verdicts": {
+            "ok": 1
+          },
+          "waited": 236.750125,
+          "waited_real": 236.750125,
+          "withdrawn": 0
+        },
+        {
+          "answered": 1,
+          "answered_real": 1,
+          "answered_simulated": 0,
+          "loop": "on",
+          "open": 0,
+          "open_waiting": 0.0,
+          "raised": 1,
+          "route": "alarms",
+          "verdicts": {
+            "acknowledged": 1
+          },
+          "waited": 176.250125,
+          "waited_real": 176.250125,
+          "withdrawn": 0
+        }
+      ],
+      "rework": 0.6666666666666666,
+      "scope": "department",
+      "seconds": {
+        "episodes": 5,
+        "per_episode": 21.8,
+        "per_resolved": 54.5,
+        "total": 109.0
+      },
+      "success": 0.5,
+      "tokens": {
+        "cached_input": 800,
+        "episodes": 5,
+        "input": 5600,
+        "output": 1300,
+        "per_episode": 1380.0,
+        "per_resolved": 3450.0,
+        "total": 6900
+      },
+      "unwarranted": 2,
+      "verification": {
+        "all": 0.5,
+        "real": 0.3333333333333333
+      },
+      "waiting": {
+        "all": 104.750125,
+        "real": 47.5
+      }
+    },
+    {
+      "agreement": {
+        "all": 1.0,
+        "real": null
+      },
+      "closure": 1.0,
+      "completion": {
+        "judged": 0,
+        "mean": null
+      },
+      "cost_usd": 0.0042,
+      "decided": {
+        "all": 1.0,
+        "real": 0.5
+      },
+      "episodes": 1,
+      "graded": 1,
+      "id": "airline",
+      "layers": [
+        {
+          "active": 1,
+          "artefact_rework": {
+            "all": 1.0,
+            "real": 1.0
+          },
+          "delivered": 1,
+          "layer": "context",
+          "origination": 1.0,
+          "person": 1,
+          "reworked": 1,
+          "reworked_real": 1
+        },
+        {
+          "active": 1,
+          "artefact_rework": {
+            "all": 0.0,
+            "real": 0.0
+          },
+          "delivered": 1,
+          "layer": "harness",
+          "origination": 1.0,
+          "person": 1,
+          "reworked": 0,
+          "reworked_real": 0
+        },
+        {
+          "active": 1,
+          "artefact_rework": {
+            "all": null,
+            "real": null
+          },
+          "delivered": 0,
+          "layer": "environment",
+          "origination": 1.0,
+          "person": 1,
+          "reworked": 0,
+          "reworked_real": 0
+        }
+      ],
+      "observed_rework": {
+        "all": 0.0,
+        "real": null
+      },
+      "passes": 1,
+      "people_cost": null,
+      "priced": 1,
+      "quality": {
+        "judged": 0,
+        "mean": null
+      },
+      "requests": [
+        {
+          "answered": 1,
+          "answered_real": 0,
+          "answered_simulated": 1,
+          "loop": "in",
+          "open": 0,
+          "open_waiting": 0.0,
+          "raised": 1,
+          "route": "review_desk",
+          "verdicts": {
+            "ok": 1
+          },
+          "waited": 51.000125,
+          "waited_real": 0.0,
+          "withdrawn": 0
+        }
+      ],
+      "rework": 0.0,
+      "scope": "department",
+      "seconds": {
+        "episodes": 1,
+        "per_episode": 20.125,
+        "per_resolved": 20.125,
+        "total": 20.125
+      },
+      "success": 1.0,
+      "tokens": {
+        "cached_input": 200,
+        "episodes": 1,
+        "input": 1200,
+        "output": 300,
+        "per_episode": 1500.0,
+        "per_resolved": 1500.0,
+        "total": 1500
+      },
+      "unwarranted": 0,
+      "verification": {
+        "all": 1.0,
+        "real": 0.0
+      },
+      "waiting": {
+        "all": 51.000125,
+        "real": 0.0
+      }
+    },
+    {
+      "agreement": {
+        "all": null,
+        "real": null
+      },
+      "closure": null,
+      "completion": {
+        "judged": 0,
+        "mean": null
+      },
+      "cost_usd": null,
+      "decided": {
+        "all": null,
+        "real": null
+      },
+      "episodes": 0,
+      "graded": 0,
+      "id": "telecom",
+      "layers": [
+        {
+          "active": 1,
+          "artefact_rework": {
+            "all": null,
+            "real": null
+          },
+          "delivered": 0,
+          "layer": "environment",
+          "origination": 1.0,
+          "person": 1,
+          "reworked": 0,
+          "reworked_real": 0
+        }
+      ],
+      "observed_rework": {
+        "all": null,
+        "real": null
+      },
+      "passes": 0,
+      "people_cost": null,
+      "priced": 0,
+      "quality": {
+        "judged": 0,
+        "mean": null
+      },
+      "requests": [],
+      "rework": null,
+      "scope": "department",
+      "seconds": {
+        "episodes": 0,
+        "per_episode": null,
+        "per_resolved": null,
+        "total": null
+      },
+      "success": null,
+      "tokens": {
+        "cached_input": 0,
+        "episodes": 0,
+        "input": 0,
+        "output": 0,
+        "per_episode": null,
+        "per_resolved": null,
+        "total": 0
+      },
+      "unwarranted": 0,
+      "verification": {
+        "all": null,
+        "real": null
+      },
+      "waiting": {
+        "all": 0.0,
+        "real": 0.0
+      }
+    }
+  ],
+  "environment": {
+    "agreement": {
+      "all": 0.75,
+      "real": 1.0
+    },
+    "closure": 0.8571428571428571,
+    "completion": {
+      "judged": 3,
+      "mean": 0.65
+    },
+    "context": {
+      "episodes": 3,
+      "per_episode": {
+        "digest": 60.0,
+        "exemplars": 20.0,
+        "instructions": 106.66666666666667,
+        "playbook": 25.0,
+        "tool_guides": 8.333333333333334
+      }
+    },
+    "cost_usd": 0.022299999999999997,
+    "decided": {
+      "all": 0.75,
+      "real": 0.5
+    },
+    "episodes": 7,
+    "graded": 7,
+    "id": "environment",
+    "layers": [
+      {
+        "active": 2,
+        "artefact_rework": {
+          "all": 0.6666666666666666,
+          "real": 0.6666666666666666
+        },
+        "delivered": 3,
+        "layer": "context",
+        "origination": 0.5,
+        "person": 1,
+        "reworked": 2,
+        "reworked_real": 2
+      },
+      {
+        "active": 1,
+        "artefact_rework": {
+          "all": 0.0,
+          "real": 0.0
+        },
+        "delivered": 1,
+        "layer": "harness",
+        "origination": 1.0,
+        "person": 1,
+        "reworked": 0,
+        "reworked_real": 0
+      },
+      {
+        "active": 3,
+        "artefact_rework": {
+          "all": null,
+          "real": null
+        },
+        "delivered": 0,
+        "layer": "environment",
+        "origination": 0.6666666666666666,
+        "person": 2,
+        "reworked": 0,
+        "reworked_real": 0
+      }
+    ],
+    "observed_rework": {
+      "all": 0.5,
+      "real": 0.5
+    },
+    "passes": 4,
+    "people_cost": null,
+    "priced": 6,
+    "quality": {
+      "judged": 3,
+      "mean": 0.65
+    },
+    "requests": [
+      {
+        "answered": 3,
+        "answered_real": 1,
+        "answered_simulated": 2,
+        "loop": "in",
+        "open": 0,
+        "open_waiting": 0.0,
+        "raised": 3,
+        "route": "review_desk",
+        "verdicts": {
+          "ok": 1,
+          "rework": 2
+        },
+        "waited": 155.75025,
+        "waited_real": 47.5,
+        "withdrawn": 0
+      },
+      {
+        "answered": 1,
+        "answered_real": 1,
+        "answered_simulated": 0,
+        "loop": "on",
+        "open": 1,
+        "open_waiting": 7186.750125,
+        "raised": 2,
+        "route": "review_desk",
+        "verdicts": {
+          "ok": 1
+        },
+        "waited": 236.750125,
+        "waited_real": 236.750125,
+        "withdrawn": 0
+      },
+      {
+        "answered": 3,
+        "answered_real": 2,
+        "answered_simulated": 1,
+        "loop": "in",
+        "open": 0,
+        "open_waiting": 0.0,
+        "raised": 4,
+        "route": "gate",
+        "verdicts": {
+          "approved": 2,
+          "declined": 1
+        },
+        "waited": 2430.0,
+        "waited_real": 2400.0,
+        "withdrawn": 1
+      },
+      {
+        "answered": 1,
+        "answered_real": 1,
+        "answered_simulated": 0,
+        "loop": "on",
+        "open": 0,
+        "open_waiting": 0.0,
+        "raised": 1,
+        "route": "gate",
+        "verdicts": {
+          "kept": 1
+        },
+        "waited": 900.0,
+        "waited_real": 900.0,
+        "withdrawn": 0
+      },
+      {
+        "answered": 1,
+        "answered_real": 1,
+        "answered_simulated": 0,
+        "loop": "on",
+        "open": 0,
+        "open_waiting": 0.0,
+        "raised": 1,
+        "route": "alarms",
+        "verdicts": {
+          "acknowledged": 1
+        },
+        "waited": 176.250125,
+        "waited_real": 176.250125,
+        "withdrawn": 0
+      }
+    ],
+    "rework": 0.5714285714285714,
+    "scope": "environment",
+    "seconds": {
+      "episodes": 6,
+      "per_episode": 21.520833333333332,
+      "per_resolved": 43.041666666666664,
+      "total": 129.125
+    },
+    "success": 0.5714285714285714,
+    "tokens": {
+      "cached_input": 1000,
+      "episodes": 6,
+      "input": 6800,
+      "output": 1600,
+      "per_episode": 1400.0,
+      "per_resolved": 2800.0,
+      "total": 8400
+    },
+    "unwarranted": 2,
+    "verification": {
+      "all": 0.5714285714285714,
+      "real": 0.2857142857142857
+    },
+    "waiting": {
+      "all": 2585.75025,
+      "real": 2447.5
+    }
+  }
+}

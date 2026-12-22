@@ -1,0 +1,1 @@
+{"content":"{\"agent\":\"ava\",\"harness\":\"habitat.dspy_react\",\"instructions\":{\"resolve\":\"Look the order up first.\",\"triage\":\"Name what the customer needs.\"},\"lessons\":[{\"cites\":[\"e1\"],\"text\":\"Look the order up before answering.\"}]}","kind":"context","level":0}

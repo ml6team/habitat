@@ -1,0 +1,40 @@
+# Human-owned. The promotion gate (design note 021, ADR-010). A learned change goes live only
+# on paired, repeated evidence from tasks no optimiser has seen, within these bounds.
+version: 1
+mode: supervised          # supervised: the gate recommends, a person promotes; autonomous: the gate promotes
+confidence: 0.95          # two-sided level of the paired intervals
+sealed:
+  repeats: 3              # runs per sealed task per arm
+  score: pass_rate        # pass_rate (first-time-right over the repeats) or pass_all (pass^k)
+  margin: 0.05            # non-inferiority: the interval's lower bound may not fall below -margin
+  sample: null            # null: every sealed task; N: a seeded sample per department (development only)
+# Design note 100, adopted 10 Oct 2026 for the layer experiments; for review.
+# A sealed measurement's own size: requests whose purpose is `measure` (note 025's measurements,
+# note 098's confirmation) play this sample and these repeats, on seeds after the gate's; gates
+# keep `sealed`. Two arms of 10 tasks and 1 repeat: 20 sealed episodes per department.
+measure:
+  sample: 10              # a seeded sample of sealed tasks per department; null: every one
+  repeats: 1              # runs per sampled task per arm
+validation:
+  repeats: 1
+  min_gain: 0.01          # the mean paired gain on validation must reach this
+# Version 1 (design note 059, accepted on 9 Oct 2026 as proposed): a balanced gate.
+cost:
+  basis: per_resolved_task          # per_episode keeps version 0's rule (tokens per episode)
+  tokens: {max_increase: 0.25}      # all tokens of an arm's gating episodes over its verified passes
+  seconds: {max_increase: 0.25}     # wall-clock of an arm's gating episodes over its verified passes
+  ceiling_from: budgets.yaml        # `episode`: the costliest gating episode above it rejects
+  max_increase: 0.5                 # tokens per episode: the meta gate's rule (note 050)
+guards:
+  unwarranted_handoffs: {max_increase: 0.05}   # handoffs on tasks whose gold has none; holds
+  completion:                       # judge-scored task completion (rubric judges)
+    max_decrease: 0.10
+    verdict: hold                   # a judge can only send a decision to a person
+    requires_calibration: {min_agreement: 0.8, min_labels: 50}   # against people's reviews
+  handoff_rate: {max_increase: 0.15}   # every handoff: the model gate's guard (note 047)
+autonomy:                           # autonomous mode promotes only where people checked the work
+  min_verification_rate: 0.05       # of the agent's last `window` episodes, reviewed by real people
+  window: 200
+  min_agreement: 0.9                # those reviews agreeing with the grader
+limits:
+  sealed_evaluations_per_agent: 10     # per run: every look at the sealed set leaks a little

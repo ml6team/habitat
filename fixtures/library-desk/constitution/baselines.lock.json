@@ -1,0 +1,18 @@
+{
+  "departments": {
+    "desk": {
+      "do_nothing": [
+        "renew-held",
+        "hold-at-limit",
+        "sha256:58a13768d1121adbc228648d06c635fdb2ee80c5bf2df3aad81bd18bc6ecca3d"
+      ],
+      "list_everything": [
+        "renew-held",
+        "hold-at-limit",
+        "sha256:58a13768d1121adbc228648d06c635fdb2ee80c5bf2df3aad81bd18bc6ecca3d"
+      ],
+      "transfer_at_once": []
+    }
+  },
+  "version": 0
+}

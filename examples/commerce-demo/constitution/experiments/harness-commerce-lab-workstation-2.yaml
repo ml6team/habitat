@@ -1,0 +1,57 @@
+# Human-owned. The harness's second experiment (design note 162): `harness-commerce-lab-
+# workstation-1` with the check of the processes once an experiment run. A loop that adopts
+# plays no run of the processes: its gain is provisional until the experiment run's end check
+# covers it. The end check plays the configuration in effect 5 times against a reference of
+# 10 plays of the start (3 first, the rest only for journeys whose verdict could still
+# change), and on a broken visit withdraws the adoptions newest first. A signal a loop's own
+# replays fire (the pinned set dipped, 2 held-out pairs lost, 3 more cases handed to a
+# person) calls for the check at once, inside that loop.
+#
+# What it tests: one experiment run of three loops that adopts, ends with a check that could
+# read a visit broken, and reports checked and provisional gain apart; and a loop's minutes
+# without the run after an adoption, which took 45% of experiment 1's time.
+#
+# Everything else is experiment 1's: the agents, layers, budget, starting checkpoint and the
+# lab agent's ceilings. The survey and the pinned sets are copied from the record where it
+# holds them for this start (B159.48); the reference's 7 missing plays are played at once
+# with the first check.
+#
+#   docker compose exec -T control habitat jobs submit experiment \
+#     harness-commerce-lab-workstation-2 --workspace /workspace --profile workstation_fast \
+#     --until <an ISO time>
+#
+version: 0
+kind: layers
+profile: workstation_fast
+subject: scenarios
+seeds: [0, 1, 2]
+chain: true
+plays: 3
+checkpoint: final
+reference_plays: 10
+starting_checkpoint: exp-fixed-commerce-floor-workstation-1-layers-s0
+baseline: {lineage: commerce-demo, budget_eur: 15}
+budget:
+  tokens: 90000000
+lab_runner: claude-code
+layers:
+  prompt: {budget: 30, minibatch: 3, validation_limit: 6, validation: train, components: [resolve, triage, playbook], attempts: 1}
+  harness: {budget: 30, minibatch: 3, validation_limit: 6, validation: train, components: [settings, bundle], attempts: 1}
+  environment: {targets: 3, rollouts: 6, designs: 3, budget: 30, minibatch: 3, validation_limit: 6, validation: train, attempts: 1}
+screen: {variants: 3, asks: 10, sequential: true, visit_replays: 20}
+out_of_reach:
+  cancelled_trip/banking_knowledge: >-
+    the simulated customer cannot run the card tool the agent gives it, and no visit on record
+    matched more than 3 of its 9 expected actions (0 of 28 passed)
+policy:
+  efficiency: {margin: 0.05, min_saving: 0.2, confidence: 0.9, cost: resolution, tie: true}
+priors: {episode_usd: 0.001, episode_tokens: 200000}
+measure: false
+harness:
+  agents: [kai, dev]
+  survey: 24
+  pinned: {plays: 4, least: 3, replays: 2, margin: 0.3}
+  trial: {tasks: 3, plays: 2}
+  held_out: {tasks: 6, replays: 3, pairs: 18}
+  lab: {max_loops: 3, max_experiment_runs: 1, moves: 12}
+  check: {plays: 5, early: {lost: 2, handed: 3}}

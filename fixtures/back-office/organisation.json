@@ -1,0 +1,119 @@
+{
+  "agents": [
+    {
+      "id": "mira",
+      "name": "Mira"
+    },
+    {
+      "id": "odo",
+      "name": "Odo"
+    },
+    {
+      "id": "pell",
+      "name": "Pell"
+    }
+  ],
+  "departments": [
+    {
+      "function": "finance",
+      "id": "ledger_office",
+      "name": "Ledger office",
+      "organisation": "Kestrel Works",
+      "requester": false,
+      "title": "Ledger"
+    },
+    {
+      "function": "operations",
+      "id": "yard_office",
+      "name": "Yard office",
+      "organisation": "Kestrel Works",
+      "requester": false,
+      "title": "Yard"
+    }
+  ],
+  "environments": [
+    {
+      "agents": {
+        "ledger_office": "mira",
+        "yard_office": "odo"
+      },
+      "id": "kestrel-back-office",
+      "name": "Kestrel Works back office",
+      "units": [
+        "ledger_office",
+        "yard_office"
+      ],
+      "vocabulary": {
+        "case": "document",
+        "person": "controller",
+        "source": "inbox"
+      }
+    }
+  ],
+  "processes": [
+    {
+      "id": "invoice_match",
+      "steps": [
+        {
+          "agent": "mira"
+        },
+        {
+          "agent": "pell"
+        }
+      ],
+      "title": "Invoice matching",
+      "type": "invoice match"
+    },
+    {
+      "id": "change_request",
+      "steps": [
+        {
+          "agent": "odo"
+        },
+        {
+          "agent": "mira"
+        }
+      ],
+      "title": "Change requests",
+      "type": "change request"
+    },
+    {
+      "id": "payment_release",
+      "steps": [
+        {
+          "agent": "pell"
+        },
+        {
+          "person": "controller"
+        },
+        {
+          "agent": "odo"
+        }
+      ],
+      "title": "Payment release",
+      "type": "payment"
+    }
+  ],
+  "scenarios": [],
+  "teams": {
+    "ledger_office": {
+      "front": "mira",
+      "roles": [
+        {
+          "agent": "mira",
+          "processes": [
+            "invoice_match"
+          ],
+          "title": "Intake"
+        },
+        {
+          "agent": "pell",
+          "processes": [
+            "payment_release"
+          ],
+          "title": "Payments"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,146 @@
+# Every model call names a role; profiles map roles to backends (design note 003, ADR-005).
+# Credentials are never written here: backends name the environment variables that only
+# the gateway reads. The profiles are commerce-demo's local ones.
+# Local models need a 16k context window on the Ollama server, which the agent routes
+# declare as context_window (it bounds a profile's retrieval, note 065). Create it once with
+#   make ollama-models    (pulls the four local models and creates their 16k variants)
+version: 0
+backends:
+  ollama:
+    kind: ollama
+    base_url_env: OLLAMA_BASE_URL
+  fake:
+    kind: openai_compatible
+    base_url_env: FAKE_LLM_BASE_URL
+    # Design note 069: the stub (note 068) takes episodes in parallel like the Fast backend.
+    pacing: {slots: 32, ramp_from: 8}
+  # Design note 070: Gemini on Google Cloud's `eu` multi-region endpoint. Only the project's
+  # variable is named here; agentgateway authenticates with application default credentials
+  # mounted into its own container (M2b), never from a file.
+  vertex_eu:
+    kind: vertex_ai
+    project_env: GOOGLE_CLOUD_PROJECT
+    region: eu
+    pacing: {slots: 32, ramp_from: 8}
+roles:
+  - agent.robin.triage
+  - agent.robin.resolve
+  - agent.robin.plan
+  - customer.desk
+  # Design note 079: the rubric judges for task completion and work quality.
+  - judge.completion
+  - judge.quality
+  - reflect.gepa
+  # The harness workshop's coding agent (note 109); `reflect.*` routes it.
+  - reflect.code
+  - design.envsearch
+  # Design notes 060 and 070: the simulated person who answers requests in the lab.
+  - person.desk_reviewer
+  - person.gate_approver
+profiles:
+  # The four local models (note 122): the agent, reflection and design on Qwen3.5-4B; the
+  # customer simulator and the judges on Gemma 4 E4B, another family than the agent's, so the
+  # judges do not grade their own family; the simulated person on Qwen, another family than
+  # the judges'. Two models at a time, as the host's Ollama loads
+  # (OLLAMA_MAX_LOADED_MODELS=2): about 10 GB with their caches on a 16 GB machine.
+  local:
+    "agent.*": {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, context_window: 16384}
+    "customer.*": {backend: ollama, model: "gemma4:e4b-16k", temperature: 0}
+    "judge.*": {backend: ollama, model: "gemma4:e4b-16k", temperature: 0}
+    "reflect.*": {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0}
+    "design.*": {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0}
+    "person.*": {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0}
+  # The same models with reasoning off: about a tenth of the output tokens per call (note 016).
+  local_fast:
+    "agent.*": {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    "customer.*": {backend: ollama, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: none}
+    "judge.*": {backend: ollama, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: none}
+    "reflect.*": {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none}
+    "design.*": {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none}
+    "person.*": {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none}
+  # The smoke profile: every role on Qwen3.5-2B, reasoning off. It checks that episodes run,
+  # tool calls parse and answers are read, on the dev model's family; never its pass rate.
+  local_smoke:
+    "*": {backend: ollama, model: "qwen3.5:2b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+  test:
+    "*": {backend: fake, model: fake-model, temperature: 0}
+  # Design note 070: every role on the stub (note 068), which answers offline with the
+  # hosted models' shape: latency, throttling and cached tokens. The price table prices its
+  # models as the Fast models they stand in for (note 071). It proves plumbing only.
+  stub:
+    "agent.*": {backend: fake, model: stub-agent, reasoning_effort: medium, context_window: 1048576}
+    "customer.*": {backend: fake, model: stub-customer, temperature: 0}
+    "judge.*": {backend: fake, model: stub-text, temperature: 0}
+    "reflect.*": {backend: fake, model: stub-text}
+    "design.*": {backend: fake, model: stub-text}
+    "person.*": {backend: fake, model: stub-person}
+  # Design note 070 (9 Oct 2026): Google Cloud's `eu` multi-region
+  # endpoint. Agents think at medium (the model ignores temperature); reflection and judges
+  # on a pinned flash model; the customer simulator at temperature 0, fixed by the gateway.
+  # What M2b verifies first is listed in note 070.
+  fast:
+    "agent.*":
+      backend: vertex_eu
+      model: gemini-3.5-flash-lite
+      reasoning_effort: medium
+      # Bounds a profile's retrieval (note 065); the 1M-token window is to verify in M2b.
+      context_window: 1048576
+    "customer.*": {backend: vertex_eu, model: gemini-3.1-flash-lite, temperature: 0}
+    "judge.*": {backend: vertex_eu, model: gemini-3.5-flash, temperature: 0}
+    "reflect.*": {backend: vertex_eu, model: gemini-3.5-flash}
+    "design.*": {backend: vertex_eu, model: gemini-3.5-flash}
+    "person.*":
+      backend: vertex_eu
+      model: partner-model-to-verify
+      verify: >-
+        a model from another family than the judges': its model id, its
+        availability on the eu endpoint and its terms in Model Garden are not verified (M2b)
+# Design note 099: model options, the model layer's lever in a layer experiment. Per profile,
+# named routes an agent's modules may run on instead of the profile's own; the gateway serves
+# each as `<role>@<option>` for every agent role, called with the role's own key and under its
+# budget. Agent roles only: the customer simulator, the judges and reflection never change
+# within an experiment. On the stub, `stub-agent-flash` is the agent persona under another
+# name, priced as the larger model (prices.yaml): an option changes the cost, not the outcome.
+options:
+  # The model layer's options on the four local models (note 099, note 122): each model at two
+  # reasoning levels, named <model>-<reasoning> (experiments name the model and level, note 123).
+  local:
+    qwen2b-none: {backend: ollama, model: "qwen3.5:2b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    qwen2b-low: {backend: ollama, model: "qwen3.5:2b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+    qwen4b-none: {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    qwen4b-low: {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+    e2b-none: {backend: ollama, model: "gemma4:e2b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    e2b-low: {backend: ollama, model: "gemma4:e2b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+    e4b-none: {backend: ollama, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    e4b-low: {backend: ollama, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+  local_fast:
+    qwen2b-none: {backend: ollama, model: "qwen3.5:2b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    qwen2b-low: {backend: ollama, model: "qwen3.5:2b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+    qwen4b-none: {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    qwen4b-low: {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+    e2b-none: {backend: ollama, model: "gemma4:e2b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    e2b-low: {backend: ollama, model: "gemma4:e2b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+    e4b-none: {backend: ollama, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    e4b-low: {backend: ollama, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+  local_smoke:
+    qwen2b-none: {backend: ollama, model: "qwen3.5:2b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    qwen2b-low: {backend: ollama, model: "qwen3.5:2b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+    qwen4b-none: {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    qwen4b-low: {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+    e2b-none: {backend: ollama, model: "gemma4:e2b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    e2b-low: {backend: ollama, model: "gemma4:e2b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+    e4b-none: {backend: ollama, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: none, context_window: 16384}
+    e4b-low: {backend: ollama, model: "gemma4:e4b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+  # The scripted model answers any name (note 075), so the scripted stack can run an option.
+  test:
+    alt: {backend: fake, model: fake-model, temperature: 0}
+  stub:
+    lite-low: {backend: fake, model: stub-agent, reasoning_effort: low, context_window: 1048576}
+    lite-high: {backend: fake, model: stub-agent, reasoning_effort: high, context_window: 1048576}
+    flash-low: {backend: fake, model: stub-agent-flash, reasoning_effort: low, context_window: 1048576}
+    flash-medium: {backend: fake, model: stub-agent-flash, reasoning_effort: medium, context_window: 1048576}
+  fast:
+    lite-low: {backend: vertex_eu, model: gemini-3.5-flash-lite, reasoning_effort: low, context_window: 1048576}
+    lite-high: {backend: vertex_eu, model: gemini-3.5-flash-lite, reasoning_effort: high, context_window: 1048576}
+    flash-low: {backend: vertex_eu, model: gemini-3.5-flash, reasoning_effort: low, context_window: 1048576}
+    flash-medium: {backend: vertex_eu, model: gemini-3.5-flash, reasoning_effort: medium, context_window: 1048576}

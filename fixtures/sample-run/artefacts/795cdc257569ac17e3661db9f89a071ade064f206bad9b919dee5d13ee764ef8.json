@@ -1,0 +1,1 @@
+{"content":"{\"adapter\":\"sha256:b7e8b23b9ab4f3859133ddd89eeba81de7a14187e00533ec80b4c34f61a6c7e2\",\"agent\":\"ava\",\"backend\":\"owned\",\"base_model\":\"Qwen/Qwen3-0.6B\",\"module\":\"triage\"}","kind":"model","level":0}

@@ -1,0 +1,136 @@
+{
+  "$defs": {
+    "Budget": {
+      "additionalProperties": false,
+      "properties": {
+        "tokens": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tokens"
+        },
+        "usd": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Usd"
+        },
+        "window": {
+          "default": "24h",
+          "pattern": "^[1-9][0-9]*[hd]$",
+          "title": "Window",
+          "type": "string"
+        }
+      },
+      "title": "Budget",
+      "type": "object"
+    },
+    "EpisodeCeiling": {
+      "additionalProperties": false,
+      "description": "`budgets.yaml`'s `episode`: the most tokens and seconds one gating episode may use.",
+      "properties": {
+        "seconds": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seconds"
+        },
+        "tokens": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tokens"
+        }
+      },
+      "title": "EpisodeCeiling",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Spend limits per model role. `callers` keys are role patterns, most specific first.",
+  "properties": {
+    "callers": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Budget"
+      },
+      "title": "Callers",
+      "type": "object"
+    },
+    "default": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Budget"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "episode": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EpisodeCeiling"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "rounds": {
+      "additionalProperties": {
+        "minimum": 1,
+        "type": "integer"
+      },
+      "propertyNames": {
+        "enum": [
+          "gepa",
+          "optimize_anything",
+          "envsearch",
+          "meta"
+        ]
+      },
+      "title": "Rounds",
+      "type": "object"
+    },
+    "version": {
+      "const": 0,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "version"
+  ],
+  "title": "BudgetsManifest",
+  "type": "object"
+}

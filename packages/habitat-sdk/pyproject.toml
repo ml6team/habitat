@@ -1,0 +1,75 @@
+[project]
+name = "habitat-sdk"
+version = "0.0.1"
+description = "Habitat's extension protocols, workspace loading and manifest schemas."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+dependencies = ["habitat-core", "pyyaml>=6.0.2,<7"]
+
+[dependency-groups]
+dev = [
+  "hypothesis>=6.140",
+  "import-linter>=2.15",
+  "pyright>=1.1.414",
+  "pytest>=9.0",
+  "pytest-bdd>=9.0",
+  "ruff>=0.16",
+  "types-pyyaml>=6.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[tool.uv]
+exclude-newer = "2026-09-30T00:00:00Z"
+# Dev-only exception: pytest-bdd 9.0.0 was uploaded on 30 Sep at 18:28 UTC.
+exclude-newer-package = { pytest-bdd = "2026-10-01T00:00:00Z" }
+
+[tool.uv.sources]
+habitat-core = { path = "../habitat-core", editable = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+bdd_features_base_dir = "features/"
+addopts = "--strict-markers -m 'not live and not training and not eval and not docker and not tau'"
+markers = [
+  "live: needs model endpoints",
+  "training: needs Metal or CUDA",
+  "eval: statistical, N runs",
+  "docker: needs a Docker engine",
+  "tau: needs the pinned tau2-bench clone",
+]
+
+[tool.pyright]
+pythonVersion = "3.12"
+include = ["src", "tests"]
+typeCheckingMode = "standard"
+strict = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "N", "C4", "PT", "RET", "ARG"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ARG"]
+
+[tool.importlinter]
+root_package = "habitat_sdk"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Nothing of the exporters: helpers beside Habitat, not part of it (design note 163 §7a)"
+type = "forbidden"
+source_modules = ["habitat_sdk"]
+forbidden_modules = ["exporters"]
+
+[[tool.importlinter.contracts]]
+name = "No provider SDKs"
+type = "forbidden"
+source_modules = ["habitat_sdk"]
+forbidden_modules = ["openai", "anthropic", "google", "vertexai", "boto3", "litellm"]

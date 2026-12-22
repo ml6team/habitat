@@ -1,0 +1,21 @@
+# The Docker build context (design note 057). Every image builds from the repository root and
+# copies only what its Dockerfile names; this keeps host installs, runs and secrets out of the
+# context, so a host's macOS `node_modules` never lands on top of the image's own.
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/.hypothesis
+**/.import_linter_cache
+web/.next
+web/out
+web/test-results
+web/playwright-report
+runs/
+workspaces/
+.vendor
+.env
+**/*.env.local
+.git
+**/.terraform

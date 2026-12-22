@@ -1,0 +1,55 @@
+# Human-owned. Example experiment 1 of 2: a layer experiment (design note 098).
+#
+# The question: where should the next euro go to improve the Shop's agent? For Gus on the
+# retail desk, it tests what each layer is worth on its own: a different model, a better
+# prompt, a better harness, or harder training tasks.
+#
+# What varies: one layer per step, starting from the baseline below. The runner spends each
+#   step where learning is fastest, and keeps a change only when it wins on quality or cost.
+# What stays fixed: the agent, the retail department, the customer simulator and the judges.
+# How it decides: every configuration plays the same 10 validation tasks (paired). At the end,
+#   the final configuration and the baseline play the sealed sample, which no learner sees.
+# What it costs: at most 10 euros a seed, every model call counted; three seeds.
+# Safety: each seed is its own quarantined run, so nothing reaches the workspace's agents.
+#
+#   make lab-plan EXPERIMENT=layers-retail      (the plan and what it would cost; spends nothing)
+#   make lab-simulate EXPERIMENT=layers-retail  (the synthetic world: no model, no cost)
+#   make lab EXPERIMENT=layers-retail           (spends; SEED=0 for one seed)
+version: 0
+kind: layers
+profile: fast                    # hosted models on the EU endpoint (note 123, decision 27)
+agent: gus
+departments: [retail]
+seeds: [0, 1, 2]
+budget:
+  eur: 10.0                 # all model spend of a run, every role, at prices.yaml's prices
+  usd_per_eur: 1.10         # an assumption, below recent market rates so the cap errs safe
+  rate_date: "2026-10-10"
+panel: {tasks: 10, repeats: 1}      # validation tasks every configuration plays, paired
+layers:
+  # Model: the baseline, and the models and reasoning levels it is compared with (note 099).
+  model:
+    baseline: {model: gemini-3.5-flash-lite, reasoning: medium}
+    models: {gemini-3.5-flash-lite: [low, high], gemini-3.5-flash: [low]}
+  # Prompt (GEPA) and harness (optimize_anything): episodes per round. Each iteration reflects
+  # on 2 train tasks and selects on 1 validation task, so a round of 10 is about two iterations.
+  prompt: {budget: 10, minibatch: 2, validation_limit: 1}
+  harness: {budget: 10, minibatch: 2, validation_limit: 1}
+  # Environment: a designer searches variants of 2 train tasks (a seeded draw; 3 rollouts and
+  # 1 designer call each), then a prompt round of 10 episodes trains on what it found.
+  environment: {targets: 2, rollouts: 3, designs: 1, budget: 10, minibatch: 2, validation_limit: 1}
+# When a change counts and when the run stops; these are the defaults (note 098), written out
+# to be read and changed.
+policy:
+  min_gain: 0.05                # a change must add at least 5 points of task success
+  promote_probability: 0.8      # ... with at least this posterior probability
+  stop_probability: 0.25        # a layer stops when its chance of that gain falls below this
+  patience: 2                   # steps without a gain before a layer stops
+  max_steps: 4                  # steps per layer at most
+  cost: {max_increase: 0.25}    # a winner may cost at most 25% more per resolved task
+  # Or a change wins on cost: success at most 5 points lower, at least 20% cheaper per episode.
+  efficiency: {margin: 0.05, min_saving: 0.2}
+# What an episode costs before the run has measured one: $0.10 on `fast` with thinking at
+# medium and the customer simulator counted. Set it from the first live episode.
+priors: {episode_usd: 0.10, episode_tokens: 150000}
+measure: true               # the final configuration against the baseline on the sealed sample

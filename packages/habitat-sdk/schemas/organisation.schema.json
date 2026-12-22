@@ -1,0 +1,276 @@
+{
+  "$defs": {
+    "Capacity": {
+      "additionalProperties": false,
+      "description": "A person role's capacity: people, minutes per review, calendar (assumptions until\nnote 112 measures them).",
+      "properties": {
+        "calendar": {
+          "minLength": 1,
+          "title": "Calendar",
+          "type": "string"
+        },
+        "minutes_per_review": {
+          "exclusiveMinimum": 0,
+          "title": "Minutes Per Review",
+          "type": "number"
+        },
+        "people": {
+          "minimum": 1,
+          "title": "People",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "people",
+        "minutes_per_review",
+        "calendar"
+      ],
+      "title": "Capacity",
+      "type": "object"
+    },
+    "Control": {
+      "additionalProperties": false,
+      "description": "Which actions, above which amount, need which role.",
+      "properties": {
+        "above_eur": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Above Eur"
+        },
+        "actions": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Actions",
+          "type": "array"
+        },
+        "requires": {
+          "title": "Requires",
+          "type": "string"
+        }
+      },
+      "required": [
+        "actions",
+        "requires"
+      ],
+      "title": "Control",
+      "type": "object"
+    },
+    "Objectives": {
+      "additionalProperties": false,
+      "description": "People's: what the organisation is for. Only the disclosure is read so far.",
+      "properties": {
+        "disclosure": {
+          "default": "",
+          "title": "Disclosure",
+          "type": "string"
+        }
+      },
+      "title": "Objectives",
+      "type": "object"
+    },
+    "Role": {
+      "additionalProperties": false,
+      "description": "A job: an agent role (charter, the agents who fill it, tools, limits) or a person\nrole (`person: true`).",
+      "properties": {
+        "agents": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Agents",
+          "type": "array"
+        },
+        "charter": {
+          "default": "",
+          "title": "Charter",
+          "type": "string"
+        },
+        "limits": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Limits",
+          "type": "object"
+        },
+        "person": {
+          "default": false,
+          "title": "Person",
+          "type": "boolean"
+        },
+        "tools": {
+          "anyOf": [
+            {
+              "const": "all",
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "default": "all",
+          "title": "Tools"
+        }
+      },
+      "title": "Role",
+      "type": "object"
+    },
+    "Step": {
+      "additionalProperties": false,
+      "description": "A step of a unit's process: its role, the step it follows, its condition, and the\nreads the runtime makes before it (its packet).",
+      "properties": {
+        "after": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "After"
+        },
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "packet": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Packet",
+          "type": "array"
+        },
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "when": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "When"
+        }
+      },
+      "required": [
+        "id",
+        "role"
+      ],
+      "title": "Step",
+      "type": "object"
+    },
+    "Unit": {
+      "additionalProperties": false,
+      "properties": {
+        "capacity": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Capacity"
+          },
+          "title": "Capacity",
+          "type": "object"
+        },
+        "controls": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Control"
+          },
+          "title": "Controls",
+          "type": "array"
+        },
+        "roles": {
+          "minProperties": 1,
+          "patternProperties": {
+            "^[a-z][a-z0-9_]*$": {
+              "$ref": "#/$defs/Role"
+            }
+          },
+          "title": "Roles",
+          "type": "object"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/Step"
+          },
+          "minItems": 1,
+          "title": "Steps",
+          "type": "array"
+        }
+      },
+      "required": [
+        "roles",
+        "steps"
+      ],
+      "title": "Unit",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "`constitution/organisation.yaml`, kind `organisation` (note 110).",
+  "properties": {
+    "invariants": {
+      "default": [],
+      "items": {
+        "enum": [
+          "maker_is_not_checker",
+          "human_path_on_every_case",
+          "ai_disclosure",
+          "checker_evidence_from_record"
+        ],
+        "type": "string"
+      },
+      "title": "Invariants",
+      "type": "array"
+    },
+    "kind": {
+      "const": "organisation",
+      "default": "organisation",
+      "title": "Kind",
+      "type": "string"
+    },
+    "objectives": {
+      "$ref": "#/$defs/Objectives"
+    },
+    "units": {
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*$": {
+          "$ref": "#/$defs/Unit"
+        }
+      },
+      "title": "Units",
+      "type": "object"
+    },
+    "version": {
+      "const": 0,
+      "default": 0,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "units"
+  ],
+  "title": "Organisation",
+  "type": "object"
+}

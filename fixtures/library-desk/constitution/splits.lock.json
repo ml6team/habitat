@@ -1,0 +1,47 @@
+{
+  "departments": {
+    "desk": {
+      "catalogue": "sha256:7e86f9e66ea10d8438a8c80cd1509d29ae62e1e61e9e8db91f4b7d22411c9f1a",
+      "test": [
+        "sha256:d4d43ee8b30a23c106dbe8cfc8e11cb8c4cd4cdc27f78d19f34959db975bae9d",
+        "sha256:52875da413939434f61fa7084d46ddb3ea472c9e5a710337d94959c8126ec25e",
+        "sha256:1f4a41c9f0d6e6197fe5bf9b11c3d7a839d88fc674b982e6ea09a58f81abe157",
+        "sha256:9f1c2802bba6453504533b7b8f753e0fd06c2529d7745c431b08b118474af299",
+        "sha256:3ba92d0f6ab7a04a3e0297fe89972eb5efeddcdeb26f2947b1d396e72eb5465e",
+        "sha256:e357b9655cf4a896c3f438883c8cc9102df643548a33cce4d8b8a3535be94e47",
+        "sha256:299448b6f3afb396db642dea434b4fd75ab0f4ff46ebfc77fbc02279e2071f73",
+        "sha256:7012802f2508ccd9922d40c570b661f8ebc711c70cbfa01e5d35a2066905f60d",
+        "sha256:b84ce2afefff34bc017b649164844483b849c08fe2302a35a1c7becd021ac1f4",
+        "sha256:58a13768d1121adbc228648d06c635fdb2ee80c5bf2df3aad81bd18bc6ecca3d",
+        "sha256:a2ce5468c3a0ff0c7b45ee7008c7a4929441c52dc8ac597263ca58f1f9e09f13"
+      ],
+      "train": [
+        "hold-moby",
+        "waive-late-fee",
+        "card-cancel-hold",
+        "cancel-by-number",
+        "renew-pick-title",
+        "cancel-hold-by-title",
+        "card-waive",
+        "waive-small-fee",
+        "waive-too-large",
+        "lost-book",
+        "renew-and-hold",
+        "hold-one-of-two",
+        "cancel-and-waive",
+        "renew-own-not-partner"
+      ],
+      "validation": [
+        "renew-first",
+        "renew-held",
+        "hold-by-title",
+        "hold-at-limit",
+        "name-twice-hold",
+        "renew-one-held",
+        "membership-change"
+      ]
+    }
+  },
+  "policy": "sha256:55a76cb48b7eaf73a40bd6a2264633443cda6e2de5b3b429a1436229c5de09d0",
+  "version": 0
+}

@@ -1,0 +1,52 @@
+# Human-owned. The experiment over the commerce demo's processes (design note 143,
+# 25 Oct 2026): one agent per store at the Airline (Dev), the Telco (Kai) and the Bank
+# (Fatima), and the Shop's team of three (Gus at the front desk, Jun for order and account
+# changes, Lena for returns and exchanges), each knowing what it can and cannot do.
+#
+# The baseline condition runs every scenario once: the shopping trip, the cancelled trip and
+# travel abroad, three journeys and seven visits laid out in habitat.yaml so they exercise
+# every agent. It only measures; its located failures (visit, agent, decision, kind) are what
+# the learning loops work on, and nothing is decided on its pass rate.
+#
+# A learning loop changes one agent at all four layers. After every run of the processes the
+# agents are ranked by their located failures, then by their seconds a visit; the loop takes
+# the top agent not set aside (one whose last loop adopted nothing waits until its failures
+# change). Its steps, in order: models (every option below screened for the agent), context,
+# harness and environment (one change each by the learners, written for the agent's
+# failures). Each intervention is measured by its screen: the changed agent and the agent as
+# the loop left it, each asked ten times at the agent's failure decisions and canaries, paired
+# by ask; positive when its wins outnumber its losses (one-sided exact binomial, p < 0.05), or,
+# for a model or harness, when it loses nothing significantly and is significantly faster a
+# decision. A positive one is adopted before the next step. When anything was adopted, every
+# scenario runs again: a journey that passed and now fails at the agent is settled by asks,
+# and an intervention that loses there is withdrawn. Every fourth loop the configuration in
+# effect plays the evaluation layout once, which no decision reads.
+#
+# What stays fixed: the stores, the customer simulator (Gemma 4 E4B at temperature 0.7), the
+# judge (the grader's), and the learners' model, the Qwen3.5 4B (no lab runner).
+#
+#   make lab-plan EXPERIMENT=layers-commerce-workstation PROFILE=workstation_fast
+#   docker compose exec -T control habitat jobs submit experiment layers-commerce-workstation \
+#     --workspace /workspace --profile workstation_fast
+version: 0
+kind: layers
+profile: workstation_fast
+subject: scenarios
+seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+chain: true
+checkpoint: true
+baseline: {lineage: commerce-demo, budget_eur: 15}
+budget:
+  tokens: 90000000
+layers:
+  model:
+    baseline: {model: "qwen3.5:4b-16k", reasoning: low}
+    models: {"gemma4:e4b-16k": [low, none], "qwen3.5:2b-16k": [low], "qwen3.5:4b-16k": [none]}
+  prompt: {budget: 30, minibatch: 3, validation_limit: 6, validation: train, components: [resolve, triage, playbook], attempts: 1}
+  harness: {budget: 30, minibatch: 3, validation_limit: 6, validation: train, components: [settings, bundle], attempts: 1}
+  environment: {targets: 3, rollouts: 6, designs: 3, budget: 30, minibatch: 3, validation_limit: 6, validation: train, attempts: 1}
+screen: {variants: 3, asks: 10}
+policy:
+  efficiency: {margin: 0.05, min_saving: 0.2, confidence: 0.9, cost: resolution, tie: true}
+priors: {episode_usd: 0.001, episode_tokens: 200000}
+measure: false

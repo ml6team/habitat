@@ -1,0 +1,63 @@
+# Proposed by the note 145 build, 16 Nov 2026: not adopted.
+# Human-owned once adopted: a person adopts it by submitting it.
+#
+# The proof run (design note 145, part 1). One question: does one context learning round,
+# written by the lab runner, improve Kai's verified success at the Telco on tasks no learner
+# has seen? The layer comparison (note 105) is the only instrument whose result may be quoted
+# (ADR-019): registered before any episode, one frozen candidate, measured on fresh held-out
+# tasks, paired by task with the baseline condition, by a calibrated rule.
+#
+# What varies: the prompt layer alone, one GEPA round from the frozen baseline (note 102).
+# What stays fixed: the agent, the department, the agent's model (the rung the calibration
+#   ladder picks, `ladder` below), the customer simulator and the harness.
+# Who writes the change: the lab runner, Claude Code's opus through the harness bridge
+#   (`make lab-runner-bridge HARNESS=claude_code EFFORT=high`, note 142). Its tokens are
+#   counted and reported, never charged to the layer's euros (it has no price per token).
+# What it costs: nothing is paid. The budgets are hosted-equivalent euros (`cost_axis`): each
+#   local model's tokens at its hosted equivalent's price in prices.yaml. They bound the run
+#   as euros bound a hosted one. Sized at $0.07 an episode, an assumption from note 11's
+#   retail episodes (about 160,000 tokens, every role); the meter counts what the run uses.
+#     prompt 10 euros: a round of about 140 episodes; evaluation 16 euros: 200 held-out tasks
+#     for the one candidate and 8 sentinel replays, with room to spare.
+# How it ends: graduated, stopped for futility, or inconclusive at the cap of 200 tasks. Every
+#   ending is reported in the report's first line and published as it is.
+# Replication (default 6): three seeds, each its own registered run; a submission runs the
+#   first whose run has not claimed yet, so one a night. The sentence for the talk is
+#   "k of 3 graduated".
+# Before it can register (the plan says which is missing):
+#   - the lineage `telecom` in constitution/baseline-conditions.yaml (the lines are in note
+#     145's implementation, "Proposals"), its first version adopted and its condition measured
+#     on this profile;
+#   - the calibration ladder played (`ladder` below), and `profile` set to the rung it picks.
+#
+#   make lab-plan EXPERIMENT=proof-telco-context PROFILE=workstation_fast   (the registration)
+#   make lab-jobs EXPERIMENT=proof-telco-context PROFILE=workstation_fast   (one seed)
+#   make lab-report EXPERIMENT=proof-telco-context PROFILE=workstation_fast
+#   make lab-simulate EXPERIMENT=proof-telco-context                        (the dry run)
+version: 0
+kind: comparison
+profile: workstation_fast        # the rung the ladder picks: workstation_fast, _9b or _35b
+calibration: comparison-proof    # the threshold calibrated for one candidate (B105.3)
+ladder: proof-telco-ladder       # the calibration ladder whose pick this profile must be
+agent: kai
+department: telecom
+baseline: telecom                # the baseline lineage (note 119); --plan pins its version
+held_out: {pool: telecom-full}   # 2,171 tasks outside the catalogue (note 104)
+lab_runner: claude-code          # every learner call of the round (B145.2)
+cost_axis: tokens_priced_as_hosted   # budgets in hosted-equivalent euros (B145.1)
+seeds: [0, 1, 2]                 # three registered runs, one a night
+budget:
+  eur: 30.0                      # the run's cap, every role
+  evaluation_eur: 16.0           # the candidate against the baseline condition, held-out tasks
+  reserve_eur: 2.0               # infrastructure re-runs only
+  usd_per_eur: 1.10              # an assumption, below recent market rates so the cap errs safe
+  rate_date: "2026-10-15"
+layers:                          # from the frozen baseline, at its budget (note 105 §3)
+  prompt: {eur: 10.0, minibatch: 3, validation_limit: 8}     # GEPA (note 102)
+statistics:                      # the standard design (constitution/comparison.yaml's rule)
+  primary: null                  # one layer: the family is the prompt layer
+  alpha: 0.05
+  margin: 0.10                   # "as good, cheaper": success within 10 points
+  futility: 0.1
+  block: 10
+  cap: 200

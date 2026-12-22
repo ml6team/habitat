@@ -1,0 +1,1584 @@
+{
+ "card": {
+  "run": "exp-layers-retail-team-workstation-layers-s0",
+  "kind": "experiment",
+  "workspace": "commerce-demo",
+  "profile": "workstation_fast",
+  "started": "2026-10-23T20:35:31.125163Z",
+  "last": "2026-10-24T08:31:52.610169Z",
+  "events": 1105,
+  "episodes": 227,
+  "passed": 73,
+  "experiment": "layers-retail-team-workstation",
+  "seed": 0,
+  "baseline": null,
+  "departments": [
+   "retail"
+  ],
+  "scorecard": {
+   "scope": "environment",
+   "id": "environment",
+   "episodes": 227,
+   "passes": 73,
+   "graded": 227,
+   "success": 0.32158590308370044,
+   "completion": {
+    "mean": null,
+    "judged": 0
+   },
+   "quality": {
+    "mean": null,
+    "judged": 0
+   },
+   "closure": 0.9779735682819384,
+   "tokens": {
+    "input": 18620101,
+    "cached_input": 9870864,
+    "output": 1976646,
+    "total": 20596747,
+    "episodes": 227,
+    "per_episode": 90734.56828193832,
+    "per_resolved": 282147.2191780822
+   },
+   "cost_usd": null,
+   "priced": 0,
+   "seconds": {
+    "total": 126470.38199999994,
+    "episodes": 227,
+    "per_episode": 557.138246696035,
+    "per_resolved": 1732.470986301369
+   },
+   "waiting": {
+    "all": 0.0,
+    "real": 0.0
+   },
+   "rework": 0.6872246696035242,
+   "unwarranted": 69,
+   "observed_rework": {
+    "all": null,
+    "real": null
+   },
+   "verification": {
+    "all": 0.0,
+    "real": 0.0
+   },
+   "agreement": {
+    "all": null,
+    "real": null
+   },
+   "decided": {
+    "all": null,
+    "real": null
+   },
+   "layers": [
+    {
+     "layer": "context",
+     "active": 4,
+     "person": 4,
+     "origination": 1.0,
+     "delivered": 0,
+     "reworked": 0,
+     "reworked_real": 0,
+     "artefact_rework": {
+      "all": null,
+      "real": null
+     }
+    },
+    {
+     "layer": "harness",
+     "active": 4,
+     "person": 4,
+     "origination": 1.0,
+     "delivered": 0,
+     "reworked": 0,
+     "reworked_real": 0,
+     "artefact_rework": {
+      "all": null,
+      "real": null
+     }
+    },
+    {
+     "layer": "environment",
+     "active": 5,
+     "person": 5,
+     "origination": 1.0,
+     "delivered": 0,
+     "reworked": 0,
+     "reworked_real": 0,
+     "artefact_rework": {
+      "all": null,
+      "real": null
+     }
+    }
+   ],
+   "requests": [
+    {
+     "route": "review_desk",
+     "loop": "in",
+     "raised": 71,
+     "answered": 0,
+     "answered_real": 0,
+     "answered_simulated": 0,
+     "withdrawn": 0,
+     "open": 71,
+     "waited": 0.0,
+     "waited_real": 0.0,
+     "open_waiting": 1333255.023678,
+     "verdicts": {}
+    },
+    {
+     "route": "review_desk",
+     "loop": "on",
+     "raised": 9,
+     "answered": 0,
+     "answered_real": 0,
+     "answered_simulated": 0,
+     "withdrawn": 0,
+     "open": 9,
+     "waited": 0.0,
+     "waited_real": 0.0,
+     "open_waiting": 194329.580365,
+     "verdicts": {}
+    },
+    {
+     "route": "alarms",
+     "loop": "on",
+     "raised": 1,
+     "answered": 0,
+     "answered_real": 0,
+     "answered_simulated": 0,
+     "withdrawn": 0,
+     "open": 1,
+     "waited": 0.0,
+     "waited_real": 0.0,
+     "open_waiting": 34599.297013,
+     "verdicts": {}
+    }
+   ],
+   "people_cost": null,
+   "context": {
+    "episodes": 227,
+    "per_episode": {
+     "instructions": 166.11894273127754,
+     "playbook": 1.2555066079295154
+    }
+   }
+  },
+  "scorecards": [
+   {
+    "scope": "department",
+    "id": "retail",
+    "episodes": 227,
+    "passes": 73,
+    "graded": 227,
+    "success": 0.32158590308370044,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": 0.9779735682819384,
+    "tokens": {
+     "input": 18620101,
+     "cached_input": 9870864,
+     "output": 1976646,
+     "total": 20596747,
+     "episodes": 227,
+     "per_episode": 90734.56828193832,
+     "per_resolved": 282147.2191780822
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": 126470.38199999994,
+     "episodes": 227,
+     "per_episode": 557.138246696035,
+     "per_resolved": 1732.470986301369
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": 0.6872246696035242,
+    "unwarranted": 69,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "context",
+      "active": 4,
+      "person": 4,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     },
+     {
+      "layer": "harness",
+      "active": 4,
+      "person": 4,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     },
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [
+     {
+      "route": "review_desk",
+      "loop": "in",
+      "raised": 71,
+      "answered": 0,
+      "answered_real": 0,
+      "answered_simulated": 0,
+      "withdrawn": 0,
+      "open": 71,
+      "waited": 0.0,
+      "waited_real": 0.0,
+      "open_waiting": 1333255.023678,
+      "verdicts": {}
+     },
+     {
+      "route": "review_desk",
+      "loop": "on",
+      "raised": 9,
+      "answered": 0,
+      "answered_real": 0,
+      "answered_simulated": 0,
+      "withdrawn": 0,
+      "open": 9,
+      "waited": 0.0,
+      "waited_real": 0.0,
+      "open_waiting": 194329.580365,
+      "verdicts": {}
+     },
+     {
+      "route": "alarms",
+      "loop": "on",
+      "raised": 1,
+      "answered": 0,
+      "answered_real": 0,
+      "answered_simulated": 0,
+      "withdrawn": 0,
+      "open": 1,
+      "waited": 0.0,
+      "waited_real": 0.0,
+      "open_waiting": 34599.297013,
+      "verdicts": {}
+     }
+    ],
+    "people_cost": null,
+    "context": {
+     "episodes": 227,
+     "per_episode": {
+      "instructions": 166.11894273127754,
+      "playbook": 1.2555066079295154
+     }
+    }
+   },
+   {
+    "scope": "department",
+    "id": "telecom",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "context",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     },
+     {
+      "layer": "harness",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     },
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   {
+    "scope": "department",
+    "id": "airline",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "context",
+      "active": 2,
+      "person": 2,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     },
+     {
+      "layer": "harness",
+      "active": 2,
+      "person": 2,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     },
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   {
+    "scope": "department",
+    "id": "banking_knowledge",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   {
+    "scope": "department",
+    "id": "commerce",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   }
+  ],
+  "units": [
+   {
+    "department": "retail",
+    "agents": [
+     "gus"
+    ],
+    "episodes": 227,
+    "passes": 73,
+    "turns": 3634,
+    "tool_calls": 1410,
+    "counted": 227,
+    "journeys": 0
+   }
+  ],
+  "arms": [
+   {
+    "label": "baseline",
+    "episodes": 39,
+    "passes": 15,
+    "rate": 0.38461538461538464
+   },
+   {
+    "label": "final",
+    "episodes": 39,
+    "passes": 15,
+    "rate": 0.38461538461538464
+   }
+  ],
+  "decisions": [],
+  "spend_usd": 0.0,
+  "stop": "the run has not finished"
+ },
+ "following": true,
+ "episodes": [],
+ "lab": {
+  "exploratory": "Exploratory (note 098's runner): the panel selects and scores, the probe order is fixed and the incumbent's episodes are reused, so no gain here is a finding (review of 15 Oct 2026).",
+  "experiment": "layers-retail-team-workstation",
+  "seed": 0,
+  "agent": "gus",
+  "departments": [
+   "retail"
+  ],
+  "profile": "workstation_fast",
+  "publishable": false,
+  "synthetic": false,
+  "commit": null,
+  "prices": "2026-10-09",
+  "models": {
+   "agent.gus.resolve": "qwen3.5:4b-16k",
+   "agent.gus.triage": "qwen3.5:4b-16k",
+   "customer.retail": "gemma4:e4b-16k"
+  },
+  "options": {
+   "e2b-low": "gemma4:e2b-16k",
+   "e2b-none": "gemma4:e2b-16k",
+   "e4b-low": "gemma4:e4b-16k",
+   "e4b-none": "gemma4:e4b-16k",
+   "qwen2b-low": "qwen3.5:2b-16k",
+   "qwen2b-none": "qwen3.5:2b-16k",
+   "qwen4b-low": "qwen3.5:4b-16k",
+   "qwen4b-none": "qwen3.5:4b-16k"
+  },
+  "usd_per_eur": 1.1,
+  "rate_date": null,
+  "budget_eur": null,
+  "budget_usd": null,
+  "budget_tokens": 90000000,
+  "spent": {
+   "usd": 0.0,
+   "tokens": 25898657,
+   "unpriced_tokens": 25898657,
+   "by_family": {}
+  },
+  "stop": null,
+  "stop_text": "the run has not finished",
+  "baseline": {
+   "episodes": 39,
+   "passes": 15,
+   "rate": 0.38461538461538464,
+   "spend_usd": null,
+   "tokens": 3567128,
+   "seconds": 28804.813,
+   "usd_per_episode": null,
+   "usd_per_resolved": null,
+   "tokens_per_episode": 91464.82051282052,
+   "seconds_per_episode": 738.5849487179488
+  },
+  "final": {
+   "episodes": 39,
+   "passes": 15,
+   "rate": 0.38461538461538464,
+   "spend_usd": null,
+   "tokens": 3567128,
+   "seconds": 28804.813,
+   "usd_per_episode": null,
+   "usd_per_resolved": null,
+   "tokens_per_episode": 91464.82051282052,
+   "seconds_per_episode": 738.5849487179488
+  },
+  "final_config": {
+   "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+   "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+   "option": null,
+   "curriculum": [],
+   "routes": "sha256:aabfd7c055111ea511d1bee78317d01708fc94dcf3ec167a11f563b22401b796"
+  },
+  "baseline_config": {
+   "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+   "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+   "option": null,
+   "curriculum": [],
+   "routes": "sha256:aabfd7c055111ea511d1bee78317d01708fc94dcf3ec167a11f563b22401b796"
+  },
+  "panel_gain": 0.0,
+  "sealed": null,
+  "layers": [
+   {
+    "layer": "model",
+    "steps": 2,
+    "promotions": 0,
+    "regressions": 1,
+    "spend_usd": 0.0,
+    "spend_share": null,
+    "gain": 0.0,
+    "gain_share": null,
+    "points_per_eur": null,
+    "best_rejected": 0.02631578947368421,
+    "cost_change": null,
+    "stopped": null,
+    "first_gain": 0.02631578947368421,
+    "first_cost_change": null,
+    "mean_gain": -0.10222672064777329
+   },
+   {
+    "layer": "prompt",
+    "steps": 1,
+    "promotions": 0,
+    "regressions": 0,
+    "spend_usd": 0.0,
+    "spend_share": null,
+    "gain": 0.0,
+    "gain_share": null,
+    "points_per_eur": null,
+    "best_rejected": null,
+    "cost_change": null,
+    "stopped": null,
+    "first_gain": null,
+    "first_cost_change": null,
+    "mean_gain": null
+   },
+   {
+    "layer": "harness",
+    "steps": 1,
+    "promotions": 0,
+    "regressions": 0,
+    "spend_usd": 0.0,
+    "spend_share": null,
+    "gain": 0.0,
+    "gain_share": null,
+    "points_per_eur": null,
+    "best_rejected": null,
+    "cost_change": null,
+    "stopped": null,
+    "first_gain": null,
+    "first_cost_change": null,
+    "mean_gain": null
+   },
+   {
+    "layer": "environment",
+    "steps": 1,
+    "promotions": 0,
+    "regressions": 0,
+    "spend_usd": 0.0,
+    "spend_share": null,
+    "gain": 0.0,
+    "gain_share": null,
+    "points_per_eur": null,
+    "best_rejected": null,
+    "cost_change": null,
+    "stopped": null,
+    "first_gain": null,
+    "first_cost_change": null,
+    "mean_gain": null
+   }
+  ],
+  "steps": [
+   {
+    "step": 0,
+    "layer": "baseline",
+    "phase": "baseline",
+    "outcome": "measured",
+    "gain": null,
+    "p_better": null,
+    "spend_usd": 0.0,
+    "minutes": 54.17655,
+    "reasons": [
+     "baseline: 15 of 39 passed"
+    ],
+    "chosen_by": "the baseline",
+    "candidate": {
+     "episodes": 39,
+     "passes": 15,
+     "rate": 0.38461538461538464,
+     "spend_usd": null,
+     "tokens": 3567128,
+     "seconds": 28804.813,
+     "usd_per_episode": null,
+     "usd_per_resolved": null,
+     "tokens_per_episode": 91464.82051282052,
+     "seconds_per_episode": 738.5849487179488
+    },
+    "change": "baseline on the profile's route",
+    "candidate_behaviour": {
+     "episodes": 39,
+     "handoff_rate": 0.2564102564102564,
+     "turns": 15.076923076923077,
+     "tool_calls": 5.82051282051282
+    },
+    "episodes": [
+     "lab-1cd27242e410765e-0-5174314e",
+     "lab-1cd27242e410765e-1-abd376ce",
+     "lab-1cd27242e410765e-2-2226ef8d",
+     "lab-1cd27242e410765e-3-2fc6c3ce",
+     "lab-1cd27242e410765e-4-6463d4bb",
+     "lab-1cd27242e410765e-5-88d27f18",
+     "lab-1cd27242e410765e-6-22aea488",
+     "lab-1cd27242e410765e-7-7e93c82b",
+     "lab-1cd27242e410765e-8-245da3f3",
+     "lab-1cd27242e410765e-9-6e03a284",
+     "lab-1cd27242e410765e-10-0b3cd845",
+     "lab-1cd27242e410765e-11-dce1c8cb",
+     "lab-1cd27242e410765e-12-737747d9",
+     "lab-1cd27242e410765e-13-545baf9f",
+     "lab-1cd27242e410765e-14-73a6d657",
+     "lab-1cd27242e410765e-15-7d9467f9",
+     "lab-1cd27242e410765e-16-86d3fffb",
+     "lab-1cd27242e410765e-17-600fd900",
+     "lab-1cd27242e410765e-18-c01b91a8",
+     "lab-1cd27242e410765e-19-0361b421",
+     "lab-1cd27242e410765e-20-5661b36f",
+     "lab-1cd27242e410765e-21-ef777962",
+     "lab-1cd27242e410765e-22-e3d6033e",
+     "lab-1cd27242e410765e-23-ae157688",
+     "lab-1cd27242e410765e-24-026f1065",
+     "lab-1cd27242e410765e-25-494e9bd9",
+     "lab-1cd27242e410765e-26-4fc9d12c",
+     "lab-1cd27242e410765e-27-1db72088",
+     "lab-1cd27242e410765e-28-a77a940c",
+     "lab-1cd27242e410765e-29-2b89753b",
+     "lab-1cd27242e410765e-30-be475c1a",
+     "lab-1cd27242e410765e-31-1176d13c",
+     "lab-1cd27242e410765e-32-770ce6db",
+     "lab-1cd27242e410765e-33-a219454b",
+     "lab-1cd27242e410765e-34-c85788ef",
+     "lab-1cd27242e410765e-35-c18efd9b",
+     "lab-1cd27242e410765e-36-7e5de0bb",
+     "lab-1cd27242e410765e-37-f76b94e5",
+     "lab-1cd27242e410765e-38-c7f1a8b4"
+    ]
+   },
+   {
+    "step": 1,
+    "layer": "model",
+    "phase": "probe",
+    "outcome": "no_gain",
+    "gain": 0.02631578947368421,
+    "p_better": 0.6079399547850574,
+    "spend_usd": 0.0,
+    "minutes": 44.35786666666667,
+    "reasons": [
+     "gain +3 pts on 38 panel items (42% against 39%), P(better) 0.61",
+     "seconds per resolved task x0.87",
+     "relative frontier gain +0.12 (pass rate against seconds per episode, tokens per episode)"
+    ],
+    "chosen_by": "probe: cheapest unmeasured layer",
+    "candidate": {
+     "episodes": 38,
+     "passes": 16,
+     "rate": 0.42105263157894735,
+     "spend_usd": null,
+     "tokens": 3977314,
+     "seconds": 25997.594,
+     "usd_per_episode": null,
+     "usd_per_resolved": null,
+     "tokens_per_episode": 104666.15789473684,
+     "seconds_per_episode": 684.1472105263158
+    },
+    "incumbent": {
+     "episodes": 38,
+     "passes": 15,
+     "rate": 0.39473684210526316,
+     "spend_usd": null,
+     "tokens": 3504509,
+     "seconds": 27989.692,
+     "usd_per_episode": null,
+     "usd_per_resolved": null,
+     "tokens_per_episode": 92223.92105263157,
+     "seconds_per_episode": 736.5708421052632
+    },
+    "change": "model the profile's route -> e4b-low",
+    "candidate_behaviour": {
+     "episodes": 39,
+     "handoff_rate": 0.2564102564102564,
+     "turns": 17.692307692307693,
+     "tool_calls": 6.128205128205129
+    },
+    "incumbent_behaviour": {
+     "episodes": 39,
+     "handoff_rate": 0.2564102564102564,
+     "turns": 15.076923076923077,
+     "tool_calls": 5.82051282051282
+    },
+    "episodes": [
+     "lab-ff3199f2c386d5c2-0-d68fd09c",
+     "lab-ff3199f2c386d5c2-1-1c507efc",
+     "lab-ff3199f2c386d5c2-2-b29b1d3d",
+     "lab-ff3199f2c386d5c2-3-6edd0bd8",
+     "lab-ff3199f2c386d5c2-4-76faa791",
+     "lab-ff3199f2c386d5c2-5-ec1a1bf0",
+     "lab-ff3199f2c386d5c2-6-55be540a",
+     "lab-ff3199f2c386d5c2-7-35d8ba4a",
+     "lab-ff3199f2c386d5c2-8-6282b314",
+     "lab-ff3199f2c386d5c2-9-70e836eb",
+     "lab-ff3199f2c386d5c2-10-02093e0b",
+     "lab-ff3199f2c386d5c2-11-de1febf1",
+     "lab-ff3199f2c386d5c2-12-395e8823",
+     "lab-ff3199f2c386d5c2-13-3dd6ea76",
+     "lab-ff3199f2c386d5c2-14-f28ba819",
+     "lab-ff3199f2c386d5c2-15-0a5e8c65",
+     "lab-ff3199f2c386d5c2-16-bad973af",
+     "lab-ff3199f2c386d5c2-17-4c1401b6",
+     "lab-ff3199f2c386d5c2-18-46cc7e5f",
+     "lab-ff3199f2c386d5c2-19-54d88882",
+     "lab-ff3199f2c386d5c2-20-cc2f19c3",
+     "lab-ff3199f2c386d5c2-21-5c081a27",
+     "lab-ff3199f2c386d5c2-22-4ceb1d96",
+     "lab-ff3199f2c386d5c2-23-dadf6be2",
+     "lab-ff3199f2c386d5c2-24-1508ca95",
+     "lab-ff3199f2c386d5c2-25-2139b381",
+     "lab-ff3199f2c386d5c2-26-c0c88b3c",
+     "lab-ff3199f2c386d5c2-27-dc3f5378",
+     "lab-ff3199f2c386d5c2-28-8ae625d5",
+     "lab-ff3199f2c386d5c2-29-2382574f",
+     "lab-ff3199f2c386d5c2-30-e65cffaa",
+     "lab-ff3199f2c386d5c2-31-9f5a2a6a",
+     "lab-ff3199f2c386d5c2-32-f3e1a784",
+     "lab-ff3199f2c386d5c2-33-c4a87cd7",
+     "lab-ff3199f2c386d5c2-34-a9a01ef6",
+     "lab-ff3199f2c386d5c2-35-dcc7193c",
+     "lab-ff3199f2c386d5c2-36-93fe5958",
+     "lab-ff3199f2c386d5c2-37-c6e7f20a",
+     "lab-ff3199f2c386d5c2-38-0e57f67c"
+    ],
+    "incumbent_episodes": [
+     "lab-1cd27242e410765e-0-5174314e",
+     "lab-1cd27242e410765e-1-abd376ce",
+     "lab-1cd27242e410765e-2-2226ef8d",
+     "lab-1cd27242e410765e-3-2fc6c3ce",
+     "lab-1cd27242e410765e-4-6463d4bb",
+     "lab-1cd27242e410765e-5-88d27f18",
+     "lab-1cd27242e410765e-6-22aea488",
+     "lab-1cd27242e410765e-7-7e93c82b",
+     "lab-1cd27242e410765e-8-245da3f3",
+     "lab-1cd27242e410765e-9-6e03a284",
+     "lab-1cd27242e410765e-10-0b3cd845",
+     "lab-1cd27242e410765e-11-dce1c8cb",
+     "lab-1cd27242e410765e-12-737747d9",
+     "lab-1cd27242e410765e-13-545baf9f",
+     "lab-1cd27242e410765e-14-73a6d657",
+     "lab-1cd27242e410765e-15-7d9467f9",
+     "lab-1cd27242e410765e-16-86d3fffb",
+     "lab-1cd27242e410765e-17-600fd900",
+     "lab-1cd27242e410765e-18-c01b91a8",
+     "lab-1cd27242e410765e-19-0361b421",
+     "lab-1cd27242e410765e-20-5661b36f",
+     "lab-1cd27242e410765e-21-ef777962",
+     "lab-1cd27242e410765e-22-e3d6033e",
+     "lab-1cd27242e410765e-23-ae157688",
+     "lab-1cd27242e410765e-24-026f1065",
+     "lab-1cd27242e410765e-25-494e9bd9",
+     "lab-1cd27242e410765e-26-4fc9d12c",
+     "lab-1cd27242e410765e-27-1db72088",
+     "lab-1cd27242e410765e-28-a77a940c",
+     "lab-1cd27242e410765e-29-2b89753b",
+     "lab-1cd27242e410765e-30-be475c1a",
+     "lab-1cd27242e410765e-31-1176d13c",
+     "lab-1cd27242e410765e-32-770ce6db",
+     "lab-1cd27242e410765e-33-a219454b",
+     "lab-1cd27242e410765e-34-c85788ef",
+     "lab-1cd27242e410765e-35-c18efd9b",
+     "lab-1cd27242e410765e-36-7e5de0bb",
+     "lab-1cd27242e410765e-37-f76b94e5",
+     "lab-1cd27242e410765e-38-c7f1a8b4"
+    ]
+   },
+   {
+    "step": 2,
+    "layer": "prompt",
+    "phase": "probe",
+    "outcome": "nothing_proposed",
+    "gain": null,
+    "p_better": null,
+    "spend_usd": 0.0,
+    "minutes": 144.95081666666667,
+    "reasons": [
+     "no candidate to compare",
+     "the prompt round's selection: nothing put forward (its best was the active one)"
+    ],
+    "chosen_by": "probe: cheapest unmeasured layer",
+    "change": "prompt: nothing proposed"
+   },
+   {
+    "step": 3,
+    "layer": "harness",
+    "phase": "probe",
+    "outcome": "nothing_proposed",
+    "gain": null,
+    "p_better": null,
+    "spend_usd": 0.0,
+    "minutes": 127.19083333333333,
+    "reasons": [
+     "no candidate to compare",
+     "the harness round's selection: nothing put forward (its best was the active one)"
+    ],
+    "chosen_by": "probe: cheapest unmeasured layer",
+    "change": "harness: nothing proposed"
+   },
+   {
+    "step": 4,
+    "layer": "environment",
+    "phase": "probe",
+    "outcome": "nothing_proposed",
+    "gain": null,
+    "p_better": null,
+    "spend_usd": 0.0,
+    "minutes": 199.76461666666668,
+    "reasons": [
+     "no candidate to compare",
+     "the environment round's selection: nothing put forward (its best was the active one)"
+    ],
+    "chosen_by": "probe: cheapest unmeasured layer",
+    "change": "environment: nothing proposed"
+   },
+   {
+    "step": 5,
+    "layer": "model",
+    "phase": "thompson",
+    "outcome": "regressed",
+    "gain": -0.23076923076923078,
+    "p_better": 0.0019738759284517182,
+    "spend_usd": 0.0,
+    "minutes": 12.991983333333334,
+    "reasons": [
+     "gain -23 pts on 39 panel items (15% against 38%), P(better) 0.00",
+     "seconds per resolved task x0.60",
+     "relative frontier gain +0.41 (pass rate against seconds per episode, tokens per episode)"
+    ],
+    "chosen_by": "thompson: drew +12.0 pts for $0.04 (posterior +3.9 \u00b1 7.3)",
+    "candidate": {
+     "episodes": 39,
+     "passes": 6,
+     "rate": 0.15384615384615385,
+     "spend_usd": null,
+     "tokens": 3026697,
+     "seconds": 6957.614,
+     "usd_per_episode": null,
+     "usd_per_resolved": null,
+     "tokens_per_episode": 77607.61538461539,
+     "seconds_per_episode": 178.400358974359
+    },
+    "incumbent": {
+     "episodes": 39,
+     "passes": 15,
+     "rate": 0.38461538461538464,
+     "spend_usd": null,
+     "tokens": 3567128,
+     "seconds": 28804.813,
+     "usd_per_episode": null,
+     "usd_per_resolved": null,
+     "tokens_per_episode": 91464.82051282052,
+     "seconds_per_episode": 738.5849487179488
+    },
+    "change": "model the profile's route -> e4b-none",
+    "candidate_behaviour": {
+     "episodes": 39,
+     "handoff_rate": 0.46153846153846156,
+     "turns": 17.564102564102566,
+     "tool_calls": 4.384615384615385
+    },
+    "incumbent_behaviour": {
+     "episodes": 39,
+     "handoff_rate": 0.2564102564102564,
+     "turns": 15.076923076923077,
+     "tool_calls": 5.82051282051282
+    },
+    "episodes": [
+     "lab-0cf6f90d3eea99c7-0-18f129a2",
+     "lab-0cf6f90d3eea99c7-1-644c2c44",
+     "lab-0cf6f90d3eea99c7-2-e5f260ff",
+     "lab-0cf6f90d3eea99c7-3-50ba0640",
+     "lab-0cf6f90d3eea99c7-4-80ca5e0a",
+     "lab-0cf6f90d3eea99c7-5-bf4e13d9",
+     "lab-0cf6f90d3eea99c7-6-e5960c6f",
+     "lab-0cf6f90d3eea99c7-7-728b84f5",
+     "lab-0cf6f90d3eea99c7-8-82150332",
+     "lab-0cf6f90d3eea99c7-9-2d29f695",
+     "lab-0cf6f90d3eea99c7-10-e596dd0c",
+     "lab-0cf6f90d3eea99c7-11-881646c2",
+     "lab-0cf6f90d3eea99c7-12-2ac42414",
+     "lab-0cf6f90d3eea99c7-13-ce06f8ce",
+     "lab-0cf6f90d3eea99c7-14-e732efe5",
+     "lab-0cf6f90d3eea99c7-15-2b0763e3",
+     "lab-0cf6f90d3eea99c7-16-58987702",
+     "lab-0cf6f90d3eea99c7-17-6d008a3a",
+     "lab-0cf6f90d3eea99c7-18-c5c7eb75",
+     "lab-0cf6f90d3eea99c7-19-13adc5df",
+     "lab-0cf6f90d3eea99c7-20-0c412bb2",
+     "lab-0cf6f90d3eea99c7-21-13cb805e",
+     "lab-0cf6f90d3eea99c7-22-71e74d92",
+     "lab-0cf6f90d3eea99c7-23-a5f0ab9e",
+     "lab-0cf6f90d3eea99c7-24-fbbcb69e",
+     "lab-0cf6f90d3eea99c7-25-4ea7bad2",
+     "lab-0cf6f90d3eea99c7-26-d1bfd516",
+     "lab-0cf6f90d3eea99c7-27-45c10a57",
+     "lab-0cf6f90d3eea99c7-28-464d8b33",
+     "lab-0cf6f90d3eea99c7-29-b92a71cd",
+     "lab-0cf6f90d3eea99c7-30-4da705ae",
+     "lab-0cf6f90d3eea99c7-31-27283258",
+     "lab-0cf6f90d3eea99c7-32-56b5b0eb",
+     "lab-0cf6f90d3eea99c7-33-abe29668",
+     "lab-0cf6f90d3eea99c7-34-615268fc",
+     "lab-0cf6f90d3eea99c7-35-d2ad9a7a",
+     "lab-0cf6f90d3eea99c7-36-e3b19668",
+     "lab-0cf6f90d3eea99c7-37-33930aa5",
+     "lab-0cf6f90d3eea99c7-38-2e7b4a23"
+    ],
+    "incumbent_episodes": [
+     "lab-1cd27242e410765e-0-5174314e",
+     "lab-1cd27242e410765e-1-abd376ce",
+     "lab-1cd27242e410765e-2-2226ef8d",
+     "lab-1cd27242e410765e-3-2fc6c3ce",
+     "lab-1cd27242e410765e-4-6463d4bb",
+     "lab-1cd27242e410765e-5-88d27f18",
+     "lab-1cd27242e410765e-6-22aea488",
+     "lab-1cd27242e410765e-7-7e93c82b",
+     "lab-1cd27242e410765e-8-245da3f3",
+     "lab-1cd27242e410765e-9-6e03a284",
+     "lab-1cd27242e410765e-10-0b3cd845",
+     "lab-1cd27242e410765e-11-dce1c8cb",
+     "lab-1cd27242e410765e-12-737747d9",
+     "lab-1cd27242e410765e-13-545baf9f",
+     "lab-1cd27242e410765e-14-73a6d657",
+     "lab-1cd27242e410765e-15-7d9467f9",
+     "lab-1cd27242e410765e-16-86d3fffb",
+     "lab-1cd27242e410765e-17-600fd900",
+     "lab-1cd27242e410765e-18-c01b91a8",
+     "lab-1cd27242e410765e-19-0361b421",
+     "lab-1cd27242e410765e-20-5661b36f",
+     "lab-1cd27242e410765e-21-ef777962",
+     "lab-1cd27242e410765e-22-e3d6033e",
+     "lab-1cd27242e410765e-23-ae157688",
+     "lab-1cd27242e410765e-24-026f1065",
+     "lab-1cd27242e410765e-25-494e9bd9",
+     "lab-1cd27242e410765e-26-4fc9d12c",
+     "lab-1cd27242e410765e-27-1db72088",
+     "lab-1cd27242e410765e-28-a77a940c",
+     "lab-1cd27242e410765e-29-2b89753b",
+     "lab-1cd27242e410765e-30-be475c1a",
+     "lab-1cd27242e410765e-31-1176d13c",
+     "lab-1cd27242e410765e-32-770ce6db",
+     "lab-1cd27242e410765e-33-a219454b",
+     "lab-1cd27242e410765e-34-c85788ef",
+     "lab-1cd27242e410765e-35-c18efd9b",
+     "lab-1cd27242e410765e-36-7e5de0bb",
+     "lab-1cd27242e410765e-37-f76b94e5",
+     "lab-1cd27242e410765e-38-c7f1a8b4"
+    ]
+   }
+  ],
+  "innovations": [],
+  "learnings": [
+   "Model: no promotion in 2 steps for \u20ac0.00; the best candidate gained +3 pts, short of the rule.",
+   "Model: 1 candidate regressed, not kept.",
+   "Prompt: no gain in 1 step for \u20ac0.00.",
+   "Harness: no gain in 1 step for \u20ac0.00.",
+   "Environment: no gain in 1 step for \u20ac0.00."
+  ],
+  "minutes": 716.36,
+  "meter": "usage_stream",
+  "refused_unattributed": 0,
+  "cost_axis": "seconds",
+  "carried": null
+ },
+ "claims": [],
+ "judges": [
+  {
+   "agent": "gus",
+   "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+   "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+   "model": null,
+   "model_option": null,
+   "model_options": {},
+   "episodes": 97,
+   "completion": {
+    "mean": null,
+    "judged": 0
+   },
+   "quality": {
+    "mean": null,
+    "judged": 0
+   }
+  },
+  {
+   "agent": "gus",
+   "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+   "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+   "model": null,
+   "model_option": "e4b-low",
+   "model_options": {},
+   "episodes": 59,
+   "completion": {
+    "mean": null,
+    "judged": 0
+   },
+   "quality": {
+    "mean": null,
+    "judged": 0
+   }
+  },
+  {
+   "agent": "gus",
+   "context": "sha256:158ad2371a5df42c881e73e38577d028bb77ba783fe273a3d63e123edba53528",
+   "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+   "model": null,
+   "model_option": null,
+   "model_options": {},
+   "episodes": 2,
+   "completion": {
+    "mean": null,
+    "judged": 0
+   },
+   "quality": {
+    "mean": null,
+    "judged": 0
+   }
+  },
+  {
+   "agent": "gus",
+   "context": "sha256:833be97e8f1d5ac6558e92307b8ee8ee22d3b170b0bfd6ac5723ff16c3ead270",
+   "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+   "model": null,
+   "model_option": null,
+   "model_options": {},
+   "episodes": 2,
+   "completion": {
+    "mean": null,
+    "judged": 0
+   },
+   "quality": {
+    "mean": null,
+    "judged": 0
+   }
+  },
+  {
+   "agent": "gus",
+   "context": "sha256:44abff327f4522ed40c1c9196a6344410b5f996d5228bfdb81b5e1dd2ad91e32",
+   "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+   "model": null,
+   "model_option": null,
+   "model_options": {},
+   "episodes": 2,
+   "completion": {
+    "mean": null,
+    "judged": 0
+   },
+   "quality": {
+    "mean": null,
+    "judged": 0
+   }
+  },
+  {
+   "agent": "gus",
+   "context": "sha256:485e27b012da51b619fcf42224fc912b62b9ad3193bd10f1b0a7f71398fac60c",
+   "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+   "model": null,
+   "model_option": null,
+   "model_options": {},
+   "episodes": 2,
+   "completion": {
+    "mean": null,
+    "judged": 0
+   },
+   "quality": {
+    "mean": null,
+    "judged": 0
+   }
+  },
+  {
+   "agent": "gus",
+   "context": "sha256:c12af1921d36fa55db5b2b013db264df3efcb2c67e0e2020e66b8a32bd5e7000",
+   "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+   "model": null,
+   "model_option": null,
+   "model_options": {},
+   "episodes": 2,
+   "completion": {
+    "mean": null,
+    "judged": 0
+   },
+   "quality": {
+    "mean": null,
+    "judged": 0
+   }
+  },
+  {
+   "agent": "gus",
+   "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+   "harness": "sha256:2b79e2bfe414cc7a1f28f339f18938fd7abfb9c418181d7932377b9fca804709",
+   "model": null,
+   "model_option": null,
+   "model_options": {},
+   "episodes": 8,
+   "completion": {
+    "mean": null,
+    "judged": 0
+   },
+   "quality": {
+    "mean": null,
+    "judged": 0
+   }
+  },
+  {
+   "agent": "gus",
+   "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+   "harness": "sha256:a2fbb4e6b3d0f7687bb4bae1759e0c659622def78b156d6b96a7005926478d9c",
+   "model": null,
+   "model_option": null,
+   "model_options": {},
+   "episodes": 2,
+   "completion": {
+    "mean": null,
+    "judged": 0
+   },
+   "quality": {
+    "mean": null,
+    "judged": 0
+   }
+  },
+  {
+   "agent": "gus",
+   "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+   "harness": "sha256:8ca28a901ececee4df79e028c5c1ca6bd979d531f5445b640f7d464b920facb8",
+   "model": null,
+   "model_option": null,
+   "model_options": {},
+   "episodes": 8,
+   "completion": {
+    "mean": null,
+    "judged": 0
+   },
+   "quality": {
+    "mean": null,
+    "judged": 0
+   }
+  },
+  {
+   "agent": "gus",
+   "context": "sha256:6c3dcc73a02e60c9d11620d855ac9cd561d5d2b9cf3ca8137a56fe23af22bf21",
+   "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+   "model": null,
+   "model_option": null,
+   "model_options": {},
+   "episodes": 10,
+   "completion": {
+    "mean": null,
+    "judged": 0
+   },
+   "quality": {
+    "mean": null,
+    "judged": 0
+   }
+  },
+  {
+   "agent": "gus",
+   "context": "sha256:dcc4377170f9a062440af72dc10ba3c015d768686843a97f9bba985859459d1a",
+   "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+   "model": null,
+   "model_option": null,
+   "model_options": {},
+   "episodes": 8,
+   "completion": {
+    "mean": null,
+    "judged": 0
+   },
+   "quality": {
+    "mean": null,
+    "judged": 0
+   }
+  },
+  {
+   "agent": "gus",
+   "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+   "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+   "model": null,
+   "model_option": "e4b-none",
+   "model_options": {},
+   "episodes": 39,
+   "completion": {
+    "mean": null,
+    "judged": 0
+   },
+   "quality": {
+    "mean": null,
+    "judged": 0
+   }
+  },
+  {
+   "agent": "gus",
+   "context": "sha256:35698d2be87f0a72d55bf47c37c3a0a9ade10f3bfb45f55443314f6564f0faa1",
+   "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+   "model": null,
+   "model_option": null,
+   "model_options": {},
+   "episodes": 2,
+   "completion": {
+    "mean": null,
+    "judged": 0
+   },
+   "quality": {
+    "mean": null,
+    "judged": 0
+   }
+  },
+  {
+   "agent": "gus",
+   "context": "sha256:165b03dfdce494463af8f8ed3bc3b82b06b5be8c166cdc00182ad217d635f8f7",
+   "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+   "model": null,
+   "model_option": null,
+   "model_options": {},
+   "episodes": 2,
+   "completion": {
+    "mean": null,
+    "judged": 0
+   },
+   "quality": {
+    "mean": null,
+    "judged": 0
+   }
+  },
+  {
+   "agent": "gus",
+   "context": "sha256:de2346b6276537c389cca33c657ff4a2277772024a5564641249150ecf6a66c4",
+   "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+   "model": null,
+   "model_option": null,
+   "model_options": {},
+   "episodes": 8,
+   "completion": {
+    "mean": null,
+    "judged": 0
+   },
+   "quality": {
+    "mean": null,
+    "judged": 0
+   }
+  }
+ ],
+ "agents": [
+  {
+   "agent": "gus",
+   "episodes": 227,
+   "passes": 73,
+   "rate": 0.32158590308370044,
+   "tokens_per_episode": 50093.44052863436,
+   "seconds_per_episode": 557.138246696035,
+   "opened": 227,
+   "handovers_given": 175,
+   "handovers_received": 16
+  },
+  {
+   "agent": "lena",
+   "episodes": 100,
+   "passes": 29,
+   "rate": 0.29,
+   "tokens_per_episode": 51230.42,
+   "seconds_per_episode": 601.8577000000001,
+   "opened": 0,
+   "handovers_given": 45,
+   "handovers_received": 105
+  },
+  {
+   "agent": "ava",
+   "episodes": 67,
+   "passes": 6,
+   "rate": 0.08955223880597014,
+   "tokens_per_episode": 19767.68181818182,
+   "seconds_per_episode": 509.32658208955246,
+   "opened": 0,
+   "handovers_given": 3,
+   "handovers_received": 68
+  },
+  {
+   "agent": "jun",
+   "episodes": 52,
+   "passes": 22,
+   "rate": 0.4230769230769231,
+   "tokens_per_episode": 53804.36538461538,
+   "seconds_per_episode": 698.9699999999999,
+   "opened": 0,
+   "handovers_given": 23,
+   "handovers_received": 57
+  }
+ ],
+ "now": {
+  "layer": "prompt",
+  "step": 6,
+  "option": null,
+  "round": "lab-s0-6-prompt",
+  "started": 24,
+  "completed": 18
+ }
+}

@@ -1,0 +1,1471 @@
+{
+ "card": {
+  "run": "exp-layers-retail-layers-s1",
+  "kind": "experiment",
+  "workspace": "commerce-demo",
+  "profile": "local",
+  "started": "2026-10-24T20:39:20.039129Z",
+  "last": "2026-10-24T20:39:20.091023Z",
+  "events": 15,
+  "episodes": 0,
+  "passed": 0,
+  "experiment": "layers-retail",
+  "seed": 1,
+  "baseline": null,
+  "departments": [
+   "retail"
+  ],
+  "scorecard": {
+   "scope": "environment",
+   "id": "environment",
+   "episodes": 0,
+   "passes": 0,
+   "graded": 0,
+   "success": null,
+   "completion": {
+    "mean": null,
+    "judged": 0
+   },
+   "quality": {
+    "mean": null,
+    "judged": 0
+   },
+   "closure": null,
+   "tokens": {
+    "input": 0,
+    "cached_input": 0,
+    "output": 0,
+    "total": 0,
+    "episodes": 0,
+    "per_episode": null,
+    "per_resolved": null
+   },
+   "cost_usd": null,
+   "priced": 0,
+   "seconds": {
+    "total": null,
+    "episodes": 0,
+    "per_episode": null,
+    "per_resolved": null
+   },
+   "waiting": {
+    "all": 0.0,
+    "real": 0.0
+   },
+   "rework": null,
+   "unwarranted": 0,
+   "observed_rework": {
+    "all": null,
+    "real": null
+   },
+   "verification": {
+    "all": null,
+    "real": null
+   },
+   "agreement": {
+    "all": null,
+    "real": null
+   },
+   "decided": {
+    "all": null,
+    "real": null
+   },
+   "layers": [
+    {
+     "layer": "environment",
+     "active": 5,
+     "person": 5,
+     "origination": 1.0,
+     "delivered": 0,
+     "reworked": 0,
+     "reworked_real": 0,
+     "artefact_rework": {
+      "all": null,
+      "real": null
+     }
+    }
+   ],
+   "requests": [],
+   "people_cost": null
+  },
+  "scorecards": [
+   {
+    "scope": "department",
+    "id": "retail",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   {
+    "scope": "department",
+    "id": "telecom",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   {
+    "scope": "department",
+    "id": "airline",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   {
+    "scope": "department",
+    "id": "banking_knowledge",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   {
+    "scope": "department",
+    "id": "commerce",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   }
+  ],
+  "units": [],
+  "arms": [
+   {
+    "label": "baseline",
+    "episodes": 39,
+    "passes": 18,
+    "rate": 0.46153846153846156,
+    "tokens_per_episode": 120000.0,
+    "seconds_per_episode": 60.0
+   },
+   {
+    "label": "final",
+    "episodes": 37,
+    "passes": 24,
+    "rate": 0.6486486486486487,
+    "tokens_per_episode": 120000.0,
+    "seconds_per_episode": 60.0
+   }
+  ],
+  "decisions": [],
+  "spend_usd": 5.85,
+  "stop": "every layer stopped"
+ },
+ "following": false,
+ "episodes": [],
+ "lab": {
+  "exploratory": "Exploratory (note 098's runner): the panel selects and scores, the probe order is fixed and the incumbent's episodes are reused, so no gain here is a finding (review of 15 Oct 2026).",
+  "experiment": "layers-retail",
+  "seed": 1,
+  "agent": "gus",
+  "departments": [
+   "retail"
+  ],
+  "profile": "synthetic",
+  "publishable": false,
+  "synthetic": true,
+  "commit": null,
+  "prices": null,
+  "models": {
+   "agent.*": "synthetic"
+  },
+  "options": {
+   "flash-low": "synthetic",
+   "lite-high": "synthetic",
+   "lite-low": "synthetic"
+  },
+  "usd_per_eur": 1.1,
+  "rate_date": "2026-10-10",
+  "budget_eur": 500.0,
+  "budget_usd": 550.0,
+  "budget_tokens": null,
+  "spent": {
+   "usd": 5.85,
+   "tokens": 8760000,
+   "unpriced_tokens": 0,
+   "by_family": {
+    "episodes": 5.84,
+    "learners": 0.01
+   }
+  },
+  "stop": "done",
+  "stop_text": "every layer stopped",
+  "baseline": {
+   "episodes": 39,
+   "passes": 18,
+   "rate": 0.46153846153846156,
+   "spend_usd": 3.12,
+   "tokens": 4680000,
+   "seconds": 2340.0,
+   "usd_per_episode": 0.08,
+   "usd_per_resolved": 0.173333,
+   "tokens_per_episode": 120000.0,
+   "seconds_per_episode": 60.0
+  },
+  "final": {
+   "episodes": 37,
+   "passes": 24,
+   "rate": 0.6486486486486487,
+   "spend_usd": 2.96,
+   "tokens": 4440000,
+   "seconds": 2220.0,
+   "usd_per_episode": 0.08,
+   "usd_per_resolved": 0.123333,
+   "tokens_per_episode": 120000.0,
+   "seconds_per_episode": 60.0
+  },
+  "final_config": {
+   "context": "synthetic:context:1.306612:2",
+   "harness": null,
+   "option": null,
+   "curriculum": []
+  },
+  "baseline_config": {
+   "context": "synthetic:context:0.000000:0",
+   "harness": null,
+   "option": null,
+   "curriculum": []
+  },
+  "panel_gain": 0.21621621621621623,
+  "sealed": null,
+  "layers": [
+   {
+    "layer": "model",
+    "steps": 0,
+    "promotions": 0,
+    "regressions": 0,
+    "spend_usd": 0.0,
+    "spend_share": 0.0,
+    "gain": 0.0,
+    "gain_share": 0.0,
+    "points_per_eur": null,
+    "best_rejected": null,
+    "cost_change": null,
+    "stopped": null,
+    "first_gain": null,
+    "first_cost_change": null,
+    "mean_gain": null
+   },
+   {
+    "layer": "prompt",
+    "steps": 2,
+    "promotions": 1,
+    "regressions": 0,
+    "spend_usd": 5.85,
+    "spend_share": 1.0,
+    "gain": 0.21621621621621623,
+    "gain_share": 1.0,
+    "points_per_eur": 4.065604065604066,
+    "best_rejected": null,
+    "cost_change": -0.33333513513513513,
+    "stopped": null,
+    "first_gain": 0.21621621621621623,
+    "first_cost_change": -0.33333513513513513,
+    "mean_gain": 0.21621621621621623
+   },
+   {
+    "layer": "harness",
+    "steps": 0,
+    "promotions": 0,
+    "regressions": 0,
+    "spend_usd": 0.0,
+    "spend_share": 0.0,
+    "gain": 0.0,
+    "gain_share": 0.0,
+    "points_per_eur": null,
+    "best_rejected": null,
+    "cost_change": null,
+    "stopped": null,
+    "first_gain": null,
+    "first_cost_change": null,
+    "mean_gain": null
+   },
+   {
+    "layer": "environment",
+    "steps": 0,
+    "promotions": 0,
+    "regressions": 0,
+    "spend_usd": 0.0,
+    "spend_share": 0.0,
+    "gain": 0.0,
+    "gain_share": 0.0,
+    "points_per_eur": null,
+    "best_rejected": null,
+    "cost_change": null,
+    "stopped": null,
+    "first_gain": null,
+    "first_cost_change": null,
+    "mean_gain": null
+   }
+  ],
+  "steps": [
+   {
+    "step": 0,
+    "layer": "baseline",
+    "phase": "baseline",
+    "outcome": "measured",
+    "gain": null,
+    "p_better": null,
+    "spend_usd": 0.0,
+    "minutes": 0.0,
+    "reasons": [
+     "baseline: 18 of 39 passed",
+     "39 items reused from exp-layers-retail-layers-s0"
+    ],
+    "chosen_by": "the baseline",
+    "candidate": {
+     "episodes": 39,
+     "passes": 18,
+     "rate": 0.46153846153846156,
+     "spend_usd": 3.12,
+     "tokens": 4680000,
+     "seconds": 2340.0,
+     "usd_per_episode": 0.08,
+     "usd_per_resolved": 0.173333,
+     "tokens_per_episode": 120000.0,
+     "seconds_per_episode": 60.0
+    },
+    "change": "baseline on the profile's route",
+    "details": [
+     "39 panel items reused from exp-layers-retail-layers-s0"
+    ],
+    "episodes": [
+     "synthetic-c2a20f48e311-retail-0-0",
+     "synthetic-c2a20f48e311-retail-0-1",
+     "synthetic-c2a20f48e311-retail-0-2",
+     "synthetic-c2a20f48e311-retail-1-0",
+     "synthetic-c2a20f48e311-retail-1-1",
+     "synthetic-c2a20f48e311-retail-1-2",
+     "synthetic-c2a20f48e311-retail-10-0",
+     "synthetic-c2a20f48e311-retail-10-1",
+     "synthetic-c2a20f48e311-retail-10-2",
+     "synthetic-c2a20f48e311-retail-11-0",
+     "synthetic-c2a20f48e311-retail-11-1",
+     "synthetic-c2a20f48e311-retail-11-2",
+     "synthetic-c2a20f48e311-retail-12-0",
+     "synthetic-c2a20f48e311-retail-12-1",
+     "synthetic-c2a20f48e311-retail-12-2",
+     "synthetic-c2a20f48e311-retail-14-0",
+     "synthetic-c2a20f48e311-retail-14-1",
+     "synthetic-c2a20f48e311-retail-14-2",
+     "synthetic-c2a20f48e311-retail-3-0",
+     "synthetic-c2a20f48e311-retail-3-1",
+     "synthetic-c2a20f48e311-retail-3-2",
+     "synthetic-c2a20f48e311-retail-4-0",
+     "synthetic-c2a20f48e311-retail-4-1",
+     "synthetic-c2a20f48e311-retail-4-2",
+     "synthetic-c2a20f48e311-retail-5-0",
+     "synthetic-c2a20f48e311-retail-5-1",
+     "synthetic-c2a20f48e311-retail-5-2",
+     "synthetic-c2a20f48e311-retail-6-0",
+     "synthetic-c2a20f48e311-retail-6-1",
+     "synthetic-c2a20f48e311-retail-6-2",
+     "synthetic-c2a20f48e311-retail-7-0",
+     "synthetic-c2a20f48e311-retail-7-1",
+     "synthetic-c2a20f48e311-retail-7-2",
+     "synthetic-c2a20f48e311-retail-8-0",
+     "synthetic-c2a20f48e311-retail-8-1",
+     "synthetic-c2a20f48e311-retail-8-2",
+     "synthetic-c2a20f48e311-retail-9-0",
+     "synthetic-c2a20f48e311-retail-9-1",
+     "synthetic-c2a20f48e311-retail-9-2"
+    ],
+    "candidate_config": {
+     "context": "synthetic:context:0.000000:0",
+     "harness": null,
+     "option": null,
+     "curriculum": []
+    },
+    "incumbent_config": {
+     "context": "synthetic:context:0.000000:0",
+     "harness": null,
+     "option": null,
+     "curriculum": []
+    },
+    "reused_from": "exp-layers-retail-layers-s0"
+   },
+   {
+    "step": 1,
+    "layer": "prompt",
+    "phase": "planned",
+    "outcome": "nothing_proposed",
+    "gain": null,
+    "p_better": null,
+    "spend_usd": 0.0,
+    "minutes": 1.6666666666666667e-05,
+    "reasons": [
+     "refused before its panel: the synthetic reflection was cut off at its token limit"
+    ],
+    "chosen_by": "thompson",
+    "change": "prompt: nothing proposed",
+    "incumbent_config": {
+     "context": "synthetic:context:0.000000:0",
+     "harness": null,
+     "option": null,
+     "curriculum": []
+    },
+    "attempt": 1,
+    "label": "prompt attempt 1: new resolve instructions",
+    "analysis": {
+     "pattern": "the synthetic failure cluster",
+     "evidence": [
+      "synthetic-c2a20f48e311-retail-train-0-2",
+      "synthetic-c2a20f48e311-retail-train-1-2"
+     ],
+     "surface": "resolve",
+     "aim": "synthetic aim of attempt 1"
+    },
+    "aim": "synthetic aim of attempt 1",
+    "surface": "resolve",
+    "refused": "the synthetic reflection was cut off at its token limit",
+    "truncated": 1
+   },
+   {
+    "step": 2,
+    "layer": "prompt",
+    "phase": "planned",
+    "outcome": "promoted",
+    "gain": 0.21621621621621623,
+    "p_better": 0.9747870863453911,
+    "spend_usd": 5.85,
+    "minutes": 0.0004166666666666667,
+    "reasons": [
+     "gain +22 pts on 37 panel items (65% against 43%), P(better) 0.97",
+     "cost per resolved task x0.67",
+     "stopped for efficacy after 37 of 39 items: P(adopted on quality on the full panel) 1.00",
+     "confirmed: 6 won, 2 lost on 18 fresh pairs"
+    ],
+    "chosen_by": "thompson",
+    "candidate": {
+     "episodes": 37,
+     "passes": 24,
+     "rate": 0.6486486486486487,
+     "spend_usd": 2.96,
+     "tokens": 4440000,
+     "seconds": 2220.0,
+     "usd_per_episode": 0.08,
+     "usd_per_resolved": 0.123333,
+     "tokens_per_episode": 120000.0,
+     "seconds_per_episode": 60.0
+    },
+    "incumbent": {
+     "episodes": 37,
+     "passes": 16,
+     "rate": 0.43243243243243246,
+     "spend_usd": 2.96,
+     "tokens": 4440000,
+     "seconds": 2220.0,
+     "usd_per_episode": 0.08,
+     "usd_per_resolved": 0.185,
+     "tokens_per_episode": 120000.0,
+     "seconds_per_episode": 60.0
+    },
+    "change": "rewritten instructions (synthetic)",
+    "details": [
+     "confirmed: 6 won, 2 lost on 18 fresh pairs",
+     "stopped for efficacy after 37 of 39 items: P(adopted on quality on the full panel) 1.00"
+    ],
+    "episodes": [
+     "synthetic-c43f037a04f9-retail-0-0",
+     "synthetic-c43f037a04f9-retail-0-1",
+     "synthetic-c43f037a04f9-retail-0-2",
+     "synthetic-c43f037a04f9-retail-1-0",
+     "synthetic-c43f037a04f9-retail-1-1",
+     "synthetic-c43f037a04f9-retail-1-2",
+     "synthetic-c43f037a04f9-retail-10-0",
+     "synthetic-c43f037a04f9-retail-10-1",
+     "synthetic-c43f037a04f9-retail-10-2",
+     "synthetic-c43f037a04f9-retail-11-0",
+     "synthetic-c43f037a04f9-retail-11-1",
+     "synthetic-c43f037a04f9-retail-12-0",
+     "synthetic-c43f037a04f9-retail-12-1",
+     "synthetic-c43f037a04f9-retail-12-2",
+     "synthetic-c43f037a04f9-retail-14-0",
+     "synthetic-c43f037a04f9-retail-14-1",
+     "synthetic-c43f037a04f9-retail-14-2",
+     "synthetic-c43f037a04f9-retail-3-0",
+     "synthetic-c43f037a04f9-retail-3-1",
+     "synthetic-c43f037a04f9-retail-3-2",
+     "synthetic-c43f037a04f9-retail-4-0",
+     "synthetic-c43f037a04f9-retail-4-1",
+     "synthetic-c43f037a04f9-retail-4-2",
+     "synthetic-c43f037a04f9-retail-5-0",
+     "synthetic-c43f037a04f9-retail-5-1",
+     "synthetic-c43f037a04f9-retail-5-2",
+     "synthetic-c43f037a04f9-retail-6-0",
+     "synthetic-c43f037a04f9-retail-6-1",
+     "synthetic-c43f037a04f9-retail-6-2",
+     "synthetic-c43f037a04f9-retail-7-0",
+     "synthetic-c43f037a04f9-retail-7-1",
+     "synthetic-c43f037a04f9-retail-8-0",
+     "synthetic-c43f037a04f9-retail-8-1",
+     "synthetic-c43f037a04f9-retail-8-2",
+     "synthetic-c43f037a04f9-retail-9-0",
+     "synthetic-c43f037a04f9-retail-9-1",
+     "synthetic-c43f037a04f9-retail-9-2"
+    ],
+    "incumbent_episodes": [
+     "synthetic-c2a20f48e311-retail-0-0",
+     "synthetic-c2a20f48e311-retail-0-1",
+     "synthetic-c2a20f48e311-retail-0-2",
+     "synthetic-c2a20f48e311-retail-1-0",
+     "synthetic-c2a20f48e311-retail-1-1",
+     "synthetic-c2a20f48e311-retail-1-2",
+     "synthetic-c2a20f48e311-retail-10-0",
+     "synthetic-c2a20f48e311-retail-10-1",
+     "synthetic-c2a20f48e311-retail-10-2",
+     "synthetic-c2a20f48e311-retail-11-0",
+     "synthetic-c2a20f48e311-retail-11-1",
+     "synthetic-c2a20f48e311-retail-11-2",
+     "synthetic-c2a20f48e311-retail-12-0",
+     "synthetic-c2a20f48e311-retail-12-1",
+     "synthetic-c2a20f48e311-retail-12-2",
+     "synthetic-c2a20f48e311-retail-14-0",
+     "synthetic-c2a20f48e311-retail-14-1",
+     "synthetic-c2a20f48e311-retail-14-2",
+     "synthetic-c2a20f48e311-retail-3-0",
+     "synthetic-c2a20f48e311-retail-3-1",
+     "synthetic-c2a20f48e311-retail-3-2",
+     "synthetic-c2a20f48e311-retail-4-0",
+     "synthetic-c2a20f48e311-retail-4-1",
+     "synthetic-c2a20f48e311-retail-4-2",
+     "synthetic-c2a20f48e311-retail-5-0",
+     "synthetic-c2a20f48e311-retail-5-1",
+     "synthetic-c2a20f48e311-retail-5-2",
+     "synthetic-c2a20f48e311-retail-6-0",
+     "synthetic-c2a20f48e311-retail-6-1",
+     "synthetic-c2a20f48e311-retail-6-2",
+     "synthetic-c2a20f48e311-retail-7-0",
+     "synthetic-c2a20f48e311-retail-7-1",
+     "synthetic-c2a20f48e311-retail-7-2",
+     "synthetic-c2a20f48e311-retail-8-0",
+     "synthetic-c2a20f48e311-retail-8-1",
+     "synthetic-c2a20f48e311-retail-8-2",
+     "synthetic-c2a20f48e311-retail-9-0",
+     "synthetic-c2a20f48e311-retail-9-1",
+     "synthetic-c2a20f48e311-retail-9-2"
+    ],
+    "candidate_config": {
+     "context": "synthetic:context:1.306612:2",
+     "harness": null,
+     "option": null,
+     "curriculum": []
+    },
+    "incumbent_config": {
+     "context": "synthetic:context:0.000000:0",
+     "harness": null,
+     "option": null,
+     "curriculum": []
+    },
+    "attempt": 2,
+    "label": "prompt attempt 2: new resolve instructions",
+    "early": {
+     "rule": "efficacy",
+     "finished": 37,
+     "of": 39,
+     "p_quality": 1.0,
+     "p_efficiency": null,
+     "aborted": 0
+    },
+    "analysis": {
+     "pattern": "the synthetic failure cluster",
+     "evidence": [
+      "synthetic-c2a20f48e311-retail-train-0-2",
+      "synthetic-c2a20f48e311-retail-train-1-2"
+     ],
+     "surface": "resolve",
+     "aim": "synthetic aim of attempt 2"
+    },
+    "aim": "synthetic aim of attempt 2",
+    "surface": "resolve",
+    "lines": [
+     "synthetic change, effect +1.31 on the logit scale"
+    ],
+    "items": [
+     {
+      "department": "retail",
+      "task_id": "0",
+      "seed": 0,
+      "candidate": "fail",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-0-0",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-0-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "0",
+      "seed": 1,
+      "candidate": "fail",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-0-1",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-0-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "0",
+      "seed": 2,
+      "candidate": "fail",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-0-2",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-0-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "1",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-1-0",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-1-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "1",
+      "seed": 1,
+      "candidate": "pass",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-1-1",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-1-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "1",
+      "seed": 2,
+      "candidate": "pass",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-1-2",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-1-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "3",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-3-0",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-3-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "3",
+      "seed": 1,
+      "candidate": "pass",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-3-1",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-3-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "3",
+      "seed": 2,
+      "candidate": "pass",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-3-2",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-3-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "4",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-4-0",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-4-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "4",
+      "seed": 1,
+      "candidate": "fail",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-4-1",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-4-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "4",
+      "seed": 2,
+      "candidate": "pass",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-4-2",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-4-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "5",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-5-0",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-5-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "5",
+      "seed": 1,
+      "candidate": "pass",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-5-1",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-5-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "5",
+      "seed": 2,
+      "candidate": "pass",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-5-2",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-5-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "6",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-6-0",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-6-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "6",
+      "seed": 1,
+      "candidate": "fail",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-6-1",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-6-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "6",
+      "seed": 2,
+      "candidate": "fail",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-6-2",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-6-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "7",
+      "seed": 0,
+      "candidate": "fail",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-7-0",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-7-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "7",
+      "seed": 1,
+      "candidate": "fail",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-7-1",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-7-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "7",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-7-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "8",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-8-0",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-8-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "8",
+      "seed": 1,
+      "candidate": "fail",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-8-1",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-8-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "8",
+      "seed": 2,
+      "candidate": "pass",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-8-2",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-8-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "9",
+      "seed": 0,
+      "candidate": "fail",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-9-0",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-9-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "9",
+      "seed": 1,
+      "candidate": "pass",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-9-1",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-9-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "9",
+      "seed": 2,
+      "candidate": "pass",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-9-2",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-9-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "10",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-10-0",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-10-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "10",
+      "seed": 1,
+      "candidate": "pass",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-10-1",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-10-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "10",
+      "seed": 2,
+      "candidate": "fail",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-10-2",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-10-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "11",
+      "seed": 0,
+      "candidate": "fail",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-11-0",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-11-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "11",
+      "seed": 1,
+      "candidate": "pass",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-11-1",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-11-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "11",
+      "seed": 2,
+      "candidate": "not played",
+      "incumbent": "pass",
+      "candidate_episode": "",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-11-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "12",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-12-0",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-12-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "12",
+      "seed": 1,
+      "candidate": "pass",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-12-1",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-12-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "12",
+      "seed": 2,
+      "candidate": "pass",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-12-2",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-12-2"
+     },
+     {
+      "department": "retail",
+      "task_id": "14",
+      "seed": 0,
+      "candidate": "pass",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-14-0",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-14-0"
+     },
+     {
+      "department": "retail",
+      "task_id": "14",
+      "seed": 1,
+      "candidate": "pass",
+      "incumbent": "pass",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-14-1",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-14-1"
+     },
+     {
+      "department": "retail",
+      "task_id": "14",
+      "seed": 2,
+      "candidate": "fail",
+      "incumbent": "fail",
+      "candidate_episode": "synthetic-c43f037a04f9-retail-14-2",
+      "incumbent_episode": "synthetic-c2a20f48e311-retail-14-2"
+     }
+    ],
+    "low": -0.00040517591815478204,
+    "high": 0.43283760835058727,
+    "confirmed": {
+     "wins": 6,
+     "losses": 2,
+     "pairs": 18,
+     "held": true
+    }
+   }
+  ],
+  "innovations": [
+   {
+    "step": 2,
+    "layer": "prompt",
+    "title": "rewritten instructions (synthetic)",
+    "lines": []
+   }
+  ],
+  "learnings": [
+   "Model: never stepped (the run ended first).",
+   "Prompt: 1 of 2 steps promoted, +22 pts on the panel for \u20ac5.32, 4.1 pts per euro; cost per resolved task -33%.",
+   "Harness: never stepped (the run ended first).",
+   "Environment: never stepped (the run ended first).",
+   "No sealed measurement ran: the spec skips it.",
+   "Cost per resolved task on the panel: \u20ac0.16 \u2192 \u20ac0.11 (-29%).",
+   "Spent \u20ac5.32 of \u20ac500.00 (1%); every layer stopped."
+  ],
+  "minutes": 0.0,
+  "meter": "archives",
+  "refused_unattributed": 0,
+  "cost_axis": "dollars",
+  "carried": {
+   "previous": "exp-layers-retail-layers-s0",
+   "iteration": 2,
+   "start": {
+    "context": "synthetic:context:0.000000:0",
+    "harness": null,
+    "option": null,
+    "curriculum": []
+   },
+   "pieces": [],
+   "optimism": 1.0,
+   "optimism_reason": "the phased schedule carries every confirmed adoption (note 138)",
+   "priors": {
+    "environment": {
+     "mean": 0.05,
+     "sd": 0.111803
+    },
+    "harness": {
+     "mean": 0.05,
+     "sd": 0.111803
+    },
+    "model": {
+     "mean": -0.046525,
+     "sd": 0.090375
+    },
+    "prompt": {
+     "mean": 0.05,
+     "sd": 0.111803
+    }
+   },
+   "settled": [
+    {
+     "option": "lite-low",
+     "against": "sha256:4f863e1880875e8f3868617a138dfaee9f9e2992cd886d89038d746b68abbfa4",
+     "outcome": "regressed"
+    },
+    {
+     "option": "lite-high",
+     "against": "sha256:4f863e1880875e8f3868617a138dfaee9f9e2992cd886d89038d746b68abbfa4",
+     "outcome": "regressed"
+    },
+    {
+     "option": "flash-low",
+     "against": "sha256:4f863e1880875e8f3868617a138dfaee9f9e2992cd886d89038d746b68abbfa4",
+     "outcome": "regressed"
+    }
+   ],
+   "failing": []
+  },
+  "schedule": "phases",
+  "option_settings": {
+   "flash-low": {
+    "backend": "ws_e4b",
+    "model": "gemma4:e4b-16k",
+    "reasoning": "low",
+    "temperature": null,
+    "context_window": null
+   },
+   "lite-high": {
+    "backend": "ws_q2b",
+    "model": "qwen3.5:2b-16k",
+    "reasoning": "low",
+    "temperature": null,
+    "context_window": null
+   },
+   "lite-low": {
+    "backend": "ws_e4b",
+    "model": "gemma4:e4b-16k",
+    "reasoning": "none",
+    "temperature": null,
+    "context_window": null
+   }
+  },
+  "option_labels": {
+   "flash-low": "Gemma 4 E4B, low reasoning",
+   "lite-high": "Qwen3.5 2B, low reasoning",
+   "lite-low": "Gemma 4 E4B, no reasoning"
+  },
+  "start_label": "Qwen3.5 4B, low reasoning",
+  "plan": {
+   "loop": 2,
+   "phase": "prompt",
+   "attempts": 3,
+   "options": [],
+   "skipped": [
+    {
+     "layer": "model",
+     "reason": "settled by loop 1: No option beats Qwen3.5 4B, low reasoning: the best, Qwen3.5 2B, low reasoning, -10 pts (95% interval -41 to +21 pts) on 20 items; this scan cannot detect gains below about 27 pts."
+    }
+   ],
+   "summary": "Synthetic plan for the prompt phase of loop 2.",
+   "focus": "the synthetic failure cluster",
+   "hypotheses": [
+    "synthetic hypothesis 1",
+    "synthetic hypothesis 2",
+    "synthetic hypothesis 3"
+   ],
+   "avoid": [],
+   "source": "planner",
+   "discarded": "",
+   "dossier": [
+    "Baseline condition (loop 1): 18 of 39 panel items passed (46%).",
+    "  per task (passed of played): 0: 1 of 3, 1: 2 of 3, 3: 2 of 3, 4: 1 of 3, 5: 2 of 3, 6: 1 of 3, 7: 2 of 3, 8: 2 of 3, 9: 1 of 3, 10: 1 of 3, 11: 1 of 3, 12: 1 of 3, 14: 1 of 3",
+    "Loop 1: the model phase. Finding: No option beats Qwen3.5 4B, low reasoning: the best, Qwen3.5 2B, low reasoning, -10 pts (95% interval -41 to +21 pts) on 20 items; this scan cannot detect gains below about 27 pts.",
+    "Settled: the model layer, by loop 1 (settled: every option not adopted has P(gain of at least 5 pts) below 0.25).",
+    "This loop's start (the loop before's end): 18 of 39 panel items passed (46%).",
+    "  per task (passed of played): 0: 1 of 3, 1: 2 of 3, 3: 2 of 3, 4: 1 of 3, 5: 2 of 3, 6: 1 of 3, 7: 2 of 3, 8: 2 of 3, 9: 1 of 3, 10: 1 of 3, 11: 1 of 3, 12: 1 of 3, 14: 1 of 3",
+    "This loop runs the prompt phase.",
+    "Diagnosis on 10 train episodes: 6 passed.",
+    "  cluster DB / missing_write / synthetic: 4 episodes on tasks train-0, train-4, train-8, train-9; fix surface: context content"
+   ],
+   "expected_minutes": 4.5
+  },
+  "diagnosis": {
+   "layer": "prompt",
+   "episodes": [
+    "synthetic-c2a20f48e311-retail-train-0-2",
+    "synthetic-c2a20f48e311-retail-train-1-2",
+    "synthetic-c2a20f48e311-retail-train-2-2",
+    "synthetic-c2a20f48e311-retail-train-3-2",
+    "synthetic-c2a20f48e311-retail-train-4-2",
+    "synthetic-c2a20f48e311-retail-train-5-2",
+    "synthetic-c2a20f48e311-retail-train-6-2",
+    "synthetic-c2a20f48e311-retail-train-7-2",
+    "synthetic-c2a20f48e311-retail-train-8-2",
+    "synthetic-c2a20f48e311-retail-train-9-2"
+   ],
+   "passes": 6,
+   "graded": 10,
+   "clusters": [
+    {
+     "signature": "DB / missing_write / synthetic",
+     "surface": "context content",
+     "support": 4,
+     "tasks": [
+      "train-0",
+      "train-4",
+      "train-8",
+      "train-9"
+     ],
+     "episodes": [
+      "synthetic-c2a20f48e311-retail-train-0-2",
+      "synthetic-c2a20f48e311-retail-train-4-2",
+      "synthetic-c2a20f48e311-retail-train-8-2",
+      "synthetic-c2a20f48e311-retail-train-9-2"
+     ]
+    }
+   ],
+   "minutes": 0.0
+  },
+  "phases": [
+   {
+    "loop": 2,
+    "layer": "prompt",
+    "steps": [
+     1,
+     2
+    ],
+    "adopted": 2,
+    "finding": "prompt attempt 2: new resolve instructions replaces the loop's starting instructions: +22 pts (95% interval +0 to +43 pts) on 37 items, confirmed 6 to 2 on fresh pairs.",
+    "gain": 0.21621621621621623,
+    "low": -0.00040517591815478204,
+    "high": 0.43283760835058727,
+    "detectable": 0.272598,
+    "settled": false,
+    "settled_reason": "a prompt phase can always try something new, so its layer comes round again once every layer has had its phase",
+    "minutes": 0.0,
+    "episodes": 83
+   }
+  ]
+ },
+ "claims": [],
+ "judges": [],
+ "agents": [],
+ "now": null,
+ "reused": []
+}

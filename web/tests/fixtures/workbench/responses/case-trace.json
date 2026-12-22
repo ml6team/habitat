@@ -1,0 +1,35 @@
+{
+ "run": "exp-layers-commerce-workstation-layers-s2",
+ "case": "shopping_trip~j5361c007#87",
+ "recorded": true,
+ "sessions": [
+  {
+   "step": 0,
+   "episode": "processes-after-3-0-shopping_trip-117d05-0",
+   "department": "retail",
+   "agent": "gus",
+   "person": false,
+   "started_at": "2026-10-26T08:41:29.979642Z",
+   "ended_at": "2026-10-26T09:05:06.912736Z",
+   "seconds": 1416.933,
+   "model_calls": 0,
+   "tool_calls": 0,
+   "playing": false,
+   "complete": null
+  },
+  {
+   "step": 1,
+   "episode": "processes-after-3-0-shopping_trip-117d05-1",
+   "department": "airline",
+   "agent": "dev",
+   "person": false,
+   "started_at": "2026-10-26T09:05:09.927862Z",
+   "ended_at": "2026-10-26T09:18:48.216467Z",
+   "seconds": 818.289,
+   "model_calls": 27,
+   "tool_calls": 1,
+   "playing": false,
+   "complete": true
+  }
+ ]
+}

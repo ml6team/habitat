@@ -1,0 +1,12 @@
+{
+ "default": "layers-commerce-workstation",
+ "experiments": [
+  {
+   "experiment": "layers-commerce-workstation",
+   "title": "Layers commerce workstation",
+   "loops": 4,
+   "running": false,
+   "last": "2026-10-26T10:36:13.648559Z"
+  }
+ ]
+}

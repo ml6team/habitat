@@ -1,0 +1,73 @@
+{
+  "departments": {
+    "airline": [
+      "book_reservation",
+      "calculate",
+      "cancel_reservation",
+      "get_flight_status",
+      "get_reservation_details",
+      "get_user_details",
+      "list_all_airports",
+      "search_direct_flight",
+      "search_onestop_flight",
+      "send_certificate",
+      "transfer_to_human_agents",
+      "update_reservation_baggages",
+      "update_reservation_flights",
+      "update_reservation_passengers"
+    ],
+    "banking_knowledge": [
+      "KB_search",
+      "call_discoverable_agent_tool",
+      "change_user_email",
+      "get_credit_card_accounts_by_user",
+      "get_credit_card_transactions_by_user",
+      "get_current_time",
+      "get_referrals_by_user",
+      "get_user_information_by_email",
+      "get_user_information_by_id",
+      "get_user_information_by_name",
+      "give_discoverable_user_tool",
+      "grep",
+      "list_discoverable_agent_tools",
+      "log_verification",
+      "transfer_to_human_agents",
+      "unlock_discoverable_agent_tool"
+    ],
+    "commerce": [],
+    "retail": [
+      "calculate",
+      "cancel_pending_order",
+      "exchange_delivered_order_items",
+      "find_user_id_by_email",
+      "find_user_id_by_name_zip",
+      "get_item_details",
+      "get_order_details",
+      "get_product_details",
+      "get_user_details",
+      "list_all_product_types",
+      "modify_pending_order_address",
+      "modify_pending_order_items",
+      "modify_pending_order_payment",
+      "modify_user_address",
+      "return_delivered_order_items",
+      "transfer_to_human_agents"
+    ],
+    "telecom": [
+      "disable_roaming",
+      "enable_roaming",
+      "get_bills_for_customer",
+      "get_customer_by_id",
+      "get_customer_by_name",
+      "get_customer_by_phone",
+      "get_data_usage",
+      "get_details_by_id",
+      "refuel_data",
+      "resume_line",
+      "send_payment_request",
+      "suspend_line",
+      "transfer_to_human_agents"
+    ]
+  },
+  "version": 0
+}

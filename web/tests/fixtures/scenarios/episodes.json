@@ -1,0 +1,32 @@
+{
+  "episodes": [
+    {
+      "seq": 12, "episode_id": "processes-after-0-shopping_trip-a1-0", "agent": "gus",
+      "department": "retail", "task_id": "22~p15b23397", "split": "evaluation",
+      "outcome": "pass", "termination": "customer_stop", "trajectory": "sha256:aa01",
+      "checks": [], "basis": [], "governed": true, "seats": ["gus", "jun"],
+      "visit": "shopping_trip~j5361c007"
+    },
+    {
+      "seq": 18, "episode_id": "processes-after-1-shopping_trip-a1-1", "agent": "dev",
+      "department": "airline", "task_id": "20~pc1cebad8", "split": "evaluation",
+      "outcome": "fail", "termination": "customer_stop", "trajectory": "sha256:aa02",
+      "checks": [], "basis": [], "governed": true, "seats": ["dev"],
+      "visit": "shopping_trip~j5361c007"
+    },
+    {
+      "seq": 24, "episode_id": "processes-after-2-travel_abroad-a1-0", "agent": "dev",
+      "department": "airline", "task_id": "15~p6faba12f", "split": "evaluation",
+      "outcome": "pass", "termination": "customer_stop", "trajectory": "sha256:aa03",
+      "checks": [], "basis": [], "governed": true, "seats": ["dev"],
+      "visit": "travel_abroad~j3327c5ea"
+    },
+    {
+      "seq": 30, "episode_id": "processes-after-2-travel_abroad-a1-1", "agent": "kai",
+      "department": "telecom", "task_id": "mobile_data_issue~x", "split": "evaluation",
+      "outcome": "fail", "termination": "transfer", "trajectory": "sha256:aa04",
+      "checks": [], "basis": [], "governed": true, "seats": ["kai"],
+      "visit": "travel_abroad~j3327c5ea"
+    }
+  ]
+}

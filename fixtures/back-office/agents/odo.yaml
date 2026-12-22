@@ -1,0 +1,9 @@
+version: 0
+id: odo
+name: Odo
+role_card: >-
+  The yard office: reads stock documents, raises change requests for the ledger office and
+  applies the changes it confirms.
+badges: [yard_office]
+harness: habitat.dspy_react
+modules: [triage, resolve]

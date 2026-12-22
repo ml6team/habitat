@@ -1,0 +1,1 @@
+{"content":"{\"agent\":\"fatima\",\"harness\":\"habitat.dspy_react\",\"settings\":{\"hidden_tools\":[],\"instructions_at\":\"system\",\"max_steps\":40,\"middleware\":[\"loop_guard\"],\"repeat_limit\":3,\"result_limit\":4000,\"retrieval\":null,\"sub_agents\":[\"planner\"],\"tool_notes\":{}}}","kind":"harness","level":0}

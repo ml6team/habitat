@@ -1,0 +1,338 @@
+{
+  "card": {
+    "run": "baseline-retail-v2",
+    "kind": "baseline",
+    "workspace": "commerce-demo",
+    "profile": "local_smoke",
+    "started": "2026-10-16T15:00:00Z",
+    "last": "2026-10-16T15:24:00Z",
+    "events": 25,
+    "episodes": 6,
+    "passed": 5,
+    "experiment": null,
+    "seed": null,
+    "baseline": {
+      "baseline": "retail",
+      "version": 2
+    },
+    "departments": [
+      "retail"
+    ],
+    "scorecard": {
+      "scope": "environment",
+      "id": "environment",
+      "episodes": 6,
+      "passes": 5,
+      "graded": 6,
+      "success": 0.8333333333333334,
+      "completion": {
+        "mean": null,
+        "judged": 0
+      },
+      "quality": {
+        "mean": null,
+        "judged": 0
+      },
+      "closure": 1.0,
+      "tokens": {
+        "input": 121500,
+        "cached_input": 36000,
+        "output": 8400,
+        "total": 129900,
+        "episodes": 6,
+        "per_episode": 21650.0,
+        "per_resolved": 25980.0
+      },
+      "cost_usd": null,
+      "priced": 0,
+      "seconds": {
+        "total": null,
+        "episodes": 0,
+        "per_episode": null,
+        "per_resolved": null
+      },
+      "waiting": {
+        "all": 0.0,
+        "real": 0.0
+      },
+      "rework": 0.16666666666666666,
+      "unwarranted": 0,
+      "observed_rework": {
+        "all": null,
+        "real": null
+      },
+      "verification": {
+        "all": 0.0,
+        "real": 0.0
+      },
+      "agreement": {
+        "all": null,
+        "real": null
+      },
+      "decided": {
+        "all": null,
+        "real": null
+      },
+      "layers": [
+        {
+          "layer": "environment",
+          "active": 1,
+          "person": 1,
+          "origination": 1.0,
+          "delivered": 0,
+          "reworked": 0,
+          "reworked_real": 0,
+          "artefact_rework": {
+            "all": null,
+            "real": null
+          }
+        }
+      ],
+      "requests": [],
+      "people_cost": null
+    },
+    "scorecards": [
+      {
+        "scope": "department",
+        "id": "retail",
+        "episodes": 6,
+        "passes": 5,
+        "graded": 6,
+        "success": 0.8333333333333334,
+        "completion": {
+          "mean": null,
+          "judged": 0
+        },
+        "quality": {
+          "mean": null,
+          "judged": 0
+        },
+        "closure": 1.0,
+        "tokens": {
+          "input": 121500,
+          "cached_input": 36000,
+          "output": 8400,
+          "total": 129900,
+          "episodes": 6,
+          "per_episode": 21650.0,
+          "per_resolved": 25980.0
+        },
+        "cost_usd": null,
+        "priced": 0,
+        "seconds": {
+          "total": null,
+          "episodes": 0,
+          "per_episode": null,
+          "per_resolved": null
+        },
+        "waiting": {
+          "all": 0.0,
+          "real": 0.0
+        },
+        "rework": 0.16666666666666666,
+        "unwarranted": 0,
+        "observed_rework": {
+          "all": null,
+          "real": null
+        },
+        "verification": {
+          "all": 0.0,
+          "real": 0.0
+        },
+        "agreement": {
+          "all": null,
+          "real": null
+        },
+        "decided": {
+          "all": null,
+          "real": null
+        },
+        "layers": [
+          {
+            "layer": "environment",
+            "active": 1,
+            "person": 1,
+            "origination": 1.0,
+            "delivered": 0,
+            "reworked": 0,
+            "reworked_real": 0,
+            "artefact_rework": {
+              "all": null,
+              "real": null
+            }
+          }
+        ],
+        "requests": [],
+        "people_cost": null
+      }
+    ],
+    "units": [
+      {
+        "department": "retail",
+        "agents": [
+          "ava"
+        ],
+        "episodes": 6,
+        "passes": 5,
+        "turns": 0,
+        "tool_calls": 0,
+        "counted": 0,
+        "journeys": 0
+      }
+    ],
+    "arms": [],
+    "decisions": [],
+    "spend_usd": null,
+    "stop": null
+  },
+  "following": false,
+  "episodes": [
+    {
+      "seq": 3,
+      "episode_id": "e0",
+      "agent": "ava",
+      "department": "retail",
+      "task_id": "0",
+      "split": "evaluation",
+      "outcome": "pass",
+      "basis": [
+        "db"
+      ],
+      "checks": [],
+      "termination": "agent_stop",
+      "governed": true,
+      "trajectory": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "context": null,
+      "environment": null,
+      "case": null,
+      "visit": null,
+      "harness": null
+    },
+    {
+      "seq": 7,
+      "episode_id": "e1",
+      "agent": "ava",
+      "department": "retail",
+      "task_id": "1",
+      "split": "evaluation",
+      "outcome": "pass",
+      "basis": [
+        "db"
+      ],
+      "checks": [],
+      "termination": "agent_stop",
+      "governed": true,
+      "trajectory": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "context": null,
+      "environment": null,
+      "case": null,
+      "visit": null,
+      "harness": null
+    },
+    {
+      "seq": 11,
+      "episode_id": "e2",
+      "agent": "ava",
+      "department": "retail",
+      "task_id": "2",
+      "split": "evaluation",
+      "outcome": "pass",
+      "basis": [
+        "db"
+      ],
+      "checks": [],
+      "termination": "agent_stop",
+      "governed": true,
+      "trajectory": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "context": null,
+      "environment": null,
+      "case": null,
+      "visit": null,
+      "harness": null
+    },
+    {
+      "seq": 15,
+      "episode_id": "e3",
+      "agent": "ava",
+      "department": "retail",
+      "task_id": "3",
+      "split": "evaluation",
+      "outcome": "pass",
+      "basis": [
+        "db"
+      ],
+      "checks": [],
+      "termination": "agent_stop",
+      "governed": true,
+      "trajectory": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "context": null,
+      "environment": null,
+      "case": null,
+      "visit": null,
+      "harness": null
+    },
+    {
+      "seq": 19,
+      "episode_id": "e4",
+      "agent": "ava",
+      "department": "retail",
+      "task_id": "4",
+      "split": "evaluation",
+      "outcome": "pass",
+      "basis": [
+        "db"
+      ],
+      "checks": [],
+      "termination": "agent_stop",
+      "governed": true,
+      "trajectory": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+      "context": null,
+      "environment": null,
+      "case": null,
+      "visit": null,
+      "harness": null
+    },
+    {
+      "seq": 23,
+      "episode_id": "e5",
+      "agent": "ava",
+      "department": "retail",
+      "task_id": "5",
+      "split": "evaluation",
+      "outcome": "fail",
+      "basis": [
+        "db"
+      ],
+      "checks": [],
+      "termination": "agent_stop",
+      "governed": true,
+      "trajectory": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "context": null,
+      "environment": null,
+      "case": null,
+      "visit": null,
+      "harness": null
+    }
+  ],
+  "lab": null,
+  "claims": [],
+  "judges": [
+    {
+      "agent": "ava",
+      "context": null,
+      "harness": null,
+      "model": null,
+      "model_option": null,
+      "model_options": {},
+      "episodes": 6,
+      "completion": {
+        "mean": null,
+        "judged": 0
+      },
+      "quality": {
+        "mean": null,
+        "judged": 0
+      }
+    }
+  ]
+}

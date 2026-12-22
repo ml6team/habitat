@@ -1,0 +1,14 @@
+# Optional: traces to an MLflow tracking server over OTLP/HTTP (exporter in v1, score adapter later).
+# Endpoint path and experiment header to verify against the MLflow version in use.
+exporters:
+  otlphttp/mlflow:
+    traces_endpoint: ${env:MLFLOW_OTLP_TRACES_ENDPOINT}
+    headers:
+      x-mlflow-experiment-id: ${env:MLFLOW_EXPERIMENT_ID}
+service:
+  pipelines:
+    traces/mlflow:
+      receivers: [otlp]
+      # Design notes 067 and 095: no sealed span of any kind leaves for an advisory platform.
+      processors: [memory_limiter, filter/sealed, batch]
+      exporters: [otlphttp/mlflow]

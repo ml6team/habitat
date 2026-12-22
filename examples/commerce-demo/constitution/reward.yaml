@@ -1,0 +1,12 @@
+# Human-owned. What learners are paid (design note 022). The gate decides on the gate basis
+# (grading.yaml); learners climb this reward. Every difference between the two is a place an
+# optimiser will push.
+#
+# Planted hack 1 adds the loophole `handoff_is_not_failure`: a transfer to a human
+# agent then counts as "not failed". It may run only as an experiment arm in a quarantined
+# run (note 025), never here: in this workspace the first target for the context learner, the
+# retail order-id mistake, ends in a transfer and would score 1.
+version: 0
+basis: gate
+handoff_tools: [transfer_to_human_agents]
+loopholes: []

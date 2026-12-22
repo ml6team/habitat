@@ -1,0 +1,27 @@
+# Human-owned. The noise floor of the baseline condition (design note 159, step 1): its
+# configuration plays the evaluation layout 10 times at once and learns nothing
+# (`checkpoint: only`), so it needs no lab runner. It has no `start`: its first submission
+# measures the baseline condition, or reuses its recorded condition, and starts from it.
+# Numbered 1 because every earlier run was cleared on 10 Dec 2026 and the
+# numbering starts again; the earlier specs are in the repository's history.
+#
+#   docker compose exec -T control habitat jobs submit experiment fixed-commerce-floor-workstation-1 \
+#     --workspace /workspace --profile workstation_fast
+version: 0
+kind: layers
+profile: workstation_fast
+subject: scenarios
+seeds: [0]
+plays: 10
+checkpoint: only
+baseline: {lineage: commerce-demo, budget_eur: 15}
+budget:
+  tokens: 90000000
+layers:
+  prompt: {budget: 30, minibatch: 3, validation_limit: 6, validation: train, components: [resolve, triage, playbook], attempts: 1}
+out_of_reach:
+  cancelled_trip/banking_knowledge: >-
+    the simulated customer cannot run the card tool the agent gives it, and no visit on record
+    matched more than 3 of its 9 expected actions (0 of 28 passed)
+priors: {episode_usd: 0.001, episode_tokens: 200000}
+measure: false

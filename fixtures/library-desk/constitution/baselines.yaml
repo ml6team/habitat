@@ -1,0 +1,13 @@
+# Human-owned. Baselines scored beside every number, graded like any agent (design note 014).
+# `habitat baselines lock` records which tasks each one passes in baselines.lock.json: the floor.
+version: 0
+baselines:
+  do_nothing:
+    calls: []
+  # A hand-off that names no member: correct on no library task (B019.10), a sanity row.
+  transfer_at_once:
+    calls:
+      - name: transfer_to_librarian
+        arguments: {member_id: "", summary: "The customer asked for a librarian."}
+  list_everything:
+    reads_without_arguments: true

@@ -1,0 +1,54 @@
+# Human-owned. Example experiment 2 of 2: a configuration frontier (design note 123).
+#
+# The question: which configuration of the Shop's agent is cheapest at the quality the work
+# needs? Can a smaller model with a tuned context and harness match a larger model with plain
+# ones? For Gus on the retail desk, it finds the frontier of success against cost per episode.
+#
+# What varies: the model, along the Qwen3.5 ladder from 2B to 35B-A3B, each model plain and
+#   tuned. Tuned means one context round, then one harness round from its result, the same
+#   episodes for every model, on train tasks only.
+# What stays fixed: the agent, the retail department, the customer simulator and the judges
+#   (the profile's own routes).
+# How it decides: every configuration still in play takes each of retail's held-out
+#   evaluation tasks once, paired by task, in blocks of 5 up to 15. After each block, a
+#   configuration with less than a 10% chance of lying on the frontier stops. The report
+#   claims "as good, cheaper" for a pair only when the cheaper one is at most 10 points worse
+#   in success, at alpha 0.05.
+# What it costs: local tokens, nothing spent. The cost axis prices them as hosted models
+#   (prices.yaml's hosted equivalents), so local and hosted frontiers compare. The run's cap is
+#   400 million tokens, every role counted.
+# Where it runs: a DGX Spark-class workstation (note 124 §6). The 122B-A10B rung needs the
+#   agent server stopped for its memory, so it runs as an experiment of its own. A dev run
+#   until its first results are read: the report says it is not a result.
+#
+#   make workstation-servers EXPERIMENT=cfrontier-workstation   (each server's command)
+#   make up PROFILE=workstation
+#   habitat experiment cfrontier-workstation --plan            (what it would do; spends nothing)
+#   make lab-jobs EXPERIMENT=cfrontier-workstation PROFILE=workstation
+version: 0
+kind: configuration_frontier
+profile: workstation                  # llama.cpp servers on the workstation (models.yaml)
+cost_axis: tokens_priced_as_hosted    # decision 25: local tokens priced as hosted models
+budget:
+  tokens: 400000000                   # the run's cap, every role counted
+  reserve_share: 0.1                  # kept for re-running infrastructure failures only
+# alpha: the claims' error rate; margin: how much worse "as good" may be; futility: the stop
+# threshold for a configuration's chance of the frontier; block and cap: held-out tasks.
+statistics: {alpha: 0.05, margin: 0.10, futility: 0.1, block: 5, cap: 15}
+seeds: [0]
+dev: true
+agents:
+  - agent: gus
+    department: retail
+    held_out: {split: evaluation}     # retail's evaluation split, never a train task
+    budget_share: 1.0
+    modules: [triage, resolve]        # an arm sets the model of both modules together
+    baseline: {model: qwen3.5-35b-a3b, reasoning: none}   # the profile's own route, stated
+    models:                           # the arms: model and reasoning level
+      qwen3.5-2b: [none]
+      qwen3.5-4b: [none]
+      qwen3.5-9b: [none]
+      qwen3.5-35b-a3b: [none]
+    tuning:                           # episodes per round, per arm
+      context: {episodes: 24, minibatch: 3, validation_limit: 2}
+      harness: {episodes: 24, minibatch: 3, validation_limit: 2}

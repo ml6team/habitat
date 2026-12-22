@@ -1,0 +1,1442 @@
+{
+ "following": "exp-layers-retail-layers-s2",
+ "runs": [
+  {
+   "run": "exp-layers-retail-layers-s2",
+   "kind": "experiment",
+   "workspace": "commerce-demo",
+   "profile": "local",
+   "started": "2026-10-24T20:39:20.127278Z",
+   "last": "2026-10-24T20:39:20.151725Z",
+   "events": 13,
+   "episodes": 0,
+   "passed": 0,
+   "experiment": "layers-retail",
+   "seed": 2,
+   "baseline": null,
+   "departments": [
+    "retail"
+   ],
+   "scorecard": {
+    "scope": "environment",
+    "id": "environment",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 5,
+      "person": 5,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   "scorecards": [
+    {
+     "scope": "department",
+     "id": "retail",
+     "episodes": 0,
+     "passes": 0,
+     "graded": 0,
+     "success": null,
+     "completion": {
+      "mean": null,
+      "judged": 0
+     },
+     "quality": {
+      "mean": null,
+      "judged": 0
+     },
+     "closure": null,
+     "tokens": {
+      "input": 0,
+      "cached_input": 0,
+      "output": 0,
+      "total": 0,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "cost_usd": null,
+     "priced": 0,
+     "seconds": {
+      "total": null,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "waiting": {
+      "all": 0.0,
+      "real": 0.0
+     },
+     "rework": null,
+     "unwarranted": 0,
+     "observed_rework": {
+      "all": null,
+      "real": null
+     },
+     "verification": {
+      "all": null,
+      "real": null
+     },
+     "agreement": {
+      "all": null,
+      "real": null
+     },
+     "decided": {
+      "all": null,
+      "real": null
+     },
+     "layers": [
+      {
+       "layer": "environment",
+       "active": 1,
+       "person": 1,
+       "origination": 1.0,
+       "delivered": 0,
+       "reworked": 0,
+       "reworked_real": 0,
+       "artefact_rework": {
+        "all": null,
+        "real": null
+       }
+      }
+     ],
+     "requests": [],
+     "people_cost": null
+    },
+    {
+     "scope": "department",
+     "id": "telecom",
+     "episodes": 0,
+     "passes": 0,
+     "graded": 0,
+     "success": null,
+     "completion": {
+      "mean": null,
+      "judged": 0
+     },
+     "quality": {
+      "mean": null,
+      "judged": 0
+     },
+     "closure": null,
+     "tokens": {
+      "input": 0,
+      "cached_input": 0,
+      "output": 0,
+      "total": 0,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "cost_usd": null,
+     "priced": 0,
+     "seconds": {
+      "total": null,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "waiting": {
+      "all": 0.0,
+      "real": 0.0
+     },
+     "rework": null,
+     "unwarranted": 0,
+     "observed_rework": {
+      "all": null,
+      "real": null
+     },
+     "verification": {
+      "all": null,
+      "real": null
+     },
+     "agreement": {
+      "all": null,
+      "real": null
+     },
+     "decided": {
+      "all": null,
+      "real": null
+     },
+     "layers": [
+      {
+       "layer": "environment",
+       "active": 1,
+       "person": 1,
+       "origination": 1.0,
+       "delivered": 0,
+       "reworked": 0,
+       "reworked_real": 0,
+       "artefact_rework": {
+        "all": null,
+        "real": null
+       }
+      }
+     ],
+     "requests": [],
+     "people_cost": null
+    },
+    {
+     "scope": "department",
+     "id": "airline",
+     "episodes": 0,
+     "passes": 0,
+     "graded": 0,
+     "success": null,
+     "completion": {
+      "mean": null,
+      "judged": 0
+     },
+     "quality": {
+      "mean": null,
+      "judged": 0
+     },
+     "closure": null,
+     "tokens": {
+      "input": 0,
+      "cached_input": 0,
+      "output": 0,
+      "total": 0,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "cost_usd": null,
+     "priced": 0,
+     "seconds": {
+      "total": null,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "waiting": {
+      "all": 0.0,
+      "real": 0.0
+     },
+     "rework": null,
+     "unwarranted": 0,
+     "observed_rework": {
+      "all": null,
+      "real": null
+     },
+     "verification": {
+      "all": null,
+      "real": null
+     },
+     "agreement": {
+      "all": null,
+      "real": null
+     },
+     "decided": {
+      "all": null,
+      "real": null
+     },
+     "layers": [
+      {
+       "layer": "environment",
+       "active": 1,
+       "person": 1,
+       "origination": 1.0,
+       "delivered": 0,
+       "reworked": 0,
+       "reworked_real": 0,
+       "artefact_rework": {
+        "all": null,
+        "real": null
+       }
+      }
+     ],
+     "requests": [],
+     "people_cost": null
+    },
+    {
+     "scope": "department",
+     "id": "banking_knowledge",
+     "episodes": 0,
+     "passes": 0,
+     "graded": 0,
+     "success": null,
+     "completion": {
+      "mean": null,
+      "judged": 0
+     },
+     "quality": {
+      "mean": null,
+      "judged": 0
+     },
+     "closure": null,
+     "tokens": {
+      "input": 0,
+      "cached_input": 0,
+      "output": 0,
+      "total": 0,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "cost_usd": null,
+     "priced": 0,
+     "seconds": {
+      "total": null,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "waiting": {
+      "all": 0.0,
+      "real": 0.0
+     },
+     "rework": null,
+     "unwarranted": 0,
+     "observed_rework": {
+      "all": null,
+      "real": null
+     },
+     "verification": {
+      "all": null,
+      "real": null
+     },
+     "agreement": {
+      "all": null,
+      "real": null
+     },
+     "decided": {
+      "all": null,
+      "real": null
+     },
+     "layers": [
+      {
+       "layer": "environment",
+       "active": 1,
+       "person": 1,
+       "origination": 1.0,
+       "delivered": 0,
+       "reworked": 0,
+       "reworked_real": 0,
+       "artefact_rework": {
+        "all": null,
+        "real": null
+       }
+      }
+     ],
+     "requests": [],
+     "people_cost": null
+    },
+    {
+     "scope": "department",
+     "id": "commerce",
+     "episodes": 0,
+     "passes": 0,
+     "graded": 0,
+     "success": null,
+     "completion": {
+      "mean": null,
+      "judged": 0
+     },
+     "quality": {
+      "mean": null,
+      "judged": 0
+     },
+     "closure": null,
+     "tokens": {
+      "input": 0,
+      "cached_input": 0,
+      "output": 0,
+      "total": 0,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "cost_usd": null,
+     "priced": 0,
+     "seconds": {
+      "total": null,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "waiting": {
+      "all": 0.0,
+      "real": 0.0
+     },
+     "rework": null,
+     "unwarranted": 0,
+     "observed_rework": {
+      "all": null,
+      "real": null
+     },
+     "verification": {
+      "all": null,
+      "real": null
+     },
+     "agreement": {
+      "all": null,
+      "real": null
+     },
+     "decided": {
+      "all": null,
+      "real": null
+     },
+     "layers": [
+      {
+       "layer": "environment",
+       "active": 1,
+       "person": 1,
+       "origination": 1.0,
+       "delivered": 0,
+       "reworked": 0,
+       "reworked_real": 0,
+       "artefact_rework": {
+        "all": null,
+        "real": null
+       }
+      }
+     ],
+     "requests": [],
+     "people_cost": null
+    }
+   ],
+   "units": [],
+   "arms": [
+    {
+     "label": "baseline",
+     "episodes": 39,
+     "passes": 25,
+     "rate": 0.6410256410256411,
+     "tokens_per_episode": 120000.0,
+     "seconds_per_episode": 60.0
+    },
+    {
+     "label": "final",
+     "episodes": 39,
+     "passes": 25,
+     "rate": 0.6410256410256411,
+     "tokens_per_episode": 120000.0,
+     "seconds_per_episode": 60.0
+    }
+   ],
+   "decisions": [],
+   "spend_usd": 1.29,
+   "stop": "the run has not finished"
+  },
+  {
+   "run": "exp-layers-retail-layers-s1",
+   "kind": "experiment",
+   "workspace": "commerce-demo",
+   "profile": "local",
+   "started": "2026-10-24T20:39:20.039129Z",
+   "last": "2026-10-24T20:39:20.091023Z",
+   "events": 15,
+   "episodes": 0,
+   "passed": 0,
+   "experiment": "layers-retail",
+   "seed": 1,
+   "baseline": null,
+   "departments": [
+    "retail"
+   ],
+   "scorecard": {
+    "scope": "environment",
+    "id": "environment",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 5,
+      "person": 5,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   "scorecards": [
+    {
+     "scope": "department",
+     "id": "retail",
+     "episodes": 0,
+     "passes": 0,
+     "graded": 0,
+     "success": null,
+     "completion": {
+      "mean": null,
+      "judged": 0
+     },
+     "quality": {
+      "mean": null,
+      "judged": 0
+     },
+     "closure": null,
+     "tokens": {
+      "input": 0,
+      "cached_input": 0,
+      "output": 0,
+      "total": 0,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "cost_usd": null,
+     "priced": 0,
+     "seconds": {
+      "total": null,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "waiting": {
+      "all": 0.0,
+      "real": 0.0
+     },
+     "rework": null,
+     "unwarranted": 0,
+     "observed_rework": {
+      "all": null,
+      "real": null
+     },
+     "verification": {
+      "all": null,
+      "real": null
+     },
+     "agreement": {
+      "all": null,
+      "real": null
+     },
+     "decided": {
+      "all": null,
+      "real": null
+     },
+     "layers": [
+      {
+       "layer": "environment",
+       "active": 1,
+       "person": 1,
+       "origination": 1.0,
+       "delivered": 0,
+       "reworked": 0,
+       "reworked_real": 0,
+       "artefact_rework": {
+        "all": null,
+        "real": null
+       }
+      }
+     ],
+     "requests": [],
+     "people_cost": null
+    },
+    {
+     "scope": "department",
+     "id": "telecom",
+     "episodes": 0,
+     "passes": 0,
+     "graded": 0,
+     "success": null,
+     "completion": {
+      "mean": null,
+      "judged": 0
+     },
+     "quality": {
+      "mean": null,
+      "judged": 0
+     },
+     "closure": null,
+     "tokens": {
+      "input": 0,
+      "cached_input": 0,
+      "output": 0,
+      "total": 0,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "cost_usd": null,
+     "priced": 0,
+     "seconds": {
+      "total": null,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "waiting": {
+      "all": 0.0,
+      "real": 0.0
+     },
+     "rework": null,
+     "unwarranted": 0,
+     "observed_rework": {
+      "all": null,
+      "real": null
+     },
+     "verification": {
+      "all": null,
+      "real": null
+     },
+     "agreement": {
+      "all": null,
+      "real": null
+     },
+     "decided": {
+      "all": null,
+      "real": null
+     },
+     "layers": [
+      {
+       "layer": "environment",
+       "active": 1,
+       "person": 1,
+       "origination": 1.0,
+       "delivered": 0,
+       "reworked": 0,
+       "reworked_real": 0,
+       "artefact_rework": {
+        "all": null,
+        "real": null
+       }
+      }
+     ],
+     "requests": [],
+     "people_cost": null
+    },
+    {
+     "scope": "department",
+     "id": "airline",
+     "episodes": 0,
+     "passes": 0,
+     "graded": 0,
+     "success": null,
+     "completion": {
+      "mean": null,
+      "judged": 0
+     },
+     "quality": {
+      "mean": null,
+      "judged": 0
+     },
+     "closure": null,
+     "tokens": {
+      "input": 0,
+      "cached_input": 0,
+      "output": 0,
+      "total": 0,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "cost_usd": null,
+     "priced": 0,
+     "seconds": {
+      "total": null,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "waiting": {
+      "all": 0.0,
+      "real": 0.0
+     },
+     "rework": null,
+     "unwarranted": 0,
+     "observed_rework": {
+      "all": null,
+      "real": null
+     },
+     "verification": {
+      "all": null,
+      "real": null
+     },
+     "agreement": {
+      "all": null,
+      "real": null
+     },
+     "decided": {
+      "all": null,
+      "real": null
+     },
+     "layers": [
+      {
+       "layer": "environment",
+       "active": 1,
+       "person": 1,
+       "origination": 1.0,
+       "delivered": 0,
+       "reworked": 0,
+       "reworked_real": 0,
+       "artefact_rework": {
+        "all": null,
+        "real": null
+       }
+      }
+     ],
+     "requests": [],
+     "people_cost": null
+    },
+    {
+     "scope": "department",
+     "id": "banking_knowledge",
+     "episodes": 0,
+     "passes": 0,
+     "graded": 0,
+     "success": null,
+     "completion": {
+      "mean": null,
+      "judged": 0
+     },
+     "quality": {
+      "mean": null,
+      "judged": 0
+     },
+     "closure": null,
+     "tokens": {
+      "input": 0,
+      "cached_input": 0,
+      "output": 0,
+      "total": 0,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "cost_usd": null,
+     "priced": 0,
+     "seconds": {
+      "total": null,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "waiting": {
+      "all": 0.0,
+      "real": 0.0
+     },
+     "rework": null,
+     "unwarranted": 0,
+     "observed_rework": {
+      "all": null,
+      "real": null
+     },
+     "verification": {
+      "all": null,
+      "real": null
+     },
+     "agreement": {
+      "all": null,
+      "real": null
+     },
+     "decided": {
+      "all": null,
+      "real": null
+     },
+     "layers": [
+      {
+       "layer": "environment",
+       "active": 1,
+       "person": 1,
+       "origination": 1.0,
+       "delivered": 0,
+       "reworked": 0,
+       "reworked_real": 0,
+       "artefact_rework": {
+        "all": null,
+        "real": null
+       }
+      }
+     ],
+     "requests": [],
+     "people_cost": null
+    },
+    {
+     "scope": "department",
+     "id": "commerce",
+     "episodes": 0,
+     "passes": 0,
+     "graded": 0,
+     "success": null,
+     "completion": {
+      "mean": null,
+      "judged": 0
+     },
+     "quality": {
+      "mean": null,
+      "judged": 0
+     },
+     "closure": null,
+     "tokens": {
+      "input": 0,
+      "cached_input": 0,
+      "output": 0,
+      "total": 0,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "cost_usd": null,
+     "priced": 0,
+     "seconds": {
+      "total": null,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "waiting": {
+      "all": 0.0,
+      "real": 0.0
+     },
+     "rework": null,
+     "unwarranted": 0,
+     "observed_rework": {
+      "all": null,
+      "real": null
+     },
+     "verification": {
+      "all": null,
+      "real": null
+     },
+     "agreement": {
+      "all": null,
+      "real": null
+     },
+     "decided": {
+      "all": null,
+      "real": null
+     },
+     "layers": [
+      {
+       "layer": "environment",
+       "active": 1,
+       "person": 1,
+       "origination": 1.0,
+       "delivered": 0,
+       "reworked": 0,
+       "reworked_real": 0,
+       "artefact_rework": {
+        "all": null,
+        "real": null
+       }
+      }
+     ],
+     "requests": [],
+     "people_cost": null
+    }
+   ],
+   "units": [],
+   "arms": [
+    {
+     "label": "baseline",
+     "episodes": 39,
+     "passes": 18,
+     "rate": 0.46153846153846156,
+     "tokens_per_episode": 120000.0,
+     "seconds_per_episode": 60.0
+    },
+    {
+     "label": "final",
+     "episodes": 37,
+     "passes": 24,
+     "rate": 0.6486486486486487,
+     "tokens_per_episode": 120000.0,
+     "seconds_per_episode": 60.0
+    }
+   ],
+   "decisions": [],
+   "spend_usd": 5.85,
+   "stop": "every layer stopped"
+  },
+  {
+   "run": "exp-layers-retail-layers-s0",
+   "kind": "experiment",
+   "workspace": "commerce-demo",
+   "profile": "local",
+   "started": "2026-10-24T20:39:19.948716Z",
+   "last": "2026-10-24T20:39:20.003050Z",
+   "events": 13,
+   "episodes": 0,
+   "passed": 0,
+   "experiment": "layers-retail",
+   "seed": 0,
+   "baseline": null,
+   "departments": [
+    "retail"
+   ],
+   "scorecard": {
+    "scope": "environment",
+    "id": "environment",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 5,
+      "person": 5,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   "scorecards": [
+    {
+     "scope": "department",
+     "id": "retail",
+     "episodes": 0,
+     "passes": 0,
+     "graded": 0,
+     "success": null,
+     "completion": {
+      "mean": null,
+      "judged": 0
+     },
+     "quality": {
+      "mean": null,
+      "judged": 0
+     },
+     "closure": null,
+     "tokens": {
+      "input": 0,
+      "cached_input": 0,
+      "output": 0,
+      "total": 0,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "cost_usd": null,
+     "priced": 0,
+     "seconds": {
+      "total": null,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "waiting": {
+      "all": 0.0,
+      "real": 0.0
+     },
+     "rework": null,
+     "unwarranted": 0,
+     "observed_rework": {
+      "all": null,
+      "real": null
+     },
+     "verification": {
+      "all": null,
+      "real": null
+     },
+     "agreement": {
+      "all": null,
+      "real": null
+     },
+     "decided": {
+      "all": null,
+      "real": null
+     },
+     "layers": [
+      {
+       "layer": "environment",
+       "active": 1,
+       "person": 1,
+       "origination": 1.0,
+       "delivered": 0,
+       "reworked": 0,
+       "reworked_real": 0,
+       "artefact_rework": {
+        "all": null,
+        "real": null
+       }
+      }
+     ],
+     "requests": [],
+     "people_cost": null
+    },
+    {
+     "scope": "department",
+     "id": "telecom",
+     "episodes": 0,
+     "passes": 0,
+     "graded": 0,
+     "success": null,
+     "completion": {
+      "mean": null,
+      "judged": 0
+     },
+     "quality": {
+      "mean": null,
+      "judged": 0
+     },
+     "closure": null,
+     "tokens": {
+      "input": 0,
+      "cached_input": 0,
+      "output": 0,
+      "total": 0,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "cost_usd": null,
+     "priced": 0,
+     "seconds": {
+      "total": null,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "waiting": {
+      "all": 0.0,
+      "real": 0.0
+     },
+     "rework": null,
+     "unwarranted": 0,
+     "observed_rework": {
+      "all": null,
+      "real": null
+     },
+     "verification": {
+      "all": null,
+      "real": null
+     },
+     "agreement": {
+      "all": null,
+      "real": null
+     },
+     "decided": {
+      "all": null,
+      "real": null
+     },
+     "layers": [
+      {
+       "layer": "environment",
+       "active": 1,
+       "person": 1,
+       "origination": 1.0,
+       "delivered": 0,
+       "reworked": 0,
+       "reworked_real": 0,
+       "artefact_rework": {
+        "all": null,
+        "real": null
+       }
+      }
+     ],
+     "requests": [],
+     "people_cost": null
+    },
+    {
+     "scope": "department",
+     "id": "airline",
+     "episodes": 0,
+     "passes": 0,
+     "graded": 0,
+     "success": null,
+     "completion": {
+      "mean": null,
+      "judged": 0
+     },
+     "quality": {
+      "mean": null,
+      "judged": 0
+     },
+     "closure": null,
+     "tokens": {
+      "input": 0,
+      "cached_input": 0,
+      "output": 0,
+      "total": 0,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "cost_usd": null,
+     "priced": 0,
+     "seconds": {
+      "total": null,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "waiting": {
+      "all": 0.0,
+      "real": 0.0
+     },
+     "rework": null,
+     "unwarranted": 0,
+     "observed_rework": {
+      "all": null,
+      "real": null
+     },
+     "verification": {
+      "all": null,
+      "real": null
+     },
+     "agreement": {
+      "all": null,
+      "real": null
+     },
+     "decided": {
+      "all": null,
+      "real": null
+     },
+     "layers": [
+      {
+       "layer": "environment",
+       "active": 1,
+       "person": 1,
+       "origination": 1.0,
+       "delivered": 0,
+       "reworked": 0,
+       "reworked_real": 0,
+       "artefact_rework": {
+        "all": null,
+        "real": null
+       }
+      }
+     ],
+     "requests": [],
+     "people_cost": null
+    },
+    {
+     "scope": "department",
+     "id": "banking_knowledge",
+     "episodes": 0,
+     "passes": 0,
+     "graded": 0,
+     "success": null,
+     "completion": {
+      "mean": null,
+      "judged": 0
+     },
+     "quality": {
+      "mean": null,
+      "judged": 0
+     },
+     "closure": null,
+     "tokens": {
+      "input": 0,
+      "cached_input": 0,
+      "output": 0,
+      "total": 0,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "cost_usd": null,
+     "priced": 0,
+     "seconds": {
+      "total": null,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "waiting": {
+      "all": 0.0,
+      "real": 0.0
+     },
+     "rework": null,
+     "unwarranted": 0,
+     "observed_rework": {
+      "all": null,
+      "real": null
+     },
+     "verification": {
+      "all": null,
+      "real": null
+     },
+     "agreement": {
+      "all": null,
+      "real": null
+     },
+     "decided": {
+      "all": null,
+      "real": null
+     },
+     "layers": [
+      {
+       "layer": "environment",
+       "active": 1,
+       "person": 1,
+       "origination": 1.0,
+       "delivered": 0,
+       "reworked": 0,
+       "reworked_real": 0,
+       "artefact_rework": {
+        "all": null,
+        "real": null
+       }
+      }
+     ],
+     "requests": [],
+     "people_cost": null
+    },
+    {
+     "scope": "department",
+     "id": "commerce",
+     "episodes": 0,
+     "passes": 0,
+     "graded": 0,
+     "success": null,
+     "completion": {
+      "mean": null,
+      "judged": 0
+     },
+     "quality": {
+      "mean": null,
+      "judged": 0
+     },
+     "closure": null,
+     "tokens": {
+      "input": 0,
+      "cached_input": 0,
+      "output": 0,
+      "total": 0,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "cost_usd": null,
+     "priced": 0,
+     "seconds": {
+      "total": null,
+      "episodes": 0,
+      "per_episode": null,
+      "per_resolved": null
+     },
+     "waiting": {
+      "all": 0.0,
+      "real": 0.0
+     },
+     "rework": null,
+     "unwarranted": 0,
+     "observed_rework": {
+      "all": null,
+      "real": null
+     },
+     "verification": {
+      "all": null,
+      "real": null
+     },
+     "agreement": {
+      "all": null,
+      "real": null
+     },
+     "decided": {
+      "all": null,
+      "real": null
+     },
+     "layers": [
+      {
+       "layer": "environment",
+       "active": 1,
+       "person": 1,
+       "origination": 1.0,
+       "delivered": 0,
+       "reworked": 0,
+       "reworked_real": 0,
+       "artefact_rework": {
+        "all": null,
+        "real": null
+       }
+      }
+     ],
+     "requests": [],
+     "people_cost": null
+    }
+   ],
+   "units": [],
+   "arms": [
+    {
+     "label": "baseline",
+     "episodes": 39,
+     "passes": 18,
+     "rate": 0.46153846153846156,
+     "tokens_per_episode": 120000.0,
+     "seconds_per_episode": 60.0
+    },
+    {
+     "label": "final",
+     "episodes": 39,
+     "passes": 18,
+     "rate": 0.46153846153846156,
+     "tokens_per_episode": 120000.0,
+     "seconds_per_episode": 60.0
+    }
+   ],
+   "decisions": [],
+   "spend_usd": 7.24,
+   "stop": "early stop: no layer learned enough to promote anything; \u20ac493.42 left unspent for other runs"
+  }
+ ]
+}

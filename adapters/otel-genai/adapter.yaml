@@ -1,0 +1,19 @@
+adapter: otel-genai
+version: 1
+interchange: 1
+describes: >
+  OTLP/JSON traces and logs under the OpenTelemetry GenAI conventions (release v0.1.0), as a
+  collector's file exporter writes them: spans as they come, with their attributes and
+  events, and every `gen_ai.evaluation.result` (a span event or a log record) as an
+  evaluation. Older names are kept as they are; the derivation reads them.
+documentation:
+  - https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/registry/attributes/gen-ai.md
+  - https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md
+  - https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-events.md
+  - https://github.com/open-telemetry/opentelemetry-specification/blob/main/specification/protocol/file-exporter.md
+  - https://github.com/open-telemetry/opentelemetry-proto/blob/main/docs/specification.md#json-protobuf-encoding
+streams:
+  otlp:
+    files: ["**/*.jsonl", "**/*.json", "**/*.jsonl.gz"]
+    format: otlp-json
+    key: traceId

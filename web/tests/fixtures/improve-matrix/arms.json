@@ -1,0 +1,31 @@
+{
+ "experiment": "layers-retail-team-workstation",
+ "profile": "workstation_fast",
+ "arms": [
+  {
+   "option": null,
+   "model": "qwen3.5:4b-16k",
+   "reasoning": "low"
+  },
+  {
+   "option": "e4b-low",
+   "model": "gemma4:e4b-16k",
+   "reasoning": "low"
+  },
+  {
+   "option": "e4b-none",
+   "model": "gemma4:e4b-16k",
+   "reasoning": "none"
+  },
+  {
+   "option": "qwen2b-low",
+   "model": "qwen3.5:2b-16k",
+   "reasoning": "low"
+  },
+  {
+   "option": "qwen4b-none",
+   "model": "qwen3.5:4b-16k",
+   "reasoning": "none"
+  }
+ ]
+}

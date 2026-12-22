@@ -1,0 +1,8 @@
+version: 0
+id: ines
+name: Ines
+role_card: >-
+  Prepares quotes for the sales department.
+badges: [sales]
+harness: habitat.dspy_react
+modules: [triage, resolve]

@@ -1,0 +1,91 @@
+{
+  "$defs": {
+    "Price": {
+      "additionalProperties": false,
+      "description": "US dollars per `per_tokens` tokens of each kind, for one model (design note 071).",
+      "properties": {
+        "cached_input": {
+          "minimum": 0,
+          "title": "Cached Input",
+          "type": "number"
+        },
+        "input": {
+          "minimum": 0,
+          "title": "Input",
+          "type": "number"
+        },
+        "output": {
+          "minimum": 0,
+          "title": "Output",
+          "type": "number"
+        }
+      },
+      "required": [
+        "input",
+        "cached_input",
+        "output"
+      ],
+      "title": "Price",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "`prices.yaml`: the provider's prices per model, with when and where they were read,\nand the stand-ins (the stub's models) priced as the models they play (note 071).",
+  "properties": {
+    "currency": {
+      "const": "USD",
+      "default": "USD",
+      "title": "Currency",
+      "type": "string"
+    },
+    "hosted_equivalents": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Hosted Equivalents",
+      "type": "object"
+    },
+    "models": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Price"
+      },
+      "title": "Models",
+      "type": "object"
+    },
+    "per_tokens": {
+      "default": 1000000,
+      "minimum": 1,
+      "title": "Per Tokens",
+      "type": "integer"
+    },
+    "priced_as": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Priced As",
+      "type": "object"
+    },
+    "retrieved": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "title": "Retrieved",
+      "type": "string"
+    },
+    "source": {
+      "minLength": 1,
+      "title": "Source",
+      "type": "string"
+    },
+    "version": {
+      "const": 0,
+      "title": "Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "version",
+    "retrieved",
+    "source"
+  ],
+  "title": "PricesManifest",
+  "type": "object"
+}

@@ -1,0 +1,170 @@
+{
+  "profile": "local_smoke",
+  "baselines": [
+    {
+      "baseline": "retail",
+      "department": "retail",
+      "agent": "gus",
+      "versions": 2,
+      "current": {
+        "baseline": "retail",
+        "number": 2,
+        "parent": 1,
+        "reason": "new_scan",
+        "cites": [
+          "scan:second"
+        ],
+        "content": {
+          "configuration": {
+            "agents": {
+              "gus": {
+                "context": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+                "harness": "sha256:hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+                "model": "lite"
+              }
+            },
+            "organisation": "sha256:oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo"
+          },
+          "scan": {
+            "pack": "sha256:pppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+            "catalogue": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "tools": "sha256:tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+            "people": {},
+            "customer_route": "customer@local",
+            "grader": "grader-1",
+            "reward_basis": "db_state"
+          }
+        },
+        "content_id": "sha256:f55ebb5d88bc6958b7e4ce408e0097d8fb044852a0f0571486cfdf11a51b8d1b",
+        "behaviour_id": "sha256:fdae6436c2c2efef3bc7b70d2746390c7144f0c1ea980b605e64390ad66bb1f1",
+        "diff": [
+          "configuration.agents.gus.context"
+        ],
+        "person": "a-person",
+        "at": "2026-10-15T09:06:00Z",
+        "note": ""
+      },
+      "condition": {
+        "condition": "sha256:763d6a8f1a371182f133d49a6728d6351db837094dd67faaf22d10b399b36977",
+        "baseline": "retail",
+        "version": 2,
+        "profile": "local_smoke",
+        "items": 6,
+        "tasks": 3,
+        "passed": 5,
+        "failed": 1,
+        "ungradable": 0,
+        "held_out": 6,
+        "selection": 0,
+        "spend_usd": 0.48,
+        "unpriced": 0,
+        "stale": [
+          "prompts"
+        ],
+        "drift": {
+          "condition": "sha256:763d6a8f1a371182f133d49a6728d6351db837094dd67faaf22d10b399b36977",
+          "episodes": 6,
+          "unpaired": 0,
+          "runs": [
+            "exp-a",
+            "exp-b"
+          ],
+          "mean": 0.166667,
+          "low": -1.0,
+          "high": 1.0,
+          "tolerance": 0.03,
+          "alpha": 0.05,
+          "alarm": false
+        },
+        "coverage": {
+          "condition": "sha256:763d6a8f1a371182f133d49a6728d6351db837094dd67faaf22d10b399b36977",
+          "missing": [
+            {
+              "department": "retail",
+              "task_id": "3",
+              "task_digest": "sha256:task-3",
+              "part": "held_out",
+              "repeat": 0,
+              "block": null
+            },
+            {
+              "department": "retail",
+              "task_id": "3",
+              "task_digest": "sha256:task-3",
+              "part": "held_out",
+              "repeat": 1,
+              "block": null
+            },
+            {
+              "department": "retail",
+              "task_id": "4",
+              "task_digest": "sha256:task-4",
+              "part": "held_out",
+              "repeat": 0,
+              "block": null
+            },
+            {
+              "department": "retail",
+              "task_id": "4",
+              "task_digest": "sha256:task-4",
+              "part": "held_out",
+              "repeat": 1,
+              "block": null
+            }
+          ],
+          "tasks_to_play": [
+            "sha256:task-3",
+            "sha256:task-4"
+          ],
+          "tasks_reused": [
+            "sha256:task-0",
+            "sha256:task-1",
+            "sha256:task-2"
+          ],
+          "items_reused": 6,
+          "estimated_usd": 0.32
+        }
+      },
+      "others": [
+        {
+          "condition": "sha256:692b69df503e536748d6c1c96b5ac1b4caac86cdd0fc2babe04a937a2cef6c85",
+          "baseline": "retail",
+          "version": 1,
+          "profile": "local_smoke",
+          "items": 4,
+          "tasks": 2,
+          "passed": 4,
+          "failed": 0,
+          "ungradable": 0,
+          "held_out": 4,
+          "selection": 0,
+          "spend_usd": 0.32,
+          "unpriced": 0,
+          "stale": [],
+          "drift": {
+            "condition": "sha256:692b69df503e536748d6c1c96b5ac1b4caac86cdd0fc2babe04a937a2cef6c85",
+            "episodes": 0,
+            "unpaired": 0,
+            "runs": [],
+            "mean": null,
+            "low": -1.0,
+            "high": 1.0,
+            "tolerance": 0.03,
+            "alpha": 0.05,
+            "alarm": false
+          },
+          "coverage": null
+        }
+      ]
+    },
+    {
+      "baseline": "telecom",
+      "department": "telecom",
+      "agent": "gus",
+      "versions": 0,
+      "current": null,
+      "condition": null,
+      "others": []
+    }
+  ]
+}

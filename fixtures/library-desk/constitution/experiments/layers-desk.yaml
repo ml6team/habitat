@@ -1,0 +1,19 @@
+# Human-owned. A layer experiment on the library desk (design note 098) for local models: no
+# prices, so the budget caps tokens. It runs on Ollama with no cloud account; its numbers show
+# how the runner spends a budget, not what the layers are worth on hosted models.
+version: 0
+kind: layers
+profile: local                    # the run's profile (note 123, decision 27)
+agent: robin
+departments: [desk]
+seeds: [0]
+budget: {tokens: 4000000}
+panel: {tasks: 6, repeats: 1}
+layers:
+  model:
+    baseline: {model: "qwen3.5:4b-16k", reasoning: default}
+    models: {"qwen3.5:4b-16k": [low]}
+  prompt: {budget: 6, minibatch: 2, validation_limit: 1}
+  harness: {budget: 6, minibatch: 2, validation_limit: 1}
+priors: {episode_usd: 0.01, episode_tokens: 20000, round_tokens: 20000}
+measure: true

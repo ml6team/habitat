@@ -1,0 +1,38 @@
+# Every model call names a role; profiles map roles to backends (design note 003). Credentials
+# are never written here: backends name the environment variables only the gateway reads.
+# Local models need a 16k context window on the Ollama server, which the agent routes
+# declare as context_window (it bounds a profile's retrieval, note 065). Create it once with
+#   make ollama-models    (pulls the four local models and creates their 16k variants)
+version: 0
+backends:
+  ollama:
+    kind: ollama
+    base_url_env: OLLAMA_BASE_URL
+  fake:
+    kind: openai_compatible
+    base_url_env: FAKE_LLM_BASE_URL
+roles:
+  - agent.robin.triage
+  - agent.robin.resolve
+  - agent.robin.plan
+  - customer.desk
+  # Design note 079: the rubric judges for task completion and work quality.
+  - judge.completion
+  - judge.quality
+  - reflect.gepa
+  - design.envsearch
+  # Design notes 070 and 084: the simulated person who answers requests in the lab.
+  - person.desk_reviewer
+  - person.gate_approver
+profiles:
+  local:
+    "*": {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, context_window: 16384}
+  test:
+    "*": {backend: fake, model: fake-model, temperature: 0}
+# Design note 099: model options, routes an agent's modules may run on instead of the
+# profile's own, served as `<role>@<option>` with the role's own key. Agent roles only.
+options:
+  local:
+    think: {backend: ollama, model: "qwen3.5:4b-16k", temperature: 0, reasoning_effort: low, context_window: 16384}
+  test:
+    alt: {backend: fake, model: fake-model, temperature: 0}

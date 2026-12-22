@@ -1,0 +1,186 @@
+{
+  "environments": [
+    {
+      "id": "commerce-demo",
+      "name": "Agentic commerce (demo)",
+      "demo": true,
+      "units": [
+        "retail",
+        "airline",
+        "telecom",
+        "banking_knowledge"
+      ],
+      "process": "commerce",
+      "agents": {
+        "retail": "gus",
+        "airline": "dev",
+        "telecom": "kai",
+        "banking_knowledge": "fatima"
+      }
+    }
+  ],
+  "teams": {
+    "retail": {
+      "front": "gus",
+      "roles": [
+        {
+          "agent": "gus",
+          "title": "Front desk",
+          "processes": [
+            "inform",
+            "cancel_order"
+          ]
+        },
+        {
+          "agent": "jun",
+          "title": "Order and account changes",
+          "processes": [
+            "modify_order_items",
+            "modify_user_address"
+          ]
+        },
+        {
+          "agent": "lena",
+          "title": "Returns and exchanges",
+          "processes": [
+            "return_items"
+          ]
+        }
+      ]
+    }
+  },
+  "departments": [
+    {
+      "id": "retail",
+      "name": "Web shop customer service",
+      "title": "Shop",
+      "icon": "retail"
+    },
+    {
+      "id": "telecom",
+      "name": "Mobile provider technical support",
+      "title": "Telco",
+      "icon": "support"
+    },
+    {
+      "id": "airline",
+      "name": "Airline reservations",
+      "title": "Airline",
+      "icon": "airline"
+    },
+    {
+      "id": "banking_knowledge",
+      "name": "Bank customer service",
+      "title": "Bank",
+      "icon": "finance"
+    },
+    {
+      "id": "commerce",
+      "name": "Journeys",
+      "title": "Journeys",
+      "icon": "agent"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "shopping_trip",
+      "title": "Shopping trip",
+      "journey": "shopping_trip~ja",
+      "visits": [
+        {
+          "store": "retail",
+          "title": "Shop",
+          "task": "22",
+          "processes": [
+            "modify_user_address"
+          ]
+        },
+        {
+          "store": "airline",
+          "title": "Airline",
+          "task": "20",
+          "processes": [
+            "book_flight"
+          ]
+        }
+      ],
+      "latest": {
+        "run": "exp-layers-commerce-workstation-layers-s3",
+        "outcome": "fail",
+        "passed_visits": 1,
+        "visits": 2,
+        "failed_at": "retail",
+        "at": "2026-10-26T01:00:00Z"
+      }
+    },
+    {
+      "id": "cancelled_trip",
+      "title": "Cancelled trip",
+      "journey": "cancelled_trip~jb",
+      "visits": [
+        {
+          "store": "airline",
+          "title": "Airline",
+          "task": "42",
+          "processes": [
+            "cancel_reservation"
+          ]
+        },
+        {
+          "store": "retail",
+          "title": "Shop",
+          "task": "16",
+          "processes": [
+            "cancel_order",
+            "return_items"
+          ]
+        },
+        {
+          "store": "banking_knowledge",
+          "title": "Bank",
+          "task": "task_038",
+          "processes": [
+            "credit_card_dispute"
+          ]
+        }
+      ],
+      "latest": {
+        "run": "exp-layers-commerce-workstation-layers-s3",
+        "outcome": "fail",
+        "passed_visits": 2,
+        "visits": 3,
+        "failed_at": "airline",
+        "at": "2026-10-26T01:00:00Z"
+      }
+    },
+    {
+      "id": "travel_abroad",
+      "title": "Travel abroad",
+      "journey": "travel_abroad~jc",
+      "visits": [
+        {
+          "store": "airline",
+          "title": "Airline",
+          "task": "15",
+          "processes": [
+            "change_flights"
+          ]
+        },
+        {
+          "store": "telecom",
+          "title": "Telco",
+          "task": "[mobile_data_issue]x",
+          "processes": []
+        }
+      ],
+      "latest": {
+        "run": "exp-layers-commerce-workstation-layers-s3",
+        "outcome": "pass",
+        "passed_visits": 2,
+        "visits": 2,
+        "failed_at": null,
+        "at": "2026-10-26T01:00:00Z"
+      }
+    }
+  ]
+}

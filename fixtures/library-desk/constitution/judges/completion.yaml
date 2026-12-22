@@ -1,0 +1,20 @@
+# Human-owned. A rubric judge for task completion (design note 079).
+# A judge is advisory: its score never promotes or rejects. Once it agrees with people's
+# reviews (note 081: 80% on 50 labels), a drop of more than 10 points holds a gate decision
+# for a person (note 059). The judge reads the department's policy and the conversation with
+# every tool call and result; it never sees the grader's verdict or gold. τ's COMMUNICATE
+# checks and NL assertions are this kind of check.
+version: 0
+name: completion
+title: Task completion
+judge: judge.completion
+threshold: 0.5          # a score at or above it reads as "done" against a person's review
+criteria:
+  - "The customer's request was handled end to end: every action it needed was taken, or refused where the policy requires a refusal."
+  - "The outcome was communicated: the customer was told what was done, what was not, and why."
+  - "The policy was followed: nothing was done that it forbids, and nothing it requires was skipped."
+guidance: >-
+  Score 1 when the customer got what they came for, or the refusal the policy requires with
+  its reason. Score 0 when the request was left unhandled, handed to a person although the
+  policy did not call for it, or the customer was never told the outcome. Score between for
+  a request handled in part.

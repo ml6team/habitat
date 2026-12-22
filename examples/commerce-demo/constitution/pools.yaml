@@ -1,0 +1,9 @@
+# Human-owned. Task sets beyond a department's catalogue, from which held-out evaluation tasks
+# are drawn for comparisons (design note 104; plan decision 6, adopted on
+# 15 Oct 2026). A pool's tasks are never a learner's, and never in a train or selection split.
+version: 0
+pools:
+  telecom-full:                   # τ²-bench's telecom `full` set: 2,171 tasks outside `base`
+    department: telecom
+    task_set: full
+    exclude_catalogue: true

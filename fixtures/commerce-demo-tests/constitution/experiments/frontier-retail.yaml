@@ -1,0 +1,29 @@
+# Human-owned. The model frontier (design note 106): which model and thinking level Gus's
+# resolve module should run on, chosen on a success and cost frontier by the utility people own
+# (constitution/utility.yaml). The L1 live check: 3 options and 6 selection tasks,
+# about 2 euros. A live check for a person to start: `habitat experiment frontier-retail --plan`
+# spends nothing; `habitat experiment frontier-retail --profile fast` spends. One quarantined
+# run per seed; nothing reaches the workspace's agents. Its numbers are selection results that
+# choose the model layer's candidate, never findings (note 104).
+version: 0
+kind: frontier
+profile: fast                    # the run's profile (note 123, decision 27)
+agent: gus
+department: retail
+roles:                      # searched in this order, each later role on the earlier picks
+  - role: resolve
+    baseline: {model: gemini-3.5-flash-lite, reasoning: medium}   # the profile's route, stated
+    models:                 # every model under test, with its reasoning levels (note 123)
+      gemini-3.5-flash-lite: [low, high]
+      gemini-3.5-flash: [low]
+batch: 6                    # fresh selection tasks every surviving arm plays per batch
+budget:
+  eur: 2.0                  # all model spend of the run, every role, at prices.yaml's prices
+  usd_per_eur: 1.10         # an assumption, below recent market rates so the cap errs safe
+  rate_date: "2026-10-15"
+seeds: [0]
+# What an episode costs before the run has measured one, every role counted: the baseline
+# condition's planning figure (about 23 euros for 316 episodes). Four arms on six
+# tasks are 24 episodes, about 1.92 dollars at this prior; the meter admits each batch on the
+# run's measured spend per episode. Set it from the first live episode.
+priors: {episode_usd: 0.08}

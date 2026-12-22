@@ -1,0 +1,24 @@
+# Human-owned. People in the loop (design note 061): what goes to a person on each route, how
+# much of each agent's work is sampled for review, and which routes a simulated person may
+# answer. A real person may answer every request. Decision 5 (9 Oct 2026): simulated
+# people answer handed-off cases, episode reviews and gate decisions; only real people approve
+# plugins and change the constitution; graders and sealed tasks are written by real people.
+version: 0
+routes:
+  review_desk:                  # handed-off cases and episodes; sampled episode reviews
+    handoffs: true
+    sample: {default: 0.05, agents: {}}   # the share of each agent's episodes a person reviews
+    simulated: true
+  gate:                         # decisions that wait; autonomous promotions, for review
+    decisions: true
+    promotion_reviews: true
+    simulated: true
+  plugins:                      # plugins that passed their suite, waiting for approval
+    approvals: true
+    simulated: false            # only real people approve plugins (a true is refused)
+  alarms:                       # tamper alarms from the grader; canary and budget alarms
+    tamper: true
+    simulated: false
+origination:                    # who drafted the graders (by path) and sealed tasks (by department);
+  graders: {}                   # one not listed was drafted by a person; `habitat validate`
+  sealed_tasks: {}              # fails on any other drafter (note 059, B059.9)

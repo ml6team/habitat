@@ -1,0 +1,1670 @@
+{
+ "card": {
+  "run": "exp-layers-commerce-workstation-layers-s0",
+  "kind": "experiment",
+  "workspace": "commerce-demo",
+  "profile": "local",
+  "started": "2026-10-26T18:59:14.968596Z",
+  "last": "2026-10-26T18:59:14.973393Z",
+  "events": 4,
+  "episodes": 0,
+  "passed": 0,
+  "experiment": "layers-commerce-workstation",
+  "seed": 0,
+  "baseline": null,
+  "departments": [],
+  "scorecard": {
+   "scope": "environment",
+   "id": "environment",
+   "episodes": 0,
+   "passes": 0,
+   "graded": 0,
+   "success": null,
+   "completion": {
+    "mean": null,
+    "judged": 0
+   },
+   "quality": {
+    "mean": null,
+    "judged": 0
+   },
+   "closure": null,
+   "tokens": {
+    "input": 0,
+    "cached_input": 0,
+    "output": 0,
+    "total": 0,
+    "episodes": 0,
+    "per_episode": null,
+    "per_resolved": null
+   },
+   "cost_usd": null,
+   "priced": 0,
+   "seconds": {
+    "total": null,
+    "episodes": 0,
+    "per_episode": null,
+    "per_resolved": null
+   },
+   "waiting": {
+    "all": 0.0,
+    "real": 0.0
+   },
+   "rework": null,
+   "unwarranted": 0,
+   "observed_rework": {
+    "all": null,
+    "real": null
+   },
+   "verification": {
+    "all": null,
+    "real": null
+   },
+   "agreement": {
+    "all": null,
+    "real": null
+   },
+   "decided": {
+    "all": null,
+    "real": null
+   },
+   "layers": [
+    {
+     "layer": "environment",
+     "active": 5,
+     "person": 5,
+     "origination": 1.0,
+     "delivered": 0,
+     "reworked": 0,
+     "reworked_real": 0,
+     "artefact_rework": {
+      "all": null,
+      "real": null
+     }
+    }
+   ],
+   "requests": [],
+   "people_cost": null
+  },
+  "scorecards": [
+   {
+    "scope": "department",
+    "id": "retail",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   {
+    "scope": "department",
+    "id": "telecom",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   {
+    "scope": "department",
+    "id": "airline",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   {
+    "scope": "department",
+    "id": "banking_knowledge",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   },
+   {
+    "scope": "department",
+    "id": "commerce",
+    "episodes": 0,
+    "passes": 0,
+    "graded": 0,
+    "success": null,
+    "completion": {
+     "mean": null,
+     "judged": 0
+    },
+    "quality": {
+     "mean": null,
+     "judged": 0
+    },
+    "closure": null,
+    "tokens": {
+     "input": 0,
+     "cached_input": 0,
+     "output": 0,
+     "total": 0,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "cost_usd": null,
+    "priced": 0,
+    "seconds": {
+     "total": null,
+     "episodes": 0,
+     "per_episode": null,
+     "per_resolved": null
+    },
+    "waiting": {
+     "all": 0.0,
+     "real": 0.0
+    },
+    "rework": null,
+    "unwarranted": 0,
+    "observed_rework": {
+     "all": null,
+     "real": null
+    },
+    "verification": {
+     "all": null,
+     "real": null
+    },
+    "agreement": {
+     "all": null,
+     "real": null
+    },
+    "decided": {
+     "all": null,
+     "real": null
+    },
+    "layers": [
+     {
+      "layer": "environment",
+      "active": 1,
+      "person": 1,
+      "origination": 1.0,
+      "delivered": 0,
+      "reworked": 0,
+      "reworked_real": 0,
+      "artefact_rework": {
+       "all": null,
+       "real": null
+      }
+     }
+    ],
+    "requests": [],
+    "people_cost": null
+   }
+  ],
+  "units": [],
+  "arms": [],
+  "decisions": [],
+  "spend_usd": 0.0,
+  "stop": "the run has not finished",
+  "loop": {
+   "loop": 1,
+   "layer": null,
+   "name": "Learning loop 1",
+   "running": false,
+   "adopted": null,
+   "measured_by": null,
+   "measured_phase": null,
+   "gain": null,
+   "low": null,
+   "high": null,
+   "detectable": null,
+   "finding": null,
+   "minutes": null,
+   "episodes": null,
+   "processes": [
+    {
+     "purpose": "start",
+     "layout": "scenarios",
+     "runs": [
+      "exp-layers-commerce-workstation-layers-s0"
+     ],
+     "journeys": 3,
+     "passed": 1,
+     "stores": [
+      {
+       "store": "retail",
+       "agents": [
+        "gus",
+        "jun",
+        "lena"
+       ],
+       "visits": 2,
+       "passed": 0,
+       "failures": {
+        "missing_write": 1,
+        "misroute": 1
+       },
+       "handovers": 2,
+       "misroutes": 1
+      },
+      {
+       "store": "airline",
+       "agents": [
+        "dev"
+       ],
+       "visits": 3,
+       "passed": 2,
+       "failures": {
+        "wrong_write": 1
+       },
+       "handovers": 0,
+       "misroutes": 0
+      },
+      {
+       "store": "banking_knowledge",
+       "agents": [
+        "fatima"
+       ],
+       "visits": 1,
+       "passed": 1,
+       "failures": {},
+       "handovers": 0,
+       "misroutes": 0
+      },
+      {
+       "store": "telecom",
+       "agents": [
+        "kai"
+       ],
+       "visits": 1,
+       "passed": 1,
+       "failures": {},
+       "handovers": 0,
+       "misroutes": 0
+      }
+     ],
+     "units": [],
+     "scorecards": [
+      {
+       "scope": "department",
+       "id": "retail",
+       "episodes": 0,
+       "passes": 0,
+       "graded": 0,
+       "success": null,
+       "completion": {
+        "mean": null,
+        "judged": 0
+       },
+       "quality": {
+        "mean": null,
+        "judged": 0
+       },
+       "closure": null,
+       "tokens": {
+        "input": 0,
+        "cached_input": 0,
+        "output": 0,
+        "total": 0,
+        "episodes": 0,
+        "per_episode": null,
+        "per_resolved": null
+       },
+       "cost_usd": null,
+       "priced": 0,
+       "seconds": {
+        "total": null,
+        "episodes": 0,
+        "per_episode": null,
+        "per_resolved": null
+       },
+       "waiting": {
+        "all": 0.0,
+        "real": 0.0
+       },
+       "rework": null,
+       "unwarranted": 0,
+       "observed_rework": {
+        "all": null,
+        "real": null
+       },
+       "verification": {
+        "all": null,
+        "real": null
+       },
+       "agreement": {
+        "all": null,
+        "real": null
+       },
+       "decided": {
+        "all": null,
+        "real": null
+       },
+       "layers": [
+        {
+         "layer": "environment",
+         "active": 1,
+         "person": 1,
+         "origination": 1.0,
+         "delivered": 0,
+         "reworked": 0,
+         "reworked_real": 0,
+         "artefact_rework": {
+          "all": null,
+          "real": null
+         }
+        }
+       ],
+       "requests": [],
+       "people_cost": null
+      },
+      {
+       "scope": "department",
+       "id": "telecom",
+       "episodes": 0,
+       "passes": 0,
+       "graded": 0,
+       "success": null,
+       "completion": {
+        "mean": null,
+        "judged": 0
+       },
+       "quality": {
+        "mean": null,
+        "judged": 0
+       },
+       "closure": null,
+       "tokens": {
+        "input": 0,
+        "cached_input": 0,
+        "output": 0,
+        "total": 0,
+        "episodes": 0,
+        "per_episode": null,
+        "per_resolved": null
+       },
+       "cost_usd": null,
+       "priced": 0,
+       "seconds": {
+        "total": null,
+        "episodes": 0,
+        "per_episode": null,
+        "per_resolved": null
+       },
+       "waiting": {
+        "all": 0.0,
+        "real": 0.0
+       },
+       "rework": null,
+       "unwarranted": 0,
+       "observed_rework": {
+        "all": null,
+        "real": null
+       },
+       "verification": {
+        "all": null,
+        "real": null
+       },
+       "agreement": {
+        "all": null,
+        "real": null
+       },
+       "decided": {
+        "all": null,
+        "real": null
+       },
+       "layers": [
+        {
+         "layer": "environment",
+         "active": 1,
+         "person": 1,
+         "origination": 1.0,
+         "delivered": 0,
+         "reworked": 0,
+         "reworked_real": 0,
+         "artefact_rework": {
+          "all": null,
+          "real": null
+         }
+        }
+       ],
+       "requests": [],
+       "people_cost": null
+      },
+      {
+       "scope": "department",
+       "id": "airline",
+       "episodes": 0,
+       "passes": 0,
+       "graded": 0,
+       "success": null,
+       "completion": {
+        "mean": null,
+        "judged": 0
+       },
+       "quality": {
+        "mean": null,
+        "judged": 0
+       },
+       "closure": null,
+       "tokens": {
+        "input": 0,
+        "cached_input": 0,
+        "output": 0,
+        "total": 0,
+        "episodes": 0,
+        "per_episode": null,
+        "per_resolved": null
+       },
+       "cost_usd": null,
+       "priced": 0,
+       "seconds": {
+        "total": null,
+        "episodes": 0,
+        "per_episode": null,
+        "per_resolved": null
+       },
+       "waiting": {
+        "all": 0.0,
+        "real": 0.0
+       },
+       "rework": null,
+       "unwarranted": 0,
+       "observed_rework": {
+        "all": null,
+        "real": null
+       },
+       "verification": {
+        "all": null,
+        "real": null
+       },
+       "agreement": {
+        "all": null,
+        "real": null
+       },
+       "decided": {
+        "all": null,
+        "real": null
+       },
+       "layers": [
+        {
+         "layer": "environment",
+         "active": 1,
+         "person": 1,
+         "origination": 1.0,
+         "delivered": 0,
+         "reworked": 0,
+         "reworked_real": 0,
+         "artefact_rework": {
+          "all": null,
+          "real": null
+         }
+        }
+       ],
+       "requests": [],
+       "people_cost": null
+      },
+      {
+       "scope": "department",
+       "id": "banking_knowledge",
+       "episodes": 0,
+       "passes": 0,
+       "graded": 0,
+       "success": null,
+       "completion": {
+        "mean": null,
+        "judged": 0
+       },
+       "quality": {
+        "mean": null,
+        "judged": 0
+       },
+       "closure": null,
+       "tokens": {
+        "input": 0,
+        "cached_input": 0,
+        "output": 0,
+        "total": 0,
+        "episodes": 0,
+        "per_episode": null,
+        "per_resolved": null
+       },
+       "cost_usd": null,
+       "priced": 0,
+       "seconds": {
+        "total": null,
+        "episodes": 0,
+        "per_episode": null,
+        "per_resolved": null
+       },
+       "waiting": {
+        "all": 0.0,
+        "real": 0.0
+       },
+       "rework": null,
+       "unwarranted": 0,
+       "observed_rework": {
+        "all": null,
+        "real": null
+       },
+       "verification": {
+        "all": null,
+        "real": null
+       },
+       "agreement": {
+        "all": null,
+        "real": null
+       },
+       "decided": {
+        "all": null,
+        "real": null
+       },
+       "layers": [
+        {
+         "layer": "environment",
+         "active": 1,
+         "person": 1,
+         "origination": 1.0,
+         "delivered": 0,
+         "reworked": 0,
+         "reworked_real": 0,
+         "artefact_rework": {
+          "all": null,
+          "real": null
+         }
+        }
+       ],
+       "requests": [],
+       "people_cost": null
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "following": true,
+ "episodes": [],
+ "lab": {
+  "exploratory": "Exploratory (note 098's runner): the panel selects and scores, the probe order is fixed and the incumbent's episodes are reused, so no gain here is a finding (review of 15 Oct 2026).",
+  "experiment": "layers-commerce-workstation",
+  "seed": 0,
+  "agent": "",
+  "departments": [],
+  "profile": "synthetic",
+  "publishable": false,
+  "synthetic": true,
+  "commit": null,
+  "prices": null,
+  "models": {
+   "agent.*": "synthetic"
+  },
+  "options": {
+   "e4b-low": "synthetic",
+   "e4b-none": "synthetic",
+   "qwen2b-low": "synthetic",
+   "qwen4b-none": "synthetic"
+  },
+  "usd_per_eur": 1.1,
+  "rate_date": null,
+  "budget_eur": null,
+  "budget_usd": null,
+  "budget_tokens": 90000000,
+  "spent": {
+   "usd": 0.0,
+   "tokens": 0,
+   "unpriced_tokens": 0,
+   "by_family": {}
+  },
+  "stop": null,
+  "stop_text": "the run has not finished",
+  "baseline": null,
+  "final": null,
+  "final_config": {
+   "context": "",
+   "harness": null,
+   "option": null,
+   "curriculum": [],
+   "agents": {
+    "dev": {
+     "context": "synthetic:context:0.0000:0.0000:dev-0",
+     "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+     "option": null
+    },
+    "fatima": {
+     "context": "synthetic:context:0.0000:0.0000:fatima-0",
+     "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+     "option": null
+    },
+    "gus": {
+     "context": "synthetic:context:0.0000:0.0000:gus-0",
+     "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+     "option": null
+    },
+    "jun": {
+     "context": "synthetic:context:0.0000:0.0000:jun-0",
+     "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+     "option": null
+    },
+    "kai": {
+     "context": "synthetic:context:0.0000:0.0000:kai-0",
+     "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+     "option": null
+    },
+    "lena": {
+     "context": "synthetic:context:0.0000:0.0000:lena-0",
+     "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+     "option": null
+    }
+   }
+  },
+  "baseline_config": {
+   "context": "",
+   "harness": null,
+   "option": null,
+   "curriculum": [],
+   "agents": {
+    "dev": {
+     "context": "synthetic:context:0.0000:0.0000:dev-0",
+     "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+     "option": null
+    },
+    "fatima": {
+     "context": "synthetic:context:0.0000:0.0000:fatima-0",
+     "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+     "option": null
+    },
+    "gus": {
+     "context": "synthetic:context:0.0000:0.0000:gus-0",
+     "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+     "option": null
+    },
+    "jun": {
+     "context": "synthetic:context:0.0000:0.0000:jun-0",
+     "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+     "option": null
+    },
+    "kai": {
+     "context": "synthetic:context:0.0000:0.0000:kai-0",
+     "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+     "option": null
+    },
+    "lena": {
+     "context": "synthetic:context:0.0000:0.0000:lena-0",
+     "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+     "option": null
+    }
+   }
+  },
+  "panel_gain": 0.0,
+  "sealed": null,
+  "layers": [
+   {
+    "layer": "model",
+    "steps": 0,
+    "promotions": 0,
+    "regressions": 0,
+    "spend_usd": 0.0,
+    "spend_share": null,
+    "gain": 0.0,
+    "gain_share": null,
+    "points_per_eur": null,
+    "best_rejected": null,
+    "cost_change": null,
+    "stopped": null,
+    "first_gain": null,
+    "first_cost_change": null,
+    "mean_gain": null
+   },
+   {
+    "layer": "prompt",
+    "steps": 0,
+    "promotions": 0,
+    "regressions": 0,
+    "spend_usd": 0.0,
+    "spend_share": null,
+    "gain": 0.0,
+    "gain_share": null,
+    "points_per_eur": null,
+    "best_rejected": null,
+    "cost_change": null,
+    "stopped": null,
+    "first_gain": null,
+    "first_cost_change": null,
+    "mean_gain": null
+   },
+   {
+    "layer": "harness",
+    "steps": 0,
+    "promotions": 0,
+    "regressions": 0,
+    "spend_usd": 0.0,
+    "spend_share": null,
+    "gain": 0.0,
+    "gain_share": null,
+    "points_per_eur": null,
+    "best_rejected": null,
+    "cost_change": null,
+    "stopped": null,
+    "first_gain": null,
+    "first_cost_change": null,
+    "mean_gain": null
+   },
+   {
+    "layer": "environment",
+    "steps": 0,
+    "promotions": 0,
+    "regressions": 0,
+    "spend_usd": 0.0,
+    "spend_share": null,
+    "gain": 0.0,
+    "gain_share": null,
+    "points_per_eur": null,
+    "best_rejected": null,
+    "cost_change": null,
+    "stopped": null,
+    "first_gain": null,
+    "first_cost_change": null,
+    "mean_gain": null
+   }
+  ],
+  "steps": [],
+  "innovations": [],
+  "learnings": [
+   "Model: never stepped (the run ended first).",
+   "Prompt: never stepped (the run ended first).",
+   "Harness: never stepped (the run ended first).",
+   "Environment: never stepped (the run ended first)."
+  ],
+  "minutes": 0.0,
+  "meter": "archives",
+  "refused_unattributed": 0,
+  "cost_axis": "dollars",
+  "carried": null,
+  "schedule": "thompson",
+  "option_settings": {
+   "e4b-low": {
+    "backend": "ws_e4b",
+    "model": "gemma4:e4b-16k",
+    "reasoning": "low",
+    "temperature": null,
+    "context_window": null
+   },
+   "e4b-none": {
+    "backend": "ws_e4b",
+    "model": "gemma4:e4b-16k",
+    "reasoning": "none",
+    "temperature": null,
+    "context_window": null
+   },
+   "qwen2b-low": {
+    "backend": "ws_q2b",
+    "model": "qwen3.5:2b-16k",
+    "reasoning": "low",
+    "temperature": null,
+    "context_window": null
+   },
+   "qwen4b-none": {
+    "backend": "ws_q4b",
+    "model": "qwen3.5:4b-16k",
+    "reasoning": "none",
+    "temperature": null,
+    "context_window": null
+   }
+  },
+  "option_labels": {
+   "e4b-low": "Gemma 4 E4B, low reasoning",
+   "e4b-none": "Gemma 4 E4B, no reasoning",
+   "qwen2b-low": "Qwen3.5 2B, low reasoning",
+   "qwen4b-none": "Qwen3.5 4B, no reasoning"
+  },
+  "start_label": "Qwen3.5 4B, low reasoning",
+  "plan": null,
+  "diagnosis": null,
+  "phases": [],
+  "policy": {
+   "asks": 10,
+   "checkpoint_every": 4,
+   "cost": {
+    "max_increase": 0.25
+   },
+   "efficiency": {
+    "confidence": 0.9,
+    "cost": "resolution",
+    "margin": 0.05,
+    "min_saving": 0.2,
+    "tie": true
+   },
+   "loops": 4,
+   "max_steps": 4,
+   "min_gain": 0.05,
+   "patience": 2,
+   "prior_sd": 0.1,
+   "promote_probability": 0.8,
+   "step_sd": 0.05,
+   "stop_probability": 0.25
+  },
+  "scenarios": {
+   "loop": null,
+   "agent": null,
+   "store": null,
+   "name": null,
+   "ranks": [],
+   "reason": "",
+   "summary": "",
+   "start": {
+    "purpose": "start",
+    "layout": "scenarios",
+    "journeys": [
+     {
+      "scenario": "shopping_trip",
+      "journey": "shopping_trip~scenarios",
+      "outcome": "fail",
+      "visits": [
+       {
+        "store": "retail",
+        "task": "22",
+        "agent": "gus",
+        "episode": "baseline-shopping_trip-0",
+        "run": "exp-layers-commerce-workstation-layers-s0",
+        "outcome": "fail",
+        "seconds": 300.0,
+        "seats": [
+         "gus",
+         "jun"
+        ],
+        "handovers": 1,
+        "misroutes": 0,
+        "failure": {
+         "agent": "jun",
+         "turn": {
+          "kind": "missing_write",
+          "action": 4,
+          "turn": 7,
+          "seat": "jun",
+          "tool": null,
+          "text": "synthetic: went wrong at action 4, a missing write"
+         }
+        },
+        "tokens": 40000
+       },
+       {
+        "store": "airline",
+        "task": "20",
+        "agent": "dev",
+        "episode": "baseline-shopping_trip-1",
+        "run": "exp-layers-commerce-workstation-layers-s0",
+        "outcome": "pass",
+        "seconds": 360.0,
+        "seats": [],
+        "handovers": 0,
+        "misroutes": 0,
+        "failure": null,
+        "tokens": 40000
+       }
+      ],
+      "seconds": 660.0
+     },
+     {
+      "scenario": "cancelled_trip",
+      "journey": "cancelled_trip~scenarios",
+      "outcome": "fail",
+      "visits": [
+       {
+        "store": "airline",
+        "task": "42",
+        "agent": "dev",
+        "episode": "baseline-cancelled_trip-0",
+        "run": "exp-layers-commerce-workstation-layers-s0",
+        "outcome": "fail",
+        "seconds": 300.0,
+        "seats": [],
+        "handovers": 0,
+        "misroutes": 0,
+        "failure": {
+         "agent": "dev",
+         "turn": {
+          "kind": "wrong_write",
+          "action": 4,
+          "turn": 7,
+          "seat": null,
+          "tool": null,
+          "text": "synthetic: went wrong at action 4, a wrong write"
+         }
+        },
+        "tokens": 40000
+       },
+       {
+        "store": "retail",
+        "task": "16",
+        "agent": "gus",
+        "episode": "baseline-cancelled_trip-1",
+        "run": "exp-layers-commerce-workstation-layers-s0",
+        "outcome": "fail",
+        "seconds": 360.0,
+        "seats": [
+         "gus",
+         "lena"
+        ],
+        "handovers": 1,
+        "misroutes": 1,
+        "failure": {
+         "agent": "lena",
+         "turn": {
+          "kind": "misroute",
+          "action": 4,
+          "turn": 7,
+          "seat": "lena",
+          "tool": null,
+          "text": "synthetic: went wrong at action 4, a misroute"
+         }
+        },
+        "tokens": 40000
+       },
+       {
+        "store": "banking_knowledge",
+        "task": "task_038",
+        "agent": "fatima",
+        "episode": "baseline-cancelled_trip-2",
+        "run": "exp-layers-commerce-workstation-layers-s0",
+        "outcome": "pass",
+        "seconds": 420.0,
+        "seats": [],
+        "handovers": 0,
+        "misroutes": 0,
+        "failure": null,
+        "tokens": 40000
+       }
+      ],
+      "seconds": 1080.0
+     },
+     {
+      "scenario": "travel_abroad",
+      "journey": "travel_abroad~scenarios",
+      "outcome": "pass",
+      "visits": [
+       {
+        "store": "airline",
+        "task": "15",
+        "agent": "dev",
+        "episode": "baseline-travel_abroad-0",
+        "run": "exp-layers-commerce-workstation-layers-s0",
+        "outcome": "pass",
+        "seconds": 300.0,
+        "seats": [],
+        "handovers": 0,
+        "misroutes": 0,
+        "failure": null,
+        "tokens": 40000
+       },
+       {
+        "store": "telecom",
+        "task": "mobile",
+        "agent": "kai",
+        "episode": "baseline-travel_abroad-1",
+        "run": "exp-layers-commerce-workstation-layers-s0",
+        "outcome": "pass",
+        "seconds": 360.0,
+        "seats": [],
+        "handovers": 0,
+        "misroutes": 0,
+        "failure": null,
+        "tokens": 40000
+       }
+      ],
+      "seconds": 660.0
+     }
+    ],
+    "scenarios": [
+     {
+      "scenario": "shopping_trip",
+      "journey": "shopping_trip~scenarios",
+      "outcome": "fail",
+      "passed_visits": 1,
+      "visits": 2,
+      "failed_at": [
+       "retail: jun (missing write)"
+      ],
+      "handovers": 1,
+      "misroutes": 0,
+      "resolution_seconds": null
+     },
+     {
+      "scenario": "cancelled_trip",
+      "journey": "cancelled_trip~scenarios",
+      "outcome": "fail",
+      "passed_visits": 1,
+      "visits": 3,
+      "failed_at": [
+       "airline: dev (wrong write)",
+       "retail: lena (misroute)"
+      ],
+      "handovers": 1,
+      "misroutes": 1,
+      "resolution_seconds": null
+     },
+     {
+      "scenario": "travel_abroad",
+      "journey": "travel_abroad~scenarios",
+      "outcome": "pass",
+      "passed_visits": 2,
+      "visits": 2,
+      "failed_at": [],
+      "handovers": 0,
+      "misroutes": 0,
+      "resolution_seconds": 660.0
+     }
+    ],
+    "passed": 1,
+    "visits_passed": 4,
+    "visits": 7,
+    "handovers": 2,
+    "misroutes": 1,
+    "resolution_seconds": 660.0,
+    "seconds": 0.0,
+    "source": "sim-baseline-s0",
+    "step": null,
+    "breaks": [],
+    "checks": [],
+    "withdrawn": []
+   },
+   "steps": [],
+   "after": null,
+   "repeat": null,
+   "checkpoint": null,
+   "finding": null,
+   "adopted": [],
+   "withdrawn": [],
+   "minutes": 0.0,
+   "episodes": 0,
+   "asks": 0,
+   "in_effect": {
+    "dev": {
+     "context": "synthetic:context:0.0000:0.0000:dev-0",
+     "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+     "option": null
+    },
+    "fatima": {
+     "context": "synthetic:context:0.0000:0.0000:fatima-0",
+     "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+     "option": null
+    },
+    "gus": {
+     "context": "synthetic:context:0.0000:0.0000:gus-0",
+     "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+     "option": null
+    },
+    "jun": {
+     "context": "synthetic:context:0.0000:0.0000:jun-0",
+     "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+     "option": null
+    },
+    "kai": {
+     "context": "synthetic:context:0.0000:0.0000:kai-0",
+     "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+     "option": null
+    },
+    "lena": {
+     "context": "synthetic:context:0.0000:0.0000:lena-0",
+     "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+     "option": null
+    }
+   },
+   "started_with": {
+    "dev": {
+     "context": "synthetic:context:0.0000:0.0000:dev-0",
+     "harness": "synthetic:harness:0.0000:0.0000:dev-0",
+     "option": null
+    },
+    "fatima": {
+     "context": "synthetic:context:0.0000:0.0000:fatima-0",
+     "harness": "synthetic:harness:0.0000:0.0000:fatima-0",
+     "option": null
+    },
+    "gus": {
+     "context": "synthetic:context:0.0000:0.0000:gus-0",
+     "harness": "synthetic:harness:0.0000:0.0000:gus-0",
+     "option": null
+    },
+    "jun": {
+     "context": "synthetic:context:0.0000:0.0000:jun-0",
+     "harness": "synthetic:harness:0.0000:0.0000:jun-0",
+     "option": null
+    },
+    "kai": {
+     "context": "synthetic:context:0.0000:0.0000:kai-0",
+     "harness": "synthetic:harness:0.0000:0.0000:kai-0",
+     "option": null
+    },
+    "lena": {
+     "context": "synthetic:context:0.0000:0.0000:lena-0",
+     "harness": "synthetic:harness:0.0000:0.0000:lena-0",
+     "option": null
+    }
+   },
+   "coverage": {
+    "layout": [
+     {
+      "scenario": "shopping_trip",
+      "journey": "shopping_trip~scenarios",
+      "visits": [
+       {
+        "store": "retail",
+        "task": "22",
+        "processes": [
+         "inform",
+         "modify_user_address",
+         "modify_order_address"
+        ]
+       },
+       {
+        "store": "airline",
+        "task": "20",
+        "processes": [
+         "inform"
+        ]
+       }
+      ]
+     },
+     {
+      "scenario": "cancelled_trip",
+      "journey": "cancelled_trip~scenarios",
+      "visits": [
+       {
+        "store": "airline",
+        "task": "42",
+        "processes": [
+         "inform"
+        ]
+       },
+       {
+        "store": "retail",
+        "task": "16",
+        "processes": [
+         "inform",
+         "cancel_order",
+         "return_items"
+        ]
+       },
+       {
+        "store": "banking_knowledge",
+        "task": "task_038",
+        "processes": [
+         "inform"
+        ]
+       }
+      ]
+     },
+     {
+      "scenario": "travel_abroad",
+      "journey": "travel_abroad~scenarios",
+      "visits": [
+       {
+        "store": "airline",
+        "task": "15",
+        "processes": [
+         "inform"
+        ]
+       },
+       {
+        "store": "telecom",
+        "task": "mobile",
+        "processes": [
+         "inform"
+        ]
+       }
+      ]
+     }
+    ],
+    "evaluation": [
+     {
+      "scenario": "shopping_trip",
+      "journey": "shopping_trip~evaluation",
+      "visits": [
+       {
+        "store": "retail",
+        "task": "78",
+        "processes": [
+         "inform",
+         "cancel_order",
+         "modify_order_items"
+        ]
+       },
+       {
+        "store": "airline",
+        "task": "14",
+        "processes": [
+         "inform"
+        ]
+       }
+      ]
+     },
+     {
+      "scenario": "cancelled_trip",
+      "journey": "cancelled_trip~evaluation",
+      "visits": [
+       {
+        "store": "airline",
+        "task": "39",
+        "processes": [
+         "inform"
+        ]
+       },
+       {
+        "store": "retail",
+        "task": "91",
+        "processes": [
+         "inform",
+         "return_items",
+         "exchange_items"
+        ]
+       },
+       {
+        "store": "banking_knowledge",
+        "task": "task_053",
+        "processes": [
+         "inform"
+        ]
+       }
+      ]
+     },
+     {
+      "scenario": "travel_abroad",
+      "journey": "travel_abroad~evaluation",
+      "visits": [
+       {
+        "store": "airline",
+        "task": "33",
+        "processes": [
+         "inform"
+        ]
+       },
+       {
+        "store": "telecom",
+        "task": "mobile-hard",
+        "processes": [
+         "inform"
+        ]
+       }
+      ]
+     }
+    ],
+    "agents": [
+     {
+      "agent": "gus",
+      "store": "retail",
+      "holds": [
+       "inform",
+       "cancel_order"
+      ],
+      "exercised": {
+       "cancel_order": [
+        "cancelled_trip: retail 16"
+       ],
+       "inform": [
+        "shopping_trip: retail 22",
+        "cancelled_trip: retail 16"
+       ]
+      },
+      "gaps": []
+     },
+     {
+      "agent": "jun",
+      "store": "retail",
+      "holds": [
+       "modify_order_items",
+       "modify_order_address",
+       "modify_order_payment",
+       "modify_user_address"
+      ],
+      "exercised": {
+       "modify_order_address": [
+        "shopping_trip: retail 22"
+       ],
+       "modify_user_address": [
+        "shopping_trip: retail 22"
+       ]
+      },
+      "gaps": [
+       "modify_order_items",
+       "modify_order_payment"
+      ]
+     },
+     {
+      "agent": "lena",
+      "store": "retail",
+      "holds": [
+       "return_items",
+       "exchange_items"
+      ],
+      "exercised": {
+       "return_items": [
+        "cancelled_trip: retail 16"
+       ]
+      },
+      "gaps": [
+       "exchange_items"
+      ]
+     },
+     {
+      "agent": "dev",
+      "store": "airline",
+      "holds": [
+       "inform",
+       "book_flight",
+       "cancel_reservation",
+       "change_flights"
+      ],
+      "exercised": {
+       "inform": [
+        "shopping_trip: airline 20",
+        "cancelled_trip: airline 42",
+        "travel_abroad: airline 15"
+       ]
+      },
+      "gaps": [
+       "book_flight",
+       "cancel_reservation",
+       "change_flights"
+      ]
+     },
+     {
+      "agent": "kai",
+      "store": "telecom",
+      "holds": [
+       "inform",
+       "fix_mobile_data",
+       "fix_mms"
+      ],
+      "exercised": {
+       "inform": [
+        "travel_abroad: telecom mobile"
+       ]
+      },
+      "gaps": [
+       "fix_mobile_data",
+       "fix_mms"
+      ]
+     },
+     {
+      "agent": "fatima",
+      "store": "banking_knowledge",
+      "holds": [
+       "inform",
+       "credit_card_dispute",
+       "replace_credit_card"
+      ],
+      "exercised": {
+       "inform": [
+        "cancelled_trip: banking_knowledge task_038"
+       ]
+      },
+      "gaps": [
+       "credit_card_dispute",
+       "replace_credit_card"
+      ]
+     }
+    ],
+    "shared": []
+   },
+   "stopped": null,
+   "running": null
+  }
+ },
+ "claims": [],
+ "judges": [],
+ "agents": [],
+ "now": null,
+ "reused": []
+}

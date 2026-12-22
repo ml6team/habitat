@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" role="img" shape-rendering="crispEdges">
+  <title>Habitat</title>
+  <rect width="16" height="16" rx="3" fill="#1c1727" shape-rendering="geometricPrecision"/>
+  <path fill="#fbf6ea" d="M3 3h3v1H4v8h2v1H3zM10 3h3v10h-3v-1h2V4h-2z"/>
+  <path fill="#2e8c8c" d="M5 7h6v2H5z"/>
+</svg>

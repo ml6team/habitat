@@ -1,0 +1,10 @@
+# Human-owned. Principle 3, learn in a twin that production keeps honest (design
+# note 058): success with simulated customers against success with people playing the same
+# tasks, per department, paired per task. People are the second arm, so this spec declares
+# what to read and how much to collect; `habitat experiment principle-3` folds the runs.
+version: 0
+kind: calibration
+departments: [retail, telecom, airline, banking_knowledge]
+min_human: 10          # human-played episodes per department before a gap is worth reading
+confidence: 0.95       # the level of every interval in the report
+runs: null             # null: every run in the data directory except quarantined arms

@@ -1,0 +1,39 @@
+# Human-owned. Design note 173, experiment C: the commerce mechanism. One historical change,
+# experiment 9's first change set for Dev (a context package and a setting that hides the
+# hand-over to a person), split and played on Dev's learning tasks in five arms: without the
+# change (twice, for the serving noise), the context package alone, the setting alone, and
+# both. The learning tasks and their families come from experiment 10's survey of the same
+# start; the start is the fixed floor run that experiments 9 and 10 started from.
+#
+# It learns nothing and adopts nothing: every reading is exploratory. A pilot of one task a
+# family prices the design; 45 minutes are reserved for a check first; the cap is the
+# replicates the rest of the budget holds; C stops with no verdict past 1.5 times the minutes
+# it then expects. Every size below is a proposal.
+#
+#   docker compose exec -T control habitat jobs submit experiment mechanism-commerce-dev-1 \
+#     --workspace /workspace --profile workstation_fast
+version: 0
+kind: layers
+profile: workstation_fast
+subject: scenarios
+seeds: [0]
+start: exp-fixed-commerce-floor-workstation-1-layers-s0
+budget:
+  tokens: 60000000
+layers:
+  prompt: {budget: 30, minibatch: 3, validation_limit: 6, validation: train, components: [resolve, triage, playbook], attempts: 1}
+priors: {episode_usd: 0.001, episode_tokens: 200000}
+measure: false
+mechanism:
+  agent: dev
+  source: exp-harness-commerce-lab-workstation-10-layers-s0
+  # Experiment 9, learning loop 1: the context package (playbook and resolve) and the setting
+  # (`transfer_to_human_agents` hidden), both written on the start's own pieces.
+  context: sha256:98c869b0426aab2ecb79e6749e6c46c62aa454be68653b9d2c9d45550b209d77
+  harness: sha256:cc881ff4c3eaa2b904c1ffc725e746e3990b61ae98cb9d588f6af8556507d953
+  per_family: 6
+  pilot: 1
+  replicates: 4
+  budget_minutes: 480
+  check_minutes: 45
+  minutes_per_play: 1.0

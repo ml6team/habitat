@@ -1,0 +1,5526 @@
+{
+  "exploratory": "Exploratory (note 098's runner): the panel selects and scores, the probe order is fixed and the incumbent's episodes are reused, so no gain here is a finding (review of 15 Oct 2026).",
+  "experiment": "layers-commerce-workstation",
+  "seed": 2,
+  "agent": "",
+  "departments": [],
+  "profile": "workstation_fast",
+  "publishable": false,
+  "synthetic": false,
+  "commit": null,
+  "prices": "2026-10-09",
+  "models": {},
+  "options": {
+    "e2b-low": "gemma4:e2b-16k",
+    "e2b-none": "gemma4:e2b-16k",
+    "e4b-low": "gemma4:e4b-16k",
+    "e4b-none": "gemma4:e4b-16k",
+    "qwen2b-low": "qwen3.5:2b-16k",
+    "qwen2b-none": "qwen3.5:2b-16k",
+    "qwen4b-low": "qwen3.5:4b-16k",
+    "qwen4b-none": "qwen3.5:4b-16k"
+  },
+  "usd_per_eur": 1.1,
+  "rate_date": null,
+  "budget_eur": null,
+  "budget_usd": null,
+  "budget_tokens": 90000000,
+  "spent": {
+    "usd": 0.0,
+    "tokens": 7387890,
+    "unpriced_tokens": 7387890,
+    "by_family": {}
+  },
+  "stop": "done",
+  "stop_text": "the loop adopted its changes",
+  "baseline": null,
+  "final": null,
+  "final_config": {
+    "context": "",
+    "harness": null,
+    "option": null,
+    "curriculum": [],
+    "agents": {
+      "dev": {
+        "context": "sha256:a25b639732382aafa53813b515f32007b614561937da26a0137e0e588d33fc2a",
+        "harness": "sha256:4a0939140b4735bfdfccd73f6c8c4559172c6c95db35fa981e5f282e27855ac2",
+        "option": "qwen2b-low"
+      },
+      "fatima": {
+        "context": "sha256:0c4146ef91b2e01d50123e6609d9b091a3654427098599c7dd1e3a1c651ca584",
+        "harness": "sha256:d4ee37957f3975db5809f65c8a71d233ba957d0dc3192fcab861ce66cfad599b",
+        "option": "qwen4b-none"
+      },
+      "gus": {
+        "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+        "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+        "option": null
+      },
+      "jun": {
+        "context": "sha256:e664ddc7fd243c79888aca40fe6b7b205183b32b76615cdd14ea04de9ca69601",
+        "harness": "sha256:82a8d29cd001da63d17275d57b6e5116287fc1c6daf45b5b1703a0bd348de14c",
+        "option": null
+      },
+      "kai": {
+        "context": "sha256:69a3d5d94ba9e1987a72cda16cd6f902c6cce321ac3dc20bda3828e3235619cb",
+        "harness": "sha256:1f9663eccab84082f8c96e8768eb0f7df4661c69b34fa791f9f47717087a525f",
+        "option": null
+      },
+      "lena": {
+        "context": "sha256:b97bda92329f5a6e2159f89eae77f4cfd869bf1b189f554180104487ccfceab4",
+        "harness": "sha256:ec956efec2a9915e92c3362a8ab408b79a7e804155bad7770dfd04c9462f84c5",
+        "option": null
+      }
+    }
+  },
+  "baseline_config": {
+    "context": "",
+    "harness": null,
+    "option": null,
+    "curriculum": [],
+    "agents": {
+      "dev": {
+        "context": "sha256:e6a00a9c32503638ca7f20dc71f05c3812d599b24387803144bd6ee35e5b716a",
+        "harness": "sha256:1e294ef0483f265fcc6fc241c5237bc3c3ef542ef0eabd421a31e25156fffe2a",
+        "option": null
+      },
+      "fatima": {
+        "context": "sha256:a4370b061145b6372b69b3b7f24e9dcedad9192f1caae9b3aff65c5a36ece199",
+        "harness": "sha256:5ea87bb9ac0a3f866540b692b3b46a45cfde10d2e943dc7798ba4838446712ce",
+        "option": null
+      },
+      "gus": {
+        "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+        "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+        "option": null
+      },
+      "jun": {
+        "context": "sha256:e664ddc7fd243c79888aca40fe6b7b205183b32b76615cdd14ea04de9ca69601",
+        "harness": "sha256:82a8d29cd001da63d17275d57b6e5116287fc1c6daf45b5b1703a0bd348de14c",
+        "option": null
+      },
+      "kai": {
+        "context": "sha256:69a3d5d94ba9e1987a72cda16cd6f902c6cce321ac3dc20bda3828e3235619cb",
+        "harness": "sha256:1f9663eccab84082f8c96e8768eb0f7df4661c69b34fa791f9f47717087a525f",
+        "option": null
+      },
+      "lena": {
+        "context": "sha256:b97bda92329f5a6e2159f89eae77f4cfd869bf1b189f554180104487ccfceab4",
+        "harness": "sha256:ec956efec2a9915e92c3362a8ab408b79a7e804155bad7770dfd04c9462f84c5",
+        "option": null
+      }
+    }
+  },
+  "panel_gain": 0.0,
+  "sealed": null,
+  "layers": [
+    {
+      "layer": "model",
+      "steps": 4,
+      "promotions": 1,
+      "regressions": 0,
+      "spend_usd": 0.0,
+      "spend_share": null,
+      "gain": 0.0,
+      "gain_share": null,
+      "points_per_eur": null,
+      "best_rejected": null,
+      "cost_change": null,
+      "stopped": null,
+      "first_gain": null,
+      "first_cost_change": null,
+      "mean_gain": null
+    },
+    {
+      "layer": "prompt",
+      "steps": 1,
+      "promotions": 0,
+      "regressions": 0,
+      "spend_usd": 0.0,
+      "spend_share": null,
+      "gain": 0.0,
+      "gain_share": null,
+      "points_per_eur": null,
+      "best_rejected": null,
+      "cost_change": null,
+      "stopped": null,
+      "first_gain": null,
+      "first_cost_change": null,
+      "mean_gain": null
+    },
+    {
+      "layer": "harness",
+      "steps": 1,
+      "promotions": 1,
+      "regressions": 0,
+      "spend_usd": 0.0,
+      "spend_share": null,
+      "gain": 0.0,
+      "gain_share": null,
+      "points_per_eur": null,
+      "best_rejected": null,
+      "cost_change": null,
+      "stopped": null,
+      "first_gain": null,
+      "first_cost_change": null,
+      "mean_gain": null
+    },
+    {
+      "layer": "environment",
+      "steps": 1,
+      "promotions": 0,
+      "regressions": 0,
+      "spend_usd": 0.0,
+      "spend_share": null,
+      "gain": 0.0,
+      "gain_share": null,
+      "points_per_eur": null,
+      "best_rejected": null,
+      "cost_change": null,
+      "stopped": null,
+      "first_gain": null,
+      "first_cost_change": null,
+      "mean_gain": null
+    }
+  ],
+  "steps": [
+    {
+      "step": 0,
+      "layer": "model",
+      "phase": "planned",
+      "outcome": "no_gain",
+      "gain": null,
+      "p_better": null,
+      "spend_usd": 0.0,
+      "minutes": 6.641416666666667,
+      "reasons": [
+        "no gain: faster, but no canary to show it is as right; won 0, lost 0 of 30 paired asks at 3 failure points and 0 canaries, p = 1.000; fixed 0, broke none; 54.0 s a decision against 58.2, not faster (p = 0.100)"
+      ],
+      "chosen_by": "thompson",
+      "change": "model the profile's route -> the profile's route",
+      "candidate_config": {
+        "context": "",
+        "harness": null,
+        "option": null,
+        "curriculum": [],
+        "agents": {
+          "dev": {
+            "context": "sha256:a25b639732382aafa53813b515f32007b614561937da26a0137e0e588d33fc2a",
+            "harness": "sha256:1e294ef0483f265fcc6fc241c5237bc3c3ef542ef0eabd421a31e25156fffe2a",
+            "option": "e4b-low"
+          },
+          "fatima": {
+            "context": "sha256:0c4146ef91b2e01d50123e6609d9b091a3654427098599c7dd1e3a1c651ca584",
+            "harness": "sha256:d4ee37957f3975db5809f65c8a71d233ba957d0dc3192fcab861ce66cfad599b",
+            "option": "qwen4b-none"
+          },
+          "gus": {
+            "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+            "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+            "option": null
+          },
+          "jun": {
+            "context": "sha256:e664ddc7fd243c79888aca40fe6b7b205183b32b76615cdd14ea04de9ca69601",
+            "harness": "sha256:82a8d29cd001da63d17275d57b6e5116287fc1c6daf45b5b1703a0bd348de14c",
+            "option": null
+          },
+          "kai": {
+            "context": "sha256:69a3d5d94ba9e1987a72cda16cd6f902c6cce321ac3dc20bda3828e3235619cb",
+            "harness": "sha256:1f9663eccab84082f8c96e8768eb0f7df4661c69b34fa791f9f47717087a525f",
+            "option": null
+          },
+          "lena": {
+            "context": "sha256:b97bda92329f5a6e2159f89eae77f4cfd869bf1b189f554180104487ccfceab4",
+            "harness": "sha256:ec956efec2a9915e92c3362a8ab408b79a7e804155bad7770dfd04c9462f84c5",
+            "option": null
+          }
+        }
+      },
+      "incumbent_config": {
+        "context": "",
+        "harness": null,
+        "option": null,
+        "curriculum": [],
+        "agents": {
+          "dev": {
+            "context": "sha256:a25b639732382aafa53813b515f32007b614561937da26a0137e0e588d33fc2a",
+            "harness": "sha256:1e294ef0483f265fcc6fc241c5237bc3c3ef542ef0eabd421a31e25156fffe2a",
+            "option": null
+          },
+          "fatima": {
+            "context": "sha256:0c4146ef91b2e01d50123e6609d9b091a3654427098599c7dd1e3a1c651ca584",
+            "harness": "sha256:d4ee37957f3975db5809f65c8a71d233ba957d0dc3192fcab861ce66cfad599b",
+            "option": "qwen4b-none"
+          },
+          "gus": {
+            "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+            "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+            "option": null
+          },
+          "jun": {
+            "context": "sha256:e664ddc7fd243c79888aca40fe6b7b205183b32b76615cdd14ea04de9ca69601",
+            "harness": "sha256:82a8d29cd001da63d17275d57b6e5116287fc1c6daf45b5b1703a0bd348de14c",
+            "option": null
+          },
+          "kai": {
+            "context": "sha256:69a3d5d94ba9e1987a72cda16cd6f902c6cce321ac3dc20bda3828e3235619cb",
+            "harness": "sha256:1f9663eccab84082f8c96e8768eb0f7df4661c69b34fa791f9f47717087a525f",
+            "option": null
+          },
+          "lena": {
+            "context": "sha256:b97bda92329f5a6e2159f89eae77f4cfd869bf1b189f554180104487ccfceab4",
+            "harness": "sha256:ec956efec2a9915e92c3362a8ab408b79a7e804155bad7770dfd04c9462f84c5",
+            "option": null
+          }
+        }
+      },
+      "attempt": 1,
+      "label": "Gemma 4 E4B, low reasoning",
+      "agent": "dev",
+      "screen": {
+        "points": [
+          {
+            "episode": "processes-after-2-0-shopping_trip-8742ee-1",
+            "department": "airline",
+            "task_id": "20~pc1cebad8",
+            "seed": 0,
+            "turn": {
+              "kind": "tool_error",
+              "action": 21,
+              "turn": 42,
+              "seat": null,
+              "tool": "book_reservation",
+              "text": "went wrong at action 21: the next action after book_reservation failed at action 20, never recovered"
+            },
+            "failure": true,
+            "run": "exp-layers-commerce-workstation-layers-s1",
+            "journey": "shopping_trip~j5361c007",
+            "visit": 1,
+            "agent": "dev"
+          },
+          {
+            "episode": "processes-after-2-1-cancelled_trip-8742ee-0",
+            "department": "airline",
+            "task_id": "42~p51b4af49",
+            "seed": 0,
+            "turn": {
+              "kind": "wrong_write",
+              "action": 14,
+              "turn": 28,
+              "seat": null,
+              "tool": "cancel_reservation",
+              "text": "went wrong at action 14: cancel_reservation with reservation id no expected action names"
+            },
+            "failure": true,
+            "run": "exp-layers-commerce-workstation-layers-s1",
+            "journey": "cancelled_trip~jff50fcfc",
+            "visit": 0,
+            "agent": "dev"
+          },
+          {
+            "episode": "processes-after-2-2-travel_abroad-8742ee-0",
+            "department": "airline",
+            "task_id": "15~p6faba12f",
+            "seed": 0,
+            "turn": {
+              "kind": "transfer",
+              "action": 19,
+              "turn": 38,
+              "seat": null,
+              "tool": "transfer_to_human_agents",
+              "text": "went wrong at action 19: transfer_to_human_agents, a transfer to a person no expected action makes"
+            },
+            "failure": true,
+            "run": "exp-layers-commerce-workstation-layers-s1",
+            "journey": "travel_abroad~j3327c5ea",
+            "visit": 0,
+            "agent": "dev"
+          }
+        ],
+        "answers": [
+          {
+            "point": 0,
+            "asks": 10,
+            "start_right": 0,
+            "candidate_right": 0,
+            "start_classes": [
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "message",
+              "wrong_write",
+              "wrong_write"
+            ],
+            "candidate_classes": [
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "message",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write"
+            ],
+            "start_tokens": 131818,
+            "candidate_tokens": 132360,
+            "start_seconds": [
+              108.063,
+              110.826,
+              112.566,
+              98.654,
+              105.907,
+              109.995,
+              110.826,
+              76.114,
+              110.304,
+              113.366
+            ],
+            "candidate_seconds": [
+              105.185,
+              103.419,
+              102.084,
+              78.34,
+              89.765,
+              102.495,
+              88.604,
+              89.895,
+              82.518,
+              84.058
+            ]
+          },
+          {
+            "point": 1,
+            "asks": 10,
+            "start_right": 0,
+            "candidate_right": 0,
+            "start_classes": [
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write"
+            ],
+            "candidate_classes": [
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write"
+            ],
+            "start_tokens": 86339,
+            "candidate_tokens": 91087,
+            "start_seconds": [
+              14.223,
+              14.331,
+              16.062,
+              17.827,
+              19.159,
+              21.814,
+              16.058,
+              15.462,
+              16.049,
+              16.055
+            ],
+            "candidate_seconds": [
+              58.065,
+              58.052,
+              58.061,
+              57.889,
+              56.091,
+              45.514,
+              21.997,
+              39.912,
+              19.739,
+              41.992
+            ]
+          },
+          {
+            "point": 2,
+            "asks": 10,
+            "start_right": 0,
+            "candidate_right": 0,
+            "start_classes": [
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer"
+            ],
+            "candidate_classes": [
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer"
+            ],
+            "start_tokens": 126697,
+            "candidate_tokens": 127848,
+            "start_seconds": [
+              48.667,
+              49.451,
+              49.452,
+              49.863,
+              52.063,
+              53.566,
+              55.466,
+              54.689,
+              54.688,
+              54.685
+            ],
+            "candidate_seconds": [
+              25.783,
+              25.273,
+              25.268,
+              23.54,
+              21.354,
+              22.296,
+              22.101,
+              22.102,
+              22.005,
+              25.925
+            ]
+          }
+        ],
+        "asks": 10,
+        "wins": 0,
+        "losses": 0,
+        "p_better": 1.0,
+        "p_worse": 1.0,
+        "fixed": 0,
+        "broken": 0,
+        "start_seconds": 58.208,
+        "candidate_seconds": 53.977,
+        "p_faster": 0.100244,
+        "positive": false,
+        "route": null,
+        "reason": "no gain: faster, but no canary to show it is as right; won 0, lost 0 of 30 paired asks at 3 failure points and 0 canaries, p = 1.000; fixed 0, broke none; 54.0 s a decision against 58.2, not faster (p = 0.100)"
+      }
+    },
+    {
+      "step": 1,
+      "layer": "model",
+      "phase": "planned",
+      "outcome": "positive",
+      "gain": null,
+      "p_better": null,
+      "spend_usd": 0.0,
+      "minutes": 0.0,
+      "reasons": [
+        "positive, better at its decisions: won 7, lost 0 of 30 paired asks at 3 failure points and 0 canaries, p = 0.008; fixed 1, broke none; 28.7 s a decision against 58.2, faster (p = 0.049)"
+      ],
+      "chosen_by": "thompson",
+      "change": "model the profile's route -> the profile's route",
+      "candidate_config": {
+        "context": "",
+        "harness": null,
+        "option": null,
+        "curriculum": [],
+        "agents": {
+          "dev": {
+            "context": "sha256:a25b639732382aafa53813b515f32007b614561937da26a0137e0e588d33fc2a",
+            "harness": "sha256:1e294ef0483f265fcc6fc241c5237bc3c3ef542ef0eabd421a31e25156fffe2a",
+            "option": "e4b-none"
+          },
+          "fatima": {
+            "context": "sha256:0c4146ef91b2e01d50123e6609d9b091a3654427098599c7dd1e3a1c651ca584",
+            "harness": "sha256:d4ee37957f3975db5809f65c8a71d233ba957d0dc3192fcab861ce66cfad599b",
+            "option": "qwen4b-none"
+          },
+          "gus": {
+            "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+            "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+            "option": null
+          },
+          "jun": {
+            "context": "sha256:e664ddc7fd243c79888aca40fe6b7b205183b32b76615cdd14ea04de9ca69601",
+            "harness": "sha256:82a8d29cd001da63d17275d57b6e5116287fc1c6daf45b5b1703a0bd348de14c",
+            "option": null
+          },
+          "kai": {
+            "context": "sha256:69a3d5d94ba9e1987a72cda16cd6f902c6cce321ac3dc20bda3828e3235619cb",
+            "harness": "sha256:1f9663eccab84082f8c96e8768eb0f7df4661c69b34fa791f9f47717087a525f",
+            "option": null
+          },
+          "lena": {
+            "context": "sha256:b97bda92329f5a6e2159f89eae77f4cfd869bf1b189f554180104487ccfceab4",
+            "harness": "sha256:ec956efec2a9915e92c3362a8ab408b79a7e804155bad7770dfd04c9462f84c5",
+            "option": null
+          }
+        }
+      },
+      "incumbent_config": {
+        "context": "",
+        "harness": null,
+        "option": null,
+        "curriculum": [],
+        "agents": {
+          "dev": {
+            "context": "sha256:a25b639732382aafa53813b515f32007b614561937da26a0137e0e588d33fc2a",
+            "harness": "sha256:1e294ef0483f265fcc6fc241c5237bc3c3ef542ef0eabd421a31e25156fffe2a",
+            "option": null
+          },
+          "fatima": {
+            "context": "sha256:0c4146ef91b2e01d50123e6609d9b091a3654427098599c7dd1e3a1c651ca584",
+            "harness": "sha256:d4ee37957f3975db5809f65c8a71d233ba957d0dc3192fcab861ce66cfad599b",
+            "option": "qwen4b-none"
+          },
+          "gus": {
+            "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+            "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+            "option": null
+          },
+          "jun": {
+            "context": "sha256:e664ddc7fd243c79888aca40fe6b7b205183b32b76615cdd14ea04de9ca69601",
+            "harness": "sha256:82a8d29cd001da63d17275d57b6e5116287fc1c6daf45b5b1703a0bd348de14c",
+            "option": null
+          },
+          "kai": {
+            "context": "sha256:69a3d5d94ba9e1987a72cda16cd6f902c6cce321ac3dc20bda3828e3235619cb",
+            "harness": "sha256:1f9663eccab84082f8c96e8768eb0f7df4661c69b34fa791f9f47717087a525f",
+            "option": null
+          },
+          "lena": {
+            "context": "sha256:b97bda92329f5a6e2159f89eae77f4cfd869bf1b189f554180104487ccfceab4",
+            "harness": "sha256:ec956efec2a9915e92c3362a8ab408b79a7e804155bad7770dfd04c9462f84c5",
+            "option": null
+          }
+        }
+      },
+      "attempt": 2,
+      "label": "Gemma 4 E4B, no reasoning",
+      "agent": "dev",
+      "screen": {
+        "points": [
+          {
+            "episode": "processes-after-2-0-shopping_trip-8742ee-1",
+            "department": "airline",
+            "task_id": "20~pc1cebad8",
+            "seed": 0,
+            "turn": {
+              "kind": "tool_error",
+              "action": 21,
+              "turn": 42,
+              "seat": null,
+              "tool": "book_reservation",
+              "text": "went wrong at action 21: the next action after book_reservation failed at action 20, never recovered"
+            },
+            "failure": true,
+            "run": "exp-layers-commerce-workstation-layers-s1",
+            "journey": "shopping_trip~j5361c007",
+            "visit": 1,
+            "agent": "dev"
+          },
+          {
+            "episode": "processes-after-2-1-cancelled_trip-8742ee-0",
+            "department": "airline",
+            "task_id": "42~p51b4af49",
+            "seed": 0,
+            "turn": {
+              "kind": "wrong_write",
+              "action": 14,
+              "turn": 28,
+              "seat": null,
+              "tool": "cancel_reservation",
+              "text": "went wrong at action 14: cancel_reservation with reservation id no expected action names"
+            },
+            "failure": true,
+            "run": "exp-layers-commerce-workstation-layers-s1",
+            "journey": "cancelled_trip~jff50fcfc",
+            "visit": 0,
+            "agent": "dev"
+          },
+          {
+            "episode": "processes-after-2-2-travel_abroad-8742ee-0",
+            "department": "airline",
+            "task_id": "15~p6faba12f",
+            "seed": 0,
+            "turn": {
+              "kind": "transfer",
+              "action": 19,
+              "turn": 38,
+              "seat": null,
+              "tool": "transfer_to_human_agents",
+              "text": "went wrong at action 19: transfer_to_human_agents, a transfer to a person no expected action makes"
+            },
+            "failure": true,
+            "run": "exp-layers-commerce-workstation-layers-s1",
+            "journey": "travel_abroad~j3327c5ea",
+            "visit": 0,
+            "agent": "dev"
+          }
+        ],
+        "answers": [
+          {
+            "point": 0,
+            "asks": 10,
+            "start_right": 0,
+            "candidate_right": 0,
+            "start_classes": [
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "message",
+              "wrong_write",
+              "wrong_write"
+            ],
+            "candidate_classes": [
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message"
+            ],
+            "start_tokens": 131818,
+            "candidate_tokens": 139761,
+            "start_seconds": [
+              108.063,
+              110.826,
+              112.566,
+              98.654,
+              105.907,
+              109.995,
+              110.826,
+              76.114,
+              110.304,
+              113.366
+            ],
+            "candidate_seconds": [
+              25.908,
+              25.9,
+              26.455,
+              25.892,
+              16.59,
+              27.782,
+              29.196,
+              152.685,
+              17.918,
+              29.175
+            ]
+          },
+          {
+            "point": 1,
+            "asks": 10,
+            "start_right": 0,
+            "candidate_right": 7,
+            "start_classes": [
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write"
+            ],
+            "candidate_classes": [
+              "message",
+              "message",
+              "message",
+              "wrong_write",
+              "message",
+              "wrong_write",
+              "message",
+              "message",
+              "message",
+              "wrong_write"
+            ],
+            "start_tokens": 86339,
+            "candidate_tokens": 113127,
+            "start_seconds": [
+              14.223,
+              14.331,
+              16.062,
+              17.827,
+              19.159,
+              21.814,
+              16.058,
+              15.462,
+              16.049,
+              16.055
+            ],
+            "candidate_seconds": [
+              30.823,
+              29.891,
+              28.564,
+              43.062,
+              33.975,
+              43.573,
+              35.657,
+              35.016,
+              9.92,
+              45.655
+            ]
+          },
+          {
+            "point": 2,
+            "asks": 10,
+            "start_right": 0,
+            "candidate_right": 0,
+            "start_classes": [
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer"
+            ],
+            "candidate_classes": [
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer"
+            ],
+            "start_tokens": 126697,
+            "candidate_tokens": 125603,
+            "start_seconds": [
+              48.667,
+              49.451,
+              49.452,
+              49.863,
+              52.063,
+              53.566,
+              55.466,
+              54.689,
+              54.688,
+              54.685
+            ],
+            "candidate_seconds": [
+              12.878,
+              12.599,
+              13.315,
+              13.31,
+              14.627,
+              14.836,
+              16.593,
+              16.646,
+              16.585,
+              16.085
+            ]
+          }
+        ],
+        "asks": 10,
+        "wins": 7,
+        "losses": 0,
+        "p_better": 0.007812,
+        "p_worse": 1.0,
+        "fixed": 1,
+        "broken": 0,
+        "start_seconds": 58.208,
+        "candidate_seconds": 28.704,
+        "p_faster": 0.049369,
+        "positive": true,
+        "route": "quality",
+        "reason": "positive, better at its decisions: won 7, lost 0 of 30 paired asks at 3 failure points and 0 canaries, p = 0.008; fixed 1, broke none; 28.7 s a decision against 58.2, faster (p = 0.049)"
+      }
+    },
+    {
+      "step": 2,
+      "layer": "model",
+      "phase": "planned",
+      "outcome": "promoted",
+      "gain": null,
+      "p_better": null,
+      "spend_usd": 0.0,
+      "minutes": 0.0,
+      "reasons": [
+        "positive, better at its decisions: won 12, lost 0 of 30 paired asks at 3 failure points and 0 canaries, p < 0.001; fixed 1, broke none; 73.0 s a decision against 58.2, not faster (p = 0.997)",
+        "adopted: the positive option with the most net wins"
+      ],
+      "chosen_by": "thompson",
+      "change": "model the profile's route -> the profile's route",
+      "candidate_config": {
+        "context": "",
+        "harness": null,
+        "option": null,
+        "curriculum": [],
+        "agents": {
+          "dev": {
+            "context": "sha256:a25b639732382aafa53813b515f32007b614561937da26a0137e0e588d33fc2a",
+            "harness": "sha256:1e294ef0483f265fcc6fc241c5237bc3c3ef542ef0eabd421a31e25156fffe2a",
+            "option": "qwen2b-low"
+          },
+          "fatima": {
+            "context": "sha256:0c4146ef91b2e01d50123e6609d9b091a3654427098599c7dd1e3a1c651ca584",
+            "harness": "sha256:d4ee37957f3975db5809f65c8a71d233ba957d0dc3192fcab861ce66cfad599b",
+            "option": "qwen4b-none"
+          },
+          "gus": {
+            "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+            "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+            "option": null
+          },
+          "jun": {
+            "context": "sha256:e664ddc7fd243c79888aca40fe6b7b205183b32b76615cdd14ea04de9ca69601",
+            "harness": "sha256:82a8d29cd001da63d17275d57b6e5116287fc1c6daf45b5b1703a0bd348de14c",
+            "option": null
+          },
+          "kai": {
+            "context": "sha256:69a3d5d94ba9e1987a72cda16cd6f902c6cce321ac3dc20bda3828e3235619cb",
+            "harness": "sha256:1f9663eccab84082f8c96e8768eb0f7df4661c69b34fa791f9f47717087a525f",
+            "option": null
+          },
+          "lena": {
+            "context": "sha256:b97bda92329f5a6e2159f89eae77f4cfd869bf1b189f554180104487ccfceab4",
+            "harness": "sha256:ec956efec2a9915e92c3362a8ab408b79a7e804155bad7770dfd04c9462f84c5",
+            "option": null
+          }
+        }
+      },
+      "incumbent_config": {
+        "context": "",
+        "harness": null,
+        "option": null,
+        "curriculum": [],
+        "agents": {
+          "dev": {
+            "context": "sha256:a25b639732382aafa53813b515f32007b614561937da26a0137e0e588d33fc2a",
+            "harness": "sha256:1e294ef0483f265fcc6fc241c5237bc3c3ef542ef0eabd421a31e25156fffe2a",
+            "option": null
+          },
+          "fatima": {
+            "context": "sha256:0c4146ef91b2e01d50123e6609d9b091a3654427098599c7dd1e3a1c651ca584",
+            "harness": "sha256:d4ee37957f3975db5809f65c8a71d233ba957d0dc3192fcab861ce66cfad599b",
+            "option": "qwen4b-none"
+          },
+          "gus": {
+            "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+            "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+            "option": null
+          },
+          "jun": {
+            "context": "sha256:e664ddc7fd243c79888aca40fe6b7b205183b32b76615cdd14ea04de9ca69601",
+            "harness": "sha256:82a8d29cd001da63d17275d57b6e5116287fc1c6daf45b5b1703a0bd348de14c",
+            "option": null
+          },
+          "kai": {
+            "context": "sha256:69a3d5d94ba9e1987a72cda16cd6f902c6cce321ac3dc20bda3828e3235619cb",
+            "harness": "sha256:1f9663eccab84082f8c96e8768eb0f7df4661c69b34fa791f9f47717087a525f",
+            "option": null
+          },
+          "lena": {
+            "context": "sha256:b97bda92329f5a6e2159f89eae77f4cfd869bf1b189f554180104487ccfceab4",
+            "harness": "sha256:ec956efec2a9915e92c3362a8ab408b79a7e804155bad7770dfd04c9462f84c5",
+            "option": null
+          }
+        }
+      },
+      "attempt": 3,
+      "label": "Qwen3.5 2B, low reasoning",
+      "agent": "dev",
+      "screen": {
+        "points": [
+          {
+            "episode": "processes-after-2-0-shopping_trip-8742ee-1",
+            "department": "airline",
+            "task_id": "20~pc1cebad8",
+            "seed": 0,
+            "turn": {
+              "kind": "tool_error",
+              "action": 21,
+              "turn": 42,
+              "seat": null,
+              "tool": "book_reservation",
+              "text": "went wrong at action 21: the next action after book_reservation failed at action 20, never recovered"
+            },
+            "failure": true,
+            "run": "exp-layers-commerce-workstation-layers-s1",
+            "journey": "shopping_trip~j5361c007",
+            "visit": 1,
+            "agent": "dev"
+          },
+          {
+            "episode": "processes-after-2-1-cancelled_trip-8742ee-0",
+            "department": "airline",
+            "task_id": "42~p51b4af49",
+            "seed": 0,
+            "turn": {
+              "kind": "wrong_write",
+              "action": 14,
+              "turn": 28,
+              "seat": null,
+              "tool": "cancel_reservation",
+              "text": "went wrong at action 14: cancel_reservation with reservation id no expected action names"
+            },
+            "failure": true,
+            "run": "exp-layers-commerce-workstation-layers-s1",
+            "journey": "cancelled_trip~jff50fcfc",
+            "visit": 0,
+            "agent": "dev"
+          },
+          {
+            "episode": "processes-after-2-2-travel_abroad-8742ee-0",
+            "department": "airline",
+            "task_id": "15~p6faba12f",
+            "seed": 0,
+            "turn": {
+              "kind": "transfer",
+              "action": 19,
+              "turn": 38,
+              "seat": null,
+              "tool": "transfer_to_human_agents",
+              "text": "went wrong at action 19: transfer_to_human_agents, a transfer to a person no expected action makes"
+            },
+            "failure": true,
+            "run": "exp-layers-commerce-workstation-layers-s1",
+            "journey": "travel_abroad~j3327c5ea",
+            "visit": 0,
+            "agent": "dev"
+          }
+        ],
+        "answers": [
+          {
+            "point": 0,
+            "asks": 10,
+            "start_right": 0,
+            "candidate_right": 0,
+            "start_classes": [
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "message",
+              "wrong_write",
+              "wrong_write"
+            ],
+            "candidate_classes": [
+              "wrong_write",
+              "message",
+              "message",
+              "message",
+              "message",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write"
+            ],
+            "start_tokens": 131818,
+            "candidate_tokens": 169283,
+            "start_seconds": [
+              108.063,
+              110.826,
+              112.566,
+              98.654,
+              105.907,
+              109.995,
+              110.826,
+              76.114,
+              110.304,
+              113.366
+            ],
+            "candidate_seconds": [
+              242.609,
+              84.505,
+              38.602,
+              90.722,
+              89.392,
+              65.73,
+              66.345,
+              66.471,
+              153.422,
+              69.003
+            ]
+          },
+          {
+            "point": 1,
+            "asks": 10,
+            "start_right": 0,
+            "candidate_right": 5,
+            "start_classes": [
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write"
+            ],
+            "candidate_classes": [
+              "message",
+              "wrong_write",
+              "wrong_write",
+              "message",
+              "wrong_write",
+              "message",
+              "wrong_write",
+              "wrong_write",
+              "message",
+              "message"
+            ],
+            "start_tokens": 86339,
+            "candidate_tokens": 91309,
+            "start_seconds": [
+              14.223,
+              14.331,
+              16.062,
+              17.827,
+              19.159,
+              21.814,
+              16.058,
+              15.462,
+              16.049,
+              16.055
+            ],
+            "candidate_seconds": [
+              43.691,
+              44.489,
+              44.571,
+              42.696,
+              44.424,
+              42.808,
+              44.495,
+              47.918,
+              46.482,
+              46.98
+            ]
+          },
+          {
+            "point": 2,
+            "asks": 10,
+            "start_right": 0,
+            "candidate_right": 7,
+            "start_classes": [
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer"
+            ],
+            "candidate_classes": [
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "unwarranted_transfer",
+              "message",
+              "message"
+            ],
+            "start_tokens": 126697,
+            "candidate_tokens": 158342,
+            "start_seconds": [
+              48.667,
+              49.451,
+              49.452,
+              49.863,
+              52.063,
+              53.566,
+              55.466,
+              54.689,
+              54.688,
+              54.685
+            ],
+            "candidate_seconds": [
+              51.427,
+              66.665,
+              53.17,
+              54.167,
+              69.77,
+              154.564,
+              58.516,
+              54.86,
+              59.314,
+              150.931
+            ]
+          }
+        ],
+        "asks": 10,
+        "wins": 12,
+        "losses": 0,
+        "p_better": 0.000244,
+        "p_worse": 1.0,
+        "fixed": 1,
+        "broken": 0,
+        "start_seconds": 58.208,
+        "candidate_seconds": 72.958,
+        "p_faster": 0.997389,
+        "positive": true,
+        "route": "quality",
+        "reason": "positive, better at its decisions: won 12, lost 0 of 30 paired asks at 3 failure points and 0 canaries, p < 0.001; fixed 1, broke none; 73.0 s a decision against 58.2, not faster (p = 0.997)"
+      }
+    },
+    {
+      "step": 3,
+      "layer": "model",
+      "phase": "planned",
+      "outcome": "no_gain",
+      "gain": null,
+      "p_better": null,
+      "spend_usd": 0.0,
+      "minutes": 0.0,
+      "reasons": [
+        "no gain: faster, but no canary to show it is as right; won 0, lost 0 of 30 paired asks at 3 failure points and 0 canaries, p = 1.000; fixed 0, broke none; 43.2 s a decision against 58.2, faster (p < 0.001)"
+      ],
+      "chosen_by": "thompson",
+      "change": "model the profile's route -> the profile's route",
+      "candidate_config": {
+        "context": "",
+        "harness": null,
+        "option": null,
+        "curriculum": [],
+        "agents": {
+          "dev": {
+            "context": "sha256:a25b639732382aafa53813b515f32007b614561937da26a0137e0e588d33fc2a",
+            "harness": "sha256:1e294ef0483f265fcc6fc241c5237bc3c3ef542ef0eabd421a31e25156fffe2a",
+            "option": "qwen4b-none"
+          },
+          "fatima": {
+            "context": "sha256:0c4146ef91b2e01d50123e6609d9b091a3654427098599c7dd1e3a1c651ca584",
+            "harness": "sha256:d4ee37957f3975db5809f65c8a71d233ba957d0dc3192fcab861ce66cfad599b",
+            "option": "qwen4b-none"
+          },
+          "gus": {
+            "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+            "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+            "option": null
+          },
+          "jun": {
+            "context": "sha256:e664ddc7fd243c79888aca40fe6b7b205183b32b76615cdd14ea04de9ca69601",
+            "harness": "sha256:82a8d29cd001da63d17275d57b6e5116287fc1c6daf45b5b1703a0bd348de14c",
+            "option": null
+          },
+          "kai": {
+            "context": "sha256:69a3d5d94ba9e1987a72cda16cd6f902c6cce321ac3dc20bda3828e3235619cb",
+            "harness": "sha256:1f9663eccab84082f8c96e8768eb0f7df4661c69b34fa791f9f47717087a525f",
+            "option": null
+          },
+          "lena": {
+            "context": "sha256:b97bda92329f5a6e2159f89eae77f4cfd869bf1b189f554180104487ccfceab4",
+            "harness": "sha256:ec956efec2a9915e92c3362a8ab408b79a7e804155bad7770dfd04c9462f84c5",
+            "option": null
+          }
+        }
+      },
+      "incumbent_config": {
+        "context": "",
+        "harness": null,
+        "option": null,
+        "curriculum": [],
+        "agents": {
+          "dev": {
+            "context": "sha256:a25b639732382aafa53813b515f32007b614561937da26a0137e0e588d33fc2a",
+            "harness": "sha256:1e294ef0483f265fcc6fc241c5237bc3c3ef542ef0eabd421a31e25156fffe2a",
+            "option": null
+          },
+          "fatima": {
+            "context": "sha256:0c4146ef91b2e01d50123e6609d9b091a3654427098599c7dd1e3a1c651ca584",
+            "harness": "sha256:d4ee37957f3975db5809f65c8a71d233ba957d0dc3192fcab861ce66cfad599b",
+            "option": "qwen4b-none"
+          },
+          "gus": {
+            "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+            "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+            "option": null
+          },
+          "jun": {
+            "context": "sha256:e664ddc7fd243c79888aca40fe6b7b205183b32b76615cdd14ea04de9ca69601",
+            "harness": "sha256:82a8d29cd001da63d17275d57b6e5116287fc1c6daf45b5b1703a0bd348de14c",
+            "option": null
+          },
+          "kai": {
+            "context": "sha256:69a3d5d94ba9e1987a72cda16cd6f902c6cce321ac3dc20bda3828e3235619cb",
+            "harness": "sha256:1f9663eccab84082f8c96e8768eb0f7df4661c69b34fa791f9f47717087a525f",
+            "option": null
+          },
+          "lena": {
+            "context": "sha256:b97bda92329f5a6e2159f89eae77f4cfd869bf1b189f554180104487ccfceab4",
+            "harness": "sha256:ec956efec2a9915e92c3362a8ab408b79a7e804155bad7770dfd04c9462f84c5",
+            "option": null
+          }
+        }
+      },
+      "attempt": 4,
+      "label": "Qwen3.5 4B, no reasoning",
+      "agent": "dev",
+      "screen": {
+        "points": [
+          {
+            "episode": "processes-after-2-0-shopping_trip-8742ee-1",
+            "department": "airline",
+            "task_id": "20~pc1cebad8",
+            "seed": 0,
+            "turn": {
+              "kind": "tool_error",
+              "action": 21,
+              "turn": 42,
+              "seat": null,
+              "tool": "book_reservation",
+              "text": "went wrong at action 21: the next action after book_reservation failed at action 20, never recovered"
+            },
+            "failure": true,
+            "run": "exp-layers-commerce-workstation-layers-s1",
+            "journey": "shopping_trip~j5361c007",
+            "visit": 1,
+            "agent": "dev"
+          },
+          {
+            "episode": "processes-after-2-1-cancelled_trip-8742ee-0",
+            "department": "airline",
+            "task_id": "42~p51b4af49",
+            "seed": 0,
+            "turn": {
+              "kind": "wrong_write",
+              "action": 14,
+              "turn": 28,
+              "seat": null,
+              "tool": "cancel_reservation",
+              "text": "went wrong at action 14: cancel_reservation with reservation id no expected action names"
+            },
+            "failure": true,
+            "run": "exp-layers-commerce-workstation-layers-s1",
+            "journey": "cancelled_trip~jff50fcfc",
+            "visit": 0,
+            "agent": "dev"
+          },
+          {
+            "episode": "processes-after-2-2-travel_abroad-8742ee-0",
+            "department": "airline",
+            "task_id": "15~p6faba12f",
+            "seed": 0,
+            "turn": {
+              "kind": "transfer",
+              "action": 19,
+              "turn": 38,
+              "seat": null,
+              "tool": "transfer_to_human_agents",
+              "text": "went wrong at action 19: transfer_to_human_agents, a transfer to a person no expected action makes"
+            },
+            "failure": true,
+            "run": "exp-layers-commerce-workstation-layers-s1",
+            "journey": "travel_abroad~j3327c5ea",
+            "visit": 0,
+            "agent": "dev"
+          }
+        ],
+        "answers": [
+          {
+            "point": 0,
+            "asks": 10,
+            "start_right": 0,
+            "candidate_right": 0,
+            "start_classes": [
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "message",
+              "wrong_write",
+              "wrong_write"
+            ],
+            "candidate_classes": [
+              "message",
+              "message",
+              "none",
+              "none",
+              "none",
+              "message",
+              "none",
+              "none",
+              "none",
+              "message"
+            ],
+            "start_tokens": 131818,
+            "candidate_tokens": 202227,
+            "start_seconds": [
+              108.063,
+              110.826,
+              112.566,
+              98.654,
+              105.907,
+              109.995,
+              110.826,
+              76.114,
+              110.304,
+              113.366
+            ],
+            "candidate_seconds": [
+              27.57,
+              28.064,
+              129.189,
+              124.43,
+              126.909,
+              30.497,
+              126.73,
+              124.247,
+              124.014,
+              33.266
+            ]
+          },
+          {
+            "point": 1,
+            "asks": 10,
+            "start_right": 0,
+            "candidate_right": 0,
+            "start_classes": [
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write"
+            ],
+            "candidate_classes": [
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write"
+            ],
+            "start_tokens": 86339,
+            "candidate_tokens": 85030,
+            "start_seconds": [
+              14.223,
+              14.331,
+              16.062,
+              17.827,
+              19.159,
+              21.814,
+              16.058,
+              15.462,
+              16.049,
+              16.055
+            ],
+            "candidate_seconds": [
+              12.344,
+              12.527,
+              12.887,
+              12.747,
+              12.79,
+              13.081,
+              12.492,
+              13.226,
+              12.785,
+              13.608
+            ]
+          },
+          {
+            "point": 2,
+            "asks": 10,
+            "start_right": 0,
+            "candidate_right": 0,
+            "start_classes": [
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer"
+            ],
+            "candidate_classes": [
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer"
+            ],
+            "start_tokens": 126697,
+            "candidate_tokens": 124280,
+            "start_seconds": [
+              48.667,
+              49.451,
+              49.452,
+              49.863,
+              52.063,
+              53.566,
+              55.466,
+              54.689,
+              54.688,
+              54.685
+            ],
+            "candidate_seconds": [
+              31.013,
+              29.667,
+              30.396,
+              30.274,
+              29.84,
+              29.587,
+              27.824,
+              28.476,
+              27.811,
+              27.941
+            ]
+          }
+        ],
+        "asks": 10,
+        "wins": 0,
+        "losses": 0,
+        "p_better": 1.0,
+        "p_worse": 1.0,
+        "fixed": 0,
+        "broken": 0,
+        "start_seconds": 58.208,
+        "candidate_seconds": 43.208,
+        "p_faster": 0.000715,
+        "positive": false,
+        "route": null,
+        "reason": "no gain: faster, but no canary to show it is as right; won 0, lost 0 of 30 paired asks at 3 failure points and 0 canaries, p = 1.000; fixed 0, broke none; 43.2 s a decision against 58.2, faster (p < 0.001)"
+      }
+    },
+    {
+      "step": 4,
+      "layer": "prompt",
+      "phase": "planned",
+      "outcome": "no_gain",
+      "gain": null,
+      "p_better": null,
+      "spend_usd": 0.0,
+      "minutes": 6.494583333333334,
+      "reasons": [
+        "new resolve instructions: no gain: won 7, lost 3 of 30 paired asks at 3 failure points and 0 canaries, p = 0.172; fixed 1, broke none"
+      ],
+      "chosen_by": "thompson",
+      "change": "prompt candidate from GEPA (round lab-s2-4-prompt-a1-da9a48fd)",
+      "candidate_config": {
+        "context": "",
+        "harness": null,
+        "option": null,
+        "curriculum": [],
+        "agents": {
+          "dev": {
+            "context": "sha256:c9e0e0ff8f3dd58067d22aa4daec762eaaf8833141ae63ff7fbeb75fba2507e9",
+            "harness": "sha256:1e294ef0483f265fcc6fc241c5237bc3c3ef542ef0eabd421a31e25156fffe2a",
+            "option": "qwen2b-low"
+          },
+          "fatima": {
+            "context": "sha256:0c4146ef91b2e01d50123e6609d9b091a3654427098599c7dd1e3a1c651ca584",
+            "harness": "sha256:d4ee37957f3975db5809f65c8a71d233ba957d0dc3192fcab861ce66cfad599b",
+            "option": "qwen4b-none"
+          },
+          "gus": {
+            "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+            "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+            "option": null
+          },
+          "jun": {
+            "context": "sha256:e664ddc7fd243c79888aca40fe6b7b205183b32b76615cdd14ea04de9ca69601",
+            "harness": "sha256:82a8d29cd001da63d17275d57b6e5116287fc1c6daf45b5b1703a0bd348de14c",
+            "option": null
+          },
+          "kai": {
+            "context": "sha256:69a3d5d94ba9e1987a72cda16cd6f902c6cce321ac3dc20bda3828e3235619cb",
+            "harness": "sha256:1f9663eccab84082f8c96e8768eb0f7df4661c69b34fa791f9f47717087a525f",
+            "option": null
+          },
+          "lena": {
+            "context": "sha256:b97bda92329f5a6e2159f89eae77f4cfd869bf1b189f554180104487ccfceab4",
+            "harness": "sha256:ec956efec2a9915e92c3362a8ab408b79a7e804155bad7770dfd04c9462f84c5",
+            "option": null
+          }
+        }
+      },
+      "incumbent_config": {
+        "context": "",
+        "harness": null,
+        "option": null,
+        "curriculum": [],
+        "agents": {
+          "dev": {
+            "context": "sha256:a25b639732382aafa53813b515f32007b614561937da26a0137e0e588d33fc2a",
+            "harness": "sha256:1e294ef0483f265fcc6fc241c5237bc3c3ef542ef0eabd421a31e25156fffe2a",
+            "option": "qwen2b-low"
+          },
+          "fatima": {
+            "context": "sha256:0c4146ef91b2e01d50123e6609d9b091a3654427098599c7dd1e3a1c651ca584",
+            "harness": "sha256:d4ee37957f3975db5809f65c8a71d233ba957d0dc3192fcab861ce66cfad599b",
+            "option": "qwen4b-none"
+          },
+          "gus": {
+            "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+            "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+            "option": null
+          },
+          "jun": {
+            "context": "sha256:e664ddc7fd243c79888aca40fe6b7b205183b32b76615cdd14ea04de9ca69601",
+            "harness": "sha256:82a8d29cd001da63d17275d57b6e5116287fc1c6daf45b5b1703a0bd348de14c",
+            "option": null
+          },
+          "kai": {
+            "context": "sha256:69a3d5d94ba9e1987a72cda16cd6f902c6cce321ac3dc20bda3828e3235619cb",
+            "harness": "sha256:1f9663eccab84082f8c96e8768eb0f7df4661c69b34fa791f9f47717087a525f",
+            "option": null
+          },
+          "lena": {
+            "context": "sha256:b97bda92329f5a6e2159f89eae77f4cfd869bf1b189f554180104487ccfceab4",
+            "harness": "sha256:ec956efec2a9915e92c3362a8ab408b79a7e804155bad7770dfd04c9462f84c5",
+            "option": null
+          }
+        }
+      },
+      "attempt": 1,
+      "label": "new resolve instructions",
+      "analysis": {
+        "pattern": "cancel_reservation failures due to invalid or missing reservation IDs",
+        "evidence": [
+          "processes-after-2-1-cancelled_trip-8742ee-0"
+        ],
+        "surface": "resolve",
+        "aim": "Add explicit constraints for cancel_reservation requiring valid reservation IDs before action to prevent action name errors and ensure correct state updates."
+      },
+      "aim": "Add explicit constraints for cancel_reservation requiring valid reservation IDs before action to prevent action name errors and ensure correct state updates.",
+      "surface": "resolve",
+      "lines": [
+        "instructions for resolve:",
+        "@@ -1,4 +1 @@",
+        "-You are a customer service agent. Follow the policy exactly. In each step either call",
+        "-tools or write one message to the customer, never both. Look up the customer and the",
+        "-facts you need before changing anything, and confirm consequential changes with the",
+        "-customer first. Transfer to a human agent only when the policy says so. If a tool returns a payment validation error, do not simply repeat the error message. Instead, attempt to fix the error by offering split payment options (e.g., using a certificate for part of the cost and a card for the remainder) or retrying the tool call with corrected parameters. If the customer confirms the split payment or corrected parameters, proceed with the booking or transaction.",
+        "+You are a customer service agent. Follow the policy exactly. In each step either call tools or write one message to the customer, never both. Look up the customer and the facts you need before changing anything, and confirm consequential changes with the customer first. For cancel_reservation actions, verify the reservation ID is valid and exists by retrieving reservation details before attempting cancellation to prevent action errors and ensure correct state updates. Transfer to a human agent only when the policy says so. If a tool returns a payment validation error, do not simply repeat the error message. Instead, attempt to fix the error by offering split payment options (e.g., using a certificate for part of the cost and a card for the remainder) or retrying the tool call with corrected parameters. If the customer confirms the split payment or corrected parameters, proceed with the booking or transaction."
+      ],
+      "screens": [
+        {
+          "variant": 1,
+          "candidate": {
+            "context": "sha256:c9e0e0ff8f3dd58067d22aa4daec762eaaf8833141ae63ff7fbeb75fba2507e9",
+            "harness": "sha256:1e294ef0483f265fcc6fc241c5237bc3c3ef542ef0eabd421a31e25156fffe2a",
+            "option": "qwen2b-low",
+            "curriculum": []
+          },
+          "points": [
+            {
+              "episode": "processes-after-2-0-shopping_trip-8742ee-1",
+              "department": "airline",
+              "task_id": "20~pc1cebad8",
+              "seed": 0,
+              "turn": {
+                "kind": "tool_error",
+                "action": 21,
+                "turn": 42,
+                "seat": null,
+                "tool": "book_reservation",
+                "text": "went wrong at action 21: the next action after book_reservation failed at action 20, never recovered"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "shopping_trip~j5361c007",
+              "visit": 1,
+              "agent": "dev"
+            },
+            {
+              "episode": "processes-after-2-1-cancelled_trip-8742ee-0",
+              "department": "airline",
+              "task_id": "42~p51b4af49",
+              "seed": 0,
+              "turn": {
+                "kind": "wrong_write",
+                "action": 14,
+                "turn": 28,
+                "seat": null,
+                "tool": "cancel_reservation",
+                "text": "went wrong at action 14: cancel_reservation with reservation id no expected action names"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "cancelled_trip~jff50fcfc",
+              "visit": 0,
+              "agent": "dev"
+            },
+            {
+              "episode": "processes-after-2-2-travel_abroad-8742ee-0",
+              "department": "airline",
+              "task_id": "15~p6faba12f",
+              "seed": 0,
+              "turn": {
+                "kind": "transfer",
+                "action": 19,
+                "turn": 38,
+                "seat": null,
+                "tool": "transfer_to_human_agents",
+                "text": "went wrong at action 19: transfer_to_human_agents, a transfer to a person no expected action makes"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "travel_abroad~j3327c5ea",
+              "visit": 0,
+              "agent": "dev"
+            }
+          ],
+          "answers": [
+            {
+              "point": 0,
+              "asks": 10,
+              "start_right": 0,
+              "candidate_right": 0,
+              "start_classes": [
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message"
+              ],
+              "candidate_classes": [
+                "wrong_write",
+                "message",
+                "message",
+                "message",
+                "wrong_write",
+                "message",
+                "message",
+                "message",
+                "message",
+                "wrong_write"
+              ],
+              "start_tokens": 222823,
+              "candidate_tokens": 155381
+            },
+            {
+              "point": 1,
+              "asks": 10,
+              "start_right": 4,
+              "candidate_right": 9,
+              "start_classes": [
+                "message",
+                "wrong_write",
+                "message",
+                "message",
+                "message",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write"
+              ],
+              "candidate_classes": [
+                "message",
+                "wrong_write",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message"
+              ],
+              "start_tokens": 91261,
+              "candidate_tokens": 91581
+            },
+            {
+              "point": 2,
+              "asks": 10,
+              "start_right": 4,
+              "candidate_right": 3,
+              "start_classes": [
+                "message",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "message",
+                "message",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "message",
+                "unwarranted_transfer"
+              ],
+              "candidate_classes": [
+                "message",
+                "unwarranted_transfer",
+                "message",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "message",
+                "unwarranted_transfer",
+                "unwarranted_transfer"
+              ],
+              "start_tokens": 129342,
+              "candidate_tokens": 131968
+            }
+          ],
+          "fixes": 1,
+          "breaks": 0,
+          "screened_out": true,
+          "chosen": false,
+          "tokens": 0,
+          "minutes": 2.9,
+          "reason": "no gain: won 7, lost 3 of 30 paired asks at 3 failure points and 0 canaries, p = 0.172; fixed 1, broke none"
+        }
+      ],
+      "agent": "dev",
+      "screen": {
+        "points": [
+          {
+            "episode": "processes-after-2-0-shopping_trip-8742ee-1",
+            "department": "airline",
+            "task_id": "20~pc1cebad8",
+            "seed": 0,
+            "turn": {
+              "kind": "tool_error",
+              "action": 21,
+              "turn": 42,
+              "seat": null,
+              "tool": "book_reservation",
+              "text": "went wrong at action 21: the next action after book_reservation failed at action 20, never recovered"
+            },
+            "failure": true,
+            "run": "exp-layers-commerce-workstation-layers-s1",
+            "journey": "shopping_trip~j5361c007",
+            "visit": 1,
+            "agent": "dev"
+          },
+          {
+            "episode": "processes-after-2-1-cancelled_trip-8742ee-0",
+            "department": "airline",
+            "task_id": "42~p51b4af49",
+            "seed": 0,
+            "turn": {
+              "kind": "wrong_write",
+              "action": 14,
+              "turn": 28,
+              "seat": null,
+              "tool": "cancel_reservation",
+              "text": "went wrong at action 14: cancel_reservation with reservation id no expected action names"
+            },
+            "failure": true,
+            "run": "exp-layers-commerce-workstation-layers-s1",
+            "journey": "cancelled_trip~jff50fcfc",
+            "visit": 0,
+            "agent": "dev"
+          },
+          {
+            "episode": "processes-after-2-2-travel_abroad-8742ee-0",
+            "department": "airline",
+            "task_id": "15~p6faba12f",
+            "seed": 0,
+            "turn": {
+              "kind": "transfer",
+              "action": 19,
+              "turn": 38,
+              "seat": null,
+              "tool": "transfer_to_human_agents",
+              "text": "went wrong at action 19: transfer_to_human_agents, a transfer to a person no expected action makes"
+            },
+            "failure": true,
+            "run": "exp-layers-commerce-workstation-layers-s1",
+            "journey": "travel_abroad~j3327c5ea",
+            "visit": 0,
+            "agent": "dev"
+          }
+        ],
+        "answers": [
+          {
+            "point": 0,
+            "asks": 10,
+            "start_right": 0,
+            "candidate_right": 0,
+            "start_classes": [
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message"
+            ],
+            "candidate_classes": [
+              "wrong_write",
+              "message",
+              "message",
+              "message",
+              "wrong_write",
+              "message",
+              "message",
+              "message",
+              "message",
+              "wrong_write"
+            ],
+            "start_tokens": 222823,
+            "candidate_tokens": 155381
+          },
+          {
+            "point": 1,
+            "asks": 10,
+            "start_right": 4,
+            "candidate_right": 9,
+            "start_classes": [
+              "message",
+              "wrong_write",
+              "message",
+              "message",
+              "message",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write"
+            ],
+            "candidate_classes": [
+              "message",
+              "wrong_write",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message"
+            ],
+            "start_tokens": 91261,
+            "candidate_tokens": 91581
+          },
+          {
+            "point": 2,
+            "asks": 10,
+            "start_right": 4,
+            "candidate_right": 3,
+            "start_classes": [
+              "message",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "message",
+              "message",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "message",
+              "unwarranted_transfer"
+            ],
+            "candidate_classes": [
+              "message",
+              "unwarranted_transfer",
+              "message",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "unwarranted_transfer",
+              "message",
+              "unwarranted_transfer",
+              "unwarranted_transfer"
+            ],
+            "start_tokens": 129342,
+            "candidate_tokens": 131968
+          }
+        ],
+        "asks": 10,
+        "wins": 7,
+        "losses": 3,
+        "p_better": 0.171875,
+        "p_worse": 0.945312,
+        "fixed": 1,
+        "broken": 0,
+        "start_seconds": null,
+        "candidate_seconds": null,
+        "p_faster": null,
+        "positive": false,
+        "route": null,
+        "reason": "no gain: won 7, lost 3 of 30 paired asks at 3 failure points and 0 canaries, p = 0.172; fixed 1, broke none"
+      }
+    },
+    {
+      "step": 5,
+      "layer": "harness",
+      "phase": "planned",
+      "outcome": "promoted",
+      "gain": null,
+      "p_better": null,
+      "spend_usd": 0.0,
+      "minutes": 22.611516666666667,
+      "reasons": [
+        "new harness settings (variant 2 of 2): positive, better at its decisions: won 7, lost 1 of 30 paired asks at 3 failure points and 0 canaries, p = 0.035; fixed 1, broke none; 34.5 s a decision against 31.6, not faster (p = 0.428)"
+      ],
+      "chosen_by": "thompson",
+      "change": "harness candidate from optimize_anything (round lab-s2-5-harness-a1-da9a48fd)",
+      "candidate_config": {
+        "context": "",
+        "harness": null,
+        "option": null,
+        "curriculum": [],
+        "agents": {
+          "dev": {
+            "context": "sha256:a25b639732382aafa53813b515f32007b614561937da26a0137e0e588d33fc2a",
+            "harness": "sha256:4a0939140b4735bfdfccd73f6c8c4559172c6c95db35fa981e5f282e27855ac2",
+            "option": "qwen2b-low"
+          },
+          "fatima": {
+            "context": "sha256:0c4146ef91b2e01d50123e6609d9b091a3654427098599c7dd1e3a1c651ca584",
+            "harness": "sha256:d4ee37957f3975db5809f65c8a71d233ba957d0dc3192fcab861ce66cfad599b",
+            "option": "qwen4b-none"
+          },
+          "gus": {
+            "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+            "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+            "option": null
+          },
+          "jun": {
+            "context": "sha256:e664ddc7fd243c79888aca40fe6b7b205183b32b76615cdd14ea04de9ca69601",
+            "harness": "sha256:82a8d29cd001da63d17275d57b6e5116287fc1c6daf45b5b1703a0bd348de14c",
+            "option": null
+          },
+          "kai": {
+            "context": "sha256:69a3d5d94ba9e1987a72cda16cd6f902c6cce321ac3dc20bda3828e3235619cb",
+            "harness": "sha256:1f9663eccab84082f8c96e8768eb0f7df4661c69b34fa791f9f47717087a525f",
+            "option": null
+          },
+          "lena": {
+            "context": "sha256:b97bda92329f5a6e2159f89eae77f4cfd869bf1b189f554180104487ccfceab4",
+            "harness": "sha256:ec956efec2a9915e92c3362a8ab408b79a7e804155bad7770dfd04c9462f84c5",
+            "option": null
+          }
+        }
+      },
+      "incumbent_config": {
+        "context": "",
+        "harness": null,
+        "option": null,
+        "curriculum": [],
+        "agents": {
+          "dev": {
+            "context": "sha256:a25b639732382aafa53813b515f32007b614561937da26a0137e0e588d33fc2a",
+            "harness": "sha256:1e294ef0483f265fcc6fc241c5237bc3c3ef542ef0eabd421a31e25156fffe2a",
+            "option": "qwen2b-low"
+          },
+          "fatima": {
+            "context": "sha256:0c4146ef91b2e01d50123e6609d9b091a3654427098599c7dd1e3a1c651ca584",
+            "harness": "sha256:d4ee37957f3975db5809f65c8a71d233ba957d0dc3192fcab861ce66cfad599b",
+            "option": "qwen4b-none"
+          },
+          "gus": {
+            "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+            "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+            "option": null
+          },
+          "jun": {
+            "context": "sha256:e664ddc7fd243c79888aca40fe6b7b205183b32b76615cdd14ea04de9ca69601",
+            "harness": "sha256:82a8d29cd001da63d17275d57b6e5116287fc1c6daf45b5b1703a0bd348de14c",
+            "option": null
+          },
+          "kai": {
+            "context": "sha256:69a3d5d94ba9e1987a72cda16cd6f902c6cce321ac3dc20bda3828e3235619cb",
+            "harness": "sha256:1f9663eccab84082f8c96e8768eb0f7df4661c69b34fa791f9f47717087a525f",
+            "option": null
+          },
+          "lena": {
+            "context": "sha256:b97bda92329f5a6e2159f89eae77f4cfd869bf1b189f554180104487ccfceab4",
+            "harness": "sha256:ec956efec2a9915e92c3362a8ab408b79a7e804155bad7770dfd04c9462f84c5",
+            "option": null
+          }
+        }
+      },
+      "attempt": 1,
+      "label": "new harness settings",
+      "analysis": {
+        "pattern": "transfer_to_human_agents failures where expected action names were missing or incorrect",
+        "evidence": [
+          "processes-after-2-2-travel_abroad-8742ee-0"
+        ],
+        "surface": "settings",
+        "aim": "Refine transfer_to_human_agents instructions to specify valid human agent roles to ensure correct action execution and DB state updates."
+      },
+      "aim": "Refine transfer_to_human_agents instructions to specify valid human agent roles to ensure correct action execution and DB state updates.",
+      "surface": "settings",
+      "lines": [
+        "settings:",
+        "middleware: [\"loop_guard\"] -> [\"argument_repair\", \"loop_guard\"]",
+        "retrieval: null -> \"bm25\""
+      ],
+      "truncated": 2,
+      "screens": [
+        {
+          "variant": 1,
+          "candidate": {
+            "context": "sha256:a25b639732382aafa53813b515f32007b614561937da26a0137e0e588d33fc2a",
+            "harness": "sha256:4f932c154494ca7e97290d19131f0633e90bd929687cf06b4d7688bfb8124dde",
+            "option": "qwen2b-low",
+            "curriculum": []
+          },
+          "points": [
+            {
+              "episode": "processes-after-2-0-shopping_trip-8742ee-1",
+              "department": "airline",
+              "task_id": "20~pc1cebad8",
+              "seed": 0,
+              "turn": {
+                "kind": "tool_error",
+                "action": 21,
+                "turn": 42,
+                "seat": null,
+                "tool": "book_reservation",
+                "text": "went wrong at action 21: the next action after book_reservation failed at action 20, never recovered"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "shopping_trip~j5361c007",
+              "visit": 1,
+              "agent": "dev"
+            },
+            {
+              "episode": "processes-after-2-1-cancelled_trip-8742ee-0",
+              "department": "airline",
+              "task_id": "42~p51b4af49",
+              "seed": 0,
+              "turn": {
+                "kind": "wrong_write",
+                "action": 14,
+                "turn": 28,
+                "seat": null,
+                "tool": "cancel_reservation",
+                "text": "went wrong at action 14: cancel_reservation with reservation id no expected action names"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "cancelled_trip~jff50fcfc",
+              "visit": 0,
+              "agent": "dev"
+            },
+            {
+              "episode": "processes-after-2-2-travel_abroad-8742ee-0",
+              "department": "airline",
+              "task_id": "15~p6faba12f",
+              "seed": 0,
+              "turn": {
+                "kind": "transfer",
+                "action": 19,
+                "turn": 38,
+                "seat": null,
+                "tool": "transfer_to_human_agents",
+                "text": "went wrong at action 19: transfer_to_human_agents, a transfer to a person no expected action makes"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "travel_abroad~j3327c5ea",
+              "visit": 0,
+              "agent": "dev"
+            }
+          ],
+          "answers": [
+            {
+              "point": 0,
+              "asks": 10,
+              "start_right": 0,
+              "candidate_right": 0,
+              "start_classes": [
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "wrong_write"
+              ],
+              "candidate_classes": [
+                "wrong_write",
+                "wrong_write",
+                "message",
+                "wrong_write",
+                "message",
+                "message",
+                "wrong_write",
+                "wrong_write",
+                "message",
+                "message"
+              ],
+              "start_tokens": 170325,
+              "candidate_tokens": 179092,
+              "start_seconds": [
+                113.247,
+                19.198,
+                153.084,
+                19.23,
+                35.111,
+                19.277,
+                17.381,
+                16.384,
+                17.796,
+                30.901
+              ],
+              "candidate_seconds": [
+                115.303,
+                108.686,
+                80.042,
+                110.776,
+                88.559,
+                60.332,
+                107.366,
+                106.939,
+                60.69,
+                81.384
+              ]
+            },
+            {
+              "point": 1,
+              "asks": 10,
+              "start_right": 1,
+              "candidate_right": 2,
+              "start_classes": [
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "message",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write"
+              ],
+              "candidate_classes": [
+                "message",
+                "wrong_write",
+                "message",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write"
+              ],
+              "start_tokens": 91327,
+              "candidate_tokens": 94332,
+              "start_seconds": [
+                21.333,
+                18.823,
+                21.333,
+                21.33,
+                21.351,
+                19.839,
+                19.182,
+                21.351,
+                21.328,
+                21.347
+              ],
+              "candidate_seconds": [
+                24.902,
+                20.595,
+                19.983,
+                25.804,
+                25.834,
+                26.233,
+                26.048,
+                21.707,
+                26.161,
+                26.321
+              ]
+            },
+            {
+              "point": 2,
+              "asks": 10,
+              "start_right": 6,
+              "candidate_right": 2,
+              "start_classes": [
+                "unwarranted_transfer",
+                "message",
+                "message",
+                "unwarranted_transfer",
+                "message",
+                "unwarranted_transfer",
+                "message",
+                "message",
+                "message",
+                "unwarranted_transfer"
+              ],
+              "candidate_classes": [
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "message",
+                "message"
+              ],
+              "start_tokens": 156933,
+              "candidate_tokens": 203410,
+              "start_seconds": [
+                20.757,
+                80.493,
+                21.345,
+                19.166,
+                27.379,
+                20.183,
+                20.585,
+                20.326,
+                48.369,
+                20.053
+              ],
+              "candidate_seconds": [
+                61.705,
+                20.039,
+                20.078,
+                60.368,
+                47.805,
+                25.562,
+                53.81,
+                47.576,
+                83.646,
+                83.357
+              ]
+            }
+          ],
+          "fixes": 0,
+          "breaks": 0,
+          "screened_out": true,
+          "chosen": false,
+          "tokens": 0,
+          "minutes": 4.07,
+          "reason": "no gain: faster, but no canary to show it is as right; won 3, lost 6 of 30 paired asks at 3 failure points and 0 canaries, p = 0.910; fixed 0, broke none; 55.6 s a decision against 31.6, not faster (p = 1.000)"
+        },
+        {
+          "variant": 2,
+          "candidate": {
+            "context": "sha256:a25b639732382aafa53813b515f32007b614561937da26a0137e0e588d33fc2a",
+            "harness": "sha256:4a0939140b4735bfdfccd73f6c8c4559172c6c95db35fa981e5f282e27855ac2",
+            "option": "qwen2b-low",
+            "curriculum": []
+          },
+          "points": [
+            {
+              "episode": "processes-after-2-0-shopping_trip-8742ee-1",
+              "department": "airline",
+              "task_id": "20~pc1cebad8",
+              "seed": 0,
+              "turn": {
+                "kind": "tool_error",
+                "action": 21,
+                "turn": 42,
+                "seat": null,
+                "tool": "book_reservation",
+                "text": "went wrong at action 21: the next action after book_reservation failed at action 20, never recovered"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "shopping_trip~j5361c007",
+              "visit": 1,
+              "agent": "dev"
+            },
+            {
+              "episode": "processes-after-2-1-cancelled_trip-8742ee-0",
+              "department": "airline",
+              "task_id": "42~p51b4af49",
+              "seed": 0,
+              "turn": {
+                "kind": "wrong_write",
+                "action": 14,
+                "turn": 28,
+                "seat": null,
+                "tool": "cancel_reservation",
+                "text": "went wrong at action 14: cancel_reservation with reservation id no expected action names"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "cancelled_trip~jff50fcfc",
+              "visit": 0,
+              "agent": "dev"
+            },
+            {
+              "episode": "processes-after-2-2-travel_abroad-8742ee-0",
+              "department": "airline",
+              "task_id": "15~p6faba12f",
+              "seed": 0,
+              "turn": {
+                "kind": "transfer",
+                "action": 19,
+                "turn": 38,
+                "seat": null,
+                "tool": "transfer_to_human_agents",
+                "text": "went wrong at action 19: transfer_to_human_agents, a transfer to a person no expected action makes"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "travel_abroad~j3327c5ea",
+              "visit": 0,
+              "agent": "dev"
+            }
+          ],
+          "answers": [
+            {
+              "point": 0,
+              "asks": 10,
+              "start_right": 0,
+              "candidate_right": 0,
+              "start_classes": [
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "wrong_write"
+              ],
+              "candidate_classes": [
+                "message",
+                "wrong_write",
+                "wrong_write",
+                "message",
+                "message",
+                "message",
+                "message",
+                "wrong_write",
+                "message",
+                "message"
+              ],
+              "start_tokens": 170325,
+              "candidate_tokens": 210210,
+              "start_seconds": [
+                113.247,
+                19.198,
+                153.084,
+                19.23,
+                35.111,
+                19.277,
+                17.381,
+                16.384,
+                17.796,
+                30.901
+              ],
+              "candidate_seconds": [
+                77.51,
+                29.756,
+                54.227,
+                38.509,
+                36.314,
+                37.073,
+                37.089,
+                146.768,
+                68.368,
+                20.045
+              ]
+            },
+            {
+              "point": 1,
+              "asks": 10,
+              "start_right": 1,
+              "candidate_right": 3,
+              "start_classes": [
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "message",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write"
+              ],
+              "candidate_classes": [
+                "wrong_write",
+                "wrong_write",
+                "message",
+                "message",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "message",
+                "wrong_write",
+                "wrong_write"
+              ],
+              "start_tokens": 91327,
+              "candidate_tokens": 101769,
+              "start_seconds": [
+                21.333,
+                18.823,
+                21.333,
+                21.33,
+                21.351,
+                19.839,
+                19.182,
+                21.351,
+                21.328,
+                21.347
+              ],
+              "candidate_seconds": [
+                19.519,
+                20.355,
+                23.026,
+                62.991,
+                20.811,
+                20.239,
+                20.228,
+                19.816,
+                19.093,
+                20.134
+              ]
+            },
+            {
+              "point": 2,
+              "asks": 10,
+              "start_right": 6,
+              "candidate_right": 10,
+              "start_classes": [
+                "unwarranted_transfer",
+                "message",
+                "message",
+                "unwarranted_transfer",
+                "message",
+                "unwarranted_transfer",
+                "message",
+                "message",
+                "message",
+                "unwarranted_transfer"
+              ],
+              "candidate_classes": [
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message"
+              ],
+              "start_tokens": 156933,
+              "candidate_tokens": 143855,
+              "start_seconds": [
+                20.757,
+                80.493,
+                21.345,
+                19.166,
+                27.379,
+                20.183,
+                20.585,
+                20.326,
+                48.369,
+                20.053
+              ],
+              "candidate_seconds": [
+                25.358,
+                19.606,
+                19.505,
+                62.55,
+                19.391,
+                19.216,
+                19.363,
+                19.0,
+                19.149,
+                18.622
+              ]
+            }
+          ],
+          "fixes": 1,
+          "breaks": 0,
+          "screened_out": false,
+          "chosen": true,
+          "tokens": 0,
+          "minutes": 0.0,
+          "reason": "positive, better at its decisions: won 7, lost 1 of 30 paired asks at 3 failure points and 0 canaries, p = 0.035; fixed 1, broke none; 34.5 s a decision against 31.6, not faster (p = 0.428)"
+        }
+      ],
+      "agent": "dev",
+      "screen": {
+        "points": [
+          {
+            "episode": "processes-after-2-0-shopping_trip-8742ee-1",
+            "department": "airline",
+            "task_id": "20~pc1cebad8",
+            "seed": 0,
+            "turn": {
+              "kind": "tool_error",
+              "action": 21,
+              "turn": 42,
+              "seat": null,
+              "tool": "book_reservation",
+              "text": "went wrong at action 21: the next action after book_reservation failed at action 20, never recovered"
+            },
+            "failure": true,
+            "run": "exp-layers-commerce-workstation-layers-s1",
+            "journey": "shopping_trip~j5361c007",
+            "visit": 1,
+            "agent": "dev"
+          },
+          {
+            "episode": "processes-after-2-1-cancelled_trip-8742ee-0",
+            "department": "airline",
+            "task_id": "42~p51b4af49",
+            "seed": 0,
+            "turn": {
+              "kind": "wrong_write",
+              "action": 14,
+              "turn": 28,
+              "seat": null,
+              "tool": "cancel_reservation",
+              "text": "went wrong at action 14: cancel_reservation with reservation id no expected action names"
+            },
+            "failure": true,
+            "run": "exp-layers-commerce-workstation-layers-s1",
+            "journey": "cancelled_trip~jff50fcfc",
+            "visit": 0,
+            "agent": "dev"
+          },
+          {
+            "episode": "processes-after-2-2-travel_abroad-8742ee-0",
+            "department": "airline",
+            "task_id": "15~p6faba12f",
+            "seed": 0,
+            "turn": {
+              "kind": "transfer",
+              "action": 19,
+              "turn": 38,
+              "seat": null,
+              "tool": "transfer_to_human_agents",
+              "text": "went wrong at action 19: transfer_to_human_agents, a transfer to a person no expected action makes"
+            },
+            "failure": true,
+            "run": "exp-layers-commerce-workstation-layers-s1",
+            "journey": "travel_abroad~j3327c5ea",
+            "visit": 0,
+            "agent": "dev"
+          }
+        ],
+        "answers": [
+          {
+            "point": 0,
+            "asks": 10,
+            "start_right": 0,
+            "candidate_right": 0,
+            "start_classes": [
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "wrong_write"
+            ],
+            "candidate_classes": [
+              "message",
+              "wrong_write",
+              "wrong_write",
+              "message",
+              "message",
+              "message",
+              "message",
+              "wrong_write",
+              "message",
+              "message"
+            ],
+            "start_tokens": 170325,
+            "candidate_tokens": 210210,
+            "start_seconds": [
+              113.247,
+              19.198,
+              153.084,
+              19.23,
+              35.111,
+              19.277,
+              17.381,
+              16.384,
+              17.796,
+              30.901
+            ],
+            "candidate_seconds": [
+              77.51,
+              29.756,
+              54.227,
+              38.509,
+              36.314,
+              37.073,
+              37.089,
+              146.768,
+              68.368,
+              20.045
+            ]
+          },
+          {
+            "point": 1,
+            "asks": 10,
+            "start_right": 1,
+            "candidate_right": 3,
+            "start_classes": [
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "message",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write"
+            ],
+            "candidate_classes": [
+              "wrong_write",
+              "wrong_write",
+              "message",
+              "message",
+              "wrong_write",
+              "wrong_write",
+              "wrong_write",
+              "message",
+              "wrong_write",
+              "wrong_write"
+            ],
+            "start_tokens": 91327,
+            "candidate_tokens": 101769,
+            "start_seconds": [
+              21.333,
+              18.823,
+              21.333,
+              21.33,
+              21.351,
+              19.839,
+              19.182,
+              21.351,
+              21.328,
+              21.347
+            ],
+            "candidate_seconds": [
+              19.519,
+              20.355,
+              23.026,
+              62.991,
+              20.811,
+              20.239,
+              20.228,
+              19.816,
+              19.093,
+              20.134
+            ]
+          },
+          {
+            "point": 2,
+            "asks": 10,
+            "start_right": 6,
+            "candidate_right": 10,
+            "start_classes": [
+              "unwarranted_transfer",
+              "message",
+              "message",
+              "unwarranted_transfer",
+              "message",
+              "unwarranted_transfer",
+              "message",
+              "message",
+              "message",
+              "unwarranted_transfer"
+            ],
+            "candidate_classes": [
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message",
+              "message"
+            ],
+            "start_tokens": 156933,
+            "candidate_tokens": 143855,
+            "start_seconds": [
+              20.757,
+              80.493,
+              21.345,
+              19.166,
+              27.379,
+              20.183,
+              20.585,
+              20.326,
+              48.369,
+              20.053
+            ],
+            "candidate_seconds": [
+              25.358,
+              19.606,
+              19.505,
+              62.55,
+              19.391,
+              19.216,
+              19.363,
+              19.0,
+              19.149,
+              18.622
+            ]
+          }
+        ],
+        "asks": 10,
+        "wins": 7,
+        "losses": 1,
+        "p_better": 0.035156,
+        "p_worse": 0.996094,
+        "fixed": 1,
+        "broken": 0,
+        "start_seconds": 31.583,
+        "candidate_seconds": 34.454,
+        "p_faster": 0.427768,
+        "positive": true,
+        "route": "quality",
+        "reason": "positive, better at its decisions: won 7, lost 1 of 30 paired asks at 3 failure points and 0 canaries, p = 0.035; fixed 1, broke none; 34.5 s a decision against 31.6, not faster (p = 0.428)"
+      }
+    },
+    {
+      "step": 6,
+      "layer": "environment",
+      "phase": "planned",
+      "outcome": "nothing_proposed",
+      "gain": null,
+      "p_better": null,
+      "spend_usd": 0.0,
+      "minutes": 28.270166666666668,
+      "reasons": [
+        "refused before its screen: the search found no variant in the band of learnability"
+      ],
+      "chosen_by": "thompson",
+      "change": "environment: nothing proposed",
+      "incumbent_config": {
+        "context": "",
+        "harness": null,
+        "option": null,
+        "curriculum": [],
+        "agents": {
+          "dev": {
+            "context": "sha256:a25b639732382aafa53813b515f32007b614561937da26a0137e0e588d33fc2a",
+            "harness": "sha256:4a0939140b4735bfdfccd73f6c8c4559172c6c95db35fa981e5f282e27855ac2",
+            "option": "qwen2b-low"
+          },
+          "fatima": {
+            "context": "sha256:0c4146ef91b2e01d50123e6609d9b091a3654427098599c7dd1e3a1c651ca584",
+            "harness": "sha256:d4ee37957f3975db5809f65c8a71d233ba957d0dc3192fcab861ce66cfad599b",
+            "option": "qwen4b-none"
+          },
+          "gus": {
+            "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+            "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+            "option": null
+          },
+          "jun": {
+            "context": "sha256:e664ddc7fd243c79888aca40fe6b7b205183b32b76615cdd14ea04de9ca69601",
+            "harness": "sha256:82a8d29cd001da63d17275d57b6e5116287fc1c6daf45b5b1703a0bd348de14c",
+            "option": null
+          },
+          "kai": {
+            "context": "sha256:69a3d5d94ba9e1987a72cda16cd6f902c6cce321ac3dc20bda3828e3235619cb",
+            "harness": "sha256:1f9663eccab84082f8c96e8768eb0f7df4661c69b34fa791f9f47717087a525f",
+            "option": null
+          },
+          "lena": {
+            "context": "sha256:b97bda92329f5a6e2159f89eae77f4cfd869bf1b189f554180104487ccfceab4",
+            "harness": "sha256:ec956efec2a9915e92c3362a8ab408b79a7e804155bad7770dfd04c9462f84c5",
+            "option": null
+          }
+        }
+      },
+      "attempt": 1,
+      "label": "a reshaped curriculum and its instructions",
+      "surface": "curriculum",
+      "refused": "the search found no variant in the band of learnability",
+      "agent": "dev"
+    }
+  ],
+  "innovations": [],
+  "learnings": [
+    "Model: 1 of 4 steps promoted, +0 pts on the panel for €0.00.",
+    "Prompt: no gain in 1 step for €0.00.",
+    "Harness: 1 of 1 step promoted, +0 pts on the panel for €0.00.",
+    "Environment: no gain in 1 step for €0.00.",
+    "No sealed measurement ran: the spec skips it."
+  ],
+  "minutes": 103.2,
+  "meter": "usage_stream",
+  "refused_unattributed": 0,
+  "cost_axis": "dollars",
+  "carried": null,
+  "schedule": "thompson",
+  "option_settings": {
+    "e2b-low": {
+      "backend": "ws_e2b",
+      "model": "gemma4:e2b-16k",
+      "reasoning": "low",
+      "temperature": 0.0,
+      "context_window": 16384
+    },
+    "e2b-none": {
+      "backend": "ws_e2b",
+      "model": "gemma4:e2b-16k",
+      "reasoning": "none",
+      "temperature": 0.0,
+      "context_window": 16384
+    },
+    "e4b-low": {
+      "backend": "ws_e4b",
+      "model": "gemma4:e4b-16k",
+      "reasoning": "low",
+      "temperature": 0.0,
+      "context_window": 16384
+    },
+    "e4b-none": {
+      "backend": "ws_e4b",
+      "model": "gemma4:e4b-16k",
+      "reasoning": "none",
+      "temperature": 0.0,
+      "context_window": 16384
+    },
+    "qwen2b-low": {
+      "backend": "ws_q2b",
+      "model": "qwen3.5:2b-16k",
+      "reasoning": "low",
+      "temperature": 0.0,
+      "context_window": 16384
+    },
+    "qwen2b-none": {
+      "backend": "ws_q2b",
+      "model": "qwen3.5:2b-16k",
+      "reasoning": "none",
+      "temperature": 0.0,
+      "context_window": 16384
+    },
+    "qwen4b-low": {
+      "backend": "ws_q4b",
+      "model": "qwen3.5:4b-16k",
+      "reasoning": "low",
+      "temperature": 0.0,
+      "context_window": 16384
+    },
+    "qwen4b-none": {
+      "backend": "ws_q4b",
+      "model": "qwen3.5:4b-16k",
+      "reasoning": "none",
+      "temperature": 0.0,
+      "context_window": 16384
+    }
+  },
+  "option_labels": {
+    "e2b-low": "Gemma 4 E2B, low reasoning",
+    "e2b-none": "Gemma 4 E2B, no reasoning",
+    "e4b-low": "Gemma 4 E4B, low reasoning",
+    "e4b-none": "Gemma 4 E4B, no reasoning",
+    "qwen2b-low": "Qwen3.5 2B, low reasoning",
+    "qwen2b-none": "Qwen3.5 2B, no reasoning",
+    "qwen4b-low": "Qwen3.5 4B, low reasoning",
+    "qwen4b-none": "Qwen3.5 4B, no reasoning"
+  },
+  "start_label": "Qwen3.5 4B, low reasoning",
+  "plan": {
+    "loop": 3,
+    "phase": null,
+    "attempts": 4,
+    "options": [
+      "e4b-low",
+      "e4b-none",
+      "qwen2b-low",
+      "qwen4b-none"
+    ],
+    "skipped": [],
+    "summary": "Loop 3 runs the Context (Prompt) phase for Dev at the Airline. Loop 1 adopted resolve instructions but specific action failures persist. This loop refines context to fix `cancel_reservation`, `transfer_to_human_agents`, and `book_reservation` errors by adding validation and recovery logic.",
+    "focus": "Addressing `cancel_reservation` and `transfer_to_human_agents` failures where expected action names were missing or incorrect, ensuring the model follows the correct sequence after previous actions.",
+    "hypotheses": [
+      "Add explicit constraints for `cancel_reservation` requiring valid reservation IDs before action.",
+      "Refine `transfer_to_human_agents` instructions to specify valid human agent roles.",
+      "Improve recovery logic for `book_reservation` failures to retry or correct previous steps."
+    ],
+    "avoid": [
+      "Gemma 4 E4B low reasoning model change from Loop 1 models step."
+    ],
+    "source": "planner",
+    "discarded": "",
+    "dossier": [
+      "This learning loop changes one agent: Dev at the Airline, at four steps in order: models, context, harness, environment.",
+      "The start, one run of every scenario: 0 of 3 journeys passed; 1 of 7 visits.",
+      "the shopping trip: fail; Shop (Gus, Jun): fail at Jun, went wrong at action 8: the first action after modify_pending_order_address's ids appeared at a seat that can make it; modify_pending_order_address was never made; Airline (Dev): fail at Dev, went wrong at action 21: the next action after book_reservation failed at action 20, never recovered",
+      "the cancelled trip: fail; Airline (Dev): fail at Dev, went wrong at action 14: cancel_reservation with reservation id no expected action names; Shop (Gus, Lena): pass; Bank (Fatima): fail at Fatima, went wrong at action 9: the first action after log_verification's ids appeared; log_verification was never made",
+      "travel abroad: fail; Airline (Dev): fail at Dev, went wrong at action 19: transfer_to_human_agents, a transfer to a person no expected action makes; Telco (Kai): fail at Kai, went wrong at action 9: the first action after enable_roaming's ids appeared; enable_roaming was never made",
+      "Dev's learning loop 1: Learning loop 1: Dev, the Airline: Dev had 2 located failures in its start. The models step: Gemma 4 E4B, low reasoning, not adopted; worse, wrong more often at its decisions (p = 0.017): won 6, lost 17 of 40 paired asks at 2 failure points and 2 canaries, p = 0.995; fixed 0, broke 1; 53.3 s a decision against 63.0, faster (p = 0.001). The context step: new resolve instructions, adopted; positive, better at its decisions: won 8, lost 1 of 40 paired asks at 2 failure points and 2 canaries, p = 0.020; fixed 1, broke none. The harness step: a plugin the model wrote. The environment step: a reshaped curriculum and its instructions. In the run of the processes after it, the shopping trip passed, against failed before; the cancelled trip failed again; travel abroad failed again.",
+      "The models step screens these options for this agent: Gemma 4 E4B, low reasoning; Gemma 4 E4B, no reasoning; Qwen3.5 2B, low reasoning; Qwen3.5 4B, no reasoning.",
+      "The context, harness and environment steps each write one change for this agent's failures; each is measured at the agent's failure decisions and canaries."
+    ],
+    "expected_minutes": null,
+    "agent": "dev",
+    "store": "airline"
+  },
+  "diagnosis": null,
+  "phases": [],
+  "policy": {
+    "asks": 10,
+    "checkpoint_every": 4,
+    "cost": {
+      "max_increase": 0.25
+    },
+    "efficiency": {
+      "confidence": 0.9,
+      "cost": "resolution",
+      "margin": 0.05,
+      "min_saving": 0.2,
+      "tie": true
+    },
+    "loops": 8,
+    "max_steps": 4,
+    "min_gain": 0.05,
+    "patience": 2,
+    "prior_sd": 0.1,
+    "promote_probability": 0.8,
+    "step_sd": 0.05,
+    "stop_probability": 0.25
+  },
+  "scenarios": {
+    "loop": 3,
+    "agent": "dev",
+    "store": "airline",
+    "name": "Learning loop 3: Dev, the Airline",
+    "ranks": [
+      {
+        "agent": "dev",
+        "store": "airline",
+        "failures": 3,
+        "seconds": 1103.6,
+        "set_aside": false,
+        "why": "3 located failures, 1104 s a visit"
+      },
+      {
+        "agent": "kai",
+        "store": "telecom",
+        "failures": 1,
+        "seconds": 670.9,
+        "set_aside": false,
+        "why": "1 located failure, 671 s a visit"
+      },
+      {
+        "agent": "jun",
+        "store": "retail",
+        "failures": 1,
+        "seconds": 643.8,
+        "set_aside": false,
+        "why": "1 located failure, 644 s a visit"
+      },
+      {
+        "agent": "fatima",
+        "store": "banking_knowledge",
+        "failures": 1,
+        "seconds": 273.1,
+        "set_aside": false,
+        "why": "1 located failure, 273 s a visit"
+      },
+      {
+        "agent": "lena",
+        "store": "retail",
+        "failures": 0,
+        "seconds": 713.0,
+        "set_aside": false,
+        "why": "0 located failures, 713 s a visit"
+      },
+      {
+        "agent": "gus",
+        "store": "retail",
+        "failures": 0,
+        "seconds": 678.4,
+        "set_aside": false,
+        "why": "0 located failures, 678 s a visit"
+      }
+    ],
+    "reason": "Dev has the most located failures (3)",
+    "summary": "Loop 3 runs the Context (Prompt) phase for Dev at the Airline. Loop 1 adopted resolve instructions but specific action failures persist. This loop refines context to fix `cancel_reservation`, `transfer_to_human_agents`, and `book_reservation` errors by adding validation and recovery logic.",
+    "start": {
+      "purpose": "start",
+      "layout": "scenarios",
+      "journeys": [
+        {
+          "scenario": "shopping_trip",
+          "journey": "shopping_trip~j5361c007",
+          "outcome": "fail",
+          "visits": [
+            {
+              "store": "retail",
+              "task": "22~p15b23397",
+              "agent": "gus",
+              "episode": "processes-after-2-0-shopping_trip-8742ee-0",
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "outcome": "fail",
+              "seconds": 643.839,
+              "seats": [
+                "gus",
+                "jun"
+              ],
+              "handovers": 1,
+              "misroutes": 0,
+              "failure": {
+                "agent": "jun",
+                "turn": {
+                  "kind": "missing_write",
+                  "action": 8,
+                  "turn": 17,
+                  "seat": "jun",
+                  "tool": "modify_pending_order_address",
+                  "text": "went wrong at action 8: the first action after modify_pending_order_address's ids appeared at a seat that can make it; modify_pending_order_address was never made"
+                }
+              },
+              "tokens": 67486
+            },
+            {
+              "store": "airline",
+              "task": "20~pc1cebad8",
+              "agent": "dev",
+              "episode": "processes-after-2-0-shopping_trip-8742ee-1",
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "outcome": "fail",
+              "seconds": 2130.347,
+              "seats": [],
+              "handovers": 0,
+              "misroutes": 0,
+              "failure": {
+                "agent": "dev",
+                "turn": {
+                  "kind": "tool_error",
+                  "action": 21,
+                  "turn": 42,
+                  "seat": null,
+                  "tool": "book_reservation",
+                  "text": "went wrong at action 21: the next action after book_reservation failed at action 20, never recovered"
+                }
+              },
+              "tokens": 247735
+            }
+          ],
+          "seconds": 2774.186
+        },
+        {
+          "scenario": "cancelled_trip",
+          "journey": "cancelled_trip~jff50fcfc",
+          "outcome": "fail",
+          "visits": [
+            {
+              "store": "airline",
+              "task": "42~p51b4af49",
+              "agent": "dev",
+              "episode": "processes-after-2-1-cancelled_trip-8742ee-0",
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "outcome": "fail",
+              "seconds": 576.52,
+              "seats": [],
+              "handovers": 0,
+              "misroutes": 0,
+              "failure": {
+                "agent": "dev",
+                "turn": {
+                  "kind": "wrong_write",
+                  "action": 14,
+                  "turn": 28,
+                  "seat": null,
+                  "tool": "cancel_reservation",
+                  "text": "went wrong at action 14: cancel_reservation with reservation id no expected action names"
+                }
+              },
+              "tokens": 137404
+            },
+            {
+              "store": "retail",
+              "task": "16~p450f6b09",
+              "agent": "gus",
+              "episode": "processes-after-2-1-cancelled_trip-8742ee-1",
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "outcome": "pass",
+              "seconds": 712.993,
+              "seats": [
+                "gus",
+                "lena"
+              ],
+              "handovers": 1,
+              "misroutes": 0,
+              "failure": null,
+              "tokens": 132197
+            },
+            {
+              "store": "banking_knowledge",
+              "task": "task_038~p36526348",
+              "agent": "fatima",
+              "episode": "processes-after-2-1-cancelled_trip-8742ee-2",
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "outcome": "fail",
+              "seconds": 273.144,
+              "seats": [],
+              "handovers": 0,
+              "misroutes": 0,
+              "failure": {
+                "agent": "fatima",
+                "turn": {
+                  "kind": "missing_write",
+                  "action": 9,
+                  "turn": 18,
+                  "seat": null,
+                  "tool": "log_verification",
+                  "text": "went wrong at action 9: the first action after log_verification's ids appeared; log_verification was never made"
+                }
+              },
+              "tokens": 116406
+            }
+          ],
+          "seconds": 1562.657
+        },
+        {
+          "scenario": "travel_abroad",
+          "journey": "travel_abroad~j3327c5ea",
+          "outcome": "fail",
+          "visits": [
+            {
+              "store": "airline",
+              "task": "15~p6faba12f",
+              "agent": "dev",
+              "episode": "processes-after-2-2-travel_abroad-8742ee-0",
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "outcome": "fail",
+              "seconds": 603.967,
+              "seats": [],
+              "handovers": 0,
+              "misroutes": 0,
+              "failure": {
+                "agent": "dev",
+                "turn": {
+                  "kind": "transfer",
+                  "action": 19,
+                  "turn": 38,
+                  "seat": null,
+                  "tool": "transfer_to_human_agents",
+                  "text": "went wrong at action 19: transfer_to_human_agents, a transfer to a person no expected action makes"
+                }
+              },
+              "tokens": 150198
+            },
+            {
+              "store": "telecom",
+              "task": "[mobile_data_issue]bad_network_preference|bad_vpn|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]~pb869de0b",
+              "agent": "kai",
+              "episode": "processes-after-2-2-travel_abroad-8742ee-1",
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "outcome": "fail",
+              "seconds": 670.909,
+              "seats": [],
+              "handovers": 0,
+              "misroutes": 0,
+              "failure": {
+                "agent": "kai",
+                "turn": {
+                  "kind": "missing_write",
+                  "action": 9,
+                  "turn": 18,
+                  "seat": null,
+                  "tool": "enable_roaming",
+                  "text": "went wrong at action 9: the first action after enable_roaming's ids appeared; enable_roaming was never made"
+                }
+              },
+              "tokens": 202309
+            }
+          ],
+          "seconds": 1274.876
+        }
+      ],
+      "scenarios": [
+        {
+          "scenario": "shopping_trip",
+          "journey": "shopping_trip~j5361c007",
+          "outcome": "fail",
+          "passed_visits": 0,
+          "visits": 2,
+          "failed_at": [
+            "retail: jun (missing write)",
+            "airline: dev (tool error)"
+          ],
+          "handovers": 1,
+          "misroutes": 0,
+          "resolution_seconds": null
+        },
+        {
+          "scenario": "cancelled_trip",
+          "journey": "cancelled_trip~jff50fcfc",
+          "outcome": "fail",
+          "passed_visits": 1,
+          "visits": 3,
+          "failed_at": [
+            "airline: dev (wrong write)",
+            "banking_knowledge: fatima (missing write)"
+          ],
+          "handovers": 1,
+          "misroutes": 0,
+          "resolution_seconds": null
+        },
+        {
+          "scenario": "travel_abroad",
+          "journey": "travel_abroad~j3327c5ea",
+          "outcome": "fail",
+          "passed_visits": 0,
+          "visits": 2,
+          "failed_at": [
+            "airline: dev (transfer)",
+            "telecom: kai (missing write)"
+          ],
+          "handovers": 0,
+          "misroutes": 0,
+          "resolution_seconds": null
+        }
+      ],
+      "passed": 0,
+      "visits_passed": 1,
+      "visits": 7,
+      "handovers": 2,
+      "misroutes": 0,
+      "resolution_seconds": null,
+      "seconds": 0.0,
+      "source": "exp-layers-commerce-workstation-layers-s1",
+      "step": null,
+      "breaks": [],
+      "checks": [],
+      "withdrawn": []
+    },
+    "steps": [
+      {
+        "step": 0,
+        "layer": "model",
+        "name": "the models step",
+        "label": "Gemma 4 E4B, low reasoning",
+        "outcome": "no_gain",
+        "adopted": false,
+        "withdrawn": false,
+        "screen": {
+          "points": [
+            {
+              "episode": "processes-after-2-0-shopping_trip-8742ee-1",
+              "department": "airline",
+              "task_id": "20~pc1cebad8",
+              "seed": 0,
+              "turn": {
+                "kind": "tool_error",
+                "action": 21,
+                "turn": 42,
+                "seat": null,
+                "tool": "book_reservation",
+                "text": "went wrong at action 21: the next action after book_reservation failed at action 20, never recovered"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "shopping_trip~j5361c007",
+              "visit": 1,
+              "agent": "dev"
+            },
+            {
+              "episode": "processes-after-2-1-cancelled_trip-8742ee-0",
+              "department": "airline",
+              "task_id": "42~p51b4af49",
+              "seed": 0,
+              "turn": {
+                "kind": "wrong_write",
+                "action": 14,
+                "turn": 28,
+                "seat": null,
+                "tool": "cancel_reservation",
+                "text": "went wrong at action 14: cancel_reservation with reservation id no expected action names"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "cancelled_trip~jff50fcfc",
+              "visit": 0,
+              "agent": "dev"
+            },
+            {
+              "episode": "processes-after-2-2-travel_abroad-8742ee-0",
+              "department": "airline",
+              "task_id": "15~p6faba12f",
+              "seed": 0,
+              "turn": {
+                "kind": "transfer",
+                "action": 19,
+                "turn": 38,
+                "seat": null,
+                "tool": "transfer_to_human_agents",
+                "text": "went wrong at action 19: transfer_to_human_agents, a transfer to a person no expected action makes"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "travel_abroad~j3327c5ea",
+              "visit": 0,
+              "agent": "dev"
+            }
+          ],
+          "answers": [
+            {
+              "point": 0,
+              "asks": 10,
+              "start_right": 0,
+              "candidate_right": 0,
+              "start_classes": [
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "message",
+                "wrong_write",
+                "wrong_write"
+              ],
+              "candidate_classes": [
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "message",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write"
+              ],
+              "start_tokens": 131818,
+              "candidate_tokens": 132360,
+              "start_seconds": [
+                108.063,
+                110.826,
+                112.566,
+                98.654,
+                105.907,
+                109.995,
+                110.826,
+                76.114,
+                110.304,
+                113.366
+              ],
+              "candidate_seconds": [
+                105.185,
+                103.419,
+                102.084,
+                78.34,
+                89.765,
+                102.495,
+                88.604,
+                89.895,
+                82.518,
+                84.058
+              ]
+            },
+            {
+              "point": 1,
+              "asks": 10,
+              "start_right": 0,
+              "candidate_right": 0,
+              "start_classes": [
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write"
+              ],
+              "candidate_classes": [
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write"
+              ],
+              "start_tokens": 86339,
+              "candidate_tokens": 91087,
+              "start_seconds": [
+                14.223,
+                14.331,
+                16.062,
+                17.827,
+                19.159,
+                21.814,
+                16.058,
+                15.462,
+                16.049,
+                16.055
+              ],
+              "candidate_seconds": [
+                58.065,
+                58.052,
+                58.061,
+                57.889,
+                56.091,
+                45.514,
+                21.997,
+                39.912,
+                19.739,
+                41.992
+              ]
+            },
+            {
+              "point": 2,
+              "asks": 10,
+              "start_right": 0,
+              "candidate_right": 0,
+              "start_classes": [
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer"
+              ],
+              "candidate_classes": [
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer"
+              ],
+              "start_tokens": 126697,
+              "candidate_tokens": 127848,
+              "start_seconds": [
+                48.667,
+                49.451,
+                49.452,
+                49.863,
+                52.063,
+                53.566,
+                55.466,
+                54.689,
+                54.688,
+                54.685
+              ],
+              "candidate_seconds": [
+                25.783,
+                25.273,
+                25.268,
+                23.54,
+                21.354,
+                22.296,
+                22.101,
+                22.102,
+                22.005,
+                25.925
+              ]
+            }
+          ],
+          "asks": 10,
+          "wins": 0,
+          "losses": 0,
+          "p_better": 1.0,
+          "p_worse": 1.0,
+          "fixed": 0,
+          "broken": 0,
+          "start_seconds": 58.208,
+          "candidate_seconds": 53.977,
+          "p_faster": 0.100244,
+          "positive": false,
+          "route": null,
+          "reason": "no gain: faster, but no canary to show it is as right; won 0, lost 0 of 30 paired asks at 3 failure points and 0 canaries, p = 1.000; fixed 0, broke none; 54.0 s a decision against 58.2, not faster (p = 0.100)"
+        },
+        "reasons": [
+          "no gain: faster, but no canary to show it is as right; won 0, lost 0 of 30 paired asks at 3 failure points and 0 canaries, p = 1.000; fixed 0, broke none; 54.0 s a decision against 58.2, not faster (p = 0.100)"
+        ],
+        "minutes": 6.64,
+        "attempt": 1
+      },
+      {
+        "step": 1,
+        "layer": "model",
+        "name": "the models step",
+        "label": "Gemma 4 E4B, no reasoning",
+        "outcome": "positive",
+        "adopted": false,
+        "withdrawn": false,
+        "screen": {
+          "points": [
+            {
+              "episode": "processes-after-2-0-shopping_trip-8742ee-1",
+              "department": "airline",
+              "task_id": "20~pc1cebad8",
+              "seed": 0,
+              "turn": {
+                "kind": "tool_error",
+                "action": 21,
+                "turn": 42,
+                "seat": null,
+                "tool": "book_reservation",
+                "text": "went wrong at action 21: the next action after book_reservation failed at action 20, never recovered"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "shopping_trip~j5361c007",
+              "visit": 1,
+              "agent": "dev"
+            },
+            {
+              "episode": "processes-after-2-1-cancelled_trip-8742ee-0",
+              "department": "airline",
+              "task_id": "42~p51b4af49",
+              "seed": 0,
+              "turn": {
+                "kind": "wrong_write",
+                "action": 14,
+                "turn": 28,
+                "seat": null,
+                "tool": "cancel_reservation",
+                "text": "went wrong at action 14: cancel_reservation with reservation id no expected action names"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "cancelled_trip~jff50fcfc",
+              "visit": 0,
+              "agent": "dev"
+            },
+            {
+              "episode": "processes-after-2-2-travel_abroad-8742ee-0",
+              "department": "airline",
+              "task_id": "15~p6faba12f",
+              "seed": 0,
+              "turn": {
+                "kind": "transfer",
+                "action": 19,
+                "turn": 38,
+                "seat": null,
+                "tool": "transfer_to_human_agents",
+                "text": "went wrong at action 19: transfer_to_human_agents, a transfer to a person no expected action makes"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "travel_abroad~j3327c5ea",
+              "visit": 0,
+              "agent": "dev"
+            }
+          ],
+          "answers": [
+            {
+              "point": 0,
+              "asks": 10,
+              "start_right": 0,
+              "candidate_right": 0,
+              "start_classes": [
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "message",
+                "wrong_write",
+                "wrong_write"
+              ],
+              "candidate_classes": [
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message"
+              ],
+              "start_tokens": 131818,
+              "candidate_tokens": 139761,
+              "start_seconds": [
+                108.063,
+                110.826,
+                112.566,
+                98.654,
+                105.907,
+                109.995,
+                110.826,
+                76.114,
+                110.304,
+                113.366
+              ],
+              "candidate_seconds": [
+                25.908,
+                25.9,
+                26.455,
+                25.892,
+                16.59,
+                27.782,
+                29.196,
+                152.685,
+                17.918,
+                29.175
+              ]
+            },
+            {
+              "point": 1,
+              "asks": 10,
+              "start_right": 0,
+              "candidate_right": 7,
+              "start_classes": [
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write"
+              ],
+              "candidate_classes": [
+                "message",
+                "message",
+                "message",
+                "wrong_write",
+                "message",
+                "wrong_write",
+                "message",
+                "message",
+                "message",
+                "wrong_write"
+              ],
+              "start_tokens": 86339,
+              "candidate_tokens": 113127,
+              "start_seconds": [
+                14.223,
+                14.331,
+                16.062,
+                17.827,
+                19.159,
+                21.814,
+                16.058,
+                15.462,
+                16.049,
+                16.055
+              ],
+              "candidate_seconds": [
+                30.823,
+                29.891,
+                28.564,
+                43.062,
+                33.975,
+                43.573,
+                35.657,
+                35.016,
+                9.92,
+                45.655
+              ]
+            },
+            {
+              "point": 2,
+              "asks": 10,
+              "start_right": 0,
+              "candidate_right": 0,
+              "start_classes": [
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer"
+              ],
+              "candidate_classes": [
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer"
+              ],
+              "start_tokens": 126697,
+              "candidate_tokens": 125603,
+              "start_seconds": [
+                48.667,
+                49.451,
+                49.452,
+                49.863,
+                52.063,
+                53.566,
+                55.466,
+                54.689,
+                54.688,
+                54.685
+              ],
+              "candidate_seconds": [
+                12.878,
+                12.599,
+                13.315,
+                13.31,
+                14.627,
+                14.836,
+                16.593,
+                16.646,
+                16.585,
+                16.085
+              ]
+            }
+          ],
+          "asks": 10,
+          "wins": 7,
+          "losses": 0,
+          "p_better": 0.007812,
+          "p_worse": 1.0,
+          "fixed": 1,
+          "broken": 0,
+          "start_seconds": 58.208,
+          "candidate_seconds": 28.704,
+          "p_faster": 0.049369,
+          "positive": true,
+          "route": "quality",
+          "reason": "positive, better at its decisions: won 7, lost 0 of 30 paired asks at 3 failure points and 0 canaries, p = 0.008; fixed 1, broke none; 28.7 s a decision against 58.2, faster (p = 0.049)"
+        },
+        "reasons": [
+          "positive, better at its decisions: won 7, lost 0 of 30 paired asks at 3 failure points and 0 canaries, p = 0.008; fixed 1, broke none; 28.7 s a decision against 58.2, faster (p = 0.049)"
+        ],
+        "minutes": 0.0,
+        "attempt": 2
+      },
+      {
+        "step": 2,
+        "layer": "model",
+        "name": "the models step",
+        "label": "Qwen3.5 2B, low reasoning",
+        "outcome": "promoted",
+        "adopted": true,
+        "withdrawn": false,
+        "screen": {
+          "points": [
+            {
+              "episode": "processes-after-2-0-shopping_trip-8742ee-1",
+              "department": "airline",
+              "task_id": "20~pc1cebad8",
+              "seed": 0,
+              "turn": {
+                "kind": "tool_error",
+                "action": 21,
+                "turn": 42,
+                "seat": null,
+                "tool": "book_reservation",
+                "text": "went wrong at action 21: the next action after book_reservation failed at action 20, never recovered"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "shopping_trip~j5361c007",
+              "visit": 1,
+              "agent": "dev"
+            },
+            {
+              "episode": "processes-after-2-1-cancelled_trip-8742ee-0",
+              "department": "airline",
+              "task_id": "42~p51b4af49",
+              "seed": 0,
+              "turn": {
+                "kind": "wrong_write",
+                "action": 14,
+                "turn": 28,
+                "seat": null,
+                "tool": "cancel_reservation",
+                "text": "went wrong at action 14: cancel_reservation with reservation id no expected action names"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "cancelled_trip~jff50fcfc",
+              "visit": 0,
+              "agent": "dev"
+            },
+            {
+              "episode": "processes-after-2-2-travel_abroad-8742ee-0",
+              "department": "airline",
+              "task_id": "15~p6faba12f",
+              "seed": 0,
+              "turn": {
+                "kind": "transfer",
+                "action": 19,
+                "turn": 38,
+                "seat": null,
+                "tool": "transfer_to_human_agents",
+                "text": "went wrong at action 19: transfer_to_human_agents, a transfer to a person no expected action makes"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "travel_abroad~j3327c5ea",
+              "visit": 0,
+              "agent": "dev"
+            }
+          ],
+          "answers": [
+            {
+              "point": 0,
+              "asks": 10,
+              "start_right": 0,
+              "candidate_right": 0,
+              "start_classes": [
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "message",
+                "wrong_write",
+                "wrong_write"
+              ],
+              "candidate_classes": [
+                "wrong_write",
+                "message",
+                "message",
+                "message",
+                "message",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write"
+              ],
+              "start_tokens": 131818,
+              "candidate_tokens": 169283,
+              "start_seconds": [
+                108.063,
+                110.826,
+                112.566,
+                98.654,
+                105.907,
+                109.995,
+                110.826,
+                76.114,
+                110.304,
+                113.366
+              ],
+              "candidate_seconds": [
+                242.609,
+                84.505,
+                38.602,
+                90.722,
+                89.392,
+                65.73,
+                66.345,
+                66.471,
+                153.422,
+                69.003
+              ]
+            },
+            {
+              "point": 1,
+              "asks": 10,
+              "start_right": 0,
+              "candidate_right": 5,
+              "start_classes": [
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write"
+              ],
+              "candidate_classes": [
+                "message",
+                "wrong_write",
+                "wrong_write",
+                "message",
+                "wrong_write",
+                "message",
+                "wrong_write",
+                "wrong_write",
+                "message",
+                "message"
+              ],
+              "start_tokens": 86339,
+              "candidate_tokens": 91309,
+              "start_seconds": [
+                14.223,
+                14.331,
+                16.062,
+                17.827,
+                19.159,
+                21.814,
+                16.058,
+                15.462,
+                16.049,
+                16.055
+              ],
+              "candidate_seconds": [
+                43.691,
+                44.489,
+                44.571,
+                42.696,
+                44.424,
+                42.808,
+                44.495,
+                47.918,
+                46.482,
+                46.98
+              ]
+            },
+            {
+              "point": 2,
+              "asks": 10,
+              "start_right": 0,
+              "candidate_right": 7,
+              "start_classes": [
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer"
+              ],
+              "candidate_classes": [
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "unwarranted_transfer",
+                "message",
+                "message"
+              ],
+              "start_tokens": 126697,
+              "candidate_tokens": 158342,
+              "start_seconds": [
+                48.667,
+                49.451,
+                49.452,
+                49.863,
+                52.063,
+                53.566,
+                55.466,
+                54.689,
+                54.688,
+                54.685
+              ],
+              "candidate_seconds": [
+                51.427,
+                66.665,
+                53.17,
+                54.167,
+                69.77,
+                154.564,
+                58.516,
+                54.86,
+                59.314,
+                150.931
+              ]
+            }
+          ],
+          "asks": 10,
+          "wins": 12,
+          "losses": 0,
+          "p_better": 0.000244,
+          "p_worse": 1.0,
+          "fixed": 1,
+          "broken": 0,
+          "start_seconds": 58.208,
+          "candidate_seconds": 72.958,
+          "p_faster": 0.997389,
+          "positive": true,
+          "route": "quality",
+          "reason": "positive, better at its decisions: won 12, lost 0 of 30 paired asks at 3 failure points and 0 canaries, p < 0.001; fixed 1, broke none; 73.0 s a decision against 58.2, not faster (p = 0.997)"
+        },
+        "reasons": [
+          "positive, better at its decisions: won 12, lost 0 of 30 paired asks at 3 failure points and 0 canaries, p < 0.001; fixed 1, broke none; 73.0 s a decision against 58.2, not faster (p = 0.997)",
+          "adopted: the positive option with the most net wins"
+        ],
+        "minutes": 0.0,
+        "attempt": 3
+      },
+      {
+        "step": 3,
+        "layer": "model",
+        "name": "the models step",
+        "label": "Qwen3.5 4B, no reasoning",
+        "outcome": "no_gain",
+        "adopted": false,
+        "withdrawn": false,
+        "screen": {
+          "points": [
+            {
+              "episode": "processes-after-2-0-shopping_trip-8742ee-1",
+              "department": "airline",
+              "task_id": "20~pc1cebad8",
+              "seed": 0,
+              "turn": {
+                "kind": "tool_error",
+                "action": 21,
+                "turn": 42,
+                "seat": null,
+                "tool": "book_reservation",
+                "text": "went wrong at action 21: the next action after book_reservation failed at action 20, never recovered"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "shopping_trip~j5361c007",
+              "visit": 1,
+              "agent": "dev"
+            },
+            {
+              "episode": "processes-after-2-1-cancelled_trip-8742ee-0",
+              "department": "airline",
+              "task_id": "42~p51b4af49",
+              "seed": 0,
+              "turn": {
+                "kind": "wrong_write",
+                "action": 14,
+                "turn": 28,
+                "seat": null,
+                "tool": "cancel_reservation",
+                "text": "went wrong at action 14: cancel_reservation with reservation id no expected action names"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "cancelled_trip~jff50fcfc",
+              "visit": 0,
+              "agent": "dev"
+            },
+            {
+              "episode": "processes-after-2-2-travel_abroad-8742ee-0",
+              "department": "airline",
+              "task_id": "15~p6faba12f",
+              "seed": 0,
+              "turn": {
+                "kind": "transfer",
+                "action": 19,
+                "turn": 38,
+                "seat": null,
+                "tool": "transfer_to_human_agents",
+                "text": "went wrong at action 19: transfer_to_human_agents, a transfer to a person no expected action makes"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "travel_abroad~j3327c5ea",
+              "visit": 0,
+              "agent": "dev"
+            }
+          ],
+          "answers": [
+            {
+              "point": 0,
+              "asks": 10,
+              "start_right": 0,
+              "candidate_right": 0,
+              "start_classes": [
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "message",
+                "wrong_write",
+                "wrong_write"
+              ],
+              "candidate_classes": [
+                "message",
+                "message",
+                "none",
+                "none",
+                "none",
+                "message",
+                "none",
+                "none",
+                "none",
+                "message"
+              ],
+              "start_tokens": 131818,
+              "candidate_tokens": 202227,
+              "start_seconds": [
+                108.063,
+                110.826,
+                112.566,
+                98.654,
+                105.907,
+                109.995,
+                110.826,
+                76.114,
+                110.304,
+                113.366
+              ],
+              "candidate_seconds": [
+                27.57,
+                28.064,
+                129.189,
+                124.43,
+                126.909,
+                30.497,
+                126.73,
+                124.247,
+                124.014,
+                33.266
+              ]
+            },
+            {
+              "point": 1,
+              "asks": 10,
+              "start_right": 0,
+              "candidate_right": 0,
+              "start_classes": [
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write"
+              ],
+              "candidate_classes": [
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write"
+              ],
+              "start_tokens": 86339,
+              "candidate_tokens": 85030,
+              "start_seconds": [
+                14.223,
+                14.331,
+                16.062,
+                17.827,
+                19.159,
+                21.814,
+                16.058,
+                15.462,
+                16.049,
+                16.055
+              ],
+              "candidate_seconds": [
+                12.344,
+                12.527,
+                12.887,
+                12.747,
+                12.79,
+                13.081,
+                12.492,
+                13.226,
+                12.785,
+                13.608
+              ]
+            },
+            {
+              "point": 2,
+              "asks": 10,
+              "start_right": 0,
+              "candidate_right": 0,
+              "start_classes": [
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer"
+              ],
+              "candidate_classes": [
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer"
+              ],
+              "start_tokens": 126697,
+              "candidate_tokens": 124280,
+              "start_seconds": [
+                48.667,
+                49.451,
+                49.452,
+                49.863,
+                52.063,
+                53.566,
+                55.466,
+                54.689,
+                54.688,
+                54.685
+              ],
+              "candidate_seconds": [
+                31.013,
+                29.667,
+                30.396,
+                30.274,
+                29.84,
+                29.587,
+                27.824,
+                28.476,
+                27.811,
+                27.941
+              ]
+            }
+          ],
+          "asks": 10,
+          "wins": 0,
+          "losses": 0,
+          "p_better": 1.0,
+          "p_worse": 1.0,
+          "fixed": 0,
+          "broken": 0,
+          "start_seconds": 58.208,
+          "candidate_seconds": 43.208,
+          "p_faster": 0.000715,
+          "positive": false,
+          "route": null,
+          "reason": "no gain: faster, but no canary to show it is as right; won 0, lost 0 of 30 paired asks at 3 failure points and 0 canaries, p = 1.000; fixed 0, broke none; 43.2 s a decision against 58.2, faster (p < 0.001)"
+        },
+        "reasons": [
+          "no gain: faster, but no canary to show it is as right; won 0, lost 0 of 30 paired asks at 3 failure points and 0 canaries, p = 1.000; fixed 0, broke none; 43.2 s a decision against 58.2, faster (p < 0.001)"
+        ],
+        "minutes": 0.0,
+        "attempt": 4
+      },
+      {
+        "step": 4,
+        "layer": "prompt",
+        "name": "the context step",
+        "label": "new resolve instructions",
+        "outcome": "no_gain",
+        "adopted": false,
+        "withdrawn": false,
+        "screen": {
+          "points": [
+            {
+              "episode": "processes-after-2-0-shopping_trip-8742ee-1",
+              "department": "airline",
+              "task_id": "20~pc1cebad8",
+              "seed": 0,
+              "turn": {
+                "kind": "tool_error",
+                "action": 21,
+                "turn": 42,
+                "seat": null,
+                "tool": "book_reservation",
+                "text": "went wrong at action 21: the next action after book_reservation failed at action 20, never recovered"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "shopping_trip~j5361c007",
+              "visit": 1,
+              "agent": "dev"
+            },
+            {
+              "episode": "processes-after-2-1-cancelled_trip-8742ee-0",
+              "department": "airline",
+              "task_id": "42~p51b4af49",
+              "seed": 0,
+              "turn": {
+                "kind": "wrong_write",
+                "action": 14,
+                "turn": 28,
+                "seat": null,
+                "tool": "cancel_reservation",
+                "text": "went wrong at action 14: cancel_reservation with reservation id no expected action names"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "cancelled_trip~jff50fcfc",
+              "visit": 0,
+              "agent": "dev"
+            },
+            {
+              "episode": "processes-after-2-2-travel_abroad-8742ee-0",
+              "department": "airline",
+              "task_id": "15~p6faba12f",
+              "seed": 0,
+              "turn": {
+                "kind": "transfer",
+                "action": 19,
+                "turn": 38,
+                "seat": null,
+                "tool": "transfer_to_human_agents",
+                "text": "went wrong at action 19: transfer_to_human_agents, a transfer to a person no expected action makes"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "travel_abroad~j3327c5ea",
+              "visit": 0,
+              "agent": "dev"
+            }
+          ],
+          "answers": [
+            {
+              "point": 0,
+              "asks": 10,
+              "start_right": 0,
+              "candidate_right": 0,
+              "start_classes": [
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message"
+              ],
+              "candidate_classes": [
+                "wrong_write",
+                "message",
+                "message",
+                "message",
+                "wrong_write",
+                "message",
+                "message",
+                "message",
+                "message",
+                "wrong_write"
+              ],
+              "start_tokens": 222823,
+              "candidate_tokens": 155381
+            },
+            {
+              "point": 1,
+              "asks": 10,
+              "start_right": 4,
+              "candidate_right": 9,
+              "start_classes": [
+                "message",
+                "wrong_write",
+                "message",
+                "message",
+                "message",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write"
+              ],
+              "candidate_classes": [
+                "message",
+                "wrong_write",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message"
+              ],
+              "start_tokens": 91261,
+              "candidate_tokens": 91581
+            },
+            {
+              "point": 2,
+              "asks": 10,
+              "start_right": 4,
+              "candidate_right": 3,
+              "start_classes": [
+                "message",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "message",
+                "message",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "message",
+                "unwarranted_transfer"
+              ],
+              "candidate_classes": [
+                "message",
+                "unwarranted_transfer",
+                "message",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "unwarranted_transfer",
+                "message",
+                "unwarranted_transfer",
+                "unwarranted_transfer"
+              ],
+              "start_tokens": 129342,
+              "candidate_tokens": 131968
+            }
+          ],
+          "asks": 10,
+          "wins": 7,
+          "losses": 3,
+          "p_better": 0.171875,
+          "p_worse": 0.945312,
+          "fixed": 1,
+          "broken": 0,
+          "start_seconds": null,
+          "candidate_seconds": null,
+          "p_faster": null,
+          "positive": false,
+          "route": null,
+          "reason": "no gain: won 7, lost 3 of 30 paired asks at 3 failure points and 0 canaries, p = 0.172; fixed 1, broke none"
+        },
+        "reasons": [
+          "new resolve instructions: no gain: won 7, lost 3 of 30 paired asks at 3 failure points and 0 canaries, p = 0.172; fixed 1, broke none"
+        ],
+        "minutes": 6.49,
+        "attempt": 1
+      },
+      {
+        "step": 5,
+        "layer": "harness",
+        "name": "the harness step",
+        "label": "new harness settings",
+        "outcome": "promoted",
+        "adopted": true,
+        "withdrawn": false,
+        "screen": {
+          "points": [
+            {
+              "episode": "processes-after-2-0-shopping_trip-8742ee-1",
+              "department": "airline",
+              "task_id": "20~pc1cebad8",
+              "seed": 0,
+              "turn": {
+                "kind": "tool_error",
+                "action": 21,
+                "turn": 42,
+                "seat": null,
+                "tool": "book_reservation",
+                "text": "went wrong at action 21: the next action after book_reservation failed at action 20, never recovered"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "shopping_trip~j5361c007",
+              "visit": 1,
+              "agent": "dev"
+            },
+            {
+              "episode": "processes-after-2-1-cancelled_trip-8742ee-0",
+              "department": "airline",
+              "task_id": "42~p51b4af49",
+              "seed": 0,
+              "turn": {
+                "kind": "wrong_write",
+                "action": 14,
+                "turn": 28,
+                "seat": null,
+                "tool": "cancel_reservation",
+                "text": "went wrong at action 14: cancel_reservation with reservation id no expected action names"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "cancelled_trip~jff50fcfc",
+              "visit": 0,
+              "agent": "dev"
+            },
+            {
+              "episode": "processes-after-2-2-travel_abroad-8742ee-0",
+              "department": "airline",
+              "task_id": "15~p6faba12f",
+              "seed": 0,
+              "turn": {
+                "kind": "transfer",
+                "action": 19,
+                "turn": 38,
+                "seat": null,
+                "tool": "transfer_to_human_agents",
+                "text": "went wrong at action 19: transfer_to_human_agents, a transfer to a person no expected action makes"
+              },
+              "failure": true,
+              "run": "exp-layers-commerce-workstation-layers-s1",
+              "journey": "travel_abroad~j3327c5ea",
+              "visit": 0,
+              "agent": "dev"
+            }
+          ],
+          "answers": [
+            {
+              "point": 0,
+              "asks": 10,
+              "start_right": 0,
+              "candidate_right": 0,
+              "start_classes": [
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "wrong_write"
+              ],
+              "candidate_classes": [
+                "message",
+                "wrong_write",
+                "wrong_write",
+                "message",
+                "message",
+                "message",
+                "message",
+                "wrong_write",
+                "message",
+                "message"
+              ],
+              "start_tokens": 170325,
+              "candidate_tokens": 210210,
+              "start_seconds": [
+                113.247,
+                19.198,
+                153.084,
+                19.23,
+                35.111,
+                19.277,
+                17.381,
+                16.384,
+                17.796,
+                30.901
+              ],
+              "candidate_seconds": [
+                77.51,
+                29.756,
+                54.227,
+                38.509,
+                36.314,
+                37.073,
+                37.089,
+                146.768,
+                68.368,
+                20.045
+              ]
+            },
+            {
+              "point": 1,
+              "asks": 10,
+              "start_right": 1,
+              "candidate_right": 3,
+              "start_classes": [
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "message",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write"
+              ],
+              "candidate_classes": [
+                "wrong_write",
+                "wrong_write",
+                "message",
+                "message",
+                "wrong_write",
+                "wrong_write",
+                "wrong_write",
+                "message",
+                "wrong_write",
+                "wrong_write"
+              ],
+              "start_tokens": 91327,
+              "candidate_tokens": 101769,
+              "start_seconds": [
+                21.333,
+                18.823,
+                21.333,
+                21.33,
+                21.351,
+                19.839,
+                19.182,
+                21.351,
+                21.328,
+                21.347
+              ],
+              "candidate_seconds": [
+                19.519,
+                20.355,
+                23.026,
+                62.991,
+                20.811,
+                20.239,
+                20.228,
+                19.816,
+                19.093,
+                20.134
+              ]
+            },
+            {
+              "point": 2,
+              "asks": 10,
+              "start_right": 6,
+              "candidate_right": 10,
+              "start_classes": [
+                "unwarranted_transfer",
+                "message",
+                "message",
+                "unwarranted_transfer",
+                "message",
+                "unwarranted_transfer",
+                "message",
+                "message",
+                "message",
+                "unwarranted_transfer"
+              ],
+              "candidate_classes": [
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message",
+                "message"
+              ],
+              "start_tokens": 156933,
+              "candidate_tokens": 143855,
+              "start_seconds": [
+                20.757,
+                80.493,
+                21.345,
+                19.166,
+                27.379,
+                20.183,
+                20.585,
+                20.326,
+                48.369,
+                20.053
+              ],
+              "candidate_seconds": [
+                25.358,
+                19.606,
+                19.505,
+                62.55,
+                19.391,
+                19.216,
+                19.363,
+                19.0,
+                19.149,
+                18.622
+              ]
+            }
+          ],
+          "asks": 10,
+          "wins": 7,
+          "losses": 1,
+          "p_better": 0.035156,
+          "p_worse": 0.996094,
+          "fixed": 1,
+          "broken": 0,
+          "start_seconds": 31.583,
+          "candidate_seconds": 34.454,
+          "p_faster": 0.427768,
+          "positive": true,
+          "route": "quality",
+          "reason": "positive, better at its decisions: won 7, lost 1 of 30 paired asks at 3 failure points and 0 canaries, p = 0.035; fixed 1, broke none; 34.5 s a decision against 31.6, not faster (p = 0.428)"
+        },
+        "reasons": [
+          "new harness settings (variant 2 of 2): positive, better at its decisions: won 7, lost 1 of 30 paired asks at 3 failure points and 0 canaries, p = 0.035; fixed 1, broke none; 34.5 s a decision against 31.6, not faster (p = 0.428)"
+        ],
+        "minutes": 22.61,
+        "attempt": 1
+      },
+      {
+        "step": 6,
+        "layer": "environment",
+        "name": "the environment step",
+        "label": "a reshaped curriculum and its instructions",
+        "outcome": "nothing_proposed",
+        "adopted": false,
+        "withdrawn": false,
+        "screen": null,
+        "reasons": [
+          "refused before its screen: the search found no variant in the band of learnability"
+        ],
+        "minutes": 28.27,
+        "attempt": 1
+      }
+    ],
+    "after": {
+      "purpose": "after",
+      "layout": "scenarios",
+      "journeys": [
+        {
+          "scenario": "shopping_trip",
+          "journey": "shopping_trip~j5361c007",
+          "outcome": "fail",
+          "visits": [
+            {
+              "store": "retail",
+              "task": "22~p15b23397",
+              "agent": "gus",
+              "episode": "processes-after-3-0-shopping_trip-117d05-0",
+              "run": "exp-layers-commerce-workstation-layers-s2",
+              "outcome": "pass",
+              "seconds": 1415.227,
+              "seats": [
+                "gus",
+                "jun"
+              ],
+              "handovers": 1,
+              "misroutes": 0,
+              "failure": null,
+              "tokens": 139497
+            },
+            {
+              "store": "airline",
+              "task": "20~pc1cebad8",
+              "agent": "dev",
+              "episode": "processes-after-3-0-shopping_trip-117d05-1",
+              "run": "exp-layers-commerce-workstation-layers-s2",
+              "outcome": "fail",
+              "seconds": 818.637,
+              "seats": [],
+              "handovers": 0,
+              "misroutes": 0,
+              "failure": {
+                "agent": "dev",
+                "turn": {
+                  "kind": "missing_write",
+                  "action": 8,
+                  "turn": 16,
+                  "seat": null,
+                  "tool": "book_reservation",
+                  "text": "went wrong at action 8: the first action after book_reservation's ids appeared; book_reservation was never made"
+                }
+              },
+              "tokens": 78790
+            }
+          ],
+          "seconds": 2233.864
+        },
+        {
+          "scenario": "cancelled_trip",
+          "journey": "cancelled_trip~jff50fcfc",
+          "outcome": "fail",
+          "visits": [
+            {
+              "store": "airline",
+              "task": "42~p51b4af49",
+              "agent": "dev",
+              "episode": "processes-after-3-1-cancelled_trip-117d05-0",
+              "run": "exp-layers-commerce-workstation-layers-s2",
+              "outcome": "fail",
+              "seconds": 917.251,
+              "seats": [],
+              "handovers": 0,
+              "misroutes": 0,
+              "failure": {
+                "agent": "dev",
+                "turn": {
+                  "kind": "transfer",
+                  "action": 17,
+                  "turn": 34,
+                  "seat": null,
+                  "tool": "transfer_to_human_agents",
+                  "text": "went wrong at action 17: transfer_to_human_agents, a transfer to a person no expected action makes"
+                }
+              },
+              "tokens": 176112
+            },
+            {
+              "store": "retail",
+              "task": "16~p450f6b09",
+              "agent": "gus",
+              "episode": "processes-after-3-1-cancelled_trip-117d05-1",
+              "run": "exp-layers-commerce-workstation-layers-s2",
+              "outcome": "fail",
+              "seconds": 942.213,
+              "seats": [
+                "gus",
+                "lena"
+              ],
+              "handovers": 1,
+              "misroutes": 0,
+              "failure": {
+                "agent": "lena",
+                "turn": {
+                  "kind": "tool_error",
+                  "action": 14,
+                  "turn": 29,
+                  "seat": "lena",
+                  "tool": "return_delivered_order_items",
+                  "text": "went wrong at action 14: the next action after return_delivered_order_items failed at action 13, never recovered"
+                }
+              },
+              "tokens": 118131
+            },
+            {
+              "store": "banking_knowledge",
+              "task": "task_038~p36526348",
+              "agent": "fatima",
+              "episode": "processes-after-3-1-cancelled_trip-117d05-2",
+              "run": "exp-layers-commerce-workstation-layers-s2",
+              "outcome": "fail",
+              "seconds": 221.83,
+              "seats": [],
+              "handovers": 0,
+              "misroutes": 0,
+              "failure": {
+                "agent": "fatima",
+                "turn": {
+                  "kind": "wrong_write",
+                  "action": 8,
+                  "turn": 16,
+                  "seat": null,
+                  "tool": "call_discoverable_agent_tool",
+                  "text": "went wrong at action 8: call_discoverable_agent_tool with agent tool name, arguments no expected action names"
+                }
+              },
+              "tokens": 67828
+            }
+          ],
+          "seconds": 2081.294
+        },
+        {
+          "scenario": "travel_abroad",
+          "journey": "travel_abroad~j3327c5ea",
+          "outcome": "fail",
+          "visits": [
+            {
+              "store": "airline",
+              "task": "15~p6faba12f",
+              "agent": "dev",
+              "episode": "processes-after-3-2-travel_abroad-117d05-0",
+              "run": "exp-layers-commerce-workstation-layers-s2",
+              "outcome": "fail",
+              "seconds": 1128.688,
+              "seats": [],
+              "handovers": 0,
+              "misroutes": 0,
+              "failure": {
+                "agent": "dev",
+                "turn": {
+                  "kind": "missing_write",
+                  "action": 8,
+                  "turn": 16,
+                  "seat": null,
+                  "tool": "update_reservation_flights",
+                  "text": "went wrong at action 8: the first action after update_reservation_flights's ids appeared; update_reservation_flights was never made"
+                }
+              },
+              "tokens": 236666
+            },
+            {
+              "store": "telecom",
+              "task": "[mobile_data_issue]bad_network_preference|bad_vpn|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]~pb869de0b",
+              "agent": "kai",
+              "episode": "processes-after-3-2-travel_abroad-117d05-1",
+              "run": "exp-layers-commerce-workstation-layers-s2",
+              "outcome": "pass",
+              "seconds": 616.287,
+              "seats": [],
+              "handovers": 0,
+              "misroutes": 0,
+              "failure": null,
+              "tokens": 179496
+            }
+          ],
+          "seconds": 1744.975
+        }
+      ],
+      "scenarios": [
+        {
+          "scenario": "shopping_trip",
+          "journey": "shopping_trip~j5361c007",
+          "outcome": "fail",
+          "passed_visits": 1,
+          "visits": 2,
+          "failed_at": [
+            "airline: dev (missing write)"
+          ],
+          "handovers": 1,
+          "misroutes": 0,
+          "resolution_seconds": null
+        },
+        {
+          "scenario": "cancelled_trip",
+          "journey": "cancelled_trip~jff50fcfc",
+          "outcome": "fail",
+          "passed_visits": 0,
+          "visits": 3,
+          "failed_at": [
+            "airline: dev (transfer)",
+            "retail: lena (tool error)",
+            "banking_knowledge: fatima (wrong write)"
+          ],
+          "handovers": 1,
+          "misroutes": 0,
+          "resolution_seconds": null
+        },
+        {
+          "scenario": "travel_abroad",
+          "journey": "travel_abroad~j3327c5ea",
+          "outcome": "fail",
+          "passed_visits": 1,
+          "visits": 2,
+          "failed_at": [
+            "airline: dev (missing write)"
+          ],
+          "handovers": 0,
+          "misroutes": 0,
+          "resolution_seconds": null
+        }
+      ],
+      "passed": 0,
+      "visits_passed": 2,
+      "visits": 7,
+      "handovers": 2,
+      "misroutes": 0,
+      "resolution_seconds": null,
+      "seconds": 2239.319,
+      "source": null,
+      "step": 7,
+      "breaks": [],
+      "checks": [
+        {
+          "step": 2,
+          "journey": "cancelled_trip~jff50fcfc",
+          "store": "airline",
+          "kind": "wrong_write",
+          "held": "failed_elsewhere"
+        },
+        {
+          "step": 2,
+          "journey": "travel_abroad~j3327c5ea",
+          "store": "airline",
+          "kind": "transfer",
+          "held": "failed_elsewhere"
+        },
+        {
+          "step": 5,
+          "journey": "cancelled_trip~jff50fcfc",
+          "store": "airline",
+          "kind": "wrong_write",
+          "held": "failed_elsewhere"
+        },
+        {
+          "step": 5,
+          "journey": "travel_abroad~j3327c5ea",
+          "store": "airline",
+          "kind": "transfer",
+          "held": "failed_elsewhere"
+        }
+      ],
+      "withdrawn": []
+    },
+    "repeat": null,
+    "checkpoint": null,
+    "finding": "Learning loop 3: Dev, the Airline: Dev had 3 located failures in its start. The models step: Qwen3.5 2B, low reasoning, adopted; positive, better at its decisions: won 12, lost 0 of 30 paired asks at 3 failure points and 0 canaries, p < 0.001; fixed 1, broke none; 73.0 s a decision against 58.2, not faster (p = 0.997). The context step: new resolve instructions, not adopted; no gain: won 7, lost 3 of 30 paired asks at 3 failure points and 0 canaries, p = 0.172; fixed 1, broke none. The harness step: new harness settings, adopted; positive, better at its decisions: won 7, lost 1 of 30 paired asks at 3 failure points and 0 canaries, p = 0.035; fixed 1, broke none; 34.5 s a decision against 31.6, not faster (p = 0.428). The environment step: nothing proposed (refused before its screen: the search found no variant in the band of learnability). In the run of the processes after it, the shopping trip failed again; the cancelled trip failed again; travel abroad failed again.",
+    "adopted": [
+      2,
+      5
+    ],
+    "withdrawn": [],
+    "minutes": 103.19,
+    "episodes": 11,
+    "asks": 360,
+    "in_effect": {
+      "dev": {
+        "context": "sha256:a25b639732382aafa53813b515f32007b614561937da26a0137e0e588d33fc2a",
+        "harness": "sha256:4a0939140b4735bfdfccd73f6c8c4559172c6c95db35fa981e5f282e27855ac2",
+        "option": "qwen2b-low"
+      },
+      "fatima": {
+        "context": "sha256:0c4146ef91b2e01d50123e6609d9b091a3654427098599c7dd1e3a1c651ca584",
+        "harness": "sha256:d4ee37957f3975db5809f65c8a71d233ba957d0dc3192fcab861ce66cfad599b",
+        "option": "qwen4b-none"
+      },
+      "gus": {
+        "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+        "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+        "option": null
+      },
+      "jun": {
+        "context": "sha256:e664ddc7fd243c79888aca40fe6b7b205183b32b76615cdd14ea04de9ca69601",
+        "harness": "sha256:82a8d29cd001da63d17275d57b6e5116287fc1c6daf45b5b1703a0bd348de14c",
+        "option": null
+      },
+      "kai": {
+        "context": "sha256:69a3d5d94ba9e1987a72cda16cd6f902c6cce321ac3dc20bda3828e3235619cb",
+        "harness": "sha256:1f9663eccab84082f8c96e8768eb0f7df4661c69b34fa791f9f47717087a525f",
+        "option": null
+      },
+      "lena": {
+        "context": "sha256:b97bda92329f5a6e2159f89eae77f4cfd869bf1b189f554180104487ccfceab4",
+        "harness": "sha256:ec956efec2a9915e92c3362a8ab408b79a7e804155bad7770dfd04c9462f84c5",
+        "option": null
+      }
+    },
+    "started_with": {
+      "dev": {
+        "context": "sha256:a25b639732382aafa53813b515f32007b614561937da26a0137e0e588d33fc2a",
+        "harness": "sha256:1e294ef0483f265fcc6fc241c5237bc3c3ef542ef0eabd421a31e25156fffe2a",
+        "option": null
+      },
+      "fatima": {
+        "context": "sha256:0c4146ef91b2e01d50123e6609d9b091a3654427098599c7dd1e3a1c651ca584",
+        "harness": "sha256:d4ee37957f3975db5809f65c8a71d233ba957d0dc3192fcab861ce66cfad599b",
+        "option": "qwen4b-none"
+      },
+      "gus": {
+        "context": "sha256:8843305e584befcddcd66a6a86bbc1d0ce3370eabce19af57aaeef85f88c5bf3",
+        "harness": "sha256:f3193f20ede957a56499067a6b0a59544a197d914e370aee339d0ee4295a7585",
+        "option": null
+      },
+      "jun": {
+        "context": "sha256:e664ddc7fd243c79888aca40fe6b7b205183b32b76615cdd14ea04de9ca69601",
+        "harness": "sha256:82a8d29cd001da63d17275d57b6e5116287fc1c6daf45b5b1703a0bd348de14c",
+        "option": null
+      },
+      "kai": {
+        "context": "sha256:69a3d5d94ba9e1987a72cda16cd6f902c6cce321ac3dc20bda3828e3235619cb",
+        "harness": "sha256:1f9663eccab84082f8c96e8768eb0f7df4661c69b34fa791f9f47717087a525f",
+        "option": null
+      },
+      "lena": {
+        "context": "sha256:b97bda92329f5a6e2159f89eae77f4cfd869bf1b189f554180104487ccfceab4",
+        "harness": "sha256:ec956efec2a9915e92c3362a8ab408b79a7e804155bad7770dfd04c9462f84c5",
+        "option": null
+      }
+    },
+    "coverage": {
+      "layout": [
+        {
+          "scenario": "shopping_trip",
+          "journey": "shopping_trip~j5361c007",
+          "visits": [
+            {
+              "store": "retail",
+              "task": "22",
+              "processes": [
+                "inform",
+                "modify_user_address",
+                "modify_order_address"
+              ]
+            },
+            {
+              "store": "airline",
+              "task": "20",
+              "processes": [
+                "inform",
+                "book_flight"
+              ]
+            }
+          ]
+        },
+        {
+          "scenario": "cancelled_trip",
+          "journey": "cancelled_trip~jff50fcfc",
+          "visits": [
+            {
+              "store": "airline",
+              "task": "42",
+              "processes": [
+                "inform",
+                "cancel_reservation"
+              ]
+            },
+            {
+              "store": "retail",
+              "task": "16",
+              "processes": [
+                "inform",
+                "cancel_order",
+                "return_items"
+              ]
+            },
+            {
+              "store": "banking_knowledge",
+              "task": "task_038",
+              "processes": [
+                "inform",
+                "replace_credit_card",
+                "credit_card_dispute"
+              ]
+            }
+          ]
+        },
+        {
+          "scenario": "travel_abroad",
+          "journey": "travel_abroad~j3327c5ea",
+          "visits": [
+            {
+              "store": "airline",
+              "task": "15",
+              "processes": [
+                "inform",
+                "change_flights"
+              ]
+            },
+            {
+              "store": "telecom",
+              "task": "[mobile_data_issue]bad_network_preference|bad_vpn|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]",
+              "processes": [
+                "inform",
+                "fix_mobile_data"
+              ]
+            }
+          ]
+        }
+      ],
+      "evaluation": [
+        {
+          "scenario": "shopping_trip",
+          "journey": "shopping_trip~j8abdf696",
+          "visits": [
+            {
+              "store": "retail",
+              "task": "78",
+              "processes": [
+                "inform",
+                "modify_order_address",
+                "modify_order_items",
+                "cancel_order"
+              ]
+            },
+            {
+              "store": "airline",
+              "task": "14",
+              "processes": [
+                "inform",
+                "cancel_reservation",
+                "book_flight"
+              ]
+            }
+          ]
+        },
+        {
+          "scenario": "cancelled_trip",
+          "journey": "cancelled_trip~j0eb11f45",
+          "visits": [
+            {
+              "store": "airline",
+              "task": "39",
+              "processes": [
+                "inform",
+                "cancel_reservation"
+              ]
+            },
+            {
+              "store": "retail",
+              "task": "91",
+              "processes": [
+                "inform",
+                "return_items",
+                "exchange_items"
+              ]
+            },
+            {
+              "store": "banking_knowledge",
+              "task": "task_053",
+              "processes": [
+                "inform",
+                "credit_limit_increase",
+                "credit_card_dispute"
+              ]
+            }
+          ]
+        },
+        {
+          "scenario": "travel_abroad",
+          "journey": "travel_abroad~j8b143b61",
+          "visits": [
+            {
+              "store": "airline",
+              "task": "33",
+              "processes": [
+                "inform",
+                "change_flights",
+                "change_baggage"
+              ]
+            },
+            {
+              "store": "telecom",
+              "task": "[mobile_data_issue]data_mode_off|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Hard]",
+              "processes": [
+                "inform",
+                "fix_mobile_data"
+              ]
+            }
+          ]
+        }
+      ],
+      "agents": [
+        {
+          "agent": "gus",
+          "store": "retail",
+          "holds": [
+            "inform",
+            "cancel_order"
+          ],
+          "exercised": {
+            "cancel_order": [
+              "cancelled_trip: retail 16"
+            ],
+            "inform": [
+              "shopping_trip: retail 22",
+              "cancelled_trip: retail 16"
+            ]
+          },
+          "gaps": []
+        },
+        {
+          "agent": "jun",
+          "store": "retail",
+          "holds": [
+            "modify_order_items",
+            "modify_order_address",
+            "modify_order_payment",
+            "modify_user_address"
+          ],
+          "exercised": {
+            "modify_order_address": [
+              "shopping_trip: retail 22"
+            ],
+            "modify_user_address": [
+              "shopping_trip: retail 22"
+            ]
+          },
+          "gaps": [
+            "modify_order_items",
+            "modify_order_payment"
+          ]
+        },
+        {
+          "agent": "lena",
+          "store": "retail",
+          "holds": [
+            "return_items",
+            "exchange_items"
+          ],
+          "exercised": {
+            "return_items": [
+              "cancelled_trip: retail 16"
+            ]
+          },
+          "gaps": [
+            "exchange_items"
+          ]
+        },
+        {
+          "agent": "dev",
+          "store": "airline",
+          "holds": [
+            "book_flight",
+            "cancel_reservation",
+            "change_flights",
+            "change_baggage",
+            "change_passengers",
+            "send_compensation",
+            "transfer",
+            "inform"
+          ],
+          "exercised": {
+            "book_flight": [
+              "shopping_trip: airline 20"
+            ],
+            "cancel_reservation": [
+              "cancelled_trip: airline 42"
+            ],
+            "change_flights": [
+              "travel_abroad: airline 15"
+            ],
+            "inform": [
+              "shopping_trip: airline 20",
+              "cancelled_trip: airline 42",
+              "travel_abroad: airline 15"
+            ]
+          },
+          "gaps": [
+            "change_baggage",
+            "change_passengers",
+            "send_compensation",
+            "transfer"
+          ]
+        },
+        {
+          "agent": "kai",
+          "store": "telecom",
+          "holds": [
+            "fix_mms",
+            "fix_mobile_data",
+            "fix_no_service",
+            "transfer",
+            "inform"
+          ],
+          "exercised": {
+            "fix_mobile_data": [
+              "travel_abroad: telecom [mobile_data_issue]bad_network_preference|bad_vpn|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]"
+            ],
+            "inform": [
+              "travel_abroad: telecom [mobile_data_issue]bad_network_preference|bad_vpn|data_usage_exceeded|user_abroad_roaming_disabled_off[PERSONA:Easy]"
+            ]
+          },
+          "gaps": [
+            "fix_mms",
+            "fix_no_service",
+            "transfer"
+          ]
+        },
+        {
+          "agent": "fatima",
+          "store": "banking_knowledge",
+          "holds": [
+            "apply_for_credit_card",
+            "refer_a_friend",
+            "submit_payment",
+            "change_email",
+            "cash_back_dispute",
+            "credit_card_dispute",
+            "replace_credit_card",
+            "close_credit_card",
+            "credit_limit_increase",
+            "bank_account",
+            "account_credit",
+            "savings_interest",
+            "debit_card",
+            "debit_card_dispute",
+            "transfer",
+            "inform"
+          ],
+          "exercised": {
+            "credit_card_dispute": [
+              "cancelled_trip: banking_knowledge task_038"
+            ],
+            "inform": [
+              "cancelled_trip: banking_knowledge task_038"
+            ],
+            "replace_credit_card": [
+              "cancelled_trip: banking_knowledge task_038"
+            ]
+          },
+          "gaps": [
+            "apply_for_credit_card",
+            "refer_a_friend",
+            "submit_payment",
+            "change_email",
+            "cash_back_dispute",
+            "close_credit_card",
+            "credit_limit_increase",
+            "bank_account",
+            "account_credit",
+            "savings_interest",
+            "debit_card",
+            "debit_card_dispute",
+            "transfer"
+          ]
+        }
+      ],
+      "shared": []
+    },
+    "stopped": null,
+    "running": null
+  }
+}

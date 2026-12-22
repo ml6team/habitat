@@ -1,0 +1,42 @@
+# Proposed by the note 145 build, 16 Nov 2026: not adopted.
+# Human-owned once adopted. Written and validated, never run.
+#
+# The proof run's hosted fallback (design note 145, "Alternatives rejected" and default 2):
+# the same question as proof-telco-context.yaml, on the `fast` profile (Gemini on Google
+# Cloud's `eu` endpoint), for the case that the calibration ladder finds no rung on the
+# workstation. Kept as a fallback because the talk's argument is stronger on owned models.
+#
+# What differs from the workstation's spec:
+#   - the models carry prices, so the budgets are euros that are paid, and no cost axis is
+#     named; only runs on `fast` may reach the post (note 103);
+#   - `fast` declares no lab runner (a local agent harness has no machine beside a cloud
+#     run, note 142 §2), so the round's learner is the profile's own `reflect.*` route;
+#   - no calibration ladder: the agent's model is the profile's.
+# The lineage `telecom` and its condition are measured on `fast` separately: a condition
+# belongs to a profile (note 119).
+#
+#   make lab-plan EXPERIMENT=proof-telco-context-hosted PROFILE=fast
+version: 0
+kind: comparison
+profile: fast
+calibration: comparison-proof    # the threshold calibrated for one candidate (B105.3)
+agent: kai
+department: telecom
+baseline: telecom
+held_out: {pool: telecom-full}
+seeds: [0, 1, 2]
+budget:
+  eur: 30.0
+  evaluation_eur: 16.0
+  reserve_eur: 2.0
+  usd_per_eur: 1.10
+  rate_date: "2026-10-15"
+layers:
+  prompt: {eur: 10.0, minibatch: 3, validation_limit: 8}
+statistics:
+  primary: null
+  alpha: 0.05
+  margin: 0.10
+  futility: 0.1
+  block: 10
+  cap: 200
