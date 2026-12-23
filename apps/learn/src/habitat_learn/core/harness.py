@@ -6,8 +6,9 @@ episode it must parse as `HarnessSettings` and stay inside the envelope against 
 profile; otherwise it scores 0 and the reason becomes its side information. Episodes give
 side information only from train tasks, as the context learner's records do (B023.11).
 
-ADR-020 (design note 107 §2): tool text is context. The background offers `tool_notes` as a
-setting to keep, never as a lever; the envelope check refuses a candidate that changes them.
+ADR information-rule (design note 107 §2): tool text is context. The background offers
+`tool_notes` as a setting to keep, never as a lever; the envelope check refuses a candidate that
+changes them.
 
 Design note 109 §1: a round that searches code too carries each candidate's bundle beside its
 settings; the settings' plugins are then the ones its episodes ran with.
@@ -117,7 +118,7 @@ def _background(envelope: HarnessEnvelope) -> str:
     """The domain context the reflection model reads: schema, catalogue, envelope, answer."""
     # Plugins are code: a code round proposes them and a person approves them (note 053), so a
     # harness round keeps the active profile's plugins as they are. Tool notes are context
-    # (ADR-020): no harness candidate changes them, whatever the envelope lists.
+    # (ADR information-rule): no harness candidate changes them, whatever the envelope lists.
     may_change = [name for name in envelope.may_change if name not in ("plugins", "tool_notes")]
     frozen = [name for name in SETTINGS_FIELDS if name not in may_change]
     middleware = "\n".join(f"- {name}: {text}" for name, text in MIDDLEWARE.items())
@@ -146,7 +147,7 @@ Settings you may change: {", ".join(may_change) or "none"}.
 Settings you must keep exactly as they are: {", ".join(frozen) or "none"}.
 A changed max_steps may be at most {envelope.limits.max_steps}; keeping the current value is
 allowed. No setting can add a tool or widen a badge: hidden_tools only hides tools the
-session offers. Tool text is context, not harness (ADR-020): keep tool_notes exactly as they
+session offers. Tool text is context, not harness: keep tool_notes exactly as they
 are; what a tool's description should add is the context's tool guide, which another learner
 writes.
 A candidate that is not valid JSON for this schema, or breaks these rules, scores 0 and runs

@@ -1,4 +1,4 @@
-# Every model call names a role; profiles map roles to backends (design note 003, ADR-005).
+# Every model call names a role; profiles map roles to backends (design note 003, ADR model-roles).
 # Credentials are never written here: backends name the environment variables that only
 # the gateway reads. The profiles are commerce-demo's local ones.
 # Local models need a 16k context window on the Ollama server, which the agent routes

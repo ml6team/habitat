@@ -1,4 +1,4 @@
-"""Step definitions for features/organisation.feature (design note 110; ADR-022): the
+"""Step definitions for features/organisation.feature (design note 110; ADR organisation): the
 reference workspace's seeded organisation, changed one way at a time."""
 
 import copy

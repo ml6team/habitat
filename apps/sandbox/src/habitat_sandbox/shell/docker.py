@@ -2,7 +2,7 @@
 
 Runs where the Docker API is legitimately available (development, tests, the
 host-side runner), never inside a container: no container gets the Docker socket
-(ADR-007). Effects (the process runner, call ids, the clock, the caller's
+(ADR sandboxing). Effects (the process runner, call ids, the clock, the caller's
 environment) are parameters, so the logic is testable without an engine.
 
 A session (design note 108 §5) is one `docker run -i` container for a whole episode, hardened

@@ -8,7 +8,7 @@ every module that runs. A candidate's context is the active one with the candida
 lessons and digests are always the start's, never a learner's.
 """
 
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Iterable, Mapping
 
 from habitat_core.canonical import canonical_json
 from habitat_core.context import (
@@ -132,8 +132,3 @@ def demonstration_of(result: JobResult) -> Exemplar | None:
             transcript=result.archive.record.transcript,
         )
     )
-
-
-def pool_of(results: Sequence[JobResult]) -> tuple[Exemplar, ...]:
-    """Every demonstration the results give, in order."""
-    return tuple(found for r in results if (found := demonstration_of(r)) is not None)

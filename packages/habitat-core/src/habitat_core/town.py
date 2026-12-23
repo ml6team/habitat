@@ -221,10 +221,6 @@ def walk_minutes(path: tuple[Tile, ...], tiles_per_minute: int) -> int:
     return math.ceil(len(path) / max(tiles_per_minute, 1))
 
 
-def seat_room(layout: TownLayout, seat: Tile) -> Room | None:
-    return next((room for room in layout.rooms if seat in room.seats), None)
-
-
 def _unwind(came_from: dict[Tile, Tile], start: Tile, goal: Tile) -> tuple[Tile, ...]:
     path = [goal]
     while path[-1] in came_from and came_from[path[-1]] != start:

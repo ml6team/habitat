@@ -189,7 +189,7 @@ def worker_mounts(suites: str | None = None) -> tuple[Mount, ...]:
 
 
 def spec_from_environ(environ: Mapping[str, str]) -> SandboxSpec:
-    """gVisor unless a profile allows `runc` explicitly (ADR-007)."""
+    """gVisor unless a profile allows `runc` explicitly (ADR sandboxing)."""
     runtime: Runtime = "runc" if environ.get("HABITAT_SANDBOX_RUNTIME") == "runc" else "runsc"
     return SandboxSpec(
         image=environ.get("HABITAT_SANDBOX_IMAGE", DEFAULT_IMAGE),

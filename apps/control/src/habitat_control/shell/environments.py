@@ -1,4 +1,4 @@
-"""`habitat improve environment` and `habitat environment` (design note 027).
+"""The environment search inside an experiment, and `habitat environment` (design note 027).
 
 Control serves the job API, starts the search in the envsearch app's own environment, and
 records what it proposed and how every variant scored, from its own ledger. The adopted

@@ -7,4 +7,3 @@ role_card: >-
 badges: [retail, airline]
 harness: habitat.dspy_react
 modules: [triage, resolve]
-# Ava's triage may move to an owned specialist (design note 046, D18).

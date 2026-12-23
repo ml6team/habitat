@@ -285,8 +285,3 @@ def checked(raw_items: Sequence[object], adapter: str = "") -> Checked:
             )
         seen[place] = item.sources
     return Checked(tuple(items), tuple(problems[:MAX_PROBLEMS]))
-
-
-def sources_of(items: Sequence[Item]) -> set[str]:
-    """Every record an item came from or skips."""
-    return {pointer for item in items for pointer in item.sources}

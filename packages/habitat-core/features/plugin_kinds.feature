@@ -1,7 +1,7 @@
 Feature: Plugin protocol v2: kinds from a closed grammar, each with a manifest
   A version 2 plugin carries a kind and a typed manifest; the kind decides the hooks it may
   define, the tools it may call and offer, and whether it may write. Version 1 plugins keep
-  their ids and their path. Pure. Design note 108 §1, §9; ADR-021.
+  their ids and their path. Pure. Design note 108 §1, §9; ADR plugins.
 
   Scenario: B108.1 A hook outside the kind's is refused
     Given a version 2 plugin of the kind "prerequisite_guard" that defines "on_call" and "on_reply"

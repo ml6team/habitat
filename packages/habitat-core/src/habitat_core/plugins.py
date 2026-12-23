@@ -347,10 +347,6 @@ def plugin_row(found: PluginRegistry, artefact: str) -> PluginRow | None:
     return next((row for row in found.plugins if row.candidate == artefact), None)
 
 
-def latest_passing_test(row: PluginRow) -> PluginTestRow | None:
-    return next((test for test in reversed(row.tests) if test.passed), None)
-
-
 def plugin_clearance_problems(
     candidate: Mapping[str, str],
     incumbent: Mapping[str, str],

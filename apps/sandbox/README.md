@@ -1,6 +1,6 @@
 # habitat-sandbox
 
-Runs untrusted code (EnvHarness components, code candidates, bring-your-own harness code) in a fresh gVisor container per call: no network, no keys, no Docker socket, a read-only root and hard limits. See ADR-007.
+Runs untrusted code (EnvHarness components, code candidates, bring-your-own harness code) in a fresh gVisor container per call: no network, no keys, no Docker socket, a read-only root and hard limits. See ADR sandboxing.
 
 - `habitat_sandbox.core`: the spec and its validation, the hardened `docker run` command line, the policy hash, outcome classification. Pure, enforced by import-linter.
 - `habitat_sandbox.shell.docker`: the host-side `docker` backend. It refuses to start when the engine lacks the requested gVisor runtime, and removes the container after a timeout.

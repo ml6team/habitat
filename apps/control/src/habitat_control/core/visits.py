@@ -13,7 +13,6 @@ from pydantic import Field
 MAX_CHARS = 1000
 MAX_MESSAGES = 30
 MIN_GAP_SECONDS = 2.0
-IDLE_TIMEOUT_SECONDS = 600.0
 VISIT_HEADER = "X-Habitat-Visit"
 
 VisitState = Literal["waiting", "seated", "ended"]
@@ -72,10 +71,6 @@ class VisitSay(Value):
     content: str = Field(min_length=1)
 
 
-class VisitRefused(Value):
-    detail: str
-
-
 class VisitLedger(Value):
     """What the guards need to know about a visit's messages so far."""
 
@@ -106,7 +101,3 @@ def message_problem(ledger: VisitLedger, content: str, now: float) -> str | None
 
 def said(ledger: VisitLedger, now: float) -> VisitLedger:
     return ledger.model_copy(update={"messages": ledger.messages + 1, "last_message": now})
-
-
-def idle_for(ledger: VisitLedger, now: float) -> float:
-    return now - (ledger.last_message if ledger.last_message is not None else ledger.opened)

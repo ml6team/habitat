@@ -324,7 +324,7 @@ def test_a_round_stopped_mid_iteration_keeps_its_finished_candidates_sections(
     assert result.counts
 
 
-# --- The harness learner no longer writes tool text (ADR-020) ----------------------------------
+# --- The harness learner no longer writes tool text (ADR information-rule) -----------------------
 
 
 def test_the_harness_background_keeps_tool_notes() -> None:
@@ -333,7 +333,7 @@ def test_the_harness_background_keeps_tool_notes() -> None:
     must_keep = next(line for line in text.splitlines() if line.startswith("Settings you must"))
     assert "tool_notes" not in may_change
     assert "tool_notes" in must_keep
-    assert "Tool text is context, not harness (ADR-020)" in text
+    assert "Tool text is context, not harness" in text
 
 
 # --- The digest draft -------------------------------------------------------------------------

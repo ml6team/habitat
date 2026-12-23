@@ -281,7 +281,7 @@ stub-calibrate: ## A calibration file for the stub from recorded calls (CALLS=ca
 
 ## Watch
 
-.PHONY: web-art web-build web-dev replay sample capture diagrams
+.PHONY: web-art web-build web-dev replay sample capture
 web-art: ## Compile the sprite sources in web/art into the atlas in web/public/art (design note 146)
 	cd web && node scripts/art.ts
 
@@ -321,9 +321,6 @@ stage-video: web-build ## The room's replay of the map as a 1080-line video, the
 	  $(if $(STAGE_WORKSPACE),HABITAT_CAPTURE_WORKSPACE=$(abspath $(STAGE_WORKSPACE))) \
 	  HABITAT_STAGE_FPS=$(or $(FPS),25) $(if $(FRAMES),HABITAT_STAGE_FRAMES=$(FRAMES)) \
 	  node_modules/.bin/playwright test -c playwright.capture.config.ts --project stage-video
-
-diagrams: ## Rebuild the overview diagrams
-	uv run --script scripts/build_diagrams.py
 
 ## Stack
 

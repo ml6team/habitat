@@ -629,21 +629,6 @@ def task_splits(log: Log) -> dict[tuple[str, str], Split]:
     }
 
 
-def episode_reviews(log: Log, episode_id: str) -> tuple[ReviewNote, ...]:
-    return tuple(
-        ReviewNote(
-            episode_id=e.payload.episode_id,
-            verdict=e.payload.verdict,
-            note=clip(e.payload.note),
-            by="human" if e.actor.kind == "human" else "simulated_person",
-        )
-        for e in log
-        if isinstance(e.payload, EpisodeReviewed)
-        and e.payload.episode_id == episode_id
-        and e.actor.kind in ("human", "simulated_person")
-    )
-
-
 def review_notes(
     log: Log, agent: str, department: str, task_id: str, *, limit: int = 3
 ) -> tuple[ReviewNote, ...]:
@@ -665,23 +650,6 @@ def review_notes(
         and e.actor.kind in ("human", "simulated_person")
     ]
     return tuple(found[-limit:]) if limit > 0 else ()
-
-
-def episode_scores(log: Log, episode_id: str) -> tuple[JudgeScore, ...]:
-    """The latest recorded score per rubric for an episode."""
-    found: dict[str, JudgeScore] = {}
-    for envelope in log:
-        payload = envelope.payload
-        if isinstance(payload, EvaluationScored) and payload.episode_id == episode_id:
-            found[payload.rubric] = JudgeScore(
-                rubric=payload.rubric,
-                rubric_digest=payload.rubric_digest,
-                judge=payload.judge,
-                host=payload.host,
-                score=payload.score,
-                feedback=payload.feedback,
-            )
-    return tuple(found[name] for name in sorted(found))
 
 
 def unjudged(log: Log, rubrics: JudgeRubrics) -> tuple[EpisodeGraded, ...]:

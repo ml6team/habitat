@@ -1,4 +1,4 @@
-"""Model role names and route patterns (design note 003, ADR-005).
+"""Model role names and route patterns (design note 003, ADR model-roles).
 
 A role names what a model is for, never which provider serves it. A route
 pattern is a role, a prefix ending in `.*`, or `*`. The most specific matching

@@ -3,7 +3,7 @@ Feature: The rollout delivers context v2 by situation
   their scopes, and keeps the choice for the whole episode. Resolve receives the digest's
   rules, the items and the exemplars as inputs; the planner and the verifier run with their
   instructions; a tool guide joins its tool's description. A context without v2 sections
-  gives exactly today's prompt. Design note 107 §3, ADR-020.
+  gives exactly today's prompt. Design note 107 §3, ADR information-rule.
 
   Scenario: B107.8 A context without v2 sections gives today's resolve signature
     Given a context with instructions for "triage" and "resolve" and the lesson "Order ids start with #."

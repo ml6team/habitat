@@ -1,4 +1,4 @@
-"""Plugin protocol v2's kinds and manifests (design note 108 §1, ADR-021). Pure.
+"""Plugin protocol v2's kinds and manifests (design note 108 §1, ADR plugins). Pure.
 
 A version 2 plugin carries a kind from a closed grammar and a typed manifest. The kind decides
 which hooks the module may define, whether it may call tools through the broker, offer tools of

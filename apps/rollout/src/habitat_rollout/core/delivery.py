@@ -1,5 +1,5 @@
 """What an episode is delivered from its context, chosen once by situation (design note 107 §3,
-ADR-020). Pure.
+ADR information-rule). Pure.
 
 The situation is the episode's department, triage's process label (when triage ran) and the
 tools offered after the profile hides some. The department's digest is always delivered when

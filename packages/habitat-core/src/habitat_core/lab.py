@@ -1789,27 +1789,6 @@ def add_spend(*totals: SpendTotal) -> SpendTotal:
     )
 
 
-def subtract_spend(after: SpendTotal, before: SpendTotal) -> SpendTotal:
-    """What was spent between two readings of a meter."""
-    families: dict[SpendFamily, float] = {
-        f: round(after.by_family.get(f, 0.0) - before.by_family.get(f, 0.0), 6)
-        for f in SPEND_FAMILIES
-        if after.by_family.get(f, 0.0) - before.by_family.get(f, 0.0) > 1e-9
-    }
-    purposes: dict[SpendPurpose, float] = {
-        p: round(after.by_purpose.get(p, 0.0) - before.by_purpose.get(p, 0.0), 6)
-        for p in SPEND_PURPOSES
-        if after.by_purpose.get(p, 0.0) - before.by_purpose.get(p, 0.0) > 1e-9
-    }
-    return SpendTotal(
-        usd=round(max(after.usd - before.usd, 0.0), 6),
-        tokens=max(after.tokens - before.tokens, 0),
-        unpriced_tokens=max(after.unpriced_tokens - before.unpriced_tokens, 0),
-        by_family=families,
-        by_purpose=purposes,
-    )
-
-
 # --- The run's state, folded from its log ----------------------------------------------------
 
 

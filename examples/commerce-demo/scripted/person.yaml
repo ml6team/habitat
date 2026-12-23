@@ -1,8 +1,8 @@
 # The scripted person in the stack (design notes 061 and 083): answers, in a person's place,
 # the open requests a simulated person may answer (constitution/people.yaml), recorded as a
 # simulated person with this file's digest, never as a real one. The first rule that matches
-# a request's route, reason and agent answers it. `make autopilot` starts it as a job:
-#   make autopilot PERSON=scripted SIGNALS=<floor run>
+# a request's route, reason and agent answers it. As a job:
+#   habitat jobs submit person --run <run> --scripted examples/commerce-demo/scripted/person.yaml
 version: 0
 id: person.scripted
 rules:

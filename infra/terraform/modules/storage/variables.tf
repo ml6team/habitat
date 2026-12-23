@@ -30,7 +30,7 @@ variable "name_prefix" {
 }
 
 variable "writers" {
-  description = "Members with roles/storage.objectAdmin on the runs and artefacts buckets, as name => IAM member. Names key the grants, so they must be known at plan time. The control plane is the single writer (ADR-002)."
+  description = "Members with roles/storage.objectAdmin on the runs and artefacts buckets, as name => IAM member. Names key the grants, so they must be known at plan time. The control plane is the single writer (ADR event-log)."
   type = object({
     runs      = map(string)
     artefacts = map(string)

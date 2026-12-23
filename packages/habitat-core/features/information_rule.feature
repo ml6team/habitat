@@ -1,6 +1,6 @@
 Feature: The information rule decides each layer's fields
   Content is context, the mechanism inside one agent's loop is harness, what the organisation
-  provides is environment (ADR-020). Tool notes are context: no harness candidate changes
+  provides is environment (ADR information-rule). Tool notes are context: no harness candidate changes
   them. The context round searches every module that runs, and every section a learner may
   write. Pure. Design note 107 §2, §7.
 

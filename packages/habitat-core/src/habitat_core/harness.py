@@ -2,9 +2,9 @@
 
 A profile holds the settings the rollout interprets for one agent: where the context's
 instructions sit, the loop's limits, a closed catalogue of middlewares, tool notes (recorded
-profiles only: ADR-020 moved tool text to the context), hidden tools, the verifier sub-agent,
-banking's retrieval variant, and how many playbook items and exemplars an episode receives.
-Its id is a content address over the owning agent, the harness and the settings, as a
+profiles only: ADR information-rule moved tool text to the context), hidden tools, the verifier
+sub-agent, banking's retrieval variant, and how many playbook items and exemplars an episode
+receives. Its id is a content address over the owning agent, the harness and the settings, as a
 context's is (note 020).
 """
 
@@ -88,8 +88,9 @@ def _no_plugins(value: object) -> bool:
     return not value
 
 
-# Design note 107 §2 (ADR-020): how many playbook items and exemplars an episode receives is
-# harness. Each is omitted at its default, so every profile recorded before keeps its id.
+# Design note 107 §2 (ADR information-rule): how many playbook items and exemplars an episode
+# receives is harness. Each is omitted at its default, so every profile recorded before keeps
+# its id.
 DEFAULT_PLAYBOOK_K = 3
 DEFAULT_EXEMPLAR_K = 2
 

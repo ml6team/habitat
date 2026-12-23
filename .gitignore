@@ -59,13 +59,11 @@ apm_modules/
 # Agent worktrees made by Claude Code sessions; local only.
 .claude/worktrees/
 
-# Working documents stay local: design notes, research, phase pages, hand-overs, guides and
-# spikes. The repository keeps docs/architecture.md and the decision records in docs/adr.
-docs/design/
-docs/research/
-docs/phases/
-docs/guide/
-docs/spikes/
+# docs/ holds the decision records and the images the READMEs show, and nothing else. Working
+# documents (design notes, research, results, hand-overs) are kept outside the repository.
+docs/*
+!docs/adr/
+!docs/images/
 spikes/
 
 # The workbench fixture is an export, whose logs sit under runs/

@@ -443,7 +443,7 @@ def stack_target() -> LangfuseTarget | None:
 def stack_up(ctx: Ctx) -> None:
     found = stack_target()
     if found is None:
-        pytest.skip("Langfuse is not up: docker compose --profile observability up, with keys")
+        pytest.skip("no Langfuse to test against: start one and give its keys")
     ctx.extra = found
 
 

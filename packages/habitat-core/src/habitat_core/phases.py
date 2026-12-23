@@ -16,10 +16,9 @@ from statistics import NormalDist
 
 from .domain import Value
 from .events import AttemptProposed, LabStepped, Log, LoopPlanned, PhaseDiagnosed, PhaseFinished
-from .lab import PROMOTED, LabPolicy, LabState, lab_state
+from .lab import PROMOTED, LabPolicy, lab_state
 from .lab_types import (
     DiagnosedCluster,
-    LabConfig,
     LabLayer,
     OptionSettings,
     PanelRun,
@@ -261,20 +260,6 @@ def option_label(settings: OptionSettings) -> str:
     return f"{model_label(settings.model)}, {reasoning_label(settings.reasoning)}"
 
 
-def config_label(
-    config: LabConfig,
-    start: LabConfig,
-    options: Mapping[str, OptionSettings],
-    baseline_model: str,
-) -> str:
-    """What a model step plays, in words: its option's model, or the start's model."""
-    if config.option is not None and config.option in options:
-        return option_label(options[config.option])
-    if config.option is not None:
-        return config.option
-    return baseline_model if config.option == start.option else "the start's model"
-
-
 # --- The planner's dossier and the fixed plan (design note 138 §3) --------------------------
 
 
@@ -442,17 +427,6 @@ def fixed_plan(
         hypotheses=hypotheses,
         avoid=avoid,
     )
-
-
-def phase_steps(state: LabState) -> tuple[LabStepped, ...]:
-    """The steps of a run's phase (every step but the start)."""
-    return tuple(s for s in state.steps if s.layer != "baseline")
-
-
-def adopted_step(steps: Sequence[LabStepped]) -> LabStepped | None:
-    """The phase's adopted step: its sweep's adoption or a promoted attempt, the last."""
-    kept = [s for s in steps if s.outcome in PROMOTED]
-    return kept[-1] if kept else None
 
 
 # --- Design note 139: one layer per loop, branches, their confirmation and validation ------------

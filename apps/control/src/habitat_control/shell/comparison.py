@@ -1,7 +1,7 @@
 # The model layer is the model frontier's own search (design note 106 §5), run in this run's
 # log and on its meter: its private run record and search are shared here on purpose.
 # pyright: reportPrivateUsage=false
-"""The layer comparison over the services (design note 105; ADR-019): one run registers before
+"""The layer comparison over the services (design note 105; ADR claims): one run registers before
 any episode, reads its baseline condition, optimises each layer from the frozen baseline within
 its euros on the meter, plays the held-out draw block by block against the condition, and
 claims what its rules allow.

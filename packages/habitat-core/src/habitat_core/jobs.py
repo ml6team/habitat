@@ -1,5 +1,5 @@
 """The scheduler: jobs as values, its own hash-chained log, the fold and what runs next
-(design note 037, ADR-013). Pure.
+(design note 037, ADR jobs). Pure.
 
 A job is one `habitat` subprocess. The queue is an event log the CLI appends commands to and
 the orchestrator appends what happened to; the jobs' state is a fold over it, and choosing

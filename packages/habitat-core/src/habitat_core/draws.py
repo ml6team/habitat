@@ -1,4 +1,4 @@
-"""Randomness as a hash of the seed and the draw's coordinates (ADR-012). Pure.
+"""Randomness as a hash of the seed and the draw's coordinates (ADR office-floor). Pure.
 
 A draw depends only on what it is about (a day, a minute, a department, a case, an
 agent), never on how many draws came before, so a regime that asks for one more

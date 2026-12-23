@@ -1,4 +1,4 @@
-# Every model call names a role; profiles map roles to backends (design note 003, ADR-005).
+# Every model call names a role; profiles map roles to backends (design note 003, ADR model-roles).
 # Credentials are never written here: backends name the environment variables that only
 # the gateway reads. Fast and Cloud profiles are added once the Google Cloud project exists
 # and the models per role are chosen and verified (question 2).

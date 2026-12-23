@@ -1,4 +1,4 @@
-"""Sealed evidence for the gate, run by the grader alone (design note 021, ADR-010).
+"""Sealed evidence for the gate, run by the grader alone (design note 021, ADR promotion-gate).
 
 The grader is the only holder of the sealed token besides the env runtime. It lists the
 agent's sealed tasks from its own split lock, runs both arms through the env runtime and

@@ -1,5 +1,5 @@
 # Habitat: every app plus agentgateway, the OpenTelemetry Collector and Postgres. Design note
-# 009; trust zones from ADR-001. Trace storage is Habitat's own (design note 150): no
+# 009; trust zones from ADR trust-zones. Trace storage is Habitat's own (design note 150): no
 # observability platform is part of the stack.
 #
 #   docker compose up -d                                  core services (default)
@@ -731,7 +731,7 @@ services:
   # --- Enforcement -----------------------------------------------------------------------------
 
   agentgateway:
-    # The only service with provider credentials and the only way out (ADR-004). The admin UI
+    # The only service with provider credentials and the only way out (ADR gateway). The admin UI
     # listens on 127.0.0.1 inside the container and is not published; the readiness endpoint
     # is, on the host's loopback only, so `make doctor` on the host sees the gateway (B004.10).
     image: cr.agentgateway.dev/agentgateway:v1.5.0@sha256:bf2f339ef326d32def2aaeb44b1b4549801293c19b89e764a4228667d97d9896

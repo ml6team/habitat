@@ -56,12 +56,6 @@ def roster(readings: Sequence[RunReading]) -> dict[str, str]:
     return found
 
 
-def default_agent(experiment: str, record: Record, declared: Declared) -> str | None:
-    """The agent shown when none is named: the latest learning loop's (note 147 §5)."""
-    loops = loop_rows(experiment, record, declared)
-    return next((loop.agent for loop in reversed(loops) if loop.agent), None)
-
-
 def agent_tally(cases: Sequence[CaseFact], agent: str) -> Tally:
     """The agent's steps ending right of its steps in the cases, with the cases beside them."""
     steps = [step for case in cases for step in case.steps if step.agent == agent]

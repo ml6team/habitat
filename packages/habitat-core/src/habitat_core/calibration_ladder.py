@@ -12,7 +12,7 @@ no rung lands in the band, nothing is picked and the report says which rung came
 that is a finding about the department, not a failed build.
 
 A ladder decides which profile a claim is made on, never the claim: its episodes are
-validation tasks, which a learner may see, and no number of it is a finding (ADR-019).
+validation tasks, which a learner may see, and no number of it is a finding (ADR claims).
 """
 
 from collections.abc import Iterable, Sequence
@@ -279,8 +279,7 @@ def render_ladder(name: str, spec: LadderSpec, results: Sequence[RungResult]) ->
         f"at {spec.band.low:.0%} to {spec.band.high:.0%} overall with at least one "
         "write-required pass (design note 145).",
         f"{pick.why[0].upper()}{pick.why[1:]}.",
-        "A ladder chooses the profile a claim is made on; none of its numbers is a finding "
-        "(ADR-019).",
+        "A ladder chooses the profile a claim is made on; none of its numbers is a finding.",
         "",
         "## Rungs, smallest first",
         "",

@@ -234,7 +234,7 @@ def _checks(p: Probes) -> tuple[Check, ...]:
             name="keys only in the gateway",
             status="fail",
             reason=f"provider key variables visible to the orchestrator: {', '.join(leaked)}",
-            remedy="unset them; provider keys belong only in gateway/.env (ADR-004)",
+            remedy="unset them; provider keys belong only in gateway/.env",
         ),
         Check(name="no .env in the repository", status="ok", reason="none found")
         if not p.dotenv_files
@@ -255,7 +255,7 @@ def _checks(p: Probes) -> tuple[Check, ...]:
                     name="sandbox",
                     status="warn",
                     reason="no runsc runtime: untrusted code would run under runc",
-                    remedy="scripts/colima-gvisor.sh install (ADR-007)",
+                    remedy="scripts/colima-gvisor.sh install",
                 )
             )
         case Failed() as failed:

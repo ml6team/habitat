@@ -4,7 +4,7 @@
 # The proof run (design note 145, part 1). One question: does one context learning round,
 # written by the lab runner, improve Kai's verified success at the Telco on tasks no learner
 # has seen? The layer comparison (note 105) is the only instrument whose result may be quoted
-# (ADR-019): registered before any episode, one frozen candidate, measured on fresh held-out
+# (ADR claims): registered before any episode, one frozen candidate, measured on fresh held-out
 # tasks, paired by task with the baseline condition, by a calibrated rule.
 #
 # What varies: the prompt layer alone, one GEPA round from the frozen baseline (note 102).

@@ -1,4 +1,4 @@
-"""`habitat improve meta`: the meta-improver's round and its probe rounds (design note 049).
+"""The meta-improver's round and its probe rounds (design note 049).
 
 Control serves the meta-improver a job API with one endpoint, `POST /jobs/meta-evaluations`:
 one short object-level round of a config's improver for a probe agent, on one seed, in a

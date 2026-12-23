@@ -222,11 +222,6 @@ def evidence(a: ArmRecord, b: ArmRecord) -> Domination:
     )
 
 
-def dominates(a: ArmRecord, b: ArmRecord) -> bool:
-    """Whether `a` dominates `b` with confidence: both e-values at least 20 (alpha = 5%)."""
-    return evidence(a, b).holds
-
-
 def _strongest_first(found: Domination) -> tuple[float, str]:
     return -min(found.success, found.cost), found.by
 

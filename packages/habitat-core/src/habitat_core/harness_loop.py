@@ -20,7 +20,7 @@ from pydantic import Field, JsonValue
 from .agent_claims import diagnosis_problem
 from .canonical import canonical_json
 from .change_screen import MAX_ASKS, MAX_GUARD
-from .classes import added_lines, base_task, held_out_replays, leak_words, leaked
+from .classes import base_task, held_out_replays, leak_words, leaked
 from .dataset import LEAST_HELD_OUT, ClassCounts, Diagnosis, Lever
 from .domain import Value
 from .events import (
@@ -522,10 +522,6 @@ def change_lines(changes: Sequence[ChangeLines]) -> tuple[str, ...]:
     """A change set's lines, every surface's in order, as a step's record and an ask keep
     them."""
     return tuple(line for change in changes for line in change.lines)
-
-
-def lines_added(changes: Sequence[ChangeLines]) -> int:
-    return len(added_lines(change_lines(changes)))
 
 
 # --- A loop's minutes by stage, and the rate (§1, B159.72) ---------------------------------------

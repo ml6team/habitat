@@ -285,13 +285,3 @@ def fixture_check(adapter: Adapter, runner: Runner) -> list[Problem]:
             return [Problem("fixture", f"the group {answer.get('key')} gave no items: {reason}")]
         found.extend(cast(list[Mapping[str, Any]], answer["items"]))
     return fixture_difference(adapter.expected, found)
-
-
-def expected_of(adapter: Adapter, runner: Runner) -> list[Mapping[str, Any]]:
-    """The items the fixture gives now: what `expected.jsonl` is written from."""
-    answered = runner.run(adapter, fixture_groups(adapter))
-    return [
-        item
-        for answer in cast(list[Mapping[str, Any]], answered["answers"])
-        for item in cast(list[Mapping[str, Any]], answer.get("items") or [])
-    ]

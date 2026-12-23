@@ -1,4 +1,4 @@
-"""The promotion gate: paired evidence and the decision (design note 021, ADR-010). Pure.
+"""The promotion gate: paired evidence and the decision (design note 021, ADR promotion-gate). Pure.
 
 Each gating episode is a `GatingRun`. Runs are paired per task between the candidate and
 the incumbent; a Student-t interval on the mean paired difference decides non-inferiority

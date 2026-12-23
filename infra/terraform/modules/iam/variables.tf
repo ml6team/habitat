@@ -27,13 +27,12 @@ variable "project_roles" {
     control  = ["roles/cloudtrace.agent", "roles/logging.logWriter", "roles/monitoring.metricWriter"]
     rollout  = ["roles/cloudtrace.agent", "roles/logging.logWriter"]
     grader   = ["roles/cloudtrace.agent", "roles/logging.logWriter"]
-    trainer  = ["roles/logging.logWriter"]
     frontend = ["roles/logging.logWriter"]
   }
 
   validation {
-    condition     = toset(keys(var.project_roles)) == toset(["gateway", "control", "rollout", "grader", "trainer", "frontend"])
-    error_message = "project_roles must name exactly the components gateway, control, rollout, grader, trainer and frontend."
+    condition     = toset(keys(var.project_roles)) == toset(["gateway", "control", "rollout", "grader", "frontend"])
+    error_message = "project_roles must name exactly the components gateway, control, rollout, grader and frontend."
   }
 
   validation {
