@@ -1771,7 +1771,7 @@ def experiment(
     if kind == "comparison":
         from habitat_control.lab_cli import run_comparison
 
-        # Design note 105: the layer comparison; claims come only from it (ADR-019).
+        # Design note 105: the layer comparison; claims come only from it (ADR claims).
         run_comparison(
             settings, name, seed=seed, report_only=report_only, plan_only=plan_only,
             simulate=simulate, factorial=factorial,

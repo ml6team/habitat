@@ -42,5 +42,5 @@ def review_seeds(log: Iterable[Envelope], agent: str) -> tuple[ReviewSeed, ...]:
 
 def guides_from_notes(context: AgentContext, notes: Mapping[str, str]) -> dict[str, str]:
     """The context's guides with a profile's tool notes added for tools it has no guide for
-    (ADR-020: tool text is context)."""
+    (ADR information-rule: tool text is context)."""
     return {**dict(notes), **context.tool_guides}

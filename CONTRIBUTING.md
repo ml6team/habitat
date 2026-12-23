@@ -27,7 +27,7 @@ Code, tests and decision records mention `note 159` or `B159.42`. A note is a de
 - **Python 3.12:** pyright strict on `src`, ruff, no inheritance for behaviour. Import contracts keep every `core` free of input and output, and every app free of provider SDKs and of other apps' packages.
 - **TypeScript:** strict, Biome, function components, state as reducers over the event stream.
 - **The event log is append-only.** Add event types or optional fields; never change existing ones. Mirror every fold rule in `web/src/domain/reduce.ts` and run `make api-types`.
-- **Lasting choices** get a short record in [`docs/adr/`](docs/adr/README.md).
+- **Lasting choices** get a short record in [`docs/adr/`](docs/adr/README.md), in the folder of their domain. When a decision changes, rewrite its record and its date. Nothing else about how a change was decided is committed: design notes, behaviour lists, run results and progress logs stay in the maintainers' working documents.
 
 ## Keep it public
 

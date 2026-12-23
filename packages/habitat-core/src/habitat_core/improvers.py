@@ -170,10 +170,6 @@ FIELD_NOTES: Final[dict[ImproverKind, dict[str, str]]] = {
 }
 
 
-def config_kind(config: ImproverConfig) -> ImproverKind:
-    return config.kind
-
-
 def config_level(kind: ImproverKind) -> int:
     """1 for the object-level improvers, 2 for the meta-improver (note 049)."""
     return 2 if kind == META_KIND else 1

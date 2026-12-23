@@ -39,7 +39,7 @@ Feature: A harness profile names only tools the agent's sessions offer, and its 
     When a candidate of "kai" chooses the retrieval "bm25"
     Then the envelope names "context_window"
 
-  # ADR-020 (note 107): tool notes are context, so these two scenarios name their tool through
+  # ADR information-rule (note 107): tool notes are context, so these two scenarios name their tool through
   # hidden tools, the field the check still reads from a harness candidate.
   Scenario: B065.7 A variant's own tool is known with the variant
     Given a context window of 16384 tokens

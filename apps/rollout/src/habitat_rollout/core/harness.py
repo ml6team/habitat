@@ -60,7 +60,7 @@ def _appended(tool: ToolSpec, label: str, text: str) -> ToolSpec:
 
 
 def _described(tool: ToolSpec, note: str | None, guide: str | None) -> ToolSpec:
-    """A context's guide replaces the profile's note for the same tool (ADR-020)."""
+    """A context's guide replaces the profile's note for the same tool (ADR information-rule)."""
     if guide is not None:
         return _appended(tool, "Guide", guide)
     if note is not None:

@@ -1,7 +1,6 @@
 Feature: The simulated person runs in the stack as a job and answers through the one door
-  `make autopilot` starts a person job beside the autopilot; the orchestrator runs it like any
-  job, so it survives a restart of the stack. It answers the open requests a simulated person
-  may answer, through the entry point every answerer uses, scripted from a fixture or as the
+  `habitat jobs submit person` starts a person job; the orchestrator runs it like any job, so
+  it survives a restart of the stack. It answers the open requests a simulated person may answer, through the entry point every answerer uses, scripted from a fixture or as the
   workspace's personas through agentgateway; a real person can answer any request first.
   Design notes 083 and 084.
 

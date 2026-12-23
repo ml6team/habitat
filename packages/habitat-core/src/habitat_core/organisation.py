@@ -1,4 +1,4 @@
-"""The organisation map (design note 110; ADR-022). Pure.
+"""The organisation map (design note 110; ADR organisation). Pure.
 
 One typed document for the workspace: objectives and invariants, and per unit (a department,
 or a company) its roles, steps, controls and capacity. People own objectives, invariants,

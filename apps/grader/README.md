@@ -1,6 +1,6 @@
 # habitat-grader
 
-The gate grader, in trust zone A (design notes 007 and 014, ADR-003). It grades episode records from any pack, scores the baselines, and runs the grader tests. It computes every verdict itself: it replays the recorded tool calls and the gold actions on fresh environments, compares state digests, and raises a tamper alarm when the runtime reported a state the recorded calls do not produce. τ-bench's evaluator is pinned at tag v2.0.0 and wrapped, not rewritten; upstream grader bugs #554 and #555 are patched from here.
+The gate grader, in trust zone A (design notes 007 and 014, ADR grading-by-replay). It grades episode records from any pack, scores the baselines, and runs the grader tests. It computes every verdict itself: it replays the recorded tool calls and the gold actions on fresh environments, compares state digests, and raises a tamper alarm when the runtime reported a state the recorded calls do not produce. τ-bench's evaluator is pinned at tag v2.0.0 and wrapped, not rewritten; upstream grader bugs #554 and #555 are patched from here.
 
 ```
 uv sync

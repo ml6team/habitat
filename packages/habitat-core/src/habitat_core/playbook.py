@@ -9,7 +9,7 @@ keeps people's items theirs, prunes harmful reflection items and caps the playbo
 
 import json
 import re
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Iterable, Sequence
 from typing import Annotated, Literal
 
 from pydantic import Field, TypeAdapter, ValidationError
@@ -482,12 +482,3 @@ def _start_citations(start: AgentContext, item_id: str) -> frozenset[str]:
     them."""
     found = next((i for i in start.playbook if i.id == item_id), None)
     return frozenset(found.episodes) if found is not None else frozenset()
-
-
-def counts_by_item(counts: Iterable[ItemCount]) -> Mapping[str, tuple[int, int]]:
-    """Summed counts per item id, for a report."""
-    totals: dict[str, tuple[int, int]] = {}
-    for count in counts:
-        helpful, harmful = totals.get(count.item, (0, 0))
-        totals[count.item] = (helpful + count.helpful, harmful + count.harmful)
-    return totals

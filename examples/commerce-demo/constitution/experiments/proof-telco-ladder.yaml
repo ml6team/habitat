@@ -8,7 +8,7 @@
 # that need a write are reported apart from the others: grading on the database alone rewards
 # doing nothing on a task whose gold writes nothing. If no rung lands in the band, nothing is
 # picked and the report says which came nearest: a finding about the Telco, not a failed build.
-# A ladder's numbers choose a profile; none is a finding (ADR-019).
+# A ladder's numbers choose a profile; none is a finding (ADR claims).
 #
 # One rung at a time, the stack up on the rung's profile:
 #   make lab EXPERIMENT=proof-telco-ladder PROFILE=workstation_fast    (Qwen3.5 4B, low reasoning)

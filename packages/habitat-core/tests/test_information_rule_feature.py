@@ -1,5 +1,5 @@
-"""Step definitions for features/information_rule.feature (ADR-020; design note 107 §2, §7).
-Pure."""
+"""Step definitions for features/information_rule.feature (ADR information-rule; design
+note 107 §2, §7). Pure."""
 
 import json
 
@@ -14,7 +14,7 @@ from tests.context_samples import AGENT, HARNESS, context
 
 scenarios("information_rule.feature")
 
-# A profile with one tool note and its id, as computed before ADR-020 (at c678bb3).
+# A profile with one tool note and its id, as computed before the information rule.
 RECORDED_NOTE_ID = "sha256:8f5a8e6a6ea59d2f2e08c4631af85bcc48835262a5009cbf9ea4197596bbe492"
 RECORDED_NOTE_PROFILE = {
     "agent": AGENT,

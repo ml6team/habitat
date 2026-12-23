@@ -1,4 +1,4 @@
-# Human-owned. The promotion gate (design note 021, ADR-010). A learned change goes live only
+# Human-owned. The promotion gate (design note 021, ADR promotion-gate). A learned change goes live only
 # on paired, repeated evidence from tasks no optimiser has seen, within these bounds.
 version: 1
 mode: supervised          # supervised: the gate recommends, a person promotes; autonomous: the gate promotes

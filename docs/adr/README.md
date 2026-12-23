@@ -1,31 +1,140 @@
-# Architecture decision records
+# How Habitat works, and why
 
-Short records of lasting choices. Each states the context, the decision, its consequences and the alternatives rejected. A record is never edited to reverse a decision: a new record supersedes it.
+The parts first, then the decisions behind them by domain. Each record describes the decision **in force today**: the problem, the choice, what follows from it, what was rejected and where the code is. A part that is not built says so.
 
-| ADR | Decision | Status |
+When a decision changes, its record is rewritten in place and gets a new date. Git keeps the earlier text.
+
+## The parts
+
+```
+            people ── own ──► constitution (grading, splits, gate, budgets)
+                                   │
+  web app ◄── control ◄────────────┤
+             event log,            │
+             jobs, gate            ▼
+               │   │            grader ── replays every episode
+      episodes │   │ rounds
+               ▼   ▼
+          rollout  learn ── four learning agents
+     agents at work   │
+               │      │
+               ▼      ▼
+             gateway (keys, grants, budgets, spans) ──► models
+               │
+               ▼
+              env ── tools, databases, customers ──► sandbox (gVisor)
+```
+
+| Part | What it does | Trust |
 |---|---|---|
-| [001](001-apps-packages-trust-zones.md) | Apps, packages and trust zones | Accepted |
-| [002](002-event-store-and-replay.md) | Event store and job queue on Postgres; artefact store behind a port; JSONL for replay | Accepted |
-| [003](003-grading-by-replay.md) | Grading by replay from gateway-recorded calls; the tamper alarm | Accepted; gate basis adopted 8 Oct 2026 (per task, without the judge) |
-| [004](004-agentgateway.md) | agentgateway as the single gateway; configuration and virtual keys generated per workspace | Accepted |
-| [005](005-model-roles.md) | Model roles; backends as configuration | Accepted |
-| [006](006-evaluation-component.md) | Evaluation component: τ evaluator as gate grader, self-hosted Langfuse as advisory | Accepted |
-| [007](007-sandboxing.md) | Sandboxing per tier, gVisor everywhere | Accepted |
-| [008](008-licence.md) | MIT licence; third-party notices | Accepted |
-| [009](009-protocols.md) | OpenAPI between apps, MCP for tools, A2A between agents, OpenTelemetry for telemetry | Accepted |
-| [010](010-the-gate.md) | The gate: paired evidence, sealed runs in the grader, a person promotes by default | Accepted |
-| [011](011-environment-variants.md) | Environment variants: EnvHarness components behind the sandbox, verdicts on the unwrapped environment, adopted by a person | Accepted |
-| [012](012-the-office-floor.md) | The office floor: a pure discrete-event engine in its own runs, outcomes from three executors, one narrow write path for visitors | Accepted |
-| [013](013-resumable-runs-and-the-scheduler.md) | Runs resume from their own log; the scheduler is an event-sourced job queue | Accepted |
-| [014](014-configuration-per-layer-and-one-gate.md) | An agent's configuration is one active artefact per layer; one gate and one machine-checked envelope serve every layer | Accepted |
-| [015](015-the-model-layer.md) | The model layer: triage as a verified classification, an owned LoRA specialist served natively, a strict gate | Accepted |
-| [017](017-code-level-self-modification.md) | Code-level self-modification: plugins as sandboxed pure hooks, judged by the constitution's suite in another process, approved by a person | Accepted; protocol and proposer superseded by ADR-021 |
-| [016](016-improvers-on-the-registry-and-the-meta-level.md) | Improvers are configured by artefacts on the registry's improver layer; a meta-improver searches them in quarantined runs, a gate on fresh seeds promotes them | Accepted |
-| [018](018-the-autopilot-and-the-record.md) | The autopilot decides when to improve from the log; the record is the log | Accepted; the autopilot removed by note 121 |
-| [019](019-claims-come-only-from-the-comparison.md) | Claims come only from the layer comparison; decisions come from the loop | Accepted, 15 Oct 2026 |
-| [020](020-the-information-rule.md) | The information rule: content is context, the mechanism inside one agent's loop is harness, what the organisation provides to every role is environment; tool notes move to the context | Accepted, 16 Oct 2026 |
-| [021](021-plugin-protocol-v2-and-the-workshop.md) | Plugin protocol v2 and the workshop: kinds with manifests, explicit state, composite tools through a broker, one warm sandbox per episode, a coding agent behind GEPA's seam; supersedes ADR-017's protocol and proposer | Accepted, 16 Oct 2026 |
-| [022](022-the-environment-is-the-organisation.md) | The environment layer is the organisation (one typed document with owners per section and a strict gate); variants are the curriculum, a training aid | Proposed, 21 Oct 2026 |
-| [023](023-a-community-project.md) | A community project, not a product: open source, work in progress, not supported by ML6 | Accepted, 22 Dec 2026 |
+| `apps/control` | Runs jobs, writes the event log, applies the gate, serves the web app | Trusted |
+| `apps/rollout` | Runs the agents at work | Untrusted: no provider keys, models and tools only through the gateway |
+| `apps/env` | Holds each case's session: the tools, the database and the simulated customer | Trusted |
+| `apps/grader` | Replays recorded tool calls and compares the end state; holds the sealed results | Owned by people; no learner reaches it |
+| `apps/learn` | Runs the learning agents and optimisers | Trusted, but reads no held-out or sealed case |
+| `apps/dataset` | Serves the record to the learning agents as MCP tools, and loads exported traces | Reads only, except for memory and adapters |
+| `apps/sandbox` | Runs generated code: plugins, rules, adapters, the learning agents' queries | No network, no keys |
+| Gateway ([agentgateway](https://agentgateway.dev)) | The way to every model and tool | Enforces keys, grants and budgets |
+| Postgres | The event log, episodes, artefacts, traces and memory | Trusted |
 
-Records and code cite design notes by number (`note 159`). The notes are working documents and are not published; [`CONTRIBUTING.md`](../../CONTRIBUTING.md) explains the numbers.
+`packages/habitat-core` holds the rules (events, the gate, experiments) as pure functions; the apps do the input and output around it. `apps/envsearch` and the two `evalsync` apps are helpers with dependencies of their own. `apps/stub` answers in place of a model in tests and in the demo.
+
+`compose.yaml` runs the whole stack on one machine. Models run beside it (Ollama, llama-server), on a workstation (vLLM) or in the cloud.
+
+**One case.** Control opens a session in the environment and asks rollout to play it. The agent talks to the simulated customer and calls tools; the gateway records every call. The grader replays the calls on a fresh database and compares the result with the correct one. Control writes the verdict to the log.
+
+**One learning loop.** The diagnostic agent finds a class of failure. The performance agent plans a fix and writes a change set for one agent. Control plays a trial, then held-out cases with and without the change. The change is adopted or refused, with the reason on record. Control says whether a gain is verified, and the tracker agent writes down what to remember.
+
+## The learning harness
+
+| Record | Decision |
+|---|---|
+| [Four agents](learning-harness/four-agents.md) | Four agents query the record; control does everything countable |
+| [Lab moves](learning-harness/lab-moves.md) | The lab agent proposes a move; control checks it, makes it and records it |
+| [Learners](learning-harness/learners.md) | Optimisers are tools for comparisons; improving the improvers is dormant |
+
+## The lab agents
+
+| Record | Decision |
+|---|---|
+| [Lab agent](lab-agents/lab-agent.md) | Chooses the next move, and may adopt a change |
+| [Diagnostic agent](lab-agents/diagnostic-agent.md) | Returns failures as queries, with a cause |
+| [Performance agent](lab-agents/performance-agent.md) | Plans first, then writes one change set |
+| [Tracker agent](lab-agents/tracker-agent.md) | Writes the memory the others read |
+
+## The agents at work
+
+| Record | Decision |
+|---|---|
+| [One artefact per layer](working-agents/one-artefact-per-layer.md) | An agent runs one active artefact per layer |
+| [Information rule](working-agents/information-rule.md) | Content is context, mechanism is harness, shared provision is environment |
+| [Plugins](working-agents/plugins.md) | Sandboxed code that people test and approve |
+| [Models](working-agents/models-not-trained.md) | Chosen, not trained |
+
+## Evidence
+
+| Record | Decision |
+|---|---|
+| [Grading by replay](evidence/grading-by-replay.md) | The grader replays the work and trusts nobody's account of it |
+| [Reading a change](evidence/reading-a-change.md) | A gain is verified by a held-out test and a check of the processes |
+| [Partitions](evidence/partitions.md) | Who may see a case is decided once and enforced by the database |
+| [Four records](evidence/four-records.md) | Demand, current state, history and use of cases are kept apart |
+| [Promotion gate](evidence/promotion-gate.md) | Experiments adopt in quarantine; a person takes a result out |
+| [Claims](evidence/claims.md) | Claims need a design registered in advance; loops only decide |
+| [Judges](evidence/judges.md) | Model judges and customer ratings advise; they never decide |
+
+## The environment
+
+| Record | Decision |
+|---|---|
+| [Organisation](environment/organisation.md) | The environment is a set of units that work together (partly built) |
+| [Departments](environment/departments.md) | A department comes from a pack, and the pack keeps the answers apart |
+| [Journeys](environment/journeys.md) | A customer's own agent visits each company in turn |
+| [Variants](environment/variants.md) | Training material, never the test |
+
+## Interactive simulation
+
+| Record | Decision |
+|---|---|
+| [Office floor](simulation/office-floor.md) | A pure simulation fed by recorded inputs |
+| [People](simulation/people.md) | People answer requests through one door, and the log says who was real |
+| [Web app](simulation/web-app.md) | Pages show the record; a replay is the record played again |
+
+## The platform
+
+| Record | Decision |
+|---|---|
+| [Trust zones](platform/trust-zones.md) | Separate apps in trust zones around two shared packages |
+| [Gateway](platform/gateway.md) | Every model and tool call passes one gateway |
+| [Sandboxing](platform/sandboxing.md) | Code written by a model runs under gVisor, without network or keys |
+| [Event log](platform/event-log.md) | The event log is the truth, and Postgres holds it |
+| [Jobs](platform/jobs.md) | Long work runs as jobs that resume from their own log |
+| [Model roles](platform/model-roles.md) | Code names a role; configuration names the model |
+| [Protocols](platform/protocols.md) | One open standard per job |
+| [Adapters](platform/adapters.md) | Exported traces come in through adapters that a person approves |
+
+## The project
+
+| Record | Decision |
+|---|---|
+| [Community project](project/community-project.md) | Open source, work in progress, not supported by ML6 |
+| [Licence](project/licence.md) | MIT, and no code without a licence |
+
+## Old numbers
+
+Records had numbers until 23 Dec 2026. Older commits still use them.
+
+| Number | Now | Number | Now |
+|---|---|---|---|
+| 001 | [Trust zones](platform/trust-zones.md) | 013 | [Jobs](platform/jobs.md) |
+| 002 | [Event log](platform/event-log.md) | 014 | [One artefact per layer](working-agents/one-artefact-per-layer.md), [Promotion gate](evidence/promotion-gate.md) |
+| 003 | [Grading by replay](evidence/grading-by-replay.md) | 015 | [Models](working-agents/models-not-trained.md) |
+| 004 | [Gateway](platform/gateway.md) | 016 | [Learners](learning-harness/learners.md) |
+| 005 | [Model roles](platform/model-roles.md) | 017, 021 | [Plugins](working-agents/plugins.md) |
+| 006 | [Judges](evidence/judges.md), [Protocols](platform/protocols.md) | 018 | [Lab moves](learning-harness/lab-moves.md), [Web app](simulation/web-app.md) |
+| 007 | [Sandboxing](platform/sandboxing.md) | 019 | [Claims](evidence/claims.md) |
+| 008 | [Licence](project/licence.md) | 020 | [Information rule](working-agents/information-rule.md) |
+| 009 | [Protocols](platform/protocols.md) | 022 | [Organisation](environment/organisation.md) |
+| 010 | [Promotion gate](evidence/promotion-gate.md) | 023 | [Community project](project/community-project.md) |
+| 011 | [Variants](environment/variants.md) | | |
+| 012 | [Office floor](simulation/office-floor.md) | | |

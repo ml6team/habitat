@@ -1,6 +1,6 @@
 """Town days in batch: the engine driven by an executor and a planner (design notes 031 to 033).
 
-A town day runs in its own run, never the workspace's (ADR-012). Each agent's bundle comes
+A town day runs in its own run, never the workspace's (ADR office-floor). Each agent's bundle comes
 from the workspace run's registry: its active context, or the harness's defaults when it has
 none yet. Executors answer the engine's `Run` requests; planners its `PlanRequest`s.
 """

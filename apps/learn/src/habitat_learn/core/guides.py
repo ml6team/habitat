@@ -1,4 +1,4 @@
-"""The tool guides' proposal (design note 107 §7, ADR-020). Pure.
+"""The tool guides' proposal (design note 107 §7, ADR information-rule). Pure.
 
 The same kind of reflection as a module's: GEPA's instruction proposal, with the current guides
 as a JSON object in place of the instructions, the agent's tools (name, description and

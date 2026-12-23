@@ -2,7 +2,7 @@ Feature: The organisation map is one typed document with owners per section and 
   Objectives, roles, steps, controls and capacity per unit, with mandatory invariants checked
   before any simulation; the optimiser may propose roles and steps only, through a strict
   gate. A workspace without the document runs on its seed: today's single-agent desks.
-  Design note 110; ADR-022.
+  Design note 110; ADR organisation.
 
   Background:
     Given the reference workspace's seeded organisation

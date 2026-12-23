@@ -70,7 +70,7 @@ Open http://127.0.0.1:8095. You see a **recorded experiment**: open-weight model
 3. A **check of the processes** looks for harm elsewhere in the organisation.
 4. A gain is **verified** only when it passes the test and the check. Code decides that; no agent can.
 
-Every model and tool call goes through one gateway, untrusted code runs in a gVisor sandbox, and everything that happens is an event in an append-only log. [`docs/architecture.md`](docs/architecture.md) shows how the parts fit.
+Every model and tool call goes through one gateway, untrusted code runs in a gVisor sandbox, and everything that happens is an event in an append-only log. [`docs/adr`](docs/adr/README.md) shows how the parts fit, and why they are the way they are.
 
 ## Run your own
 

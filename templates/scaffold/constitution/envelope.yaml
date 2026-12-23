@@ -1,4 +1,4 @@
-# Human-owned. The envelope: what each layer may change (design note 040, ADR-014).
+# Human-owned. The envelope: what each layer may change (design note 040, ADR one-artefact-per-layer).
 # The gate checks every candidate against it before any episode runs, and `habitat validate`
 # checks this file. A candidate may differ from the agent's active artefact only in what its
 # layer lists under may_change; may_not names invariants the artefact type cannot break at
@@ -11,7 +11,7 @@ context:
   gate: standard
 harness:
   per: agent
-  # ADR-020 (note 107): tool notes are context, so a harness candidate never changes them;
+  # ADR information-rule (note 107): tool notes are context, so a harness candidate never changes them;
   # how many playbook items and exemplars an episode receives is harness.
   may_change: [instructions_at, max_steps, repeat_limit, result_limit, middleware,
                hidden_tools, sub_agents, retrieval, plugins, playbook_k, exemplar_k]

@@ -210,21 +210,6 @@ def write_report(reports: Reports, run: str, found: VerificationMap) -> None:
     reports.put(run, "verification-map", "md", render_map(found))
 
 
-def run_verification_map(stores: Stores, name: str) -> VerificationMap | None:
-    """A run's stored map by name, only for a run of the record (as B055.20): the name is
-    looked up among the runs, never joined to a path; none without one or when it does not
-    read as one."""
-    if stores.runs.log(name) is None:
-        return None
-    body = stores.reports.get(name, "verification-map", "json")
-    if body is None:
-        return None
-    try:
-        return VerificationMap.model_validate_json(body)
-    except ValidationError:
-        return None
-
-
 def read_map(run_dir: Path) -> VerificationMap | None:
     """The map written beside a log a person named (`habitat replay <log>`); none when it has
     none or it does not read as one. A run of the store is read by `run_verification_map`."""

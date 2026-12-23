@@ -13,7 +13,7 @@ import fcntl
 import json
 import os
 import threading
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Sequence
 from datetime import datetime
 from pathlib import Path
 from typing import Protocol, cast
@@ -332,31 +332,6 @@ def _writer_pid(path: Path) -> int | None:
         return None
     pid = cast(dict[str, object], found).get("pid") if isinstance(found, dict) else None
     return pid if isinstance(pid, int) and pid > 0 else None
-
-
-class FollowingTrajectories(TrajectoryStore):
-    """The archives of whichever run the page follows, resolved on every read; with `others`,
-    an archive of any run in the data volume by its digest, so a trace opened from another run's
-    drill-down opens too (design note 135). Archives are content-addressed: a digest names one."""
-
-    def __init__(
-        self,
-        run_dir: Callable[[], Path | None],
-        others: Callable[[], Iterable[Path]] | None = None,
-    ) -> None:
-        self._run_dir = run_dir
-        self._others = others
-        super().__init__(Path("."))
-
-    def read(self, digest: str) -> EpisodeArchive | None:
-        run = self._run_dir()
-        found = TrajectoryStore(run / "trajectories").read(digest) if run is not None else None
-        if found is not None or self._others is None:
-            return found
-        for other in self._others():
-            if other != run and (archive := TrajectoryStore(other / "trajectories").read(digest)):
-                return archive
-        return None
 
 
 def latest_log(data_dir: Path) -> Log:

@@ -1,5 +1,5 @@
 """The coding agent: GEPA's `reflection_strategy` for a harness round that searches code
-(design note 109 §5; ADR-021).
+(design note 109 §5; ADR plugins).
 
 A `ReflectionLM` (GEPA 0.1.4), so GEPA's lineage, budget and acceptance hold:
 - for the `settings` component it is GEPA's own reflection, `StatelessReflectionLM` with the

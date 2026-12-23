@@ -343,16 +343,6 @@ def customer_answered(
     return session.model_copy(update={"customer_usage": counted})
 
 
-def turns_after(session: Session, seen: int) -> tuple[Turn, ...]:
-    return session.transcript[seen:]
-
-
-def last_speaker(session: Session) -> str | None:
-    """Who spoke last: "agent", "customer", or None when the last turn is a tool turn."""
-    last = session.transcript[-1] if session.transcript else None
-    return last.role if isinstance(last, Message) else None
-
-
 def to_record(session: Session) -> EpisodeRecord:
     return EpisodeRecord(
         session_id=session.id,

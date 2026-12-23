@@ -11,7 +11,7 @@ from collections.abc import Iterable, Sequence
 from typing import Literal
 
 from habitat_core.domain import Message, ToolCall, ToolSpec, Value
-from habitat_core.environment import EnvVariant, Scored, learnability, variant_id
+from habitat_core.environment import EnvVariant, Scored, variant_id
 from habitat_core.judging import COMPLETION, QUALITY
 from habitat_core.learning import JobResult, VariantVerdict
 from pydantic import Field, JsonValue
@@ -228,8 +228,3 @@ def bandit_pick(nodes: Sequence[Node], rng: random.Random) -> Node | None:
 
 def summary(nodes: Iterable[Node]) -> tuple[Scored, ...]:
     return tuple(n.scored for n in nodes if n.verdict is not None)
-
-
-def mean_learnability(nodes: Iterable[Node]) -> float:
-    found = [learnability(n.rollouts.passes, n.rollouts.gradable) for n in nodes if n.scored.usable]
-    return sum(found) / len(found) if found else 0.0

@@ -4,7 +4,7 @@ Cases arrive per unit as a Poisson process and flow through the organisation's s
 (note 110): a step starts once the step it follows completes and its condition holds; agent
 roles serve as many cases at once as they have agents, person roles as many as their people,
 within their calendar; each role keeps one first-in-first-out queue. Every draw is keyed by
-what it is about (ADR-012), so two designs simulated with one seed meet the same cases:
+what it is about (ADR office-floor), so two designs simulated with one seed meet the same cases:
 common random numbers. Every activity carries its queued, started and completed minute, so
 waiting is separated from service; the run exports to OCEL 2.0.
 """

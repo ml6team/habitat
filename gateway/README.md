@@ -1,6 +1,6 @@
 # gateway
 
-agentgateway is the only route to models, MCP tools and other agents (ADR-004). This folder holds its version pin, its configuration schema and the provider-credential template. It holds no routes: the configuration is rendered from the workspace by `habitat gateway render` (design note 003).
+agentgateway is the stack's route to models and MCP tools ([record](../docs/adr/platform/gateway.md)). This folder holds its version pin, its configuration schema and the provider-credential template. It holds no routes: the configuration is rendered from the workspace by `habitat gateway render` (design note 003).
 
 ## Pin
 

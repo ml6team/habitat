@@ -8,7 +8,7 @@ digests and its adapters' digests; the load is the run `load-<name>-<first 12 of
 import hashlib
 import json
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Any, cast
 
@@ -144,8 +144,3 @@ def load_key(spec: LoadSpec, sources: Mapping[str, str], adapters: Mapping[str, 
 
 def run_of(spec: LoadSpec, key: str) -> str:
     return f"load-{spec.load}-{key[:12]}"
-
-
-def new_cases(cases: Sequence[str], partitioned: set[str]) -> list[str]:
-    """The cases that have no partition yet: only they are drawn (B163.20)."""
-    return [c for c in cases if c not in partitioned]

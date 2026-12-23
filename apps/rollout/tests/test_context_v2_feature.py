@@ -1,5 +1,5 @@
-"""Step definitions for features/context_v2.feature (design note 107 §3, ADR-020). Offline:
-episodes are served through the rollout's own route with an in-memory desk and tools, a
+"""Step definitions for features/context_v2.feature (design note 107 §3, ADR information-rule).
+Offline: episodes are served through the rollout's own route with an in-memory desk and tools, a
 scripted triage completion, and either a scripted resolve that records each step or the real
 resolve, planner and verifier on DSPy's DummyLM, whose prompts a DSPy callback records."""
 

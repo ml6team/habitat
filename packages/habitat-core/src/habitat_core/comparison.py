@@ -2599,7 +2599,7 @@ def render_comparison(state: ComparisonState, context: ReportContext) -> str:
         else f"Profile `{context.profile}`: "
         + ("may reach the post." if context.publishable else "offline, not for the post."),
         "Only runs on the `fast` profile may reach the post (design note 103); claims come only "
-        "from this comparison (ADR-019), and selection results are never findings.",
+        "from this comparison, and selection results are never findings.",
         *(
             (
                 f"Cost axis `{spec.cost_axis}`: every euro below is a hosted-equivalent euro, "

@@ -4,7 +4,7 @@ Third-party notices for Habitat
 Habitat is MIT-licensed (see LICENSE). It contains no copied third-party source
 code or data except what is listed under "Files in this repository". Dependencies are
 installed from their own distributions and keep their own licences; the ones
-shipped in Habitat's images are listed under "Dependencies". ADR-008 sets the
+shipped in Habitat's images are listed under "Dependencies". ADR licence sets the
 rules. Licences were read from package metadata or the projects' repositories on
 7 Oct 2026, and checked again for the additions of 22 Dec 2026.
 
@@ -127,7 +127,7 @@ The environment search (apps/envsearch)
 Shipped in the control image in its own environment since 10 Oct 2026; installed from their own distributions; licences read from the files
 in the installed wheels on 8 Oct 2026:
   EnvHarness 0.0.1 at commit fab7d57 (Google Research): Apache-2.0. Used as a
-  library; no EnvHarness file is copied into this repository (ADR-011).
+  library; no EnvHarness file is copied into this repository (ADR variants).
   TreeQuest 0.3.2 (Sakana AI): Apache-2.0.
   NumPy: BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0.
   SciPy, joblib: BSD-3-Clause. ulid-py: Apache-2.0.

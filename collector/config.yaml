@@ -1,4 +1,4 @@
-# OpenTelemetry Collector (contrib 0.162.0) for Habitat. Design note 009, ADR-006, ADR-009.
+# OpenTelemetry Collector (contrib 0.162.0) for Habitat. Design note 009, ADR protocols.
 #
 # Telemetry is for evaluation, monitoring and logging only, never for communication between apps.
 # In: OTLP from agentgateway and the apps. Out, always on:

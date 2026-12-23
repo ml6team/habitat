@@ -31,7 +31,7 @@ Everything the page shows is derived by pure functions from the event log and th
 |---|---|
 | `art/` | The sprites as text (`.px`), the palette and the art guide (`ART.md`); `scripts/art.ts` compiles them |
 | `src/api/` | Types generated from the control API |
-| `src/domain/`, `src/replay/` | The fold of the event log (mirroring `habitat_core.state`), and the only network code: `GET` reads, and on a live run the answer to a request |
+| `src/domain/`, `src/replay/` | The fold of the event log (mirroring `habitat_core.state`; tests hold the two equal, the pages read control's), and the only network code: `GET` reads, and on a live run the answer to a request |
 | `src/floor/`, `src/stage/` | `agentNow` (what each agent is doing, from the log) and `beatsFrom` (the cuts a replay stops at), kept from the old interface |
 | `src/map/environment.ts` | What the map reads of an environment: departments, agents, the roles of people, processes |
 | `src/map/floor-plan.ts`, `route.ts` | The floor plan, scaled to the organisation, and a process as stations and as a line on the floor |

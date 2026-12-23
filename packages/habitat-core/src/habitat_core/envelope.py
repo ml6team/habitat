@@ -64,10 +64,10 @@ HARNESS_FIELDS: tuple[HarnessField, ...] = (
     "playbook_k",
     "exemplar_k",
 )
-# ADR-020: tool text is context. A recorded profile's notes load and apply; no harness
+# ADR information-rule: tool text is context. A recorded profile's notes load and apply; no harness
 # candidate changes them, whatever a workspace's envelope lists.
 TOOL_NOTES_ARE_CONTEXT = (
-    "tool notes are context (ADR-020): a harness candidate may not change tool_notes; write a "
+    "tool notes are context: a harness candidate may not change tool_notes; write a "
     "tool guide in the context instead"
 )
 

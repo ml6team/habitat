@@ -232,18 +232,6 @@ class Draw(Value):
     eligible: bool
 
 
-class SpendLine(Value):
-    """Tokens and dollars of one role in one family."""
-
-    family: SpendFamily
-    role: str
-    calls: int = Field(default=0, ge=0)
-    input_tokens: int = Field(default=0, ge=0)
-    cached_input_tokens: int = Field(default=0, ge=0)
-    output_tokens: int = Field(default=0, ge=0)
-    usd: float | None = None
-
-
 class SpendTotal(Value):
     """A step's or a run's spend: priced dollars, all tokens, tokens no price covered; by
     family: episodes (the agent and the customer simulator), learners (reflection), the
